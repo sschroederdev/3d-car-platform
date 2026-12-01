@@ -23,7 +23,7 @@ public/diagrams/*.svg   ->  (ids must match)  ->
 | Data | JSON per vehicle in git | Same; add a contribution review queue |
 | Diagram | Hand-traced SVG | Same; per-circuit 12V overlay layer |
 | App | React/TS SPA, react-zoom-pan-pinch | Multi-vehicle routing |
-| Reports | `VITE_REPORT_URL` POST, mailto fallback | Cloudflare Pages Function writing to D1 or a GitHub issue |
+| Reports | Pages Function `functions/api/report.ts` to KV; mailto fallback | Review queue that turns reports into PRs |
 | Accounts | None | Supabase only once contributions need identity |
 | Analytics | `track()` wrapper (Plausible or Cloudflare) | Same |
 | Hosting | Cloudflare Pages, scans on R2 | Same |
