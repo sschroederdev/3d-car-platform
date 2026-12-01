@@ -1,0 +1,48 @@
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { font: 15px/1.4 system-ui, sans-serif; color: #1c1c1c; background: #f6f4ef; }
+
+.app { display: flex; flex-direction: column; height: 100%; }
+header { padding: 8px 12px; background: #fff; border-bottom: 1px solid #ddd; position: relative; }
+header h1 { font-size: 16px; margin: 0 0 6px; }
+header input[type="search"] { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #bbb; border-radius: 6px; }
+.toolbar { display: flex; gap: 12px; align-items: center; margin-top: 6px; font-size: 14px; }
+.hits { position: absolute; left: 12px; right: 12px; z-index: 10; list-style: none; margin: 4px 0 0; padding: 0; background: #fff; border: 1px solid #bbb; border-radius: 6px; max-height: 50vh; overflow: auto; }
+.hits button { width: 100%; text-align: left; padding: 10px; border: 0; background: none; font-size: 15px; }
+.hits li + li { border-top: 1px solid #eee; }
+
+main { flex: 1; display: flex; min-height: 0; }
+.diagram-wrap { flex: 1; width: 100% !important; height: 100% !important; }
+.diagram svg { width: 100%; height: auto; display: block; }
+
+/* Diagram styling: wires are paths, components are groups. */
+.diagram path { stroke: #555; stroke-width: 3; fill: none; cursor: pointer; }
+.diagram g[data-id] { cursor: pointer; }
+.diagram rect { fill: #fff; stroke: #333; stroke-width: 1.5; }
+.diagram circle { fill: #333; }
+.diagram path, .diagram g[data-id] { transition: opacity 0.15s; }
+/* Fade, don't hide. */
+.has-highlight [data-id]:not(.on) { opacity: 0.15; }
+.has-highlight.isolate [data-id]:not(.on) { opacity: 0.03; }
+.diagram path.on { stroke: #d33; stroke-width: 5; }
+.diagram g.on rect { stroke: #d33; stroke-width: 3; }
+
+.panel { width: 320px; max-width: 100%; overflow: auto; padding: 12px; background: #fff; border-left: 1px solid #ddd; }
+.panel h2 { font-size: 17px; margin: 0 0 8px; text-transform: capitalize; }
+.panel dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0 0 12px; }
+.panel dt { color: #666; }
+.panel dd { margin: 0; }
+.panel a { color: #0a58ca; cursor: pointer; text-decoration: underline; }
+.report textarea, .report input { width: 100%; margin-bottom: 6px; padding: 8px; font-size: 16px; }
+.report textarea { min-height: 70px; }
+button.link { background: none; border: 0; color: #0a58ca; padding: 0; text-decoration: underline; }
+
+footer { padding: 6px 12px; font-size: 12px; color: #666; background: #fff; border-top: 1px solid #ddd; }
+
+@media (max-width: 700px) {
+  main { flex-direction: column; }
+  .panel { width: 100%; max-height: 45vh; border-left: 0; border-top: 1px solid #ddd; }
+}
+
+.demand { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 12px; background: #fff8e6; border-top: 1px solid #eadfc2; font-size: 14px; }
+.demand button { padding: 8px 12px; border: 1px solid #b58a1b; background: #fff; border-radius: 6px; font-size: 14px; }

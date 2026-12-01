@@ -1,0 +1,11 @@
+[
+  {
+    "id": "kb-color-legend",
+    "title": "Wire color legend",
+    "body": "Codes follow WireViz two-letter colors. A wire listed as BK/GN is black with a green tracer.",
+    "related_ids": [],
+    "source_type": "owner",
+    "source_ref": "project convention",
+    "status": "published"
+  }
+]
