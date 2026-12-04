@@ -19,9 +19,5 @@ If week 2 slips: ship charging, starting, ignition, lighting first.
 **Stop** if under 50 engaged users and zero payment intent. **Widen** to 1949-59 Ford cars and trucks if adjacent-year requests show up.
 
 ## Not yet built
-- [x] Pre-order button (set VITE_PREORDER_URL)
-- [x] "1952-53 next" signup link (set VITE_SIGNUP_URL)
-- [x] Report endpoint: functions/api/report.ts (bind KV REPORTS)
-- [ ] KB entries linked to components
-- [ ] Multi-vehicle routing
-- [ ] PWA offline cache
+- Link the remaining KB entries to parts (some have no related ids)
+- Multi-vehicle routing

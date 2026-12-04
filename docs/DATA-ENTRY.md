@@ -15,7 +15,7 @@ How to get parts, connections and 3D scans into `data/1954-ford/` and `public/mo
 
 | Column | Required | Notes |
 |---|---|---|
-| `id` | yes | Short snake_case, unique across the vehicle, e.g. `horn_relay`. No spaces, `:` or `;`. This is also the 3D node name. |
+| `id` | yes | Short snake_case, unique across the vehicle, e.g. `horn_relay`. No spaces, `:` or `;`. Default 3D node name; see `geometry_node`. |
 | `name` | yes | As the parts book names it. |
 | `system_id` | no | Leave blank to use the system on the command line. If filled, it must match. |
 | `type` | no | For electrical, one of the types in `src/lib/types.ts` (`switch`, `lamp`, `gauge`...). |

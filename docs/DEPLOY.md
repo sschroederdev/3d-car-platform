@@ -19,6 +19,9 @@ Set under Settings > Variables and Secrets, for Production and Preview.
 | `VITE_REPORT_EMAIL` | address that receives error reports |
 | `VITE_SIGNUP_URL` | email signup form URL |
 | `VITE_PREORDER_URL` | preorder page URL |
+| `IP_SALT` | Secret (Encrypt). Random string, e.g. `openssl rand -hex 32`. Salts the hashed client address used for rate limiting |
+
+`/api/report` returns 503 until both `IP_SALT` and the `REPORTS` binding are set.
 
 `VITE_*` values are baked in at build time, so redeploy after changing them.
 
@@ -26,6 +29,17 @@ Set under Settings > Variables and Secrets, for Production and Preview.
 1. Workers & Pages > KV > Create namespace (for example `crp-reports`).
 2. Pages project > Settings > Bindings > Add > KV namespace. Variable name: `REPORTS`, namespace: the one above.
 3. Redeploy.
+
+Reports expire after 180 days (KV `expirationTtl`). Each accepted report costs two KV writes and the per-address limit in KV is approximate, so add a hard cap:
+
+## WAF rate limit
+Security > WAF > Rate limiting rules > Create rule:
+- If: URI Path equals `/api/report` and Request Method equals `POST`.
+- Characteristics: IP. Rate: 10 requests per 10 minutes (adjust to taste).
+- Action: Block for 1 hour.
+
+## Analytics
+`track()` is a no-op until an analytics script is added. If you enable Plausible, add `https://plausible.io` to `script-src` and `connect-src` in `public/_headers`, or the CSP blocks it.
 
 ## Custom domain
 Pages project > Custom domains > Set up a custom domain, enter a subdomain of `sschroeder.dev` (for example `ford54.sschroeder.dev`).

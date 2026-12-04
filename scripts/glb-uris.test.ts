@@ -1,0 +1,38 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { externalUris } from "./glb-uris";
+
+const glb = (json: object) => {
+  const text = new TextEncoder().encode(JSON.stringify(json).padEnd(Math.ceil(JSON.stringify(json).length / 4) * 4, " "));
+  const out = new Uint8Array(20 + text.length);
+  const v = new DataView(out.buffer);
+  v.setUint32(0, 0x46546c67, true);
+  v.setUint32(4, 2, true);
+  v.setUint32(8, out.length, true);
+  v.setUint32(12, text.length, true);
+  v.setUint32(16, 0x4e4f534a, true);
+  out.set(text, 20);
+  return out;
+};
+
+describe("externalUris", () => {
+  it("passes the committed stand-in model", () => {
+    expect(externalUris(readFileSync("public/models/front-brake-standin.glb"))).toEqual([]);
+  });
+
+  it("allows embedded buffers and data: URIs", () => {
+    expect(externalUris(glb({ buffers: [{ byteLength: 4 }], images: [{ uri: "data:image/png;base64,AA==" }] }))).toEqual([]);
+  });
+
+  it("flags file and relative uris", () => {
+    expect(externalUris(glb({ buffers: [{ uri: "/home/u/.ssh/id_rsa" }], images: [{ uri: "../x.png" }, { uri: 5 }] }))).toEqual([
+      "../x.png",
+      "5",
+      "/home/u/.ssh/id_rsa",
+    ]);
+  });
+
+  it("rejects non-GLB input", () => {
+    expect(() => externalUris(new TextEncoder().encode('{"asset":{}}'.padEnd(24)))).toThrow(/not a GLB/);
+  });
+});

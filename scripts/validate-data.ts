@@ -3,14 +3,20 @@
 import { readFileSync } from "node:fs";
 import { loadVehicle, systemOfPath, type Files } from "../src/lib/load";
 import { CONNECTION_KINDS } from "../src/lib/types";
+import { SYSTEM_ID, UNSAFE_SVG, recordErrors } from "./data-checks";
 import { readVehicleFiles } from "./read-vehicle";
 
 const [dir, svgPath] = process.argv.slice(2);
 const files = readVehicleFiles(dir);
 const v = loadVehicle(files);
-const svgIds = new Set([...readFileSync(svgPath, "utf8").matchAll(/data-id="([^"]+)"/g)].map((m) => m[1]));
+const svg = readFileSync(svgPath, "utf8");
+const svgIds = new Set([...svg.matchAll(/data-id="([^"]+)"/g)].map((m) => m[1]));
 
 const errors: string[] = [];
+if (UNSAFE_SVG.test(svg)) errors.push(`${svgPath}: script, event handler, javascript: or foreignObject not allowed`);
+for (const s of v.systems) if (!SYSTEM_ID.test(s.id)) errors.push(`system id "${s.id}" must match ${SYSTEM_ID}`);
+for (const x of [...v.parts, ...v.connections]) errors.push(...recordErrors(x, true));
+for (const k of v.kb) errors.push(...recordErrors(k, false));
 const systems = new Set<string>(v.systems.map((s) => s.id));
 const kinds = new Set<string>(CONNECTION_KINDS);
 

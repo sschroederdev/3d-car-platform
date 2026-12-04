@@ -104,8 +104,8 @@
     "id": "kb-brakes",
     "title": "Brakes",
     "body": "Hydraulic drum brakes at all four wheels. A forum post notes they do not adjust themselves.\n\n- Rear drum: 10 in, AB-1126, listed by C&G for 1949-54 cars except wagons and sedan deliveries. The fitment table on that page disagrees about the Courier.\n- Front drum: size unverified for the 1954 Ford. C&G lists an 11 in drum (B5A-1125) for 1955-56 Ford and 1952-54 Mercury, which is not the same thing.\n- Front shoes: C&G lists 10 x 2-1/4 in shoes (154-2001-A). MAC's 11 in shoes (49-37174-1) are for 1955-58 and do not fit a 1954.\n- Master cylinder: mounted on the firewall, inferred from a Speedway kit for 1954-56.\n- Brake line routing: no source found.",
-    "related_ids": [],
-    "source_type": "catalog",
+    "related_ids": ["brake_rear_drum", "brake_front_drum", "brake_master_cylinder", "brake_front_shoe_primary"],
+    "source_type": "web",
     "source_ref": "https://fordbarn.com/forum/showthread.php?p=2241027 https://cgfordparts.com/rear-brake-drum-49-54-pass-excluding-wagon-sdn-dly-10-ab-1126.html https://cgfordparts.com/front-brake-drum-55-56-pass-52-54-merc-55-56-t-bird-usa-made-b5a-1125-usa.html https://cgfordparts.com/front-brake-shoes-49-70-pass-10-drum-x-2-1-4-wide-see-list-154-2001-a.html https://www.macsautoparts.com/relined-front-brake-shoes-11-x-2-1-4-ford-except-station-wagon-sedan-delivery-49-37174-1.html https://www.speedwaymotors.com/1954-1956-Ford-Car-Dual-Master-Cylinder-Assembly,500987.html",
     "status": "published"
   },

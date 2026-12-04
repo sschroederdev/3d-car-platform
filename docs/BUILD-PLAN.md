@@ -33,6 +33,10 @@ Decisions settled in grilling: the database is the product, 3D is a view; Ford b
 | W9 | Backend + PWA | `functions/*`, `public/manifest.webmanifest`, `src/sw.ts` or `public/sw.js`, `src/components/ReportForm.tsx` | Harden report endpoint (validation, size limits, basic rate limit by IP in KV, CORS same-origin); offline cache of app shell + data |
 | W10 | CI + quality | `.github/workflows/*`, `eslint.config.js`, `docs/DEPLOY.md` | GitHub Actions: install, validate, typecheck, test, build on PR and main; ESLint flat config (devDeps allowed); Cloudflare Pages deploy doc |
 
+## Still open after merge
+- W5: part number parser not yet wired into Parts search (`src/components/parts/basicGroups.ts` keeps its own table).
+- W2: `@react-three/drei` was allowed but is not used.
+
 ## Phase 3: review (after merge)
 - R1 Security: dependency audit + code review of functions, SVG injection (`dangerouslySetInnerHTML`), external links, CSP headers.
 - R2 Security: data-trust review, PII in reports, KV abuse, secrets, headers file.

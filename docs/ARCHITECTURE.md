@@ -4,7 +4,7 @@
 Interactive, source-cited wiring and repair knowledge for classic cars, starting with the 1954 Ford passenger car. Built so each additional car costs less than the last.
 
 ## Shape
-Static web app. No server for the MVP.
+Static app plus one Pages Function (`/api/report`).
 
 ```
 data/<vehicle>/*.json   ->  validate-data.ts  ->  Vite build  ->  Cloudflare Pages
@@ -15,7 +15,7 @@ public/diagrams/*.svg   ->  (ids must match)  ->
 - **Part-centric.** `Part` is the node, `Connection` the edge (`kind`: wire, brake_line, fuel_line, hose, cable, linkage), `System` the top-level grouping, `Group` a named set of connections (a circuit, for electrical). Types in `src/lib/types.ts`.
 - **Views read the same data.** The wiring SVG is one view: hand-traced in Inkscape from an original Ford-printed sheet, every wire `<path>` and electrical part `<g>` carries `data-id` matching the JSON. Parts browser, KB and 3D are others.
 - **The app is thin.** React + TS, hash routes (`src/lib/router.ts`): `#/`, `#/wiring`, `#/parts`, `#/part/:id`, `#/3d`, `#/kb`, one page each in `src/pages/`. Highlight logic is a breadth-first walk over the connection graph (`src/lib/graph.ts`).
-- **The build is the guard.** `npm run build` runs `scripts/validate-data.ts` first and fails on duplicate ids, broken references, missing pins, unknown systems or connection kinds, wire attributes on non-wires, parts filed under the wrong system, or SVG/data drift.
+- **The build is the guard.** `npm run build` runs `scripts/validate-data.ts` first and fails on duplicate ids, broken references, missing pins, unknown systems or connection kinds, wire attributes on non-wires, parts filed under the wrong system, SVG/data drift, unsafe SVG content (script, event handlers, `javascript:`, `foreignObject`), system ids that are not path-safe, empty `source_ref`, or invalid `confidence`.
 
 ## Data layout
 ```
@@ -24,6 +24,7 @@ data/<vehicle>/
   systems.json               System[]
   groups.json                Group[] (circuits)
   kb.json                    KbEntry[]
+  bulletins.json             OCMP service bulletin index (links only; see research/ocmp-bulletins-index.md)
   parts/<system>.json        Part[], every system_id equals <system>
   connections/<system>.json  Connection[]
 ```
@@ -41,7 +42,7 @@ Add a system by dropping files into `parts/` and `connections/`; `src/data.ts` (
 | Analytics | `track()` wrapper (Plausible or Cloudflare) | Same |
 | Hosting | Cloudflare Pages, scans on R2 | Same |
 | Desktop | None | Tauri wrapper around the same build if asked for (see ADR 0001) |
-| 3D | None | See ADR 0002 |
+| 3D | Stand-in front brake GLB, react-three-fiber (`src/three`) | Real scans per assembly |
 
 ## Highlight rules
 - Tap a **part**: every connection on it, continuing through splices and connectors, stopping at the next real part.

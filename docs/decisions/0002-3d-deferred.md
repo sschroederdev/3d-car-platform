@@ -1,7 +1,7 @@
 # 0002: 3D is deferred; tools chosen for later
 
 Date: 2026-12-01
-Status: accepted
+Status: superseded by BUILD-PLAN 2026-12-04
 
 ## Context
 Long-term vision includes 3D teardown views. One hobbyist 3D Miata (Roadster Atlas) took months for one car. The 2D diagram has not yet proven demand.
