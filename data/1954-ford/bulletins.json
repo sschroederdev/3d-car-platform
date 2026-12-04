@@ -1,0 +1,448 @@
+[
+  {
+    "id": "ocmp-54-g-3",
+    "number": "54-G-3",
+    "title": "1952-1954 Lincoln Engine",
+    "date": "unknown",
+    "topic": "Lincoln V8 engine service (not Ford)",
+    "systems": [
+      "engine"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-5",
+    "number": "54-G-5",
+    "title": "1954 Mercury & Monarch Repair and Adjustment Information: Front suspension, brakes and steering; engine",
+    "date": "unknown",
+    "topic": "Mercury/Monarch front end, brakes, steering, engine",
+    "systems": [
+      "suspension",
+      "brakes",
+      "steering",
+      "engine"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-8",
+    "number": "54-G-8",
+    "title": "Miscellaneous Items: head bolt torque check, truck pre-delivery, 279/317 truck engines, fuel level (Mercury, Monarch, Lincoln)",
+    "date": "unknown",
+    "topic": "Head bolt retorque, truck engines, float level",
+    "systems": [
+      "engine",
+      "fuel"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-9",
+    "number": "54-G-9",
+    "title": "1954 Mercury & Monarch Repair and Adjustment Information: Fuel System",
+    "date": "unknown",
+    "topic": "Mercury/Monarch fuel system",
+    "systems": [
+      "fuel"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-12",
+    "number": "54-G-12",
+    "title": "Miscellaneous Items: Ford and Meteor brakes; wood grain transfers, station wagons; electric windshield wiper installation; camshaft replacement",
+    "date": "unknown",
+    "topic": "Ford brakes, wagon woodgrain, electric wipers, camshaft",
+    "systems": [
+      "brakes",
+      "body",
+      "electrical",
+      "engine"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-13",
+    "number": "54-G-13",
+    "title": "8 Cylinder 239 Cubic Inch (EBU) Engine: 1954 Ford 4-Door Station Wagon (Country Squire)",
+    "date": "unknown",
+    "topic": "239 Y-block in Country Squire",
+    "systems": [
+      "engine"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-14",
+    "number": "54-G-14",
+    "title": "Miscellaneous Items: convertible rear curtain, 1953 115\" Sunliner; cylinder head EBY-6049-D, 1954 Mercury and Monarch",
+    "date": "unknown",
+    "topic": "1953 convertible rear curtain, Mercury head",
+    "systems": [
+      "body",
+      "engine"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-15",
+    "number": "54-G-15",
+    "title": "Lincoln Hydramatic Transmission",
+    "date": "unknown",
+    "topic": "Lincoln automatic (not Ford)",
+    "systems": [
+      "drivetrain"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-16",
+    "number": "54-G-16",
+    "title": "Miscellaneous Items: heavy duty brake fluid; power brakes; clutch discs and pressure plates; speedometer noise",
+    "date": "unknown",
+    "topic": "Brake fluid, power brakes, clutch parts, speedometer noise",
+    "systems": [
+      "brakes",
+      "drivetrain"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-17",
+    "number": "54-G-17",
+    "title": "Miscellaneous Items: care of Country Squire panelling; convertible top mechanism adjustment, 1954 cars",
+    "date": "unknown",
+    "topic": "Wagon panel care, 1954 convertible top adjustment",
+    "systems": [
+      "body"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-18",
+    "number": "54-G-18",
+    "title": "Miscellaneous Items: Lincoln Capri transfers; oil filter cartridge, 1954 Mercury & Monarch; engine performance, 1954 239 CI engine",
+    "date": "unknown",
+    "topic": "Lincoln trim, Mercury oil filter, 239 performance",
+    "systems": [
+      "body",
+      "engine"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-19",
+    "number": "54-G-19",
+    "title": "Power Windows",
+    "date": "unknown",
+    "topic": "Power window service",
+    "systems": [
+      "electrical",
+      "body"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-20",
+    "number": "54-G-20",
+    "title": "Miscellaneous Items: installation of flywheel or clutch housing; valve lash adjustment",
+    "date": "unknown",
+    "topic": "Flywheel/clutch housing fit, valve lash",
+    "systems": [
+      "drivetrain",
+      "engine"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-21",
+    "number": "54-G-21",
+    "title": "Miscellaneous Items: convertible top lift mechanism (1953 cars); matching colour with a spray gun",
+    "date": "unknown",
+    "topic": "1953 convertible top lift, paint color matching",
+    "systems": [
+      "body"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-22",
+    "number": "54-G-22",
+    "title": "Rear Axle Assembly Banjo Housing Hypoid Series 500 & 600",
+    "date": "unknown",
+    "topic": "Banjo hypoid rear axle (trucks)",
+    "systems": [
+      "drivetrain"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-23",
+    "number": "54-G-23",
+    "title": "Miscellaneous Items: roof sunshade kit; rear lamp lens 1952-1954 Lincoln",
+    "date": "unknown",
+    "topic": "Sunshade kit, Lincoln tail lens",
+    "systems": [
+      "body",
+      "electrical"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-24",
+    "number": "54-G-24",
+    "title": "Automatic Transmission Linkage Adjustment: 1951-1954 cars and trucks",
+    "date": "unknown",
+    "topic": "Automatic shift linkage adjustment",
+    "systems": [
+      "drivetrain"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-25",
+    "number": "54-G-25",
+    "title": "Automatic Transmission Linkage Adjustment, 6 Cylinder Cars and Trucks: linkage; throttle linkage; spark plugs; wheel leaks",
+    "date": "unknown",
+    "topic": "Six-cyl auto and throttle linkage, plugs, wheel leaks",
+    "systems": [
+      "drivetrain",
+      "fuel",
+      "electrical"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-26",
+    "number": "54-G-26",
+    "title": "Miscellaneous Items: throttle linkage adjustments, 1951-54 Mercury and Monarch cars",
+    "date": "unknown",
+    "topic": "Mercury/Monarch throttle linkage",
+    "systems": [
+      "fuel"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-27",
+    "number": "54-G-27",
+    "title": "Miscellaneous Items: heater air regulator; plexiglass roof scratches; tandem axle coupling shaft",
+    "date": "unknown",
+    "topic": "Heater air control, Skyliner roof polish, truck driveline",
+    "systems": [
+      "cooling",
+      "body",
+      "drivetrain"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-28",
+    "number": "54-G-28",
+    "title": "Miscellaneous Items: tappet replacement; electric seat, window and top motors (wiring diagrams)",
+    "date": "unknown",
+    "topic": "Tappets, power seat/window/top motor wiring",
+    "systems": [
+      "engine",
+      "electrical"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-29",
+    "number": "54-G-29",
+    "title": "Miscellaneous Items: 1954 automatic transmission; quiet items; headliner",
+    "date": "unknown",
+    "topic": "1954 automatic, noise fixes, headliner",
+    "systems": [
+      "drivetrain",
+      "body"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-30",
+    "number": "54-G-30",
+    "title": "Miscellaneous Items: carburetor depopper valve, 256/279/317 CI; quiet items, 1954 cars",
+    "date": "unknown",
+    "topic": "Carb anti-backfire valve (Mercury/truck), noise fixes",
+    "systems": [
+      "fuel",
+      "body"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-32",
+    "number": "54-G-32",
+    "title": "Miscellaneous Items: block, head and gasket combinations for 1954 239 engines; new carburetor, Lincoln/Mercury/Monarch; quiet items",
+    "date": "unknown",
+    "topic": "239 block/head/gasket matching, carb, noise fixes",
+    "systems": [
+      "engine",
+      "fuel",
+      "body"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-33",
+    "number": "54-G-33",
+    "title": "Miscellaneous Items",
+    "date": "unknown",
+    "topic": "unknown",
+    "systems": [],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-unnumbered-26",
+    "number": "unknown",
+    "title": "Lubricant capacity change, auxiliary transmission, series 700-800 tandem; ten musts for engine overhaul",
+    "date": "unknown",
+    "topic": "Truck aux transmission oil, overhaul checklist",
+    "systems": [
+      "drivetrain",
+      "engine"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-54-g-54",
+    "number": "54-G-54",
+    "title": "Miscellaneous Items: power brakes, Ford and Meteor cars, 1954; new carburetor assembly, 1954 Ford Country Squire",
+    "date": "unknown",
+    "topic": "1954 Ford power brakes, Country Squire carb",
+    "systems": [
+      "brakes",
+      "fuel"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-53-g-14",
+    "number": "53-G-14",
+    "title": "6 Cylinder 215 Cubic Inch Engine: 1953 Trucks",
+    "date": "unknown",
+    "topic": "1953 truck 215 six",
+    "systems": [
+      "engine"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-monarch-bulletin-16",
+    "number": "Monarch Bulletin #16",
+    "title": "Dealers Special Service Letter: intermediate and high gear jumpout, 1955 cars; dogtracking, 115\" cars; radio reception, 1955 cars",
+    "date": "unknown",
+    "topic": "1955 trans jumpout, dogtracking, radio noise",
+    "systems": [
+      "drivetrain",
+      "suspension",
+      "electrical"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  },
+  {
+    "id": "ocmp-55-g-6",
+    "number": "55-G-6",
+    "title": "Miscellaneous Items: engine wear pattern; power window operation, 1955 Thunderbird; convertible curtain water leaks",
+    "date": "unknown",
+    "topic": "Engine wear, T-Bird power windows, top leaks",
+    "systems": [
+      "engine",
+      "electrical",
+      "body"
+    ],
+    "urls": [
+      "https://oldcarmanualproject.com/manuals/Ford/1954/Service%20Bulletins/index.html"
+    ],
+    "source": "Old Car Manual Project"
+  }
+]
