@@ -10,6 +10,7 @@ describe("parseHash", () => {
     ["#/parts/", { page: "parts" }],
     ["#/3d", { page: "3d" }],
     ["#/kb?q=brakes", { page: "kb" }],
+    ["#/kb?entry=kb-brakes", { page: "kb" }],
     ["#/part/tail_l", { page: "part", id: "tail_l" }],
     ["#/part", { page: "notfound" }],
     ["#/part/a/b", { page: "notfound" }],

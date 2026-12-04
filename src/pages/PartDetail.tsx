@@ -1,25 +1,19 @@
-import { Fragment } from "react";
 import { vehicle } from "../data";
 import { href } from "../lib/router";
 import { partOf } from "../lib/graph";
 import { wireLabel } from "../lib/search";
 import type { Connection } from "../lib/types";
 import { Badge } from "../components/parts/Badge";
-import { basicOf, groupOf } from "../components/parts/basicGroups";
+import { basicOf } from "../components/parts/basicGroups";
+import { basicGroup } from "../lib/partNumber";
+import { Source } from "../components/Source";
 import "../components/parts/parts.css";
-
-const isUrl = (s: string) => /^https?:\/\//.test(s);
-
-function Source({ text }: { text: string }) {
-  // source_ref may mix URLs with page refs; link only the http(s) tokens.
-  return <>{text.split(/(\s+)/).map((t, i) => isUrl(t) ? <a key={i} href={t} target="_blank" rel="noopener noreferrer">{t}</a> : <Fragment key={i}>{t}</Fragment>)}</>;
-}
 
 function ConnItem({ c, other }: { c: Connection; other: string }) {
   const p = vehicle.parts.find((x) => x.id === partOf(other));
   const pin = other.includes(":") ? ` (${other.split(":")[1]})` : "";
   const kind = c.kind === "wire" ? `${wireLabel(c.base_color, c.tracer_color)} wire` : c.kind.replace("_", " ");
-  return <li>{kind} {p ? <a href={href.part(p.id)}>{p.name}</a> : other}{pin}</li>;
+  return <li>{kind} {p ? <a href={href.part(p.id)}>{p.name}</a> : other}{pin}{c.notes && <>. {c.notes}</>}</li>;
 }
 
 export function PartDetail({ id }: { id: string }) {
@@ -35,7 +29,7 @@ export function PartDetail({ id }: { id: string }) {
 
   const system = vehicle.systems.find((s) => s.id === part.system_id);
   const basic = basicOf(part);
-  const group = groupOf(basic);
+  const group = basic ? basicGroup(basic) : null;
   const out = vehicle.connections.filter((c) => partOf(c.from) === id);
   const inc = vehicle.connections.filter((c) => partOf(c.to) === id);
   const kb = vehicle.kb.filter((k) => k.related_ids.includes(id));
@@ -47,7 +41,7 @@ export function PartDetail({ id }: { id: string }) {
       <dl>
         <dt>System</dt><dd>{system?.name ?? part.system_id}</dd>
         <dt>Ford numbers</dt><dd>{part.ford_numbers.length ? part.ford_numbers.join(", ") : "None recorded"}</dd>
-        {basic && (<><dt>Basic number</dt><dd>{basic}{group && ` (${group.label})`}</dd></>)}
+        {basic && (<><dt>Basic number</dt><dd>{basic}{group && ` (${group.range}: ${group.area})`}</dd></>)}
         {part.location && (<><dt>Location</dt><dd>{part.location}</dd></>)}
         {part.pins?.length ? (<><dt>Pins</dt><dd>{part.pins.join(", ")}</dd></>) : null}
         {part.notes && (<><dt>Notes</dt><dd>{part.notes}</dd></>)}
@@ -68,7 +62,7 @@ export function PartDetail({ id }: { id: string }) {
       {kb.length > 0 && (
         <>
           <h2>Related knowledge</h2>
-          <ul>{kb.map((k) => <li key={k.id}><a href={href.kb}>{k.title}</a></li>)}</ul>
+          <ul>{kb.map((k) => <li key={k.id}><a href={href.kbEntry(k.id)}>{k.title}</a></li>)}</ul>
         </>
       )}
     </main>

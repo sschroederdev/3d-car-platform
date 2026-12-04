@@ -60,6 +60,7 @@ export interface Connection {
   base_color?: ColorCode;
   tracer_color?: ColorCode;
   gauge?: number;
+  notes?: string;
   source_ref: SourceRef;
   confidence: Confidence;
 }

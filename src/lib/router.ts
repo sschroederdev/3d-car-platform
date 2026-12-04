@@ -28,9 +28,8 @@ export const href = {
   part: (id: string) => `#/part/${encodeURIComponent(id)}`,
   viewer3d: "#/3d",
   kb: "#/kb",
+  kbEntry: (id: string) => `#/kb?entry=${encodeURIComponent(id)}`,
 };
-
-export const navigate = (hash: string) => { location.hash = hash; };
 
 const subscribe = (cb: () => void) => {
   addEventListener("hashchange", cb);

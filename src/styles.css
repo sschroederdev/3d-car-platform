@@ -13,6 +13,9 @@ header input[type="search"] { width: 100%; padding: 10px; font-size: 16px; borde
 
 main { flex: 1; display: flex; min-height: 0; }
 .diagram-wrap { flex: 1; width: 100% !important; height: 100% !important; }
+/* react-zoom-pan-pinch sizes content to fit; without this the SVG collapses to its 300x150 default. */
+.diagram-content, .diagram { width: 100% !important; }
+.diagram [data-id]:focus-visible { outline: 3px solid #0a58ca; }
 .diagram svg { width: 100%; height: auto; display: block; }
 
 /* Diagram styling: wires are paths, components are groups. */
@@ -33,22 +36,34 @@ main { flex: 1; display: flex; min-height: 0; }
 .panel dt { color: #666; }
 .panel dd { margin: 0; }
 .panel a { color: #0a58ca; cursor: pointer; text-decoration: underline; }
-.report textarea, .report input { width: 100%; margin-bottom: 6px; padding: 8px; font-size: 16px; }
+.report textarea, .report input { width: 100%; margin-bottom: 6px; padding: 8px; font: inherit; font-size: 16px; }
+.report .hint, header .sample { margin: 0 0 6px; font-size: 13px; color: #555; }
 .report textarea { min-height: 70px; }
-button.link { background: none; border: 0; color: #0a58ca; padding: 0; text-decoration: underline; }
+button { font: inherit; }
+button.link { background: none; border: 0; color: #0a58ca; padding: 0; text-decoration: underline; text-align: left; cursor: pointer; }
+.toolbar button, .toolbar select, .report button, .demand button { min-height: 44px; padding: 8px 12px; border: 1px solid #888; border-radius: 6px; background: #fff; color: #1c1c1c; }
+button.link { min-height: 44px; }
+.toolbar label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.toolbar input[type="checkbox"] { width: 24px; height: 24px; margin: 0; }
 
 footer { padding: 6px 12px; font-size: 12px; color: #666; background: #fff; border-top: 1px solid #ddd; }
 
 @media (max-width: 700px) {
   main { flex-direction: column; }
-  .panel { width: 100%; max-height: 45vh; border-left: 0; border-top: 1px solid #ddd; }
+  /* Phone: the page scrolls, so the diagram keeps its height and the footer follows the content. */
+  .app { height: auto; min-height: 100%; }
+  .diagram-wrap { flex: none; height: 50vh !important; }
+  .panel { width: 100%; border-left: 0; border-top: 1px solid #ddd; }
 }
 
 .demand { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 12px; background: #fff8e6; border-top: 1px solid #eadfc2; font-size: 14px; }
-.demand button { padding: 8px 12px; border: 1px solid #b58a1b; background: #fff; border-radius: 6px; font-size: 14px; }
+.demand button { border-color: #b58a1b; }
 
 .topnav { display: flex; overflow-x: auto; background: #1c1c1c; }
 .topnav a { flex: none; padding: 12px 14px; color: #ddd; text-decoration: none; font-size: 15px; }
 .topnav a[aria-current="page"] { color: #fff; box-shadow: inset 0 -3px #d33; }
 main.page { display: block; overflow: auto; padding: 12px; }
 main.page h1 { font-size: 18px; margin: 0 0 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.overview li { margin-bottom: 10px; }
+footer a { color: inherit; }

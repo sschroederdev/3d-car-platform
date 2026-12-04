@@ -7,6 +7,7 @@ const PREORDER = import.meta.env.VITE_PREORDER_URL as string | undefined;
 
 export function DemandBar() {
   const [clicked, setClicked] = useState(false);
+  if (!SIGNUP && !PREORDER) return null;
   return (
     <div className="demand">
       {SIGNUP && (
@@ -15,13 +16,14 @@ export function DemandBar() {
         </a>
       )}
       <button
+        type="button"
         onClick={() => {
           track("preorder_click");
           setClicked(true);
           if (PREORDER) window.open(PREORDER, "_blank");
         }}
       >
-        {clicked && !PREORDER ? "Thanks, noted. Coming soon." : "$15 printable color diagram"}
+        {clicked && !PREORDER ? "Noted. Not available yet." : "$15 printable color diagram"}
       </button>
     </div>
   );

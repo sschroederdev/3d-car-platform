@@ -52,8 +52,15 @@ describe("highlight", () => {
 
 describe("search", () => {
   it("finds a wire by spoken color", () => {
-    const ids = search(vehicle, "black with green tracer").map((h) => h.id);
-    expect(ids).toEqual(["w9"]);
+    // Fixture: production electrical wires carry no colors until traced from the diagram.
+    const v = {
+      ...vehicle,
+      connections: [
+        { id: "a", kind: "wire" as const, from: "x", to: "y", base_color: "BK" as const, tracer_color: "GN" as const, source_ref: "t", confidence: "unverified" as const },
+        { id: "b", kind: "wire" as const, from: "x", to: "y", base_color: "BK" as const, source_ref: "t", confidence: "unverified" as const },
+      ],
+    };
+    expect(search(v, "black with green tracer").map((h) => h.id)).toEqual(["a"]);
   });
   it("finds a part by name", () => {
     expect(search(vehicle, "tail lamp").map((h) => h.id)).toEqual(["tail_l", "tail_r", "taillamps"]);
