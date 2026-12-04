@@ -1,0 +1,3 @@
+[
+  { "id": "brake_front_hose_to_wheel_cylinder", "kind": "hose", "from": "brake_front_hose", "to": "brake_front_wheel_cylinder", "source_ref": "https://concoursparts.com/wp-content/uploads/2026/03/2026-49-59-catalog.pdf p.24", "confidence": "unverified" }
+]
