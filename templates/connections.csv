@@ -1,0 +1,3 @@
+id,kind,from,to,group_id,base_color,tracer_color,gauge,source_ref,confidence
+example_wire_1,wire,example_part_a:a,example_part_b:in,,NC,,,PLACEHOLDER,unverified
+example_line_1,brake_line,example_part_c,example_part_d,,,,,PLACEHOLDER,unverified

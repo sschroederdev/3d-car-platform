@@ -1,0 +1,3 @@
+id,name,system_id,type,ford_numbers,basic_number,location,pins,notes,geometry_node,source_ref,confidence
+example_part_a,"PLACEHOLDER example part A, delete this row",electrical,switch,PLACEHOLDER-1;PLACEHOLDER-2,PLACEHOLDER,PLACEHOLDER location,a;b,PLACEHOLDER,example_part_a,PLACEHOLDER,unverified
+example_part_b,"PLACEHOLDER example part B, delete this row",electrical,lamp,,,,in,,,PLACEHOLDER,unverified
