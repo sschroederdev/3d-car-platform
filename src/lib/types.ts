@@ -77,7 +77,7 @@ export interface KbEntry {
   title: string;
   body: string;
   related_ids: string[];
-  source_type: "factory" | "catalog" | "owner";
+  source_type: "factory" | "catalog" | "web" | "owner";
   source_ref: SourceRef;
   contributed_by?: string;
   verified_by?: string;

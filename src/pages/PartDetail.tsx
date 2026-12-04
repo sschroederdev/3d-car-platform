@@ -58,7 +58,7 @@ export function PartDetail({ id }: { id: string }) {
       {(part.system_id === "electrical" || part.geometry_node) && (
         <div className="views">
           {part.system_id === "electrical" && <a href={href.wiring}>View in wiring diagram</a>}
-          {part.geometry_node && <a href={href.viewer3d}>View in 3D</a>}
+          {part.geometry_node && <a href={`${href.viewer3d}?part=${encodeURIComponent(part.geometry_node)}`}>View in 3D</a>}
         </div>
       )}
 
