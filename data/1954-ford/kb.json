@@ -1,5 +1,104 @@
 [
   {
+    "id": "kb-problem-rocker-oil",
+    "title": "Common problem: Y-block rocker arms starve for oil",
+    "body": "On the 239 Y-block, oil reaches the rocker shafts through passages fed from the center cam bearing. Those passages clog, and the rocker gear runs short of oil.\n\nFixes owners use:\n- an external oil line to the rockers\n- a direct oil feed to the rocker shafts\n- a full-flow oil filter\n\nSource is forum experience, not the shop manual.",
+    "related_ids": [],
+    "source_type": "owner",
+    "source_ref": "https://fordbarn.com/forum/showthread.php?p=2063744",
+    "status": "published"
+  },
+  {
+    "id": "kb-problem-12v-conversion",
+    "title": "Common problem: bad 6V to 12V conversions",
+    "body": "Many cars were converted to 12V and the job was done poorly. Typical faults:\n- the original 6V coil left in place\n- no ballast resistor in the coil feed\n- a solenoid that does not match the new voltage\n\nA rule of thumb quoted on the forum: the coil circuit should total about 3 ohms.\n\nSource is forum experience, not the shop manual.",
+    "related_ids": ["coil", "starter_relay", "ign_switch"],
+    "source_type": "owner",
+    "source_ref": "https://fordbarn.com/forum/showthread.php?p=2241027",
+    "status": "published"
+  },
+  {
+    "id": "kb-problem-harness",
+    "title": "Common problem: worn out or hacked wiring harness",
+    "body": "After 70 years the harness is often brittle, spliced, or rewired by previous owners. Brake and turn signal circuits wired across each other is a reported example.\n\nReplacement harnesses named on the forum:\n- Mid-Fifty (6V and 12V versions)\n- American Autowire",
+    "related_ids": ["light_switch", "tail_l", "tail_r", "splice_rear"],
+    "source_type": "owner",
+    "source_ref": "https://www.jalopyjournal.com/forum/threads/wiring-suggestions-shoebox-fords.301560/",
+    "status": "published"
+  },
+  {
+    "id": "kb-problem-regulator-polarize",
+    "title": "Common problem: regulator and generator wiring on positive ground",
+    "body": "Owners get the regulator hookup or the polarizing step wrong. As described in a 1954 Mercury thread:\n- BAT terminal goes to the battery side, at the starter solenoid\n- ARM and FLD terminals go to the generator\n- polarize the generator after everything is wired\n\nThis is forum guidance for a Mercury of the same year. Check it against the shop manual before relying on it.",
+    "related_ids": ["regulator", "generator", "battery", "starter_relay"],
+    "source_type": "owner",
+    "source_ref": "https://fordbarn.com/forum/showthread.php?p=2431889",
+    "status": "published"
+  },
+  {
+    "id": "kb-problem-v8-radiator",
+    "title": "Common problem: radiator and fan clearance with a V8 in a six car",
+    "body": "Putting a V8 into a car that left the factory with the six causes radiator and fan clearance trouble. This comes up in the pinned 1952-59 Ford FAQ on the H.A.M.B. forum.",
+    "related_ids": [],
+    "source_type": "owner",
+    "source_ref": "https://mail.jalopyjournal.com/forum/threads/52-59-ford-owners-group-faqs.1341543/page-5",
+    "status": "published"
+  },
+  {
+    "id": "kb-electrical-system",
+    "title": "Electrical system: 6V positive ground",
+    "body": "The 1954 Ford runs a 6 volt system with the positive battery terminal grounded. Ford's first 12V cars came in 1956.\n\nThis comes from web sources (a forum thread and Wikipedia), not from the shop manual. Confirm it in the manual.\n\nVoltage regulator: C&G lists 51A-10505 as a 6V positive ground regulator for 1939-55 Ford and Mercury cars. The FAQ on that same page says 6V or 12V, so the listing contradicts itself.\n\nStill unverified:\n- generator output in amps\n- battery group (a MAC's 6V group 2HF battery is listed for 1949-53 only)",
+    "related_ids": ["battery", "regulator", "generator"],
+    "source_type": "owner",
+    "source_ref": "https://www.ford-trucks.com/forums/1034130-first-ford-12v-system.html https://en.wikipedia.org/wiki/1955_Ford https://cgfordparts.com/products/voltage-regulator-39-55-pass-merc-pu-6v-positive-ground-51a-10505 https://www.macsautoparts.com/battery-ford-script-6-volt-group-2hf-710-cold-cranking-amps-10-1-2-long-7-wide-9-1-4-high-32-61931-1.html",
+    "status": "published"
+  },
+  {
+    "id": "kb-engine-specs",
+    "title": "Engine specs: 223 six and 239 Y-block V8",
+    "body": "223 inline six:\n- bore 3.62 in, stroke 3.60 in (enginefacts gives the bore as 3.625)\n- compression 7.2 to 1\n- 115 hp at 3900 rpm\n- 193 lb-ft at 2200 rpm (enginefacts says 1000 rpm)\n- 4 main bearings\n- Holley one-barrel, EBP-A with manual and EBP-G with automatic\n- firing order 1-5-3-6-2-4\n\n239 Y-block V8:\n- bore 3.50 in, stroke 3.10 in\n- compression 7.2 to 1\n- 130 hp at 4200 rpm\n- 214 lb-ft at 2200 rpm (Wikipedia says 1800 rpm)\n- 5 main bearings\n- Holley two-barrel, EBU-F with manual and EBU-E with automatic\n- firing order 1-5-4-8-6-3-7-2, cylinders 1 to 4 on the passenger bank\n\nNotes specific to 1954:\n- the 1954 239 uses the EBU casting, and its parts do not swap with the 1955 EBV 239 or later engines\n- a 1955 or later cam does not fit a 1954 block; a forum post gives distributor B4A-12127-A and cam B4A-6250-A\n- hot oil pressure of 35 to 55 psi at 2000 rpm, quoted from the shop manual in a forum post\n\nOil and coolant capacities for 1954 are unverified.",
+    "related_ids": ["distributor"],
+    "source_type": "owner",
+    "source_ref": "https://over-drive-magazine.com/2025/10/06/1954-ford-cars-fact-sheet/ https://www.enginefacts.com/ford223/ https://en.wikipedia.org/wiki/Ford_Y-block_engine https://carscounsel.com/ford-239-y-block-firing-order/ https://www.ford-trucks.com/forums/1102430-1954-239-ohv-engine-specs.html https://fordbarn.com/forum/showthread.php?p=2063744",
+    "status": "published"
+  },
+  {
+    "id": "kb-new-for-1954",
+    "title": "What changed for 1954",
+    "body": "Engines:\n- the 239 overhead valve Y-block V8 (130 hp) took over from the flathead V8 (110 hp)\n- the six grew to 223 cubic inches and 115 hp\n- a 256 cubic inch, 160 hp V8 went to police cars only\n\nChassis: ball joints took the place of kingpins, and the wheelbase grew half an inch to 115.5 in (see open conflicts).\n\nOptions and their prices:\n- power windows, $102 (not offered on Mainline)\n- 4-way power seat, $64\n- power brakes, $41\n- power steering, $134\n- Ford-O-Matic automatic, $184\n\nAlso new: the Crestline Skyliner with its acrylic roof panel, the Astra-Dial speedometer, and fiberglass wood-look panels on the Country Squire.\n\nOther facts: 6.70x15 tires; 3-speed manual, overdrive or Ford-O-Matic; axle ratios from 3.30 to 4.10; 1,165,942 cars built.",
+    "related_ids": [],
+    "source_type": "owner",
+    "source_ref": "https://en.wikipedia.org/wiki/1952_Ford https://over-drive-magazine.com/2025/10/06/1954-ford-cars-fact-sheet/ https://auto.howstuffworks.com/1954-ford-crestline-sunliner-convertible.htm",
+    "status": "published"
+  },
+  {
+    "id": "kb-serial-decoding",
+    "title": "Reading the serial number",
+    "body": "The serial reads in this order: engine, year, assembly plant, body, then sequence number.\n\n- Position 1, engine: A for the 223 six, U for the 239 V8\n- Position 2, year: 4 for 1954\n- Position 3, plant (codes seen so far): F Dearborn, K Kansas City, G Chicago\n- Position 4, body (codes seen so far): C convertible, F Skyliner. Hagerty sales records with U4FF and U4RF fit this.\n\nUncertain: body letter G. One H.A.M.B. post says Customline or Mainline, while cars listed on classic.com show it on Crestline sedans.\n\nWhere the plate sits on a 1954 car is not stated directly in the sources found. No authoritative decoder for 1954 body, paint, trim or date codes turned up; a 1955 decoder exists but is a different year.",
+    "related_ids": [],
+    "source_type": "owner",
+    "source_ref": "https://www.jalopyjournal.com/forum/goto/post?id=5947777 https://www.oldcarsweekly.com/features/qa-kit-foster-april-10-2014 https://www.oldcarsweekly.com/features/its-all-in-the-numbers-fords-serial-numbers-1950-1980 https://1955-ford.com/1955-ford-data-plate-codes.html",
+    "status": "published"
+  },
+  {
+    "id": "kb-brakes",
+    "title": "Brakes",
+    "body": "Hydraulic drum brakes at all four wheels. A forum post notes they do not adjust themselves.\n\n- Rear drum: 10 in, AB-1126, listed by C&G for 1949-54 cars except wagons and sedan deliveries. The fitment table on that page disagrees about the Courier.\n- Front drum: size unverified for the 1954 Ford. C&G lists an 11 in drum (B5A-1125) for 1955-56 Ford and 1952-54 Mercury, which is not the same thing.\n- Front shoes: C&G lists 10 x 2-1/4 in shoes (154-2001-A). MAC's 11 in shoes (49-37174-1) are for 1955-58 and do not fit a 1954.\n- Master cylinder: mounted on the firewall, inferred from a Speedway kit for 1954-56.\n- Brake line routing: no source found.",
+    "related_ids": [],
+    "source_type": "catalog",
+    "source_ref": "https://fordbarn.com/forum/showthread.php?p=2241027 https://cgfordparts.com/rear-brake-drum-49-54-pass-excluding-wagon-sdn-dly-10-ab-1126.html https://cgfordparts.com/front-brake-drum-55-56-pass-52-54-merc-55-56-t-bird-usa-made-b5a-1125-usa.html https://cgfordparts.com/front-brake-shoes-49-70-pass-10-drum-x-2-1-4-wide-see-list-154-2001-a.html https://www.macsautoparts.com/relined-front-brake-shoes-11-x-2-1-4-ford-except-station-wagon-sedan-delivery-49-37174-1.html https://www.speedwaymotors.com/1954-1956-Ford-Car-Dual-Master-Cylinder-Assembly,500987.html",
+    "status": "published"
+  },
+  {
+    "id": "kb-open-conflicts",
+    "title": "Open conflicts and unverified facts",
+    "body": "Sources disagree on:\n- wheelbase: 115.5 in (Over-Drive, HowStuffWorks) or 115 in (Wikipedia)\n- torque rpm: 223 six at 2200 or 1000 rpm, 239 V8 at 2200 or 1800 rpm\n- 223 bore: 3.62 or 3.625 in\n- serial body letter G: Customline/Mainline or Crestline sedan\n- regulator 51A-10505: 6V only, or 6V or 12V\n- rear drum AB-1126: whether it fits the Courier\n\nNot confirmed by any source found:\n- battery group\n- generator output in amps\n- front drum size\n- oil and coolant capacities\n- body, paint and trim codes\n- serial plate location\n- brake line routing\n\nAll of these need the 1954 shop manual or parts book.",
+    "related_ids": [],
+    "source_type": "owner",
+    "source_ref": "https://over-drive-magazine.com/2025/10/06/1954-ford-cars-fact-sheet/ https://en.wikipedia.org/wiki/1952_Ford https://auto.howstuffworks.com/1954-ford-crestline-sunliner-convertible.htm https://www.enginefacts.com/ford223/ https://en.wikipedia.org/wiki/Ford_Y-block_engine https://www.jalopyjournal.com/forum/goto/post?id=5947777 https://cgfordparts.com/products/voltage-regulator-39-55-pass-merc-pu-6v-positive-ground-51a-10505 https://cgfordparts.com/rear-brake-drum-49-54-pass-excluding-wagon-sdn-dly-10-ab-1126.html",
+    "status": "published"
+  },
+  {
     "id": "kb-color-legend",
     "title": "Wire color legend",
     "body": "Codes follow WireViz two-letter colors. A wire listed as BK/GN is black with a green tracer.",
