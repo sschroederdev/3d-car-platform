@@ -1,0 +1,16 @@
+.v3d { flex-direction: column; }
+.v3d-canvas { flex: 1; min-height: 50vh; background: #e9e6df; }
+.v3d-canvas canvas { touch-action: none; }
+.v3d-panel { padding: 10px 12px; background: #fff; border-top: 1px solid #ddd; max-height: 45vh; overflow: auto; }
+.v3d-panel h2 { font-size: 17px; margin: 0 0 6px; }
+.v3d-panel p { margin: 0 0 8px; }
+.v3d-buttons, .v3d-nodes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.v3d-panel button { min-height: 44px; padding: 8px 12px; font-size: 15px; border: 1px solid #888; border-radius: 6px; background: #fff; color: #1c1c1c; }
+.v3d-panel button[aria-pressed="true"] { background: #1c1c1c; color: #fff; border-color: #1c1c1c; }
+.v3d-panel button:disabled { opacity: 0.5; }
+.v3d-note { font-size: 13px; color: #555; }
+
+@media (min-width: 701px) {
+  .v3d { flex-direction: row; }
+  .v3d-panel { width: 320px; max-height: none; border-top: 0; border-left: 1px solid #ddd; }
+}
