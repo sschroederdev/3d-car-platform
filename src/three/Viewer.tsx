@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { Box3, Mesh, MeshStandardMaterial, Object3D, Vector3 } from "three";
+import { Box3, MathUtils, Mesh, MeshStandardMaterial, Object3D, PerspectiveCamera, Sphere, Vector3 } from "three";
 import { vehicle } from "../data";
 import { href } from "../lib/router";
 import { explodeOffsets, partForNode, type Vec3 } from "./logic";
@@ -42,10 +42,32 @@ function Model({ scene, meshes, offsets, selected, exploded, onSelect }: {
   );
 }
 
-function Controls() {
-  const { camera, gl } = useThree();
+/** Bounds of the meshes at their resting positions (exploded or not), so the camera can frame where they end up. */
+function targetBounds(meshes: Mesh[], offsets: Record<string, Vec3>, exploded: boolean) {
+  const box = new Box3();
+  for (const m of meshes) {
+    const to = (m.userData.base as Vector3).clone();
+    if (exploded) to.add(new Vector3(...offsets[m.name]));
+    // shortcut: assumes meshes are direct children of an unscaled scene root, true for the stand-in GLB.
+    box.union(new Box3().setFromObject(m).translate(to.sub(m.position)));
+  }
+  return box;
+}
+
+function Controls({ meshes, offsets, exploded }: { meshes: Mesh[]; offsets: Record<string, Vec3>; exploded: boolean }) {
+  const { camera, gl, size } = useThree();
   const controls = useMemo(() => new OrbitControls(camera, gl.domElement), [camera, gl]);
   useEffect(() => () => controls.dispose(), [controls]);
+  useEffect(() => {
+    const cam = camera as PerspectiveCamera;
+    const { center, radius } = targetBounds(meshes, offsets, exploded).getBoundingSphere(new Sphere());
+    const vfov = MathUtils.degToRad(cam.fov);
+    const fov = Math.min(vfov, 2 * Math.atan(Math.tan(vfov / 2) * (size.width / size.height)));
+    const dir = cam.position.clone().sub(controls.target).normalize();
+    cam.position.copy(center).addScaledVector(dir, (radius * 1.15) / Math.sin(fov / 2));
+    controls.target.copy(center);
+    controls.update();
+  }, [camera, controls, meshes, offsets, exploded, size]);
   return null;
 }
 
@@ -65,12 +87,13 @@ export default function Viewer() {
 
   return (
     <main className="v3d">
+      <h1 className="sr-only">3D front brake viewer</h1>
       <div className="v3d-canvas">
         <Canvas camera={{ position: [2.4, 1.6, 4.4], fov: 45 }} dpr={[1, 2]}>
           <ambientLight intensity={0.6} />
           <directionalLight position={[3, 4, 5]} intensity={1.6} />
           <Model scene={scene} meshes={meshes} offsets={offsets} selected={selected} exploded={exploded} onSelect={setSelected} />
-          <Controls />
+          <Controls meshes={meshes} offsets={offsets} exploded={exploded} />
         </Canvas>
       </div>
       <section className="v3d-panel">

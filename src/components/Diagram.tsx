@@ -7,16 +7,25 @@ interface Props {
   highlight: Highlight | null;
   isolate: boolean;
   onSelect: (id: string) => void;
+  label: (id: string) => string;
 }
 
 /** Renders the SVG and drives highlight state through classes on [data-id] elements. */
-export function Diagram({ url, highlight, isolate, onSelect }: Props) {
+export function Diagram({ url, highlight, isolate, onSelect, label }: Props) {
   const [svg, setSvg] = useState("");
   const host = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     fetch(url).then((r) => r.text()).then(setSvg);
   }, [url]);
+
+  useEffect(() => {
+    host.current?.querySelectorAll<SVGElement>("[data-id]").forEach((el) => {
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-label", label(el.dataset.id!));
+    });
+  }, [svg, label]);
 
   useEffect(() => {
     const root = host.current;
@@ -35,10 +44,18 @@ export function Diagram({ url, highlight, isolate, onSelect }: Props) {
     if (el?.dataset.id) onSelect(el.dataset.id);
   };
 
+  const key = (e: React.KeyboardEvent) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const id = (e.target as SVGElement).dataset?.id;
+    if (!id) return;
+    e.preventDefault();
+    onSelect(id);
+  };
+
   return (
     <TransformWrapper minScale={0.5} maxScale={8} doubleClick={{ disabled: true }}>
       <TransformComponent wrapperClass="diagram-wrap" contentClass="diagram-content">
-        <div ref={host} className="diagram" onClick={click} dangerouslySetInnerHTML={{ __html: svg }} />
+        <div ref={host} className="diagram" onClick={click} onKeyDown={key} dangerouslySetInnerHTML={{ __html: svg }} />
       </TransformComponent>
     </TransformWrapper>
   );

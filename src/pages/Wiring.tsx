@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { vehicle as v, diagramUrl } from "../data";
 import { buildIndex, highlightConnection, highlightGroup, highlightPart } from "../lib/graph";
-import { search } from "../lib/search";
+import { search, wireLabel } from "../lib/search";
 import { track } from "../lib/analytics";
 import { Diagram } from "../components/Diagram";
 import { InfoPanel } from "../components/InfoPanel";
@@ -30,32 +30,38 @@ export function Wiring() {
   };
 
   const hits = search(v, query);
+  const labelOf = (id: string) => {
+    const c = v.connections.find((x) => x.id === id);
+    if (c) return c.kind === "wire" ? `${wireLabel(c.base_color, c.tracer_color)} (${c.from} to ${c.to})` : c.kind.replace("_", " ");
+    return v.parts.find((x) => x.id === id)?.name ?? v.groups.find((x) => x.id === id)?.name ?? id;
+  };
 
   return (
     <>
       <header>
         <h1>{v.name} wiring</h1>
-        <input type="search" placeholder='Search: "black with green tracer", "tail lamp"' value={query} onChange={(e) => setQuery(e.target.value)} />
+        <p className="sample">Sample layout. Not traced from the 1954 diagram yet.</p>
+        <input type="search" aria-label="Search wires, parts and circuits" placeholder='Search: "tail lamp", "generator"' value={query} onChange={(e) => setQuery(e.target.value)} />
         {hits.length > 0 && (
           <ul className="hits">
             {hits.map((h) => (
-              <li key={h.kind + h.id}><button onClick={() => select(h.id)}>{h.label}</button></li>
+              <li key={h.kind + h.id}><button type="button" onClick={() => select(h.id)}>{h.label}</button></li>
             ))}
           </ul>
         )}
         <div className="toolbar">
           <label><input type="checkbox" checked={isolate} onChange={(e) => setIsolate(e.target.checked)} /> Isolate circuit</label>
-          {selected && <button onClick={() => setSelected(null)}>Clear</button>}
+          {selected && <button type="button" onClick={() => setSelected(null)}>Clear</button>}
           {history.length > 1 && (
-            <select value="" onChange={(e) => e.target.value && select(e.target.value)}>
+            <select aria-label="Recently selected" value="" onChange={(e) => e.target.value && select(e.target.value)}>
               <option value="">History</option>
-              {history.map((id) => <option key={id} value={id}>{id}</option>)}
+              {history.map((id) => <option key={id} value={id}>{labelOf(id)}</option>)}
             </select>
           )}
         </div>
       </header>
       <main>
-        <Diagram url={diagramUrl} highlight={highlight} isolate={isolate} onSelect={select} />
+        <Diagram url={diagramUrl} highlight={highlight} isolate={isolate} onSelect={select} label={labelOf} />
         {selected && <InfoPanel v={v} id={selected} onSelect={select} />}
       </main>
       <DemandBar />

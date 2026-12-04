@@ -26,7 +26,7 @@ export function Parts() {
             {!all.length && <p className="empty">No parts entered yet.</p>}
             {groupParts(shown).map((g) => (
               <section key={g.key} aria-label={`${s.name}: ${g.label}`}>
-                <h3>{g.label}</h3>
+                <h2>{g.label}</h2>
                 <ul className="part-list">
                   {g.parts.map((p) => (
                     <li key={p.id}>
