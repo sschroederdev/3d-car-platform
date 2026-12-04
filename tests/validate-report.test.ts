@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hashIp, isJson, isSameOrigin, parseReport } from "./_validate";
+import { hashIp, isJson, isSameOrigin, parseReport } from "../functions/api/_validate";
 
 const j = (o: unknown) => JSON.stringify(o);
 
