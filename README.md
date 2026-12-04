@@ -14,7 +14,7 @@ npm run build      # validates data, typechecks, builds dist/
 
 ## Layout
 ```
-data/1954-ford/     vehicle, components, wires, circuits, kb (JSON)
+data/1954-ford/     vehicle, systems, groups, kb, parts/<system>, connections/<system> (JSON)
 public/diagrams/    traced SVG; every wire and component has data-id
 src/lib/            types, graph traversal, search, analytics
 src/components/     Diagram, InfoPanel, ReportForm

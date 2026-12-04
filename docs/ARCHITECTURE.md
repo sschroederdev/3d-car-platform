@@ -12,9 +12,22 @@ public/diagrams/*.svg   ->  (ids must match)  ->
 ```
 
 - **Data is the product.** One folder per vehicle, plain JSON in git. Review happens in pull requests; history is free.
-- **The SVG is the view.** Hand-traced in Inkscape from an original Ford-printed sheet. Every wire `<path>` and component `<g>` carries `data-id` matching the JSON.
-- **The app is thin.** React + TS reads the JSON, loads the SVG, and toggles classes. Highlight logic is a breadth-first walk over the wire graph (`src/lib/graph.ts`).
-- **The build is the guard.** `npm run build` runs `scripts/validate-data.ts` first and fails on broken references, missing pins, or SVG/data drift.
+- **Part-centric.** `Part` is the node, `Connection` the edge (`kind`: wire, brake_line, fuel_line, hose, cable, linkage), `System` the top-level grouping, `Group` a named set of connections (a circuit, for electrical). Types in `src/lib/types.ts`.
+- **Views read the same data.** The wiring SVG is one view: hand-traced in Inkscape from an original Ford-printed sheet, every wire `<path>` and electrical part `<g>` carries `data-id` matching the JSON. Parts browser, KB and 3D are others.
+- **The app is thin.** React + TS, hash routes (`src/lib/router.ts`): `#/`, `#/wiring`, `#/parts`, `#/part/:id`, `#/3d`, `#/kb`, one page each in `src/pages/`. Highlight logic is a breadth-first walk over the connection graph (`src/lib/graph.ts`).
+- **The build is the guard.** `npm run build` runs `scripts/validate-data.ts` first and fails on duplicate ids, broken references, missing pins, unknown systems or connection kinds, wire attributes on non-wires, parts filed under the wrong system, or SVG/data drift.
+
+## Data layout
+```
+data/<vehicle>/
+  vehicle.json               id, name, voltage, polarity
+  systems.json               System[]
+  groups.json                Group[] (circuits)
+  kb.json                    KbEntry[]
+  parts/<system>.json        Part[], every system_id equals <system>
+  connections/<system>.json  Connection[]
+```
+Add a system by dropping files into `parts/` and `connections/`; `src/data.ts` (Vite `import.meta.glob`) and `scripts/read-vehicle.ts` (fs) collect them with no code change. One file per system keeps parallel edits conflict-free. Endpoints are `partId:pin` when the part has `pins`, else `partId`. The SVG must hold exactly the electrical parts and the wire connections.
 
 ## Layers
 
@@ -22,7 +35,7 @@ public/diagrams/*.svg   ->  (ids must match)  ->
 |---|---|---|
 | Data | JSON per vehicle in git | Same; add a contribution review queue |
 | Diagram | Hand-traced SVG | Same; per-circuit 12V overlay layer |
-| App | React/TS SPA, react-zoom-pan-pinch | Multi-vehicle routing |
+| App | React/TS SPA, hash router, react-zoom-pan-pinch | Multi-vehicle routing |
 | Reports | Pages Function `functions/api/report.ts` to KV; mailto fallback | Review queue that turns reports into PRs |
 | Accounts | None | Supabase only once contributions need identity |
 | Analytics | `track()` wrapper (Plausible or Cloudflare) | Same |
@@ -31,21 +44,21 @@ public/diagrams/*.svg   ->  (ids must match)  ->
 | 3D | None | See ADR 0002 |
 
 ## Highlight rules
-- Tap a **component**: every wire on it, continuing through splices and connectors, stopping at the next real component.
-- Tap a **wire** or **circuit**: every wire with that `circuit_id`.
+- Tap a **part**: every connection on it, continuing through splices and connectors, stopping at the next real part.
+- Tap a **wire** or **circuit**: every connection with that `group_id`.
 - Non-highlighted elements fade (opacity), never disappear. "Isolate circuit" fades harder.
 
 ## Provenance
-Every component, wire, and KB entry has `source_ref` (e.g. `MP0114 p3`, `owner:stefan 2026-12-01`). Wires also carry `confidence`: `factory`, `verified` (checked on a real car), or `unverified`. `PLACEHOLDER` marks scaffold data and triggers a build warning.
+Every part, connection, and KB entry has `source_ref` (e.g. `MP0114 p3`, `owner:stefan 2026-12-01`). Parts and connections also carry `confidence`: `factory`, `verified` (checked on a real car), or `unverified`. `PLACEHOLDER` marks scaffold data and triggers a build warning.
 
 ## Adding a vehicle
-1. `data/<id>/` with the five JSON files.
+1. `data/<id>/` in the layout above.
 2. `public/diagrams/<id>.svg` with matching `data-id`s.
 3. Add a validate target; route in the app (not built yet, single vehicle for MVP).
 
 ## Digitization workflow
 1. Scan your original at 600 dpi into `scans/` (git-ignored; upload to R2).
-2. List components, then wires, by hand into JSON with `source_ref` page numbers.
+2. List parts, then connections, by hand into JSON with `source_ref` page numbers.
 3. Trace in Inkscape, set ids via Object Properties.
 4. `npm run validate`.
 5. Claude checks crop by crop: give it one cropped region plus the JSON rows for that region and ask for disagreements. Never let a model build the netlist.

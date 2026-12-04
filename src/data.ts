@@ -1,16 +1,14 @@
 import meta from "../data/1954-ford/vehicle.json";
-import components from "../data/1954-ford/components.json";
-import wires from "../data/1954-ford/wires.json";
-import circuits from "../data/1954-ford/circuits.json";
+import systems from "../data/1954-ford/systems.json";
+import groups from "../data/1954-ford/groups.json";
 import kb from "../data/1954-ford/kb.json";
-import { loadVehicle } from "./lib/load";
-import type { Circuit, Component, KbEntry, Vehicle, Wire } from "./lib/types";
+import { loadVehicle, type Files, type Meta, type VehicleFiles } from "./lib/load";
+import type { Connection, Part, Vehicle } from "./lib/types";
 
-export const vehicle: Vehicle = loadVehicle(
-  meta as Pick<Vehicle, "id" | "name" | "system_voltage" | "ground_polarity">,
-  components as Component[],
-  wires as Wire[],
-  circuits as Circuit[],
-  kb as KbEntry[],
-);
+// Every data/1954-ford/parts/<system>.json and connections/<system>.json is picked up automatically.
+const parts = import.meta.glob<Part[]>("../data/1954-ford/parts/*.json", { eager: true, import: "default" });
+const connections = import.meta.glob<Connection[]>("../data/1954-ford/connections/*.json", { eager: true, import: "default" });
+
+const files = { meta: meta as Meta, systems, groups, parts: parts as Files<Part>, connections: connections as Files<Connection>, kb } as VehicleFiles;
+export const vehicle: Vehicle = loadVehicle(files);
 export const diagramUrl = "/diagrams/1954-ford.svg";

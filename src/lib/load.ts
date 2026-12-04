@@ -1,7 +1,26 @@
-import type { Circuit, Component, KbEntry, Vehicle, Wire } from "./types";
+import type { Connection, Group, KbEntry, Part, System, Vehicle } from "./types";
 
-type Meta = Pick<Vehicle, "id" | "name" | "system_voltage" | "ground_polarity">;
+export type Meta = Pick<Vehicle, "id" | "name" | "system_voltage" | "ground_polarity">;
 
-export function loadVehicle(meta: Meta, components: Component[], wires: Wire[], circuits: Circuit[], kb: KbEntry[]): Vehicle {
-  return { ...meta, components, wires, circuits, kb };
+/** Per-system JSON arrays keyed by file path ending in `<system>.json`. */
+export type Files<T> = Record<string, T[]>;
+
+/** Raw contents of `data/<vehicle>/`, as read by Vite (import.meta.glob) or by fs in scripts. */
+export interface VehicleFiles {
+  meta: Meta;
+  systems: System[];
+  groups: Group[];
+  parts: Files<Part>;
+  connections: Files<Connection>;
+  kb: KbEntry[];
+}
+
+export const systemOfPath = (path: string) => path.split("/").pop()!.replace(/\.json$/, "");
+
+/** Concatenate in path order so results don't depend on glob or readdir order. */
+export const flatten = <T>(files: Files<T>): T[] =>
+  Object.keys(files).sort().flatMap((k) => files[k]);
+
+export function loadVehicle(f: VehicleFiles): Vehicle {
+  return { ...f.meta, systems: f.systems, groups: f.groups, parts: flatten(f.parts), connections: flatten(f.connections), kb: f.kb };
 }

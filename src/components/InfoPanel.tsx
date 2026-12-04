@@ -1,41 +1,44 @@
 import type { Vehicle } from "../lib/types";
 import { wireLabel } from "../lib/search";
+import { href } from "../lib/router";
+import { partOf } from "../lib/graph";
 import { ReportForm } from "./ReportForm";
 
 export function InfoPanel({ v, id, onSelect }: { v: Vehicle; id: string; onSelect: (id: string) => void }) {
-  const comp = v.components.find((c) => c.id === id);
-  const wire = v.wires.find((w) => w.id === id);
-  const circuit = v.circuits.find((c) => c.id === (wire?.circuit_id ?? id));
+  const part = v.parts.find((p) => p.id === id);
+  const conn = v.connections.find((c) => c.id === id);
+  const group = v.groups.find((g) => g.id === (conn?.group_id ?? id));
   const kb = v.kb.filter((k) => k.related_ids.includes(id));
 
   return (
     <aside className="panel">
-      {comp && (
+      {part && (
         <>
-          <h2>{comp.name}</h2>
+          <h2>{part.name}</h2>
           <dl>
-            <dt>Type</dt><dd>{comp.type}</dd>
-            {comp.location && (<><dt>Location</dt><dd>{comp.location}</dd></>)}
-            {comp.part_numbers?.length ? (<><dt>Part numbers</dt><dd>{comp.part_numbers.join(", ")}</dd></>) : null}
-            {comp.notes && (<><dt>Notes</dt><dd>{comp.notes}</dd></>)}
-            <dt>Source</dt><dd>{comp.source_ref}</dd>
+            {part.type && (<><dt>Type</dt><dd>{part.type}</dd></>)}
+            {part.location && (<><dt>Location</dt><dd>{part.location}</dd></>)}
+            {part.ford_numbers.length ? (<><dt>Ford numbers</dt><dd>{part.ford_numbers.join(", ")}</dd></>) : null}
+            {part.notes && (<><dt>Notes</dt><dd>{part.notes}</dd></>)}
+            <dt>Source</dt><dd>{part.source_ref}</dd>
+          </dl>
+          <p><a href={href.part(part.id)}>Part details</a></p>
+        </>
+      )}
+      {conn && (
+        <>
+          <h2>{conn.kind === "wire" ? wireLabel(conn.base_color, conn.tracer_color) : conn.kind.replace("_", " ")}</h2>
+          <dl>
+            <dt>From</dt><dd><a onClick={() => onSelect(partOf(conn.from))}>{conn.from}</a></dd>
+            <dt>To</dt><dd><a onClick={() => onSelect(partOf(conn.to))}>{conn.to}</a></dd>
+            {conn.gauge && (<><dt>Gauge</dt><dd>{conn.gauge} AWG</dd></>)}
+            {group && (<><dt>Circuit</dt><dd>{group.name}</dd></>)}
+            <dt>Confidence</dt><dd>{conn.confidence}</dd>
+            <dt>Source</dt><dd>{conn.source_ref}</dd>
           </dl>
         </>
       )}
-      {wire && (
-        <>
-          <h2>{wireLabel(wire.base_color, wire.tracer_color)}</h2>
-          <dl>
-            <dt>From</dt><dd><a onClick={() => onSelect(wire.from.split(":")[0])}>{wire.from}</a></dd>
-            <dt>To</dt><dd><a onClick={() => onSelect(wire.to.split(":")[0])}>{wire.to}</a></dd>
-            {wire.gauge && (<><dt>Gauge</dt><dd>{wire.gauge} AWG</dd></>)}
-            <dt>Circuit</dt><dd>{circuit?.name}</dd>
-            <dt>Confidence</dt><dd>{wire.confidence}</dd>
-            <dt>Source</dt><dd>{wire.source_ref}</dd>
-          </dl>
-        </>
-      )}
-      {!comp && !wire && circuit && <h2>Circuit: {circuit.name}</h2>}
+      {!part && !conn && group && <h2>Circuit: {group.name}</h2>}
       {kb.map((k) => (
         <section key={k.id}>
           <h3>{k.title}</h3>

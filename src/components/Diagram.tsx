@@ -25,7 +25,7 @@ export function Diagram({ url, highlight, isolate, onSelect }: Props) {
     root.classList.toggle("isolate", isolate);
     root.querySelectorAll<SVGElement>("[data-id]").forEach((el) => {
       const id = el.dataset.id!;
-      const on = !!highlight && (highlight.wires.has(id) || highlight.components.has(id));
+      const on = !!highlight && (highlight.connections.has(id) || highlight.parts.has(id));
       el.classList.toggle("on", on);
     });
   }, [svg, highlight, isolate]);

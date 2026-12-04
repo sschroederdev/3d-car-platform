@@ -1,0 +1,6 @@
+[
+  { "id": "charging", "name": "Charging", "system_id": "electrical" },
+  { "id": "starting", "name": "Starting", "system_id": "electrical" },
+  { "id": "ignition", "name": "Ignition", "system_id": "electrical" },
+  { "id": "taillamps", "name": "Tail lamps", "system_id": "electrical" }
+]

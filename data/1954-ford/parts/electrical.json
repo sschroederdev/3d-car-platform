@@ -1,0 +1,16 @@
+[
+  { "id": "battery", "name": "Battery", "system_id": "electrical", "type": "battery", "ford_numbers": [], "location": "Engine bay", "pins": ["pos", "neg"], "source_ref": "PLACEHOLDER", "confidence": "unverified" },
+  { "id": "gnd_engine", "name": "Engine ground", "system_id": "electrical", "type": "ground", "ford_numbers": [], "pins": ["g"], "source_ref": "PLACEHOLDER", "confidence": "unverified" },
+  { "id": "starter_relay", "name": "Starter relay", "system_id": "electrical", "type": "solenoid", "ford_numbers": [], "pins": ["bat", "mot", "sw"], "source_ref": "PLACEHOLDER", "confidence": "unverified" },
+  { "id": "starter", "name": "Starter motor", "system_id": "electrical", "type": "starter", "ford_numbers": [], "pins": ["in"], "source_ref": "PLACEHOLDER", "confidence": "unverified" },
+  { "id": "generator", "name": "Generator", "system_id": "electrical", "type": "generator", "ford_numbers": [], "pins": ["arm", "fld"], "source_ref": "PLACEHOLDER", "confidence": "unverified" },
+  { "id": "regulator", "name": "Voltage regulator", "system_id": "electrical", "type": "regulator", "ford_numbers": [], "pins": ["arm", "fld", "bat"], "source_ref": "PLACEHOLDER", "confidence": "unverified" },
+  { "id": "ign_switch", "name": "Ignition switch", "system_id": "electrical", "type": "switch", "ford_numbers": [], "location": "Dash", "pins": ["bat", "ign", "st"], "source_ref": "PLACEHOLDER", "confidence": "unverified" },
+  { "id": "coil", "name": "Ignition coil", "system_id": "electrical", "type": "coil", "ford_numbers": [], "pins": ["pos", "neg"], "source_ref": "PLACEHOLDER", "confidence": "unverified" },
+  { "id": "distributor", "name": "Distributor", "system_id": "electrical", "type": "distributor", "ford_numbers": [], "pins": ["pri"], "source_ref": "PLACEHOLDER", "confidence": "unverified" },
+  { "id": "light_switch", "name": "Headlamp switch", "system_id": "electrical", "type": "switch", "ford_numbers": [], "location": "Dash", "pins": ["bat", "tail"], "source_ref": "PLACEHOLDER", "confidence": "unverified" },
+  { "id": "splice_rear", "name": "Rear harness splice", "system_id": "electrical", "type": "splice", "ford_numbers": [], "pins": ["a"], "source_ref": "PLACEHOLDER", "confidence": "unverified" },
+  { "id": "tail_l", "name": "Left tail lamp", "system_id": "electrical", "type": "lamp", "ford_numbers": [], "location": "Rear left", "pins": ["in", "g"], "source_ref": "PLACEHOLDER", "confidence": "unverified" },
+  { "id": "tail_r", "name": "Right tail lamp", "system_id": "electrical", "type": "lamp", "ford_numbers": [], "location": "Rear right", "pins": ["in", "g"], "source_ref": "PLACEHOLDER", "confidence": "unverified" },
+  { "id": "gnd_rear", "name": "Rear body ground", "system_id": "electrical", "type": "ground", "ford_numbers": [], "pins": ["g"], "source_ref": "PLACEHOLDER", "confidence": "unverified" }
+]

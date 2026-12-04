@@ -1,48 +1,74 @@
-// Data model for one vehicle's wiring. Components are nodes, pins are ports, wires are edges.
-// Every fact carries a source_ref so owners can see where it came from.
+// Part-centric data model for one vehicle. Parts are nodes, pins are ports, connections are edges
+// (wires, brake lines, hoses...). Every fact carries a source_ref so owners can see where it came from.
 
-export type ComponentType =
+export type SystemId =
+  | "electrical" | "brakes" | "fuel" | "cooling" | "engine" | "suspension" | "steering" | "body" | "drivetrain";
+
+export interface System {
+  id: SystemId;
+  name: string;
+}
+
+/** Electrical part types used by the wiring view. Other systems may use any string. */
+export type ElectricalType =
   | "battery" | "generator" | "regulator" | "starter" | "solenoid" | "coil" | "distributor"
   | "switch" | "lamp" | "gauge" | "sender" | "fuse" | "circuit_breaker" | "horn" | "motor" | "radio"
   | "ground" | "splice" | "connector";
 
 /** Pass-through nodes: highlighting continues through them instead of stopping. */
-export const PASS_THROUGH: ReadonlySet<ComponentType> = new Set(["splice", "connector"]);
+export const PASS_THROUGH: ReadonlySet<string> = new Set(["splice", "connector"]);
 
 /** e.g. "MP0114 p3" or "owner:stefan 2026-12-01" */
 export type SourceRef = string;
 
-export interface Component {
-  id: string;
-  type: ComponentType;
-  name: string;
-  location?: string;
-  part_numbers?: string[];
-  notes?: string;
-  pins: string[];
-  source_ref: SourceRef;
-}
+export type Confidence = "factory" | "verified" | "unverified";
 
+export interface Part {
+  id: string;
+  name: string;
+  system_id: SystemId;
+  type?: ElectricalType | (string & {});
+  /** Full Ford numbers as printed, e.g. prefix-basic-suffix. */
+  ford_numbers: string[];
+  /** Ford basic number, the join key across years and vendors. */
+  basic_number?: string;
+  location?: string;
+  /** Required when connections attach to a pin ("partId:pin"). */
+  pins?: string[];
+  notes?: string;
+  /** Node name in the 3D model. */
+  geometry_node?: string;
+  source_ref: SourceRef;
+  confidence: Confidence;
+}
 /** Two-letter codes borrowed from WireViz. */
 export type ColorCode =
   | "BK" | "WH" | "GY" | "PK" | "RD" | "OG" | "YE" | "GN" | "BU" | "VT" | "BN" | "TN" | "NC";
 
-export interface Wire {
+export const CONNECTION_KINDS = ["wire", "brake_line", "fuel_line", "hose", "cable", "linkage"] as const;
+export type ConnectionKind = (typeof CONNECTION_KINDS)[number];
+
+export interface Connection {
   id: string;
-  /** "componentId:pin" */
+  kind: ConnectionKind;
+  /** "partId:pin", or "partId" when the part has no pins */
   from: string;
   to: string;
-  base_color: ColorCode;
+  /** e.g. a circuit for wires */
+  group_id?: string;
+  /** Wire attributes, only on kind "wire". */
+  base_color?: ColorCode;
   tracer_color?: ColorCode;
   gauge?: number;
-  circuit_id: string;
   source_ref: SourceRef;
-  confidence: "factory" | "verified" | "unverified";
+  confidence: Confidence;
 }
 
-export interface Circuit {
+/** A named set of connections. For electrical this is a circuit. */
+export interface Group {
   id: string;
   name: string;
+  system_id: SystemId;
   fuse?: string;
 }
 
@@ -64,9 +90,10 @@ export interface Vehicle {
   /** Confirm from the shop manual, not memory. */
   system_voltage: number | null;
   ground_polarity: "positive" | "negative" | null;
-  components: Component[];
-  wires: Wire[];
-  circuits: Circuit[];
+  systems: System[];
+  parts: Part[];
+  connections: Connection[];
+  groups: Group[];
   kb: KbEntry[];
 }
 

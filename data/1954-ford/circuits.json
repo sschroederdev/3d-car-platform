@@ -1,6 +1,0 @@
-[
-  { "id": "charging", "name": "Charging" },
-  { "id": "starting", "name": "Starting" },
-  { "id": "ignition", "name": "Ignition" },
-  { "id": "taillamps", "name": "Tail lamps" }
-]

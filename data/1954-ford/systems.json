@@ -1,0 +1,11 @@
+[
+  { "id": "electrical", "name": "Electrical" },
+  { "id": "brakes", "name": "Brakes" },
+  { "id": "fuel", "name": "Fuel" },
+  { "id": "cooling", "name": "Cooling" },
+  { "id": "engine", "name": "Engine" },
+  { "id": "suspension", "name": "Suspension" },
+  { "id": "steering", "name": "Steering" },
+  { "id": "body", "name": "Body" },
+  { "id": "drivetrain", "name": "Drivetrain" }
+]

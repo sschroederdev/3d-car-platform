@@ -46,3 +46,9 @@ footer { padding: 6px 12px; font-size: 12px; color: #666; background: #fff; bord
 
 .demand { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 12px; background: #fff8e6; border-top: 1px solid #eadfc2; font-size: 14px; }
 .demand button { padding: 8px 12px; border: 1px solid #b58a1b; background: #fff; border-radius: 6px; font-size: 14px; }
+
+.topnav { display: flex; overflow-x: auto; background: #1c1c1c; }
+.topnav a { flex: none; padding: 12px 14px; color: #ddd; text-decoration: none; font-size: 15px; }
+.topnav a[aria-current="page"] { color: #fff; box-shadow: inset 0 -3px #d33; }
+main.page { display: block; overflow: auto; padding: 12px; }
+main.page h1 { font-size: 18px; margin: 0 0 8px; }

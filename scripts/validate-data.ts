@@ -1,35 +1,57 @@
 // Fails the build if the data and the SVG disagree.
 // Usage: tsx scripts/validate-data.ts <data-dir> <svg-file>
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import { loadVehicle } from "../src/lib/load";
+import { loadVehicle, systemOfPath, type Files } from "../src/lib/load";
+import { CONNECTION_KINDS } from "../src/lib/types";
+import { readVehicleFiles } from "./read-vehicle";
 
 const [dir, svgPath] = process.argv.slice(2);
-const read = (f: string) => JSON.parse(readFileSync(join(dir, f), "utf8"));
-const v = loadVehicle(read("vehicle.json"), read("components.json"), read("wires.json"), read("circuits.json"), read("kb.json"));
+const files = readVehicleFiles(dir);
+const v = loadVehicle(files);
 const svgIds = new Set([...readFileSync(svgPath, "utf8").matchAll(/data-id="([^"]+)"/g)].map((m) => m[1]));
 
 const errors: string[] = [];
+const systems = new Set<string>(v.systems.map((s) => s.id));
+const kinds = new Set<string>(CONNECTION_KINDS);
+
+// File names must be known systems; parts must live in their own system's file.
+const checkFiles = (f: Files<{ id: string; system_id?: string }>) => {
+  for (const [path, rows] of Object.entries(f)) {
+    const sys = systemOfPath(path);
+    if (!systems.has(sys)) errors.push(`${path}: unknown system "${sys}"`);
+    for (const r of rows) if (r.system_id !== undefined && r.system_id !== sys) errors.push(`${r.id}: system_id ${r.system_id} but stored in ${path}`);
+  }
+};
+checkFiles(files.parts);
+checkFiles(files.connections);
+
 const seen = new Set<string>();
-const all = [...v.components, ...v.wires, ...v.circuits, ...v.kb];
+const all = [...v.systems, ...v.parts, ...v.connections, ...v.groups, ...v.kb];
 for (const x of all) {
   if (seen.has(x.id)) errors.push(`duplicate id: ${x.id}`);
   seen.add(x.id);
 }
-const comps = new Map(v.components.map((c) => [c.id, c]));
-const circuits = new Set(v.circuits.map((c) => c.id));
-for (const w of v.wires) {
-  for (const end of [w.from, w.to]) {
-    const [cid, pin] = end.split(":");
-    const c = comps.get(cid);
-    if (!c) errors.push(`${w.id}: unknown component ${cid}`);
-    else if (!c.pins.includes(pin)) errors.push(`${w.id}: ${cid} has no pin "${pin}"`);
+const parts = new Map(v.parts.map((p) => [p.id, p]));
+const groups = new Set(v.groups.map((g) => g.id));
+for (const p of v.parts) if (!systems.has(p.system_id)) errors.push(`${p.id}: unknown system ${p.system_id}`);
+for (const g of v.groups) if (!systems.has(g.system_id)) errors.push(`${g.id}: unknown system ${g.system_id}`);
+for (const c of v.connections) {
+  if (!kinds.has(c.kind)) errors.push(`${c.id}: unknown kind "${c.kind}"`);
+  if (c.kind !== "wire" && (c.base_color || c.tracer_color || c.gauge)) errors.push(`${c.id}: wire attributes on a ${c.kind}`);
+  for (const end of [c.from, c.to]) {
+    const [pid, pin] = end.split(":");
+    const p = parts.get(pid);
+    if (!p) errors.push(`${c.id}: unknown part ${pid}`);
+    else if (pin === undefined ? p.pins?.length : !p.pins?.includes(pin)) errors.push(`${c.id}: ${pid} has no pin "${pin ?? ""}"`);
   }
-  if (!circuits.has(w.circuit_id)) errors.push(`${w.id}: unknown circuit ${w.circuit_id}`);
-  if (!svgIds.has(w.id)) errors.push(`${w.id}: missing from SVG`);
+  if (c.group_id !== undefined && !groups.has(c.group_id)) errors.push(`${c.id}: unknown group ${c.group_id}`);
 }
-for (const c of v.components) if (!svgIds.has(c.id)) errors.push(`${c.id}: missing from SVG`);
-for (const id of svgIds) if (!comps.has(id) && !v.wires.some((w) => w.id === id)) errors.push(`SVG data-id ${id} not in data`);
+
+// The SVG is the wiring diagram: it must hold exactly the electrical parts and the wires.
+const wires = v.connections.filter((c) => c.kind === "wire");
+const inSvg = new Set([...v.parts.filter((p) => p.system_id === "electrical").map((p) => p.id), ...wires.map((w) => w.id)]);
+for (const id of inSvg) if (!svgIds.has(id)) errors.push(`${id}: missing from SVG`);
+for (const id of svgIds) if (!inSvg.has(id)) errors.push(`SVG data-id ${id} not in data`);
 for (const k of v.kb) for (const r of k.related_ids) if (!seen.has(r)) errors.push(`${k.id}: related id ${r} not found`);
 
 const placeholders = all.filter((x) => "source_ref" in x && x.source_ref === "PLACEHOLDER").length;
@@ -38,4 +60,4 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
-console.log(`ok: ${v.components.length} components, ${v.wires.length} wires, ${v.circuits.length} circuits`);
+console.log(`ok: ${v.parts.length} parts, ${v.connections.length} connections (${wires.length} wires), ${v.groups.length} groups, ${v.systems.length} systems`);
