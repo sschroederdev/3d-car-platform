@@ -1,8 +1,9 @@
 # style-src keeps 'unsafe-inline' because the bundle injects a <style> element at runtime (react-zoom-pan-pinch). Scripts stay strict.
+# script-src 'wasm-unsafe-eval' lets the three.js meshopt decoder compile its embedded WebAssembly (imported models are meshopt-compressed); it does not allow eval().
 # img-src allows data: and blob: for SVG data URIs and three.js GLTF textures.
 # Textured GLBs would also need blob: in connect-src (GLTFLoader fetches embedded images as blob: URLs).
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
