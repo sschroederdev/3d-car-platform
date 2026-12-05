@@ -21,9 +21,11 @@
 .badge-verified { color: #0a58ca; border-color: #0a58ca; background: #e8f0fc; }
 .badge-unverified { color: #7a5300; border-color: #b58a1b; background: #fff8e6; }
 
-.part-detail dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0 0 16px; }
-.part-detail dt { color: #666; }
-.part-detail dd { margin: 0; overflow-wrap: anywhere; }
+.part-detail dl, .serial dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
+.part-detail dl { margin: 0 0 16px; }
+.part-detail dt, .serial dt { color: #666; }
+.part-detail dd, .serial dd { margin: 0; }
+.part-detail dd { overflow-wrap: anywhere; }
 .part-detail h2 { font-size: 16px; margin: 16px 0 6px; }
 .part-detail ul { margin: 0; padding-left: 20px; }
 .part-detail li { min-height: 44px; display: list-item; padding: 10px 0; }
@@ -34,7 +36,5 @@
 .kb-entry { padding: 0 12px 4px; }
 .kb-entry > summary { margin: 0 -12px; }
 .kb-src { font-size: 13px; color: #555; overflow-wrap: anywhere; }
-.serial dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
 .serial dl div { display: contents; }
-.serial dt { color: #666; text-transform: capitalize; }
-.serial dd { margin: 0; }
+.serial dt { text-transform: capitalize; }

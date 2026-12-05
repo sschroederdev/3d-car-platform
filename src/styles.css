@@ -19,11 +19,10 @@ main { flex: 1; display: flex; min-height: 0; }
 .diagram svg { width: 100%; height: auto; display: block; }
 
 /* Diagram styling: wires are paths, components are groups. */
-.diagram path { stroke: #555; stroke-width: 3; fill: none; cursor: pointer; }
-.diagram g[data-id] { cursor: pointer; }
+.diagram path { stroke: #555; stroke-width: 3; fill: none; cursor: pointer; transition: opacity 0.15s; }
+.diagram g[data-id] { cursor: pointer; transition: opacity 0.15s; }
 .diagram rect { fill: #fff; stroke: #333; stroke-width: 1.5; }
 .diagram circle { fill: #333; }
-.diagram path, .diagram g[data-id] { transition: opacity 0.15s; }
 /* Fade, don't hide. */
 .has-highlight [data-id]:not(.on) { opacity: 0.15; }
 .has-highlight.isolate [data-id]:not(.on) { opacity: 0.03; }
@@ -40,9 +39,8 @@ main { flex: 1; display: flex; min-height: 0; }
 .report .hint, header .sample { margin: 0 0 6px; font-size: 13px; color: #555; }
 .report textarea { min-height: 70px; }
 button { font: inherit; }
-button.link { background: none; border: 0; color: #0a58ca; padding: 0; text-decoration: underline; text-align: left; cursor: pointer; }
+button.link { min-height: 44px; background: none; border: 0; color: #0a58ca; padding: 0; text-decoration: underline; text-align: left; cursor: pointer; }
 .toolbar button, .toolbar select, .report button, .demand button { min-height: 44px; padding: 8px 12px; border: 1px solid #888; border-radius: 6px; background: #fff; color: #1c1c1c; }
-button.link { min-height: 44px; }
 .toolbar label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
 .toolbar input[type="checkbox"] { width: 24px; height: 24px; margin: 0; }
 
