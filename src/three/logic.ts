@@ -24,8 +24,8 @@ export function partForNode(node: string, parts: Part[]): Part | undefined {
 }
 
 /** First model (in the given order) whose node list holds the node. */
-export function modelForNode<K extends string>(node: string, models: Record<K, string[]>): K | undefined {
-  return (Object.keys(models) as K[]).find((k) => models[k].includes(node));
+export function modelForNode<K extends string>(node: string, models: Record<K, { nodes: string[] }>): K | undefined {
+  return (Object.keys(models) as K[]).find((k) => models[k].nodes.includes(node));
 }
 
 /** Group node names by the nearest ancestor named sys_<id>; nodes outside any system go under "other". */

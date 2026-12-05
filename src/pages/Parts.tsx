@@ -14,7 +14,7 @@ export function Parts() {
       <h1>Parts</h1>
       <label className="parts-search">
         <span>Filter by name, Ford number or id</span>
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="e.g. 2035, wheel cylinder" />
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="e.g. B4A-2078, 2035, wheel cylinder" />
       </label>
       {vehicle.systems.map((s) => {
         const all = vehicle.parts.filter((p) => p.system_id === s.id);

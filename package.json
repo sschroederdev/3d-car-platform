@@ -12,6 +12,7 @@
     "lint": "eslint .",
     "import": "tsx scripts/import-csv.ts",
     "optimize:glb": "tsx scripts/optimize-glb.ts",
+    "import:model": "tsx scripts/import-model.ts",
     "gen:standin": "tsx scripts/gen-standin.ts"
   },
   "dependencies": {

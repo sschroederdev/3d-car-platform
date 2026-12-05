@@ -2,10 +2,10 @@
 // - public/models/front-brake-standin.glb: not to scale, arbitrary units.
 // - public/models/car-standin.glb: whole car in meters, sized from sourced overall dimensions where we have them
 //   (see public/models/README.md), everything else approximate.
-// Also writes src/three/models.json (mesh node names per model) so the viewer can pick a model by node.
+// Also updates the stand-in entries in src/three/models.json (label, url, note, mesh node names); imported models are kept.
 // Node names equal part ids where a part exists; "__rh" marks a right-hand twin of the same part; others start with "standin_".
 // Run: npm run gen:standin
-import { writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import * as THREE from "three";
 import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
 
@@ -176,5 +176,8 @@ car.traverse((o) => {
 mkdirSync("public/models", { recursive: true });
 await write(brakeScene, "public/models/front-brake-standin.glb");
 await write(car, "public/models/car-standin.glb");
-writeFileSync("src/three/models.json", JSON.stringify({ car: meshNames(car), brake: meshNames(brakeScene) }, null, 2) + "\n");
+const models = JSON.parse(readFileSync("src/three/models.json", "utf8"));
+models.car = { label: "Car", url: "/models/car-standin.glb", note: "Stand-in model built from simple shapes. Overall size, wheelbase, track and tire size follow published specs; every placement is approximate.", nodes: meshNames(car) };
+models.brake = { label: "Front brake", url: "/models/front-brake-standin.glb", note: "Stand-in model built from simple shapes. Not to scale.", nodes: meshNames(brakeScene) };
+writeFileSync("src/three/models.json", JSON.stringify(models, null, 2) + "\n");
 console.log("wrote src/three/models.json");

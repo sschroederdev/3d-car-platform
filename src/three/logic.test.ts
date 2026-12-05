@@ -36,7 +36,7 @@ describe("partForNode instance suffix", () => {
 
 describe("modelForNode", () => {
   it("returns the first model holding the node", () => {
-    const m = { car: ["a", "b"], brake: ["b", "c"] };
+    const m = { car: { nodes: ["a", "b"] }, brake: { nodes: ["b", "c"] } };
     expect(modelForNode("b", m)).toBe("car");
     expect(modelForNode("c", m)).toBe("brake");
     expect(modelForNode("z", m)).toBeUndefined();

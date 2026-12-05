@@ -1,19 +1,22 @@
 import type { Part } from "../../lib/types";
-import { basicGroup } from "../../lib/partNumber";
+import { basicGroup, parsePartNumber } from "../../lib/partNumber";
 
-/** Basic number from basic_number, else the first 4-5 digit (or digit-letter-digits) segment, so vendor numbers like 8A-2001-154-K still work. */
+/** First 4-5 digit (or digit-letter-digits) segment, so vendor numbers like 8A-2001-154-K still work. */
+const basicIn = (n: string) => n.toUpperCase().split(/[-\s]+/).find((seg) => /^(\d{4,5}|\d{1,2}[A-Z]\d{3,4})$/.test(seg));
+
+/** Basic number from basic_number, else the first basic-looking segment of a Ford number. */
 export function basicOf(part: Part): string | undefined {
-  if (part.basic_number) return part.basic_number;
-  for (const n of part.ford_numbers)
-    for (const seg of n.toUpperCase().split(/[-\s]+/))
-      if (/^(\d{4,5}|\d{1,2}[A-Z]\d{3,4})$/.test(seg)) return seg;
-  return undefined;
+  return part.basic_number || part.ford_numbers.map(basicIn).find(Boolean);
 }
 
+/** Text match on name, id or Ford number, or same basic number ("2078", "B4A-2078-A", "8A-2001-154-K"). */
 export function matches(part: Part, query: string) {
   const q = query.trim().toLowerCase();
   if (!q) return true;
-  return [part.name, part.id, ...part.ford_numbers].some((s) => s.toLowerCase().includes(q));
+  if ([part.name, part.id, ...part.ford_numbers].some((s) => s.toLowerCase().includes(q))) return true;
+  const parsed = parsePartNumber(q);
+  const basic = parsed && !parsed.hardware ? parsed.basic : basicIn(q);
+  return !!basic && [part.basic_number, ...part.ford_numbers.map(basicIn)].includes(basic);
 }
 
 interface PartGroup { key: string; label: string; parts: Part[] }

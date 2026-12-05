@@ -1,5 +1,7 @@
 .v3d { flex-direction: column; }
+.v3d-stage { display: flex; flex-direction: column; }
 .v3d-canvas { height: 50vh; background: #e9e6df; }
+.v3d-credit { margin: 0; padding: 6px 12px; font-size: 13px; color: #555; background: #fff; }
 .v3d-canvas canvas { touch-action: none; }
 .v3d-panel { padding: 10px 12px; background: #fff; border-top: 1px solid #ddd; max-height: 45vh; overflow: auto; }
 .v3d-panel h2 { font-size: 17px; margin: 0 0 6px; }
@@ -12,6 +14,7 @@
 
 @media (min-width: 701px) {
   .v3d { flex-direction: row; }
+  .v3d-stage { flex: 1; }
   .v3d-canvas { flex: 1; height: auto; }
   .v3d-panel { width: 320px; max-height: none; border-top: 0; border-left: 1px solid #ddd; }
 }

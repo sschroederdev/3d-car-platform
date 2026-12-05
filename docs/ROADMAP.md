@@ -21,4 +21,3 @@ If week 2 slips: ship charging, starting, ignition, lighting first.
 ## Not yet built
 - Link the remaining KB entries to parts (some have no related ids)
 - Multi-vehicle routing
-- Use `parsePartNumber` in parts search (only `basicGroup` is used by the app today)

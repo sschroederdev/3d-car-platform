@@ -34,3 +34,21 @@ describe("matches", () => {
   it.each([["", true], ["CYLINDER", true], ["ad-2061", true], ["wheel_cyl", true], ["drum", false]])(
     "%s -> %s", (q, ok) => expect(matches(p, q)).toBe(ok));
 });
+
+describe("matches by Ford part number", () => {
+  const hose = part("brake_front_hose", ["B4A-2078"], { basic_number: "2078" });
+  const shoe = part("brake_front_shoe_primary", ["8A-2001"], { basic_number: "2001" });
+  const cyl = part("wheel_cyl", ["8A-2061"]);
+  it.each([
+    ["B4A-2078", hose, true],
+    ["2078", hose, true],
+    ["b4a-2078-a", hose, true],
+    ["8A-2078", hose, true],
+    ["8A-2001-154-K", shoe, true],
+    ["8A-2001-154-K", hose, false],
+    ["2061-R", cyl, true],
+    ["2061", shoe, false],
+    ["207", hose, true], // text match on a fragment still works
+    ["353577-S", hose, false],
+  ])("%s -> %s %s", (q, p, ok) => expect(matches(p, q), p.id).toBe(ok));
+});

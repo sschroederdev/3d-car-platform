@@ -1,6 +1,8 @@
-import { readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { externalUris } from "./glb-uris";
+import { externalUris, unsafeGltfUris } from "./glb-uris";
 
 const glb = (json: object) => {
   const text = new TextEncoder().encode(JSON.stringify(json).padEnd(Math.ceil(JSON.stringify(json).length / 4) * 4, " "));
@@ -34,5 +36,18 @@ describe("externalUris", () => {
 
   it("rejects non-GLB input", () => {
     expect(() => externalUris(new TextEncoder().encode('{"asset":{}}'.padEnd(24)))).toThrow(/not a GLB/);
+  });
+});
+
+describe("unsafeGltfUris", () => {
+  it("allows files inside the .gltf directory, flags traversal, absolute, schemes and missing files", () => {
+    const dir = mkdtempSync(join(tmpdir(), "crp-uris-"));
+    mkdirSync(join(dir, "textures"));
+    writeFileSync(join(dir, "scene.bin"), "");
+    writeFileSync(join(dir, "textures", "a b.png"), "");
+    symlinkSync("/etc/hostname", join(dir, "link.png"));
+    const uris = ["scene.bin", "textures/a%20b.png", "../x.bin", "/etc/passwd", "file:///etc/passwd", "missing.bin", "link.png", "data:x"];
+    writeFileSync(join(dir, "scene.gltf"), JSON.stringify({ buffers: uris.slice(0, 4).map((uri) => ({ uri })), images: uris.slice(4).map((uri) => ({ uri })) }));
+    expect(unsafeGltfUris(join(dir, "scene.gltf")).sort()).toEqual(["../x.bin", "/etc/passwd", "file:///etc/passwd", "link.png", "missing.bin"]);
   });
 });

@@ -94,3 +94,29 @@ Store the raw scans in `scans/` (git-ignored), not in the repo.
 4. `npm run validate`.
 5. Cross-check crop by crop: give a model one cropped region plus the JSON rows for that region and ask only for disagreements. Never let a model build the netlist.
 6. Meter 3 to 5 circuits on the real car and mark those wires `verified`.
+
+## 7. Importing the Sketchfab Crestline
+
+The CC BY 4.0 "Ford Crestline Sunliner" by niev is the only legal whole-car shell found (research/3d-pipeline.md, section 1). It is a convertible of unconfirmed year.
+
+1. Download glTF from https://sketchfab.com/3d-models/none-9a9dbc2ce1b7449d831d30ff3664a32c (free Sketchfab account). Unzip into its own empty folder under `scans/`, e.g. `scans/crestline/` (`scene.gltf`, `scene.bin`, maybe `textures/`).
+2. Check the year from the grille (research/3d-pipeline.md, "Identifying the model year"):
+   - **1953:** one central bullet in a full-width bar with four black stripes each side; small rectangular parking lamps in the lower outboard corners.
+   - **1954:** center bullet in a full-width opening, three spinners, parking lamps at each end of the grille bar.
+   - One spinner means 1953. Three spinners with the lamps outside the opening means 1952. Note the result in the README entry.
+3. Optional, in Blender: separate by material, then by loose parts; rename the objects you care about to part ids (`grille`, `bumper_front`...); scale so the wheel centers are 115.5 in apart, align to the stand-in axes (+X forward, +Y up, origin mid-wheelbase), apply all transforms, export glTF or GLB. The viewer's zoom and exploded view assume baked transforms.
+4. Import:
+
+   ```
+   npm run import:model -- scans/crestline/scene.gltf --title "Ford Crestline Sunliner" --author niev \
+     --author-url https://sketchfab.com/niev --source https://sketchfab.com/3d-models/none-9a9dbc2ce1b7449d831d30ff3664a32c \
+     --license CC-BY-4.0 --ratio 0.5
+   ```
+
+   Check the author URL on the model page first (it is inferred, research/3d-pipeline.md). Licenses accepted: `CC-BY-4.0`, `CC-BY-SA-4.0`, `CC0-1.0`. A `.gltf` may only reference files inside its own folder; anything else (`..`, absolute paths, URLs, symlinks out) is refused. The script writes `public/models/ford-crestline-sunliner.glb`, adds the model with its credit to `src/three/models.json` and `public/models/README.md`, and prints the mesh node names. The viewer shows the credit under the canvas.
+5. Fix warnings: a node with no name or with several materials cannot be picked by name. Rename it or split it in Blender and re-import. To re-import, delete the `models.json` entry, the README section and the GLB first.
+6. Map nodes to parts. For each printed node that is a part:
+   - If the node name equals the part `id`, nothing to do.
+   - Otherwise set `geometry_node` on the part to the node name (CSV column, then `npm run import -- parts ...`, or edit the JSON). Use the bare name for a pair; `__rh` marks the right-hand twin.
+   - `npm test` fails if any `geometry_node` is missing from every model in `models.json`.
+7. Add the modifications you made in Blender to the README entry, then `npm run validate && npm test` and commit.

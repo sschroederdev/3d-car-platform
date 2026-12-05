@@ -1,19 +1,21 @@
 import { useEffect, useMemo, useState } from "react";
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { Box3, MathUtils, Mesh, MeshStandardMaterial, Object3D, PerspectiveCamera, Sphere, Vector3 } from "three";
 import { vehicle } from "../data";
 import { href } from "../lib/router";
 import { baseNode, explodeOffsets, groupBySystem, modelForNode, partForNode, type Vec3 } from "./logic";
-import MODEL_NODES from "./models.json";
+import MODEL_DATA from "./models.json";
 import "./viewer.css";
 
-type ModelId = keyof typeof MODEL_NODES;
-const MODELS: Record<ModelId, { label: string; url: string; note: string }> = {
-  car: { label: "Car", url: "/models/car-standin.glb", note: "Stand-in model built from simple shapes. Overall size, wheelbase, track and tire size follow published specs; every placement is approximate." },
-  brake: { label: "Front brake", url: "/models/front-brake-standin.glb", note: "Stand-in model built from simple shapes. Not to scale." },
-};
+// Written by scripts/gen-standin.ts (stand-ins) and scripts/import-model.ts (third-party models).
+type ModelId = string;
+const MODELS = MODEL_DATA as Record<ModelId, {
+  label: string; url: string; note?: string; nodes: string[];
+  attribution?: { title: string; author: string; authorUrl?: string; source: string; license: string; licenseUrl: string };
+}>;
 // The body shell wraps everything; taps go through it to the parts inside. It stays selectable from the list.
 const UNPICKABLE = new Set(["standin_body_shell"]);
 
@@ -88,7 +90,9 @@ const label = (n: string) => (partForNode(n, vehicle.parts)?.name ?? pretty(n)) 
 const systemName = (id: string) => vehicle.systems.find((s) => s.id === id)?.name ?? id;
 
 function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: string | null; onModel: (m: ModelId) => void }) {
-  const { scene } = useLoader(GLTFLoader, MODELS[model].url);
+  // Imported models are meshopt-compressed by scripts/optimize-glb.ts.
+  const { scene } = useLoader(GLTFLoader, MODELS[model].url, (l) => l.setMeshoptDecoder(MeshoptDecoder));
+  const credit = MODELS[model].attribution;
   const meshes = useMemo(() => {
     const out: Mesh[] = [];
     scene.traverse((o) => { if ((o as Mesh).isMesh) out.push(o as Mesh); });
@@ -127,17 +131,25 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
   return (
     <main className="v3d">
       <h1 className="sr-only">3D viewer</h1>
-      <div className="v3d-canvas">
-        <Canvas camera={{ position: [2.4, 1.6, 4.4], fov: 45 }} dpr={[1, 2]}>
-          <ambientLight intensity={0.6} />
-          <directionalLight position={[3, 4, 5]} intensity={1.6} />
-          <Model scene={scene} meshes={meshes} offsets={offsets} selected={selected} hidden={hidden} systemOf={systemOf} exploded={exploded} onSelect={select} />
-          <Controls frame={frame} offsets={offsets} exploded={exploded} pad={zoomed && selected ? 3 : 1.15} />
-        </Canvas>
+      <div className="v3d-stage">
+        <div className="v3d-canvas">
+          <Canvas camera={{ position: [2.4, 1.6, 4.4], fov: 45 }} dpr={[1, 2]}>
+            <ambientLight intensity={0.6} />
+            <directionalLight position={[3, 4, 5]} intensity={1.6} />
+            <Model scene={scene} meshes={meshes} offsets={offsets} selected={selected} hidden={hidden} systemOf={systemOf} exploded={exploded} onSelect={select} />
+            <Controls frame={frame} offsets={offsets} exploded={exploded} pad={zoomed && selected ? 3 : 1.15} />
+          </Canvas>
+        </div>
+        {credit && (
+          <p className="v3d-credit">
+            Based on <a href={credit.source}>{credit.title}</a> by {credit.authorUrl ? <a href={credit.authorUrl}>{credit.author}</a> : credit.author},
+            licensed under <a href={credit.licenseUrl}>{credit.license}</a>. Modified: decimated and compressed.
+          </p>
+        )}
       </div>
       <section className="v3d-panel">
         <div className="v3d-buttons" role="group" aria-label="Model">
-          {(Object.keys(MODELS) as ModelId[]).map((id) => (
+          {Object.keys(MODELS).map((id) => (
             <button key={id} type="button" aria-pressed={id === model} onClick={() => onModel(id)}>{MODELS[id].label}</button>
           ))}
         </div>
@@ -168,7 +180,7 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
             ))}
           </ul>
         ))}
-        <p className="v3d-note">{MODELS[model].note}</p>
+        {MODELS[model].note && <p className="v3d-note">{MODELS[model].note}</p>}
       </section>
     </main>
   );
@@ -176,7 +188,7 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
 
 export default function Viewer() {
   const [preselect, setPreselect] = useState(() => new URLSearchParams(location.hash.split("?")[1]).get("part"));
-  const [model, setModel] = useState<ModelId>(() => (preselect && modelForNode(preselect, MODEL_NODES)) || "car");
+  const [model, setModel] = useState<ModelId>(() => (preselect && modelForNode(preselect, MODELS)) || "car");
   const pickModel = (m: ModelId) => { setPreselect(null); setModel(m); };
-  return <ModelView key={model} model={model} preselect={preselect && MODEL_NODES[model].includes(preselect) ? preselect : null} onModel={pickModel} />;
+  return <ModelView key={model} model={model} preselect={preselect && MODELS[model].nodes.includes(preselect) ? preselect : null} onModel={pickModel} />;
 }
