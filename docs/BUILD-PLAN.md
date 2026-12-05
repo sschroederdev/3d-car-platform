@@ -1,5 +1,18 @@
 # Build plan (2026-12-04)
 
+**Status: completed 2026-12-05.** Kept for history; current state is in ARCHITECTURE and ROADMAP.
+
+## What shipped
+- Part-centric schema (`Part`, `Connection`, `System`, `Group`), per-system data files, hash router with six routes.
+- Data: 37 parts (14 electrical PLACEHOLDER, 23 brakes), 17 connections, 12 KB entries, index of 30 OCMP service bulletins (links only).
+- Parts browser grouped by system and Ford basic number, part detail with 2D/3D links.
+- Part number parser, basic-group lookup and 1954 serial decoder (decoder on the KB page).
+- 3D viewer: lazy-loaded react-three-fiber route, generated stand-in front brake GLB, tap to select, exploded view.
+- CSV importer, GLB optimizer, data entry doc and templates.
+- Hardened `/api/report` (validation, size limits, KV rate limit), service worker, CSP and HSTS headers.
+- CI (lint, test, build), ESLint flat config, deploy doc.
+- Review fixes (report endpoint, service worker, CSP and HSTS, data validation, UI and accessibility), then a cleanup pass (dead exports, lint warnings, tooling upgrade to clear npm audit).
+
 Goal: turn the wiring-only scaffold into the part-centric platform: every part of the 1954 Ford in one database, viewed as 2D diagrams, a parts browser, a knowledge base, and 3D.
 
 Ground rules for every agent:
@@ -33,14 +46,10 @@ Decisions settled in grilling: the database is the product, 3D is a view; Ford b
 | W9 | Backend + PWA | `functions/*`, `public/manifest.webmanifest`, `src/sw.ts` or `public/sw.js`, `src/components/ReportForm.tsx` | Harden report endpoint (validation, size limits, basic rate limit by IP in KV, CORS same-origin); offline cache of app shell + data |
 | W10 | CI + quality | `.github/workflows/*`, `eslint.config.js`, `docs/DEPLOY.md` | GitHub Actions: install, validate, typecheck, test, build on PR and main; ESLint flat config (devDeps allowed); Cloudflare Pages deploy doc |
 
-## Still open after merge
-- W5: part number parser not yet wired into Parts search (`src/components/parts/basicGroups.ts` keeps its own table).
-- W2: `@react-three/drei` was allowed but is not used.
-
 ## Phase 3: review (after merge)
 - R1 Security: dependency audit + code review of functions, SVG injection (`dangerouslySetInnerHTML`), external links, CSP headers.
 - R2 Security: data-trust review, PII in reports, KV abuse, secrets, headers file.
 - R3 UI review: mobile viewport screenshots of every route, accessibility (contrast, targets, keyboard, labels).
 - R4 Slop review: AI-looking UI and copy, code bloat, dead code, unsourced claims in data.
 
-Fixes from reviews are applied, then build, test, push.
+Fixes from reviews are applied, then build, test, push. Open items moved to ROADMAP.

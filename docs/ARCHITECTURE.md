@@ -4,7 +4,7 @@
 Interactive, source-cited wiring and repair knowledge for classic cars, starting with the 1954 Ford passenger car. Built so each additional car costs less than the last.
 
 ## Shape
-Static app plus one Pages Function (`/api/report`).
+Static app plus one Pages Function (`/api/report`) and a service worker (`public/sw.js`) that caches the app shell and data for offline use at the car.
 
 ```
 data/<vehicle>/*.json   ->  validate-data.ts  ->  Vite build  ->  Cloudflare Pages
@@ -39,7 +39,8 @@ Add a system by dropping files into `parts/` and `connections/`; `src/data.ts` (
 | App | React/TS SPA, hash router, react-zoom-pan-pinch | Multi-vehicle routing |
 | Reports | Pages Function `functions/api/report.ts` to KV; mailto fallback | Review queue that turns reports into PRs |
 | Accounts | None | Supabase only once contributions need identity |
-| Analytics | `track()` wrapper (Plausible or Cloudflare) | Same |
+| Analytics | `track()` wrapper, no-op until a provider script is added (`src/lib/analytics.ts`) | Plausible or Cloudflare |
+| Offline | Service worker caches app shell and data (`public/sw.js`) | Same |
 | Hosting | Cloudflare Pages, scans on R2 | Same |
 | Desktop | None | Tauri wrapper around the same build if asked for (see ADR 0001) |
 | 3D | Stand-in front brake GLB, react-three-fiber (`src/three`) | Real scans per assembly |
@@ -55,12 +56,7 @@ Every part, connection, and KB entry has `source_ref` (e.g. `MP0114 p3`, `owner:
 ## Adding a vehicle
 1. `data/<id>/` in the layout above.
 2. `public/diagrams/<id>.svg` with matching `data-id`s.
-3. Add a validate target; route in the app (not built yet, single vehicle for MVP).
+3. Add a validate target (`npm run validate` is hard-wired to `data/1954-ford`); multi-vehicle routing is not built yet.
 
 ## Digitization workflow
-1. Scan your original at 600 dpi into `scans/` (git-ignored; upload to R2).
-2. List parts, then connections, by hand into JSON with `source_ref` page numbers.
-3. Trace in Inkscape, set ids via Object Properties.
-4. `npm run validate`.
-5. Claude checks crop by crop: give it one cropped region plus the JSON rows for that region and ask for disagreements. Never let a model build the netlist.
-6. Meter 3-5 circuits on the real car; mark those wires `verified`.
+See `docs/DATA-ENTRY.md`: parts and connections by CSV import, SVG tracing, model cross-check, metering.

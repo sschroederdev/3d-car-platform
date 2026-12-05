@@ -8,6 +8,7 @@ Electrical data is **PLACEHOLDER** (a few sample circuits with no wire colors, t
 ```
 npm install
 npm run dev        # local
+npm run lint       # eslint, 0 warnings
 npm test           # unit tests
 npm run build      # validates data, typechecks, builds dist/
 ```
@@ -17,15 +18,16 @@ npm run build      # validates data, typechecks, builds dist/
 data/1954-ford/     vehicle, systems, groups, kb, bulletins, parts/<system>, connections/<system> (JSON)
 public/diagrams/    traced SVG; every wire and component has data-id
 public/models/      GLB models (stand-in front brake for now)
-src/lib/            types, graph traversal, search, part numbers, serials, analytics
+public/sw.js        service worker (offline app shell and data)
+src/lib/            types, data loading, router, graph traversal, search, part numbers, serials, analytics
 src/pages/          one component per route
-src/components/     Diagram, InfoPanel, ReportForm, parts/, kb/
+src/components/     Diagram, InfoPanel, ReportForm, DemandBar, Source, parts/, kb/
 src/three/          3D viewer (react-three-fiber)
 functions/          Cloudflare Pages Function: /api/report
 scripts/            validate-data.ts (runs before every build), CSV import, GLB tools
 templates/          CSV templates for hand entry
 research/           sourced research notes that data cites
-docs/               ARCHITECTURE, DEPLOY, DATA-ENTRY, ROADMAP, BUILD-PLAN, decisions/
+docs/               ARCHITECTURE, DATA-ENTRY, DEPLOY, ROADMAP, BUILD-PLAN (done), decisions/
 ```
 
 ## Deploy

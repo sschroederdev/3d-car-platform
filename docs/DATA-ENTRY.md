@@ -85,3 +85,12 @@ KIRI Engine free tier is the default (research/3d-models-dimensions-scanning.md)
 6. Set `geometry_node` on the part to the node name and import as above.
 
 Store the raw scans in `scans/` (git-ignored), not in the repo.
+
+## 6. Tracing the wiring diagram
+
+1. Scan an original Ford-printed sheet at 600 dpi into `scans/` (git-ignored; upload to R2).
+2. Enter the electrical parts, then the wires, with sections 1 and 2, citing page numbers in `source_ref`.
+3. Trace in Inkscape into `public/diagrams/1954-ford.svg`. Every wire `<path>` and electrical part `<g>` gets a `data-id` equal to its JSON id (Object Properties).
+4. `npm run validate`.
+5. Cross-check crop by crop: give a model one cropped region plus the JSON rows for that region and ask only for disagreements. Never let a model build the netlist.
+6. Meter 3 to 5 circuits on the real car and mark those wires `verified`.
