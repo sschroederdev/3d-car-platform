@@ -4,7 +4,6 @@ import { decodeSerial, type SerialField } from "../../lib/serial";
 const FIELDS = ["engine", "year", "plant", "body", "sequence"] as const;
 
 function value(f: SerialField) {
-  if (f.readings) return `${f.readings.join(" or ")} (sources disagree)`;
   return f.value ?? "Unknown code";
 }
 
