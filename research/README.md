@@ -13,6 +13,7 @@ Web research, 2026-12-04 and 2026-12-05. Every fact links to a page that was fet
 | [tech-specs-knowledge.md](tech-specs-knowledge.md) | Electrical, brakes, engines, serial decoding, forums, common problems |
 | [ocmp-bulletins-index.md](ocmp-bulletins-index.md) | Index of the 1954 Ford service bulletins on OCMP |
 | [ocmp-bulletins-detail.md](ocmp-bulletins-detail.md) | Attempt to read the OCMP bulletin scans: gallery structure, index corrections, no content extracted |
+| [3d-pipeline.md](3d-pipeline.md) | Plan from stand-ins to a real model: Sketchfab CC BY Sunliner, blueprints, placement data, tooling |
 | [3d-models-dimensions-scanning.md](3d-models-dimensions-scanning.md) | Usable 3D models and licenses, dimensions, blueprints, scanning apps |
 
 ## Resolved
