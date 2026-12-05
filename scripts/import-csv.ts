@@ -5,10 +5,10 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { CONNECTION_KINDS, COLOR_NAMES, type Connection, type Part } from "../src/lib/types";
 
-export const DATA_DIR = "data/1954-ford";
-export type Kind = "parts" | "connections";
+const DATA_DIR = "data/1954-ford";
+type Kind = "parts" | "connections";
 
-export const COLUMNS: Record<Kind, string[]> = {
+const COLUMNS: Record<Kind, string[]> = {
   parts: ["id", "name", "system_id", "type", "ford_numbers", "basic_number", "location", "pins", "notes", "geometry_node", "source_ref", "confidence"],
   connections: ["id", "kind", "from", "to", "group_id", "base_color", "tracer_color", "gauge", "source_ref", "confidence"],
 };

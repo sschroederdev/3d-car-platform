@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import kb from "../../../data/1954-ford/kb.json";
-import { parseBody, sourceTokens } from "./KbEntryView";
+import { parseBody } from "./parseBody";
 
 const parts = import.meta.glob<{ id: string }[]>("../../../data/1954-ford/parts/*.json", { eager: true, import: "default" });
 const partIds = new Set(Object.values(parts).flat().map((p) => p.id));
@@ -8,7 +8,7 @@ const partIds = new Set(Object.values(parts).flat().map((p) => p.id));
 describe("kb.json", () => {
   it("every entry except the legend cites only http(s) sources", () => {
     for (const e of kb.filter((e) => e.id !== "kb-color-legend")) {
-      const tokens = sourceTokens(e.source_ref);
+      const tokens = e.source_ref.split(/\s+/).filter(Boolean);
       expect(tokens.length, e.id).toBeGreaterThan(0);
       for (const t of tokens) expect(t, e.id).toMatch(/^https?:\/\/\S+$/);
     }

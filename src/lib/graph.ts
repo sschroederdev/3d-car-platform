@@ -19,7 +19,7 @@ export function buildIndex(v: Vehicle) {
   return { byId, connectionsAt };
 }
 
-export type Index = ReturnType<typeof buildIndex>;
+type Index = ReturnType<typeof buildIndex>;
 
 /**
  * Everything connected to a part: each connection on it, and the far end,

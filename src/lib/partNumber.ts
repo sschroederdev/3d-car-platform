@@ -6,9 +6,9 @@ export const sources = {
   vendorSuffixes: "https://concoursparts.com/wp-content/uploads/2026/03/2026-49-59-catalog.pdf",
 } as const;
 
-export type VendorSuffix = "K" | "R" | "RK" | "KT";
+type VendorSuffix = "K" | "R" | "RK" | "KT";
 
-export interface PartNumber {
+interface PartNumber {
   raw: string;
   prefix: string | null;
   basic: string;
@@ -59,7 +59,7 @@ export function parsePartNumber(input: string): PartNumber | null {
   return { raw, prefix, basic, suffix, vendorSuffix, hardware: false, bodyStyleCoded };
 }
 
-export interface PrefixInfo {
+interface PrefixInfo {
   line: "Ford car" | "Mercury" | "unknown";
   /** Model year the part was first released for; carryover parts keep this original year. */
   year: number | null;
@@ -81,7 +81,7 @@ export function decodePrefix(prefix: string): PrefixInfo {
   return { line: "unknown", year: null, source: null };
 }
 
-export interface BasicGroup {
+interface BasicGroup {
   range: string;
   area: string;
   source: string;

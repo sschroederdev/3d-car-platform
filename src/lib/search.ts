@@ -1,6 +1,6 @@
 import { COLOR_NAMES, type ColorCode, type Vehicle } from "./types";
 
-export interface Hit {
+interface Hit {
   kind: "part" | "connection" | "group";
   id: string;
   label: string;

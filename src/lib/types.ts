@@ -1,7 +1,7 @@
 // Part-centric data model for one vehicle. Parts are nodes, pins are ports, connections are edges
 // (wires, brake lines, hoses...). Every fact carries a source_ref so owners can see where it came from.
 
-export type SystemId =
+type SystemId =
   | "electrical" | "brakes" | "fuel" | "cooling" | "engine" | "suspension" | "steering" | "body" | "drivetrain";
 
 export interface System {
@@ -10,7 +10,7 @@ export interface System {
 }
 
 /** Electrical part types used by the wiring view. Other systems may use any string. */
-export type ElectricalType =
+type ElectricalType =
   | "battery" | "generator" | "regulator" | "starter" | "solenoid" | "coil" | "distributor"
   | "switch" | "lamp" | "gauge" | "sender" | "fuse" | "circuit_breaker" | "horn" | "motor" | "radio"
   | "ground" | "splice" | "connector";
@@ -19,7 +19,7 @@ export type ElectricalType =
 export const PASS_THROUGH: ReadonlySet<string> = new Set(["splice", "connector"]);
 
 /** e.g. "MP0114 p3" or "owner:stefan 2026-12-01" */
-export type SourceRef = string;
+type SourceRef = string;
 
 export type Confidence = "factory" | "verified" | "unverified";
 
@@ -46,7 +46,7 @@ export type ColorCode =
   | "BK" | "WH" | "GY" | "PK" | "RD" | "OG" | "YE" | "GN" | "BU" | "VT" | "BN" | "TN" | "NC";
 
 export const CONNECTION_KINDS = ["wire", "brake_line", "fuel_line", "hose", "cable", "linkage"] as const;
-export type ConnectionKind = (typeof CONNECTION_KINDS)[number];
+type ConnectionKind = (typeof CONNECTION_KINDS)[number];
 
 export interface Connection {
   id: string;

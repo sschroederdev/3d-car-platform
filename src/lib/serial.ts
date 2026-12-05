@@ -7,7 +7,7 @@ export const sources = {
   plantBody: "research/tech-specs-knowledge.md#5-serial-number-decoding",
 } as const;
 
-export type Certainty = "sourced" | "uncertain" | "unknown";
+type Certainty = "sourced" | "uncertain" | "unknown";
 
 export interface SerialField {
   code: string;

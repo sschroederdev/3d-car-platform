@@ -16,7 +16,7 @@ export function matches(part: Part, query: string) {
   return [part.name, part.id, ...part.ford_numbers].some((s) => s.toLowerCase().includes(q));
 }
 
-export interface PartGroup { key: string; label: string; parts: Part[] }
+interface PartGroup { key: string; label: string; parts: Part[] }
 
 /** Groups parts by basic-number range in numeric order; parts without a known group go last. */
 export function groupParts(parts: Part[]): PartGroup[] {
