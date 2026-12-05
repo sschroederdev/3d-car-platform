@@ -1,5 +1,17 @@
+# dependencies and build output
 node_modules
 dist
-.DS_Store
-scans/
 *.tsbuildinfo
+.wrangler/
+
+# local env and secrets
+.env*
+.dev.vars*
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+*.swp
+
+# raw scans (stored on R2, not in git)
+scans/
