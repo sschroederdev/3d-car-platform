@@ -43,7 +43,7 @@ Add a system by dropping files into `parts/` and `connections/`; `src/data.ts` (
 | Offline | Service worker caches app shell and data (`public/sw.js`) | Same |
 | Hosting | Cloudflare Pages, scans on R2 | Same |
 | Desktop | None | Tauri wrapper around the same build if asked for (see ADR 0001) |
-| 3D | Stand-in front brake GLB, react-three-fiber (`src/three`) | Real scans per assembly |
+| 3D | Stand-in whole-car and front brake GLBs (`scripts/gen-standin.ts`), react-three-fiber (`src/three`), system filter, zoom to part | Real scans per assembly |
 
 ## Highlight rules
 - Tap a **part**: every connection on it, continuing through splices and connectors, stopping at the next real part.

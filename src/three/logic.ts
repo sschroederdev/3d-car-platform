@@ -14,7 +14,26 @@ export function explodeOffsets(centers: Record<string, Vec3>, factor: number): R
   }));
 }
 
+/** Node name without an instance suffix: "brake_front_drum__rh" is the RH twin of "brake_front_drum". */
+export const baseNode = (node: string) => node.split("__")[0];
+
 /** Part for a 3D node: explicit geometry_node wins, else a part whose id equals the node name. */
 export function partForNode(node: string, parts: Part[]): Part | undefined {
-  return parts.find((p) => p.geometry_node === node) ?? parts.find((p) => p.id === node);
+  const n = baseNode(node);
+  return parts.find((p) => p.geometry_node === n) ?? parts.find((p) => p.id === n);
+}
+
+/** First model (in the given order) whose node list holds the node. */
+export function modelForNode<K extends string>(node: string, models: Record<K, string[]>): K | undefined {
+  return (Object.keys(models) as K[]).find((k) => models[k].includes(node));
+}
+
+/** Group node names by the nearest ancestor named sys_<id>; nodes outside any system go under "other". */
+export function groupBySystem(nodes: { name: string; ancestors: string[] }[]): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  for (const { name, ancestors } of nodes) {
+    const id = ancestors.find((a) => a.startsWith("sys_"))?.slice(4) ?? "other";
+    (out[id] ??= []).push(name);
+  }
+  return out;
 }

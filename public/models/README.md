@@ -23,3 +23,20 @@ Node names equal part ids in `data/1954-ford/parts/`:
 - brake_front_shoe_secondary
 - brake_front_wheel_cylinder
 - brake_front_hose
+
+## car-standin.glb
+
+STAND-IN whole-car layout in meters, built from three.js primitives by the same script. It shows where systems sit relative to each other so parts can be found in context. It is not a body model and not traced from any drawing.
+
+Axes: +X forward, +Y up, +Z to the right. Origin on the ground at mid-wheelbase.
+
+Sourced dimensions (see `research/3d-models-dimensions-scanning.md`, secondary sources, not the shop manual):
+
+- Overall length 198.3 in, width 74.2 in, height 62.3 in (Over-Drive; Wikipedia gives width 73.9, height 62.1)
+- Wheelbase 115.5 in. **Conflict:** Over-Drive and HowStuffWorks say 115.5 in, Wikipedia (1952 Ford) says 115 in. 115.5 is used until the 1954 shop manual settles it.
+- Track front 58.0 in, rear 56.0 in; tires 6.70x15 (Over-Drive)
+- Engine box 29 L x 29 H x 28 W in, from the Y-block envelope (teambuick.com engine dimensions, not 239-specific)
+
+Approximate (not sourced): body profile shape, overhang split, tire section height, frame, radiator, fuel tank, transmission, driveshaft, rear axle, steering gear and column, battery, tail lamps, shocks, master cylinder, rear drums, the size of the front brake assembly, and every placement. Each part JSON that points at this model notes "3D placement approximate".
+
+Node layout: top-level groups `sys_<system_id>` (ids from `data/1954-ford/systems.json`). Tires sit under `sys_suspension` and the frame under `sys_body`, since there is no wheels or frame system. Mesh names equal part ids where a part exists (the part's `geometry_node`); a `__rh` suffix marks the right-hand twin of the same part (the left-hand one carries the bare id). Everything else starts with `standin_`. The front brake assembly from `front-brake-standin.glb` is placed at both front wheels. `src/three/models.json` lists the mesh names of both models and is regenerated with them.
