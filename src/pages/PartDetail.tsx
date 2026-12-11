@@ -40,7 +40,7 @@ export function PartDetail({ id }: { id: string }) {
       <h1>{part.name}</h1>
       <dl>
         <dt>System</dt><dd>{system?.name ?? part.system_id}</dd>
-        <dt>Ford numbers</dt><dd>{part.ford_numbers.length ? part.ford_numbers.join(", ") : "None recorded"}</dd>
+        <dt>Ford numbers</dt><dd className="mono">{part.ford_numbers.length ? part.ford_numbers.join(", ") : "None recorded"}</dd>
         {basic && (<><dt>Basic number</dt><dd>{basic}{group && ` (${group.range}: ${group.area})`}</dd></>)}
         {part.location && (<><dt>Location</dt><dd>{part.location}</dd></>)}
         {part.pins?.length ? (<><dt>Pins</dt><dd>{part.pins.join(", ")}</dd></>) : null}

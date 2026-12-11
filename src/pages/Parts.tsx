@@ -31,7 +31,9 @@ export function Parts() {
                   {g.parts.map((p) => (
                     <li key={p.id}>
                       <a href={href.part(p.id)}>
-                        <span>{p.name} {p.ford_numbers.length > 0 && <span className="num">{p.ford_numbers.join(", ")}</span>}</span>
+                        <span className="name">{p.name}</span>
+                        <span className="leader" aria-hidden="true" />
+                        <span className="num">{p.ford_numbers.join(", ")}</span>
                         <Badge c={p.confidence} />
                       </a>
                     </li>
