@@ -12,18 +12,14 @@ export function Parts() {
   return (
     <main className="page">
       <h1>Parts</h1>
-      <label className="parts-search">
-        <span>Filter by name, Ford number or id</span>
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="e.g. B4A-2078, 2035, wheel cylinder" />
-      </label>
+      <p>Entries are unverified unless marked.</p>
+      <input type="search" aria-label="Search parts" placeholder="Search by name or Ford number" value={query} onChange={(e) => setQuery(e.target.value)} />
       {vehicle.systems.map((s) => {
-        const all = vehicle.parts.filter((p) => p.system_id === s.id);
-        const shown = all.filter((p) => matches(p, query));
-        if (filtering && !shown.length) return null;
+        const shown = vehicle.parts.filter((p) => p.system_id === s.id && matches(p, query));
+        if (!shown.length) return null;
         return (
           <details key={s.id} className="sys" open={filtering || undefined}>
-            <summary>{s.name} <span className="count">{filtering ? `${shown.length} of ${all.length}` : all.length}</span></summary>
-            {!all.length && <p className="empty">No parts entered yet.</p>}
+            <summary>{s.name} <span className="count">{shown.length}</span></summary>
             {groupParts(shown).map((g) => (
               <section key={g.key} aria-label={`${s.name}: ${g.label}`}>
                 <h2>{g.label}</h2>
@@ -32,9 +28,8 @@ export function Parts() {
                     <li key={p.id}>
                       <a href={href.part(p.id)}>
                         <span className="name">{p.name}</span>
-                        <span className="leader" aria-hidden="true" />
-                        <span className="num">{p.ford_numbers.join(", ")}</span>
-                        <Badge c={p.confidence} />
+                        {p.ford_numbers.length > 0 && <><span className="leader" aria-hidden="true" /><span className="mono">{p.ford_numbers.join(", ")}</span></>}
+                        {p.confidence !== "unverified" && <Badge c={p.confidence} />}
                       </a>
                     </li>
                   ))}

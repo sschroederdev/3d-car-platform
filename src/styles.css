@@ -34,6 +34,7 @@ a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--
 a:hover { text-decoration-color: var(--needle); }
 
 /* Controls: one radius, one height, ink fill when pressed or primary. */
+.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .btn, .toolbar button, .toolbar select, .report button, .demand button, .v3d-panel button {
   min-height: 44px; padding: 8px 16px; border: 1px solid var(--rule-strong); border-radius: 8px;
   background: var(--sheet); color: var(--ink); font-weight: 500; font-size: 15px; cursor: pointer;
@@ -45,7 +46,7 @@ a:hover { text-decoration-color: var(--needle); }
 .v3d-panel button:disabled, .report button:disabled { opacity: 0.45; cursor: default; }
 button:active:not(:disabled) { transform: scale(0.98); }
 
-input[type="search"], input[type="email"], .parts-search input, .report textarea {
+input[type="search"], input[type="email"], .serial input, .report textarea {
   width: 100%; min-height: 44px; padding: 10px 12px; font-size: 16px; background: #fff;
   border: 1px solid var(--rule-strong); border-radius: 8px; transition: border-color var(--fast) var(--ease);
 }
@@ -64,33 +65,18 @@ button.link:hover { text-decoration-color: var(--needle); }
 .topnav a { flex: none; display: flex; align-items: center; min-height: 48px; padding: 0 12px; color: #cfc6b8; text-decoration: none; font-weight: 500; font-size: 15px; transition: color var(--fast) var(--ease); }
 .topnav a:first-child { margin-right: 8px; font-family: var(--display); font-weight: 600; font-size: 19px; color: var(--sheet); }
 .topnav a:hover { color: var(--sheet); }
-.topnav a[aria-current="page"] { color: var(--sheet); box-shadow: inset 0 -3px #e0533f; }
+.topnav a[aria-current="page"] { color: var(--sheet); background: linear-gradient(#e0533f, #e0533f) bottom / 100% 3px no-repeat; }
 .topnav a:focus-visible { outline-color: var(--sheet); outline-offset: -4px; }
-/* Phones: tighter padding so all five links fit at 360 to 375 wide; narrower screens still scroll. */
-@media (max-width: 480px) {
-  .topnav { gap: 0; padding: 0 4px; }
-  .topnav a { padding: 0 8px; }
-  .topnav a:first-child { margin-right: 4px; }
-}
 
-footer { padding: 12px 16px; font-size: 13px; color: var(--ink-3); background: var(--sheet); border-top: 1px solid var(--rule); }
+footer { padding: 12px 16px; font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--rule); }
 footer a { color: inherit; }
 
 /* Reading pages: one centered column, like a manual page */
 main.page { display: block; flex: 1; overflow: auto; padding: 32px max(16px, calc((100% - 880px) / 2)) 48px; }
-main.page h1 { font-size: 36px; margin: 0 0 24px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+main.page h1 { font-size: 36px; margin: 0 0 16px; }
 main.page h2 { font-size: 22px; margin: 32px 0 12px; }
 main.page p { max-width: 68ch; }
-
-/* Overview: a contents page */
-.overview .lede { margin: -8px 0 32px; font-size: 18px; color: var(--ink-2); }
-.contents { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-strong); }
-.contents li { border-bottom: 1px solid var(--rule-strong); }
-.contents a { display: grid; grid-template-columns: 160px 1fr; gap: 4px 24px; align-items: baseline; padding: 20px 8px; text-decoration: none; transition: background-color var(--fast) var(--ease); }
-.contents a:hover { background: var(--raised); }
-.contents .t { font-family: var(--display); font-size: 26px; font-weight: 500; line-height: 1.15; }
-.contents a:hover .t { color: var(--needle); }
-.contents .d { color: var(--ink-2); }
+main.page input { display: block; margin-bottom: 16px; }
 
 /* Wiring: header, sheet and side panel */
 header { position: relative; padding: 12px 16px; background: var(--sheet); border-bottom: 1px solid var(--rule-strong); }
@@ -135,7 +121,7 @@ main { flex: 1; display: flex; min-height: 0; }
 .panel > p { margin: 0 0 12px; }
 
 /* Spec rows: label left, value right, hairline between, as in a parts catalog */
-.panel dl, .part-detail dl, .serial dl { display: grid; grid-template-columns: minmax(96px, max-content) 1fr; margin: 0 0 16px; border-top: 1px solid var(--rule); }
+.panel dl, .part-detail dl, .serial dl { display: grid; grid-template-columns: minmax(96px, max-content) 1fr; margin: 0 0 16px; }
 .panel dt, .panel dd, .part-detail dt, .part-detail dd, .serial dt, .serial dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--rule); }
 .panel dt, .part-detail dt, .serial dt { padding-right: 16px; color: var(--ink-3); font-size: 14px; line-height: 24px; }
 .panel dd, .part-detail dd { overflow-wrap: anywhere; }
@@ -158,8 +144,6 @@ main { flex: 1; display: flex; min-height: 0; }
   .panel { width: 100%; border-left: 0; border-top: 1px solid var(--rule-strong); }
   main.page { padding-top: 24px; }
   main.page h1 { font-size: 30px; }
-  .contents a { grid-template-columns: 1fr; padding: 16px 4px; }
-  .contents .t { font-size: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

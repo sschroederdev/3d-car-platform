@@ -3,9 +3,9 @@ import { href, parseHash } from "./router";
 
 describe("parseHash", () => {
   it.each([
-    ["", { page: "overview" }],
-    ["#", { page: "overview" }],
-    ["#/", { page: "overview" }],
+    ["", { page: "parts" }],
+    ["#", { page: "parts" }],
+    ["#/", { page: "parts" }],
     ["#/wiring", { page: "wiring" }],
     ["#/parts/", { page: "parts" }],
     ["#/3d", { page: "3d" }],

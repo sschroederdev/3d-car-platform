@@ -25,11 +25,8 @@ export function Kb() {
 
   return (
     <main className="page">
-      <h1>Knowledge base</h1>
-      <label className="parts-search">
-        <span>Search the knowledge base</span>
-        <input type="search" placeholder="e.g. regulator, firing order" value={q} onChange={(e) => setQ(e.target.value)} />
-      </label>
+      <h1>Knowledge</h1>
+      <input type="search" aria-label="Search knowledge" placeholder="Search, e.g. firing order" value={q} onChange={(e) => setQ(e.target.value)} />
       {entries.length === 0 && <p>No entries match.</p>}
       {problems.length > 0 && <h2>Common problems</h2>}
       {problems.map(view)}

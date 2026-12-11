@@ -13,7 +13,8 @@
     "import": "tsx scripts/import-csv.ts",
     "optimize:glb": "tsx scripts/optimize-glb.ts",
     "import:model": "tsx scripts/import-model.ts",
-    "gen:standin": "tsx scripts/gen-standin.ts"
+    "gen:standin": "tsx scripts/gen-standin.ts",
+    "local:car": "tsx scripts/local-car.ts"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.1",
