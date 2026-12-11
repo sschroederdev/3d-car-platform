@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { explodeOffsets, groupBySystem, modelForNode, partForNode } from "./logic";
+import { explodeBySystem, explodeOffsets, groupBySystem, modelForNode, partForNode, type Vec3 } from "./logic";
 import models from "./models.json";
 import { vehicle } from "../data";
 import type { Part } from "../lib/types";
@@ -13,6 +13,24 @@ describe("explodeOffsets", () => {
   it("sends a node on the center out along +Z", () => {
     const o = explodeOffsets({ a: [1, 0, 0], b: [-1, 0, 0], c: [0, 0, 0] }, 1);
     expect(o.c).toEqual([0, 0, 1]);
+  });
+});
+
+describe("explodeOffsets single node", () => {
+  it("leaves a lone node in place", () => expect(explodeOffsets({ a: [1, 2, 3] }, 5).a).toEqual([0, 0, 0]));
+});
+
+describe("explodeBySystem", () => {
+  it("moves each system out from the model center, then spreads parts inside it", () => {
+    const o = explodeBySystem({ a: [2, 0, 0], b: [4, 0, 0], c: [-3, 0, 0] }, { a: "x", b: "x", c: "y" }, 10);
+    // group x center 3, group y center -3: groups move +-10 along X; parts in x spread +-3 around that.
+    expect(o.a).toEqual([7, 0, 0]);
+    expect(o.b).toEqual([13, 0, 0]);
+    expect(o.c).toEqual([-10, 0, 0]);
+  });
+  it("with one system behaves like explodeOffsets", () => {
+    const c = { a: [1, 0, 0] as Vec3, b: [-1, 0, 0] as Vec3 };
+    expect(explodeBySystem(c, { a: "other", b: "other" }, 2)).toEqual(explodeOffsets(c, 2));
   });
 });
 

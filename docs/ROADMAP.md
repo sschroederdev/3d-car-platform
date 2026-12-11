@@ -19,5 +19,4 @@ If week 2 slips: ship charging, starting, ignition, lighting first.
 **Stop** if under 50 engaged users and zero payment intent. **Widen** to 1949-59 Ford cars and trucks if adjacent-year requests show up.
 
 ## Not yet built
-- Link the remaining KB entries to parts (some have no related ids)
 - Multi-vehicle routing

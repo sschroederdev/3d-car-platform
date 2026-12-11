@@ -6,7 +6,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { Box3, MathUtils, Mesh, MeshStandardMaterial, Object3D, PerspectiveCamera, Sphere, Vector3 } from "three";
 import { vehicle } from "../data";
 import { href } from "../lib/router";
-import { baseNode, explodeOffsets, groupBySystem, modelForNode, partForNode, type Vec3 } from "./logic";
+import { baseNode, explodeBySystem, groupBySystem, modelForNode, partForNode, type Vec3 } from "./logic";
 import MODEL_DATA from "./models.json";
 import "./viewer.css";
 
@@ -108,8 +108,8 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
     meshes.forEach((m) => { m.userData.base ??= m.position.clone(); });
     const centers = Object.fromEntries(meshes.map((m) => [m.name, new Box3().setFromObject(m).getCenter(new Vector3()).toArray()]));
     const radius = new Box3().setFromObject(scene).getBoundingSphere(new Sphere()).radius;
-    return explodeOffsets(centers, radius * 0.5);
-  }, [meshes, scene]);
+    return explodeBySystem(centers, systemOf, radius * 0.5);
+  }, [meshes, scene, systemOf]);
 
   const [selected, setSelected] = useState<string | null>(preselect);
   const [zoomed, setZoomed] = useState(!!preselect);
