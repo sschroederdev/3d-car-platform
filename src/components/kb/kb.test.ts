@@ -6,8 +6,8 @@ const parts = import.meta.glob<{ id: string }[]>("../../../data/1954-ford/parts/
 const partIds = new Set(Object.values(parts).flat().map((p) => p.id));
 
 describe("kb.json", () => {
-  it("every entry except the legend cites only http(s) sources", () => {
-    for (const e of kb.filter((e) => e.id !== "kb-color-legend")) {
+  it("every entry cites only http(s) sources", () => {
+    for (const e of kb) {
       const tokens = e.source_ref.split(/\s+/).filter(Boolean);
       expect(tokens.length, e.id).toBeGreaterThan(0);
       for (const t of tokens) expect(t, e.id).toMatch(/^https?:\/\/\S+$/);

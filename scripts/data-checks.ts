@@ -13,6 +13,7 @@ const CONFIDENCE = new Set(["factory", "verified", "unverified"]);
 export function recordErrors(x: { id: string; source_ref?: unknown; confidence?: unknown }, needsConfidence: boolean): string[] {
   const errors: string[] = [];
   if (typeof x.source_ref !== "string" || !x.source_ref.trim()) errors.push(`${x.id}: empty source_ref`);
+  if (typeof x.source_ref === "string" && /PLACEHOLDER/i.test(x.source_ref)) errors.push(`${x.id}: placeholder source_ref`);
   if (needsConfidence && !CONFIDENCE.has(x.confidence as string)) errors.push(`${x.id}: invalid confidence "${String(x.confidence)}"`);
   return errors;
 }

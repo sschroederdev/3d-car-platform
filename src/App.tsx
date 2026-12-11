@@ -18,6 +18,10 @@ const TITLES: Record<Route["page"], string> = {
   wiring: "Wiring", parts: "Parts", part: "Part", "3d": "3D", kb: "Knowledge", notfound: "Page not found",
 };
 
+// The wiring page stays hidden until real wires are entered.
+const HAS_WIRES = vehicle.connections.some((c) => c.kind === "wire");
+const NOT_FOUND: Route = { page: "notfound" };
+
 function Page({ route }: { route: Route }) {
   switch (route.page) {
     case "wiring": return <Wiring />;
@@ -30,7 +34,8 @@ function Page({ route }: { route: Route }) {
 }
 
 export function App() {
-  const route = useRoute();
+  const current = useRoute();
+  const route = current.page === "wiring" && !HAS_WIRES ? NOT_FOUND : current;
   useEffect(() => {
     const page = route.page === "part" ? vehicle.parts.find((p) => p.id === route.id)?.name ?? TITLES.part : TITLES[route.page];
     document.title = `${page} | ${APP_NAME}`;

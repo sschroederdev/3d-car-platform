@@ -40,7 +40,6 @@ export function Wiring() {
     <>
       <header>
         <h1>{v.name} wiring</h1>
-        <p className="sample">Sample layout. Not traced from the 1954 diagram yet.</p>
         <input type="search" aria-label="Search wires, parts and circuits" placeholder='Search: "tail lamp", "generator"' value={query} onChange={(e) => setQuery(e.target.value)} />
         {hits.length > 0 && (
           <ul className="hits">

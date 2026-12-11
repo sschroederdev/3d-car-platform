@@ -1,7 +1,7 @@
 // Hand-written service worker. Bump VERSION when the shell list or caching rules change; old caches are deleted on activate.
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE = `crp-${VERSION}`;
-const SHELL = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/diagrams/1954-ford.svg"];
+const SHELL = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 const isHtml = (res) => (res.headers.get("Content-Type") || "").includes("text/html");
 

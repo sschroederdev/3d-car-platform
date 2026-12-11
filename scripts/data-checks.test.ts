@@ -1,11 +1,7 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { SYSTEM_ID, UNSAFE_SVG, fordNumberIssues, recordErrors } from "./data-checks";
 
 describe("UNSAFE_SVG", () => {
-  it("passes the committed diagram", () => {
-    expect(UNSAFE_SVG.test(readFileSync("public/diagrams/1954-ford.svg", "utf8"))).toBe(false);
-  });
   it.each(["<script>x</script>", '<rect onclick="x()"/>', "<g\nonload = 'x'>", '<a href="javascript:x">', "<foreignObject>"])("flags %s", (s) => {
     expect(UNSAFE_SVG.test(s)).toBe(true);
   });
@@ -26,6 +22,9 @@ describe("recordErrors", () => {
   it("flags empty or missing source_ref", () => {
     expect(recordErrors({ id: "a", source_ref: "  ", confidence: "factory" }, true)).toEqual(["a: empty source_ref"]);
     expect(recordErrors({ id: "a" }, false)).toEqual(["a: empty source_ref"]);
+  });
+  it("flags placeholders", () => {
+    expect(recordErrors({ id: "a", source_ref: "PLACEHOLDER", confidence: "unverified" }, true)).toEqual(["a: placeholder source_ref"]);
   });
   it("flags invalid confidence only where required", () => {
     expect(recordErrors({ id: "a", source_ref: "x", confidence: "sure" }, true)).toEqual(['a: invalid confidence "sure"']);

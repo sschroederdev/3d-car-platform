@@ -4,8 +4,8 @@
 
 | Week | Work | Done when |
 |---|---|---|
-| 1 | Source an original 1954 sheet, scan it; fill voltage and ground polarity from the shop manual; full electrical parts list in `parts/electrical.json` | No PLACEHOLDER electrical parts |
-| 2 | Every wire in `connections/electrical.json` with page refs; trace SVG in Inkscape with ids | `npm run validate` passes, no PLACEHOLDER wires |
+| 1 | Source an original 1954 sheet, scan it; voltage and ground polarity are in from Ford's specification sheet; full electrical parts list in `parts/electrical.json` | Every electrical part on the sheet has a record |
+| 2 | Every wire in `connections/electrical.json` with page refs; trace SVG in Inkscape with ids | `npm run validate` passes with the wires and the SVG |
 | 3 | Deploy to Cloudflare Pages; wire up report endpoint and analytics | Works on your phone at the car |
 | 4 | Claude crop-by-crop check; meter 3-5 circuits; 10-20 KB entries; pre-order button; forum post | Post live |
 
