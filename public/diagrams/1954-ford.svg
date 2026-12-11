@@ -32,6 +32,6 @@
   <g data-id="splice_rear"><circle cx="460" cy="480" r="6"/><text x="472" y="470">Rear harness splice</text></g>
   <g data-id="tail_l"><rect x="590" y="402" width="100" height="36" rx="4"/><text x="640" y="425" text-anchor="middle">Left tail lamp</text></g>
   <g data-id="tail_r"><rect x="590" y="522" width="100" height="36" rx="4"/><text x="640" y="545" text-anchor="middle">Right tail lamp</text></g>
-  <g data-id="gnd_rear"><circle cx="800" cy="480" r="10"/><text x="812" y="470">Rear body ground</text></g>
+  <g data-id="gnd_rear"><circle cx="800" cy="480" r="10"/><text x="810" y="515" text-anchor="middle">Rear body ground</text></g>
 </g>
 </svg>

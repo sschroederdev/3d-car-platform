@@ -116,7 +116,9 @@ box(S.body, "standin_frame_crossmember_rear", 0x2b2b2b, [XR - 14, 13, 0], [3, 4,
 // Engine: box from the sourced Y-block envelope, about 29 L x 29 H x 28 W in.
 box(S.engine, "engine_block_239", 0x556b2f, [XF - 14, 25, 0], [29, 29, 28]);
 box(S.cooling, "standin_radiator", 0x8b4a2b, [XF + 16, 28, 0], [3, 22, 26]);
-box(S.fuel, "fuel_tank", 0x777766, [XR - 26, 18, 0], [16, 10, 34]);
+// Tank size from the C&G BA-9002 repro note, 30 L x 23 W x 7-1/2 in deep (its specs table says 12/33/24, no units).
+// Under the trunk floor, centered: inferred from a forum post on the sender access panel. Which axis is "L" is a guess.
+box(S.fuel, "fuel_tank", 0x777766, [XR - 28, 18, 0], [23, 7.5, 30]);
 box(S.drivetrain, "standin_transmission", 0x4a4a4a, [XF - 42, 20, 0], [20, 11, 11]);
 cyl(S.drivetrain, "standin_driveshaft", 0x3d3d3d, [(XF - 52 + XR + 6) / 2, 17, 0], 1.5, XF - 52 - XR - 6, "x");
 cyl(S.drivetrain, "standin_rear_axle", 0x3d3d3d, [XR, WY, 0], 1.8, TRACK_R - 10, "z");

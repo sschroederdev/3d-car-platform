@@ -3,7 +3,7 @@
     "id": "kb-problem-rocker-oil",
     "title": "Common problem: Y-block rocker arms starve for oil",
     "body": "On the 239 Y-block, oil reaches the rocker shafts through passages fed from the center cam bearing. Those passages clog, and the rocker gear runs short of oil.\n\nFixes owners use:\n- an external oil line to the rockers\n- a direct oil feed to the rocker shafts\n- a full-flow oil filter\n\nSource is forum experience, not the shop manual.",
-    "related_ids": [],
+    "related_ids": ["engine_block_239", "engine_cam_239"],
     "source_type": "web",
     "source_ref": "https://fordbarn.com/forum/showthread.php?p=2063744",
     "status": "published"
@@ -53,7 +53,7 @@
     "id": "kb-problem-v8-radiator",
     "title": "Common problem: radiator and fan clearance with a V8 in a six car",
     "body": "Putting a V8 into a car that left the factory with the six causes radiator and fan clearance trouble. This comes up in the pinned 1952-59 Ford FAQ on the H.A.M.B. forum.",
-    "related_ids": [],
+    "related_ids": ["engine_block_239"],
     "source_type": "web",
     "source_ref": "https://mail.jalopyjournal.com/forum/threads/52-59-ford-owners-group-faqs.1341543/page-5",
     "status": "published"
@@ -86,7 +86,7 @@
     "id": "kb-new-for-1954",
     "title": "What changed for 1954",
     "body": "Engines:\n- the 239 overhead valve Y-block V8 (130 hp) took over from the flathead V8 (110 hp)\n- the six grew to 223 cubic inches and 115 hp\n- a 256 cubic inch, 160 hp V8 went to police cars only\n\nChassis: ball joints took the place of kingpins, and the wheelbase grew half an inch to 115.5 in (see open conflicts).\n\nOptions and their prices:\n- power windows, $102 (not offered on Mainline)\n- 4-way power seat, $64\n- power brakes, $41\n- power steering, $134\n- Ford-O-Matic automatic, $184\n\nAlso new: the Crestline Skyliner with its acrylic roof panel, the Astra-Dial speedometer, and fiberglass wood-look panels on the Country Squire.\n\nOther facts: 6.70x15 tires; 3-speed manual, overdrive or Ford-O-Matic; axle ratios from 3.30 to 4.10; 1,165,942 cars built.",
-    "related_ids": [],
+    "related_ids": ["engine_block_239", "susp_upper_ball_joint", "susp_lower_ball_joint"],
     "source_type": "web",
     "source_ref": "https://en.wikipedia.org/wiki/1952_Ford https://over-drive-magazine.com/2025/10/06/1954-ford-cars-fact-sheet/ https://auto.howstuffworks.com/1954-ford-crestline-sunliner-convertible.htm",
     "status": "published"
@@ -164,7 +164,7 @@
     "id": "kb-open-conflicts",
     "title": "Open conflicts and unverified facts",
     "body": "Resolved:\n- serial body letter G means Mainline or Customline (dealer plate readouts; see Reading the serial number)\n\nSources still disagree on:\n- wheelbase: 115.5 in (Over-Drive, HowStuffWorks) or 115 in (Wikipedia, citing Flory)\n- torque rpm: 223 six at 2200 or 1000 rpm, 239 V8 at 2200 or 1800 rpm\n- 223 bore: 3.62 or 3.625 in\n- tune-up values for both engines: plug gap, point gap, timing (see Tune-up and capacities)\n- fuel tank: 17 or 17.5 gallons\n- front wheel cylinder AD-2061: RH (Concours, C&G) or LH (econoline.org)\n- 239 distributor: FAE-12127-A or B4A-12127-A, likely Dearborn vs Cleveland\n- stabilizer end link B4AZ-5A486-A: 1954 fitment (C&G yes, Dennis Carpenter title 1955-57)\n- paint codes: E and Glacier Blue\n- regulator 51A-10505: 6V only, or 6V or 12V\n- rear drum AB-1126: whether it fits the Courier\n\nNot confirmed by any source found:\n- oil, coolant and transmission capacities for 1954 (only 1955 figures)\n- front drum size (indirect evidence points to 10 in on non-wagon cars and 11 in on wagons)\n- battery group, generator output, regulator settings, starter\n- serial plate location\n- brake line routing\n- full paint, trim and body type number tables\n\nAll of these need the 1954 shop manual, parts book or AMA specification sheets.",
-    "related_ids": [],
+    "related_ids": ["fuel_tank", "brake_front_wheel_cylinder", "distributor", "susp_stabilizer_end_link_kit", "regulator", "brake_rear_drum", "battery", "generator", "starter"],
     "source_type": "web",
     "source_ref": "https://over-drive-magazine.com/2025/10/06/1954-ford-cars-fact-sheet/ https://en.wikipedia.org/wiki/1952_Ford https://auto.howstuffworks.com/1954-ford-crestline-sunliner-convertible.htm https://www.enginefacts.com/ford223/ https://en.wikipedia.org/wiki/Ford_Y-block_engine https://classiccars.com/listings/view/1677906/1954-ford-customline-for-sale-in-morgantown-pennsylvania-19543 https://classiccars.com/listings/view/1374805/1954-ford-crestline-for-sale-in-morgantown-pennsylvania-19543 https://1955-ford.com/1955-ford-shop-manual-tuneup-oil-change.html https://www.ford-trucks.com/forums/190980-yblock-timing.html https://cgfordparts.com/reproduction-gas-tank-52-54-pass-except-wagon-delivery-ba-9002.html https://carpenterv12.store.commercebuild.com/cars/fuel-system/gas-tank/ba-9002-os-gas-tank-1952-54-ford-pas https://cgfordparts.com/front-wheel-cylinder-49-56-pass-other-models-left-hand-ad-2062.html https://econoline.org/part.php?id=297 https://www.ford-trucks.com/forums/1102430-1954-239-ohv-engine-specs.html https://cgfordparts.com/stabilizer-bar-end-link-kit-54-56-passenger-55-57-t-bird-b4az-5a486-a.html https://www.paintscratch.com/touch_up_paint/Ford/1954.html https://www.automotivetouchup.com/touch-up-paint/ford/1954/all-models https://cgfordparts.com/voltage-regulator-for-6-volt-51a-10505.html https://cgfordparts.com/rear-brake-drum-49-54-pass-excluding-wagon-sdn-dly-10-ab-1126.html https://cgfordparts.com/front-brake-shoes-11-x-2-see-listings-191-2001.html",
     "status": "published"

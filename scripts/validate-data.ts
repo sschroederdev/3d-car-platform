@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { loadVehicle, systemOfPath, type Files } from "../src/lib/load";
 import { CONNECTION_KINDS } from "../src/lib/types";
-import { SYSTEM_ID, UNSAFE_SVG, recordErrors } from "./data-checks";
+import { SYSTEM_ID, UNSAFE_SVG, fordNumberIssues, recordErrors } from "./data-checks";
 import { readVehicleFiles } from "./read-vehicle";
 
 const [dir, svgPath] = process.argv.slice(2);
@@ -17,6 +17,12 @@ if (UNSAFE_SVG.test(svg)) errors.push(`${svgPath}: script, event handler, javasc
 for (const s of v.systems) if (!SYSTEM_ID.test(s.id)) errors.push(`system id "${s.id}" must match ${SYSTEM_ID}`);
 for (const x of [...v.parts, ...v.connections]) errors.push(...recordErrors(x, true));
 for (const k of v.kb) errors.push(...recordErrors(k, false));
+const warnings: string[] = [];
+for (const p of v.parts) {
+  const r = fordNumberIssues(p.id, p.ford_numbers);
+  errors.push(...r.errors);
+  warnings.push(...r.warnings);
+}
 const systems = new Set<string>(v.systems.map((s) => s.id));
 const kinds = new Set<string>(CONNECTION_KINDS);
 
@@ -62,6 +68,7 @@ for (const k of v.kb) for (const r of k.related_ids) if (!seen.has(r)) errors.pu
 
 const placeholders = all.filter((x) => "source_ref" in x && x.source_ref === "PLACEHOLDER").length;
 if (placeholders) console.warn(`warning: ${placeholders} records still PLACEHOLDER`);
+for (const w of warnings) console.warn(`warning: ${w}`);
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);

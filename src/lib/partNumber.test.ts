@@ -18,6 +18,10 @@ describe("parsePartNumber", () => {
     ["51A-2078", { prefix: "51A", basic: "2078", suffix: null, vendorSuffix: null }],
     ["1A-2001", { prefix: "1A", basic: "2001", suffix: null, vendorSuffix: null }],
     ["B2A-2001-AB", { prefix: "B2A", basic: "2001", suffix: "AB", vendorSuffix: null }],
+    ["68-3571", { prefix: "68", basic: "3571", suffix: null, vendorSuffix: null }],
+    ["48-3332", { prefix: "48", basic: "3332", suffix: null, vendorSuffix: null }],
+    ["B-3517-K", { prefix: "B", basic: "3517", suffix: null, vendorSuffix: "K" }],
+    ["A-3571-A", { prefix: "A", basic: "3571", suffix: "A", vendorSuffix: null }],
     ["2127", { prefix: null, basic: "2127", suffix: null, vendorSuffix: null }],
     ["2A094", { prefix: null, basic: "2A094", suffix: null, vendorSuffix: null }],
     ["2150-R", { prefix: null, basic: "2150", suffix: null, vendorSuffix: "R" }],
@@ -58,6 +62,8 @@ describe("parsePartNumber", () => {
     "123456",
     "B4A-2078-B-K-R",
     "353577-T",
+    "58-3571",
+    "C-3517",
   ])("rejects %j", (input) => {
     expect(parsePartNumber(input)).toBeNull();
   });
@@ -75,7 +81,17 @@ describe("decodePrefix", () => {
     expect(decodePrefix(p)).toEqual({ ...expected, source: sources.structure });
   });
 
-  it.each(["51A", "AB", "AD", "APK", "B4AB", "0A", "C4A", ""])("unknown: %j", (p) => {
+  it.each([
+    ["68", 1936],
+    ["48", 1935],
+    ["B", 1932],
+    ["91A", 1939],
+    ["89A", 1948],
+  ])("early %s", (p, year) => {
+    expect(decodePrefix(p)).toEqual({ line: "Ford", year, source: sources.earlyPrefixes });
+  });
+
+  it.each(["51A", "AB", "AD", "APK", "B4AB", "0A", "C4A", "T", ""])("unknown: %j", (p) => {
     expect(decodePrefix(p)).toEqual({ line: "unknown", year: null, source: null });
   });
 });
