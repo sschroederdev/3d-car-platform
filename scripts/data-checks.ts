@@ -1,5 +1,7 @@
 // Pure checks used by validate-data.ts, kept separate so vitest can run them.
 
+import { parsePartNumber } from "../src/lib/partNumber";
+
 // The diagram is inlined with innerHTML, so it must not carry script, event handlers or javascript: links.
 export const UNSAFE_SVG = /<script|\son[a-z]+\s*=|javascript:|<foreignObject/i;
 
@@ -13,4 +15,17 @@ export function recordErrors(x: { id: string; source_ref?: unknown; confidence?:
   if (typeof x.source_ref !== "string" || !x.source_ref.trim()) errors.push(`${x.id}: empty source_ref`);
   if (needsConfidence && !CONFIDENCE.has(x.confidence as string)) errors.push(`${x.id}: invalid confidence "${String(x.confidence)}"`);
   return errors;
+}
+
+// Vendor-suffixed numbers (-K, -R, -RK, -KT) are vendor SKUs and go in notes. Unparseable numbers are only warned:
+// pre-1941 prefix forms (68-3571, B-3517) are real but not covered by research/parts-numbers-sources.md.
+export function fordNumberIssues(id: string, numbers: string[]): { errors: string[]; warnings: string[] } {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  for (const n of numbers) {
+    const p = parsePartNumber(n);
+    if (!p) warnings.push(`${id}: ford number ${n} not in a researched form`);
+    else if (p.vendorSuffix) errors.push(`${id}: ford number ${n} has vendor suffix -${p.vendorSuffix}; move it to notes`);
+  }
+  return { errors, warnings };
 }

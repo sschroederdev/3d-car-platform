@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { vehicle } from "../data";
 
-// shortcut: inline shape check until W5's partNumber parser lands.
+// Stricter than parsePartNumber, which reads APK-260 as basic 260; validate-data covers every system with the parser.
 const FORD_NUMBER = /^(?:[A-Z0-9]{2,3}-)?\d[A-Z]?\d{3,4}(?:-[A-Z]{1,2})?$/;
 
 describe("brakes data", () => {

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { SYSTEM_ID, UNSAFE_SVG, recordErrors } from "./data-checks";
+import { SYSTEM_ID, UNSAFE_SVG, fordNumberIssues, recordErrors } from "./data-checks";
 
 describe("UNSAFE_SVG", () => {
   it("passes the committed diagram", () => {
@@ -30,5 +30,18 @@ describe("recordErrors", () => {
   it("flags invalid confidence only where required", () => {
     expect(recordErrors({ id: "a", source_ref: "x", confidence: "sure" }, true)).toEqual(['a: invalid confidence "sure"']);
     expect(recordErrors({ id: "a", source_ref: "x" }, false)).toEqual([]);
+  });
+});
+
+describe("fordNumberIssues", () => {
+  it("accepts service numbers", () => {
+    expect(fordNumberIssues("a", ["B4A-2078", "8A-1216-A", "2127", "353577-S"])).toEqual({ errors: [], warnings: [] });
+  });
+  it("rejects vendor suffixes", () => {
+    expect(fordNumberIssues("a", ["FAA-11654-R"]).errors).toEqual(["a: ford number FAA-11654-R has vendor suffix -R; move it to notes"]);
+    expect(fordNumberIssues("a", ["8A-2001-KT"]).errors).toHaveLength(1);
+  });
+  it("only warns on unresearched forms", () => {
+    expect(fordNumberIssues("a", ["68-3571", "8A-2001-154-K"])).toEqual({ errors: [], warnings: ["a: ford number 68-3571 not in a researched form", "a: ford number 8A-2001-154-K not in a researched form"] });
   });
 });
