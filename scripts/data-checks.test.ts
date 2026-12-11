@@ -42,6 +42,6 @@ describe("fordNumberIssues", () => {
     expect(fordNumberIssues("a", ["8A-2001-KT"]).errors).toHaveLength(1);
   });
   it("only warns on unresearched forms", () => {
-    expect(fordNumberIssues("a", ["68-3571", "8A-2001-154-K"])).toEqual({ errors: [], warnings: ["a: ford number 68-3571 not in a researched form", "a: ford number 8A-2001-154-K not in a researched form"] });
+    expect(fordNumberIssues("a", ["58-3571", "8A-2001-154-K"])).toEqual({ errors: [], warnings: ["a: ford number 58-3571 not in a researched form", "a: ford number 8A-2001-154-K not in a researched form"] });
   });
 });

@@ -17,8 +17,8 @@ export function recordErrors(x: { id: string; source_ref?: unknown; confidence?:
   return errors;
 }
 
-// Vendor-suffixed numbers (-K, -R, -RK, -KT) are vendor SKUs and go in notes. Unparseable numbers are only warned:
-// pre-1941 prefix forms (68-3571, B-3517) are real but not covered by research/parts-numbers-sources.md.
+// Vendor-suffixed numbers (-K, -R, -RK, -KT) are vendor SKUs and go in notes. Unparseable numbers are only warned,
+// since a real Ford number can use a form research/parts-numbers-sources.md does not cover yet.
 export function fordNumberIssues(id: string, numbers: string[]): { errors: string[]; warnings: string[] } {
   const errors: string[] = [];
   const warnings: string[] = [];
