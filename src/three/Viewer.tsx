@@ -3,7 +3,8 @@ import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { Box3, MathUtils, Mesh, MeshStandardMaterial, Object3D, PerspectiveCamera, Sphere, Vector3 } from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { Box3, DirectionalLight, MathUtils, Mesh, MeshStandardMaterial, Object3D, PerspectiveCamera, PMREMGenerator, Sphere, Vector3 } from "three";
 import { vehicle } from "../data";
 import { href } from "../lib/router";
 import { baseNode, explodeBySystem, groupBySystem, modelForNode, partForNode, type Vec3 } from "./logic";
@@ -16,25 +17,32 @@ const MODELS = MODEL_DATA as Record<ModelId, {
   label: string; url: string; note?: string; nodes: string[];
   attribution?: { title: string; author: string; authorUrl?: string; source: string; license: string; licenseUrl: string };
 }>;
-// The body shell wraps everything; taps go through it to the parts inside. It stays selectable from the list.
-const UNPICKABLE = new Set(["standin_body_shell"]);
+// Body panels wrap everything. See-through mode fades them and lets taps reach the parts inside.
+const isBody = (n: string) => n.startsWith("standin_body_");
+const SEE_THROUGH = 0.12;
+// These sit on the body shell, so the exploded view moves them with it.
+const ON_SHELL = ["trim", "glass", "headlamps", "seats", "underbody"].map((n) => `standin_body_${n}`);
 
-function Model({ scene, meshes, offsets, selected, hidden, systemOf, exploded, onSelect }: {
-  scene: Object3D; meshes: Mesh[]; offsets: Record<string, Vec3>; selected: string | null; hidden: Set<string>; systemOf: Record<string, string>; exploded: boolean; onSelect: (n: string) => void;
+function Model({ scene, meshes, offsets, selected, hidden, systemOf, exploded, seeThrough, onSelect }: {
+  scene: Object3D; meshes: Mesh[]; offsets: Record<string, Vec3>; selected: string | null; hidden: Set<string>; systemOf: Record<string, string>; exploded: boolean; seeThrough: boolean; onSelect: (n: string) => void;
 }) {
   useEffect(() => meshes.forEach((m) => {
     const mat = m.material as MeshStandardMaterial;
-    const base = (m.userData.opacity ??= mat.opacity) as number;
+    const own = (m.userData.opacity ??= mat.opacity) as number;
     const on = !selected || baseNode(m.name) === baseNode(selected);
+    const faded = seeThrough && isBody(m.name) && !(selected && on);
+    const base = faded ? Math.min(own, SEE_THROUGH) : own;
     m.visible = !hidden.has(systemOf[m.name]);
     // Hidden meshes are still hit by the raycaster, so switch picking off with visibility.
-    m.raycast = m.visible && !UNPICKABLE.has(m.name) ? Mesh.prototype.raycast : () => {};
+    m.raycast = m.visible && !(seeThrough && isBody(m.name)) ? Mesh.prototype.raycast : () => {};
     mat.transparent = !on || base < 1;
-    mat.opacity = on ? base : Math.min(base, 0.15);
+    mat.opacity = on ? base : Math.min(base, isBody(m.name) ? 0.05 : 0.15);
     mat.depthWrite = on && base === 1;
     mat.needsUpdate = true;
+    m.castShadow = on && base === 1;
+    m.receiveShadow = true;
     mat.emissive.setHex(on && selected ? 0x882222 : 0);
-  }), [meshes, selected, hidden, systemOf]);
+  }), [meshes, selected, hidden, systemOf, seeThrough]);
 
   const target = new Vector3();
   useFrame((_, dt) => meshes.forEach((m) => {
@@ -85,7 +93,49 @@ function Controls({ frame, offsets, exploded, pad }: { frame: Mesh[]; offsets: R
   return null;
 }
 
-const pretty = (n: string) => { const s = n.replace(/^standin_/, "").replace(/_/g, " "); return s[0].toUpperCase() + s.slice(1); };
+/** Studio reflections, one key light and a soft shadow on the floor. The reflection map is generated on the device, so nothing is fetched. */
+function Studio({ scene, floor }: { scene: Object3D; floor: boolean }) {
+  const get = useThree((s) => s.get);
+  useEffect(() => {
+    const { gl, scene: root } = get();
+    const pmrem = new PMREMGenerator(gl);
+    const env = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    root.environment = env.texture;
+    root.environmentIntensity = 0.75;
+    return () => { root.environment = null; env.dispose(); pmrem.dispose(); };
+  }, [get]);
+  const { center, radius, bottom } = useMemo(() => {
+    const box = new Box3().setFromObject(scene);
+    const s = box.getBoundingSphere(new Sphere());
+    return { center: s.center, radius: s.radius, bottom: box.min.y };
+  }, [scene]);
+  const light = useMemo(() => {
+    const l = new DirectionalLight(0xfff4e2, 1.9);
+    l.position.copy(center).add(new Vector3(0.5, 1.5, 0.7).multiplyScalar(radius));
+    l.target.position.copy(center);
+    l.castShadow = true;
+    l.shadow.mapSize.set(2048, 2048);
+    l.shadow.radius = 6;
+    l.shadow.normalBias = radius * 0.008;
+    Object.assign(l.shadow.camera, { left: -radius * 1.2, right: radius * 1.2, top: radius * 1.2, bottom: -radius * 1.2, near: radius * 0.1, far: radius * 4 });
+    return l;
+  }, [center, radius]);
+  useEffect(() => () => light.dispose(), [light]);
+  return (
+    <>
+      <primitive object={light} />
+      <primitive object={light.target} />
+      {floor && (
+        <mesh rotation-x={-Math.PI / 2} position={[center.x, bottom, center.z]} receiveShadow>
+          <planeGeometry args={[radius * 8, radius * 8]} />
+          <shadowMaterial opacity={0.28} />
+        </mesh>
+      )}
+    </>
+  );
+}
+
+const pretty = (n: string) => { const s = n.replace(/^standin_(body_(?!shell))?/, "").replace(/_/g, " ").replace(/ [lr][hfr]$/, (x) => x.toUpperCase()); return s[0].toUpperCase() + s.slice(1); };
 const label = (n: string) => (partForNode(n, vehicle.parts)?.name ?? pretty(n)) + (n.endsWith("__rh") ? " (RH)" : "");
 const systemName = (id: string) => vehicle.systems.find((s) => s.id === id)?.name ?? id;
 
@@ -96,6 +146,11 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
   const meshes = useMemo(() => {
     const out: Mesh[] = [];
     scene.traverse((o) => { if ((o as Mesh).isMesh) out.push(o as Mesh); });
+    // Optimized files share materials between meshes; highlighting and fading need one per mesh. The loader caches the scene, so do it once.
+    out.filter((m) => !m.userData.ownMaterial).forEach((m) => {
+      m.material = (m.material as MeshStandardMaterial).clone();
+      m.userData.ownMaterial = true;
+    });
     return out;
   }, [scene]);
   const bySystem = useMemo(() => groupBySystem(meshes.map((m) => {
@@ -108,12 +163,15 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
     meshes.forEach((m) => { m.userData.base ??= m.position.clone(); });
     const centers = Object.fromEntries(meshes.map((m) => [m.name, new Box3().setFromObject(m).getCenter(new Vector3()).toArray()]));
     const radius = new Box3().setFromObject(scene).getBoundingSphere(new Sphere()).radius;
-    return explodeBySystem(centers, systemOf, radius * 0.5);
+    const out = explodeBySystem(centers, systemOf, radius * 0.5);
+    for (const n of ON_SHELL) if (n in out) out[n] = out.standin_body_shell;
+    return out;
   }, [meshes, scene, systemOf]);
 
   const [selected, setSelected] = useState<string | null>(preselect);
   const [zoomed, setZoomed] = useState(!!preselect);
   const [exploded, setExploded] = useState(false);
+  const [seeThrough, setSeeThrough] = useState(false);
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const select = (n: string | null) => { setSelected(n); setZoomed(false); };
   const toggleSystem = (id: string) => setHidden((h) => {
@@ -127,17 +185,17 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
   );
   const part = selected ? partForNode(selected, vehicle.parts) : undefined;
   const systems = Object.keys(bySystem);
+  const hasBody = meshes.some((m) => isBody(m.name));
 
   return (
     <main className="v3d">
       <h1 className="sr-only">3D viewer</h1>
       <div className="v3d-stage">
         <div className="v3d-canvas">
-          <Canvas camera={{ position: [2.4, 1.6, 4.4], fov: 45 }} dpr={[1, 2]}>
-            <ambientLight intensity={0.6} />
-            <directionalLight position={[3, 4, 5]} intensity={1.6} />
-            <Model scene={scene} meshes={meshes} offsets={offsets} selected={selected} hidden={hidden} systemOf={systemOf} exploded={exploded} onSelect={select} />
-            <Controls frame={frame} offsets={offsets} exploded={exploded} pad={zoomed && selected ? 3 : 1.15} />
+          <Canvas shadows camera={{ position: [4, 1.5, 4.2], fov: 32 }} dpr={[1, 2]}>
+            <Studio scene={scene} floor={!exploded} />
+            <Model scene={scene} meshes={meshes} offsets={offsets} selected={selected} hidden={hidden} systemOf={systemOf} exploded={exploded} seeThrough={seeThrough} onSelect={select} />
+            <Controls frame={frame} offsets={offsets} exploded={exploded} pad={zoomed && selected ? 3 : 1} />
           </Canvas>
         </div>
         {credit && (
@@ -161,6 +219,7 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
         </div>
         <div className="v3d-buttons">
           <button type="button" aria-pressed={exploded} onClick={() => setExploded(!exploded)}>Exploded view</button>
+          {hasBody && <button type="button" aria-pressed={seeThrough} onClick={() => setSeeThrough(!seeThrough)}>See-through body</button>}
           <button type="button" aria-pressed={zoomed} disabled={!selected} onClick={() => setZoomed(!zoomed)}>Zoom to selection</button>
           <button type="button" disabled={!selected} onClick={() => select(null)}>Clear selection</button>
         </div>
