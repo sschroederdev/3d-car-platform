@@ -135,6 +135,25 @@ Abbreviations: C&G = cgfordparts.com, DC = Dennis Carpenter (carpenterv12.store.
 | Brake hose/cable clip | 78-2814-A | C&G title: 39-79 passenger | https://cgfordparts.com/products/brake-hose-and-brake-cable-clip-39-79-pass-and-pick-ups-78-2814-a | vendor-title | low |
 | Adjusting hole cover | 8A-2092 | C&G title: 49-79 all passenger | https://cgfordparts.com/products/brake-adjusting-hole-rubber-cover-49-79-all-pass-and-pick-up-8a-2092 | vendor-title | low |
 
+## Body (C&G titles, 2026-12-11)
+
+Pages have no descriptions; fitment is from titles only. Not used: 54 Victoria glass top seal B4A-6450080-A (glass-roof car), back window seal BA-7042084-F (title says sedan).
+
+| Part | Ford/vendor numbers | Fitment | Source URL | Type | Certainty |
+|---|---|---|---|---|---|
+| Windshield seal, hardtop and convertible | BA-7603110-D | 52-54 pass/Merc hardtop & convertible; coupe/sedan/wagon is BA-7003110-F | https://cgfordparts.com/products/windshield-seal-52-54-pass-mercury-hardtop-convertible-ba-7603110-d | vendor-title | low |
+| Quarter script "Crestline" | BM-7625622-B | 54 pass, 2 required | https://cgfordparts.com/products/quarter-panel-emblem-script-54-pass-crestline-2-required-bm-7625622-b | vendor-title | low |
+| Crest emblem | BM-7325662-B | 54-59 pass door, quarter, back seat | https://cgfordparts.com/products/crest-emblem-54-59-pass-door-quarter-back-seat-bm-7325662-b | vendor-title | low |
+| Hood emblem bezel | BA-16644 (C&G BA-16644-USA) | 52-54 pass | https://cgfordparts.com/products/front-hood-emblem-bezel-52-54-pass-ba-16644-usa | vendor-title | low |
+| Front fender emblem "V8" | BM-16237-A | 54-56 pass, 55 T-Bird | https://cgfordparts.com/products/front-fender-emblems-54-56-pass-55-t-bird-v8-bm-16237-a | vendor-title | low |
+| Trunk emblem | 0A-7042514-B (C&G -USA) | 50-54 pass, 55-56 Mainline/Customline | https://cgfordparts.com/products/usa-made-trunk-emblem-50-54-pass-55-56-mainline-customline-0a-7042514-b-usa | vendor-title | low |
+| Hood bumper kit | BA-16761 | 52-54 all pass, 52-54 Merc | https://cgfordparts.com/products/hood-bumper-kit-52-54-all-pass-52-54-merc-ba-16761 | vendor-title | low |
+| Hood hinge spring | BF-16812-A | 52-54 pass/Merc, 53-56 F-100 to F-350 | https://cgfordparts.com/products/hood-hinge-spring-52-54-pass-merc-53-56-f-100-f-350-bf-16812-a | vendor-title | low |
+| Hood hinge pads | BA-16878-A | 52-54 pass/Merc | https://cgfordparts.com/products/hood-hinge-pads-52-54-passenger-mercury-ba-16878-a | vendor-title | low |
+| Cowl lace | BA-16740-B | 52-54 pass/Merc | https://cgfordparts.com/products/hood-to-top-of-firewall-cowl-lace-52-54-passenger-mercury-ba-16740-b | vendor-title | low |
+| Trunk lid seal | BA-7043720 | 52-59 pass/Merc | https://cgfordparts.com/products/trunk-lid-seal-52-59-pass-and-mercury-glues-to-trunk-lid-ba-7043720 | vendor-title | low |
+| Fender skirt seal | BA-7327986 | 52-54 Ford pass | https://cgfordparts.com/products/fender-skirt-rubber-seal-52-54-ford-passenger-ba-7327986 | vendor-title | low |
+
 ## Answers to the three questions
 
 **1. Is AD-2061 RH or LH?** Unresolved; sources conflict.
