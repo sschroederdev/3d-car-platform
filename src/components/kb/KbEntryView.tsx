@@ -1,4 +1,5 @@
 import type { KbEntry } from "../../lib/types";
+import { vehicle } from "../../data";
 import { href } from "../../lib/router";
 import { Source } from "../Source";
 import { parseBody } from "./parseBody";
@@ -17,16 +18,18 @@ export function KbBody({ body }: { body: string }) {
 }
 
 export function KbEntryView({ entry, open }: { entry: KbEntry; open?: boolean }) {
+  const parts = vehicle.parts.filter((p) => entry.related_ids.includes(p.id));
   return (
     <details id={`kb-${entry.id}`} className="sys kb-entry" open={open}>
-      <summary>{entry.title}</summary>
+      <summary>{entry.title.replace(/^Common problem: (.)/, (_, first) => first.toUpperCase())}</summary>
       <KbBody body={entry.body} />
-      {entry.related_ids.length > 0 && (
-        <p>Related parts: {entry.related_ids.map((id, i) => (
-          <span key={id}>{i > 0 && ", "}<a href={href.part(id)}>{id}</a></span>
-        ))}</p>
+      {parts.length > 0 && (
+        <>
+          <h3>Related parts</h3>
+          <ul className="links">{parts.map((p) => <li key={p.id}><a href={href.part(p.id)}>{p.name}</a></li>)}</ul>
+        </>
       )}
-      <p className="kb-src">Sources ({entry.source_type}): <Source text={entry.source_ref} /></p>
+      <p className="src">Sources: <Source text={entry.source_ref} /></p>
     </details>
   );
 }

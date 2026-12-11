@@ -2,7 +2,6 @@ import { useSyncExternalStore } from "react";
 
 // Hash router, no dependency. Pages read params from useRoute() and navigate with plain <a href={href...}>.
 export type Route =
-  | { page: "overview" }
   | { page: "wiring" }
   | { page: "parts" }
   | { page: "part"; id: string }
@@ -14,7 +13,7 @@ export function parseHash(hash: string): Route {
   const [first = "", ...rest] = hash.replace(/^#\/?/, "").split("?")[0].split("/").filter(Boolean);
   if (rest.length > (first === "part" ? 1 : 0)) return { page: "notfound" };
   switch (first) {
-    case "": return { page: "overview" };
+    case "": return { page: "parts" };
     case "wiring": case "parts": case "3d": case "kb": return { page: first };
     case "part": return rest[0] ? { page: "part", id: decodeURIComponent(rest[0]) } : { page: "notfound" };
     default: return { page: "notfound" };
@@ -22,7 +21,6 @@ export function parseHash(hash: string): Route {
 }
 
 export const href = {
-  overview: "#/",
   wiring: "#/wiring",
   parts: "#/parts",
   part: (id: string) => `#/part/${encodeURIComponent(id)}`,

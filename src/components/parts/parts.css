@@ -1,24 +1,19 @@
-.parts-search { display: block; margin: 0 0 24px; }
-.parts-search span { display: block; font-size: 14px; color: var(--ink-2); margin-bottom: 4px; }
-
-.sys { background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
-.sys > summary { display: flex; gap: 12px; align-items: center; min-height: 52px; padding: 8px 16px; cursor: pointer; font-family: var(--display); font-size: 21px; font-weight: 500; line-height: 1.2; list-style: none; transition: background-color var(--fast) var(--ease); }
-.sys > summary:hover { background: var(--raised); }
+/* Systems and knowledge entries: one hairline between them, no boxes */
+.sys { border-top: 1px solid var(--rule-strong); }
+.sys > summary { display: flex; gap: 12px; align-items: center; min-height: 52px; padding: 8px 0; cursor: pointer; font-family: var(--display); font-size: 21px; font-weight: 500; line-height: 1.2; list-style: none; }
+.sys > summary:hover, .part-list a:hover .name { color: var(--needle); }
 .sys > summary::before { content: ""; flex: none; width: 8px; height: 8px; margin: 0 2px; border-right: 1.5px solid var(--ink-3); border-bottom: 1.5px solid var(--ink-3); transform: rotate(-45deg); transition: transform var(--fast) var(--ease); }
 .sys[open] > summary::before { transform: rotate(45deg) translate(-2px, -2px); }
 .sys > summary::-webkit-details-marker { display: none; }
-.sys .count { margin-left: auto; font-family: var(--mono); font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.sys .empty { margin: 0; padding: 0 16px 16px; color: var(--ink-3); }
-.sys h2 { margin: 0; padding: 8px 16px; font-family: var(--sans); font-size: 14px; font-weight: 500; color: var(--ink-2); background: var(--raised); border-top: 1px solid var(--rule); }
-main.page .sys h2 { margin: 0; font-size: 14px; }
+.sys .count { margin-left: auto; font-family: var(--sans); font-size: 15px; font-weight: 400; color: var(--ink-3); }
+main.page .sys h2 { margin: 8px 0 0; font-family: var(--sans); font-size: 14px; color: var(--ink-3); }
+.sys h3 { margin: 16px 0 0; font-size: 18px; }
 
-/* Catalog rows: name, dot leader, Ford number, confidence chip */
-.part-list { list-style: none; margin: 0; padding: 0; }
-.part-list li + li { border-top: 1px solid var(--rule); }
-.part-list a { display: grid; grid-template-columns: auto minmax(16px, 1fr) auto 104px; gap: 12px; align-items: baseline; min-height: 44px; padding: 10px 16px; text-decoration: none; transition: background-color var(--fast) var(--ease); }
-.part-list a:hover, .part-list a:focus-visible { background: var(--raised); }
-.part-list .leader { align-self: end; margin-bottom: 6px; border-bottom: 2px dotted var(--rule-strong); }
-.part-list .num { font-family: var(--mono); font-size: 14px; color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; }
+/* Catalog rows: name, dot leader, Ford number. A long number wraps under the name. */
+.part-list { list-style: none; margin: 0; padding: 0 0 16px; }
+.part-list a { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: baseline; min-height: 44px; padding: 10px 0; text-decoration: none; }
+.part-list .leader { flex: 1; min-width: 16px; border-bottom: 2px dotted var(--rule-strong); }
+.part-list .mono { margin-left: auto; color: var(--ink-2); }
 
 /* Confidence as a paint chip: a small swatch and a quiet word */
 .badge { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 20px; color: var(--ink-2); white-space: nowrap; }
@@ -27,34 +22,16 @@ main.page .sys h2 { margin: 0; font-size: 14px; }
 .badge-verified::before { background: var(--chip-verified); }
 .badge-unverified::before { background: var(--chip-unverified); }
 
-.part-detail > p:first-of-type { margin: 0 0 16px; font-size: 15px; }
-.part-detail ul { margin: 0; padding-left: 20px; }
-.part-detail li { padding: 8px 0; }
-.part-detail .views { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
-.part-detail .views a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--sheet); font-weight: 500; text-decoration: none; transition: background-color var(--fast) var(--ease); }
-.part-detail .views a:hover { background: var(--raised); }
+/* Links meant for a thumb: full-height rows, and spaced site names for sources */
+.links { list-style: none; margin: 0; padding: 0; }
+.links a { display: inline-block; padding: 10px 0; }
+.src { line-height: 44px; }
+.src a { display: inline-block; margin-right: 8px; }
+.part-detail .src { padding: 0; }
+.kb-entry .src { margin: 0 0 16px; font-size: 14px; color: var(--ink-3); }
+.kb-entry div > ul { padding-left: 20px; }
 
-.kb-entry > summary { font-size: 20px; }
-.kb-entry > :not(summary) { margin-left: 16px; margin-right: 16px; }
-.kb-entry > :last-child { margin-bottom: 16px; }
-.kb-entry ul { padding-left: 20px; }
-.kb-entry p { max-width: 68ch; }
-.kb-src { font-size: 13px; color: var(--ink-3); overflow-wrap: anywhere; }
-
-/* Serial decoder: stamped like the car's own serial */
-.serial { margin-top: 40px; padding: 20px; background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: 12px; }
-main.page .serial h2 { margin: 0 0 16px; }
-.serial .parts-search { margin-bottom: 16px; }
-.serial input { font-family: var(--mono); font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase; }
-.serial dl { margin: 0; }
+.serial { margin-top: 40px; }
+.serial input { font-family: var(--mono); }
 .serial dl div { display: contents; }
 .serial dt { text-transform: capitalize; }
-.serial dd { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; }
-
-@media (max-width: 480px) {
-  .part-list a { grid-template-columns: 1fr auto; grid-template-areas: "name badge" "num num"; gap: 2px 12px; }
-  .part-list .name { grid-area: name; }
-  .part-list .leader { display: none; }
-  .part-list .num { grid-area: num; text-align: left; }
-  .part-list .badge { grid-area: badge; }
-}

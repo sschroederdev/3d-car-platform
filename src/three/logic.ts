@@ -27,6 +27,9 @@ export function explodeBySystem(centers: Record<string, Vec3>, systemOf: Record<
     .map(([n, o]) => [n, o.map((v, i) => v + groupOff[id][i]) as Vec3])));
 }
 
+/** Body panels wrap everything. See-through mode fades them and lets taps reach the parts inside. */
+export const isBody = (node: string) => node.startsWith("standin_body_");
+
 /** Node name without an instance suffix: "brake_front_drum__rh" is the RH twin of "brake_front_drum". */
 export const baseNode = (node: string) => node.split("__")[0];
 
