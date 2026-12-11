@@ -30,13 +30,14 @@ Full table with values and sources: [2026-12-11-crestline-deep-research.md](2026
 - Front drum size: 10 in non-wagon, 11 in wagon now backed by two vendors' shoe listings; part number B5A-1125 disputed (new)
 - Front wheel cylinder AD-2061: leans RH (Midwest agrees with vendors); 1-1/8 in bore backed by a Nov 1953 Ford drawing
 - Master cylinder B5A-2140-A vs -B (new)
-- Sunliner production 33,685 vs 36,685 (new; 33,685 favored by series total)
 - Carburetor IDs EBP/EBU vs 1904F/AA-1 (new)
 - 239 distributor FAE-12127-A vs B4A-12127-A
 - Paint codes E and Glacier Blue; stabilizer end link 1954 fitment
 
-## Copyright evidence (2026-12-11)
-Detroit Iron and Forel sell their 1952-55 reprints "under a license from Ford Motor Company". That shows Ford asserts rights; it does not prove a renewal. Decision 0003's evidence fields are still empty: search publicrecords.copyright.gov for 1979-82 renewals and check an original title page before tracing.
+Low priority, out of scope (no effect on the diagram or parts data): Sunliner production 33,685 vs 36,685.
+
+## Copyright note (2026-12-11)
+Decision 0003 stands: Stefan reviewed the 1952-54 documents and found them expired. For the record only, Detroit Iron and Forel sell their 1952-55 reprints "under a license from Ford Motor Company"; that does not show a renewal. Filling in 0003's evidence fields (titles, where searched, date) is optional housekeeping, not a blocker.
 
 ## Needs the factory manual or parts book
 Battery group, generator amps, regulator settings, starter, front drum size, fluid capacities, 1954 tune-up values, full paint/trim/body type tables, serial plate location, brake line routing, wheel cylinder sides and bearing cone/cup numbers, rear springs and shocks, radiator, exhaust, full parts list.
