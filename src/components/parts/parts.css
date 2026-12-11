@@ -1,40 +1,60 @@
-.parts-search { display: block; margin: 0 0 12px; }
-.parts-search span { display: block; font-size: 14px; color: #555; margin-bottom: 4px; }
-.parts-search input { width: 100%; min-height: 44px; padding: 10px; font-size: 16px; border: 1px solid #bbb; border-radius: 6px; }
+.parts-search { display: block; margin: 0 0 24px; }
+.parts-search span { display: block; font-size: 14px; color: var(--ink-2); margin-bottom: 4px; }
 
-.sys { background: #fff; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 8px; }
-.sys > summary { display: flex; gap: 8px; align-items: center; min-height: 44px; padding: 8px 12px; cursor: pointer; font-weight: 600; }
-.sys > summary::before { content: "\25B8"; color: #666; }
-.sys[open] > summary::before { content: "\25BE"; }
+.sys { background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+.sys > summary { display: flex; gap: 12px; align-items: center; min-height: 52px; padding: 8px 16px; cursor: pointer; font-family: var(--display); font-size: 21px; font-weight: 500; line-height: 1.2; list-style: none; transition: background-color var(--fast) var(--ease); }
+.sys > summary:hover { background: var(--raised); }
+.sys > summary::before { content: ""; flex: none; width: 8px; height: 8px; margin: 0 2px; border-right: 1.5px solid var(--ink-3); border-bottom: 1.5px solid var(--ink-3); transform: rotate(-45deg); transition: transform var(--fast) var(--ease); }
+.sys[open] > summary::before { transform: rotate(45deg) translate(-2px, -2px); }
 .sys > summary::-webkit-details-marker { display: none; }
-.sys .count { margin-left: auto; color: #666; font-weight: 400; }
-.sys .empty { margin: 0; padding: 0 12px 12px; color: #666; }
-.sys h2 { font-size: 14px; margin: 0; padding: 8px 12px 4px; color: #555; border-top: 1px solid #eee; }
+.sys .count { margin-left: auto; font-family: var(--mono); font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.sys .empty { margin: 0; padding: 0 16px 16px; color: var(--ink-3); }
+.sys h2 { margin: 0; padding: 8px 16px; font-family: var(--sans); font-size: 14px; font-weight: 500; color: var(--ink-2); background: var(--raised); border-top: 1px solid var(--rule); }
+main.page .sys h2 { margin: 0; font-size: 14px; }
 
-.part-list { list-style: none; margin: 0; padding: 0 0 4px; }
-.part-list a { display: flex; gap: 8px; align-items: center; justify-content: space-between; min-height: 44px; padding: 8px 12px; color: #1c1c1c; text-decoration: none; }
-.part-list a:hover, .part-list a:focus-visible { background: #f6f4ef; }
-.part-list .num { color: #666; font-size: 13px; }
+/* Catalog rows: name, dot leader, Ford number, confidence chip */
+.part-list { list-style: none; margin: 0; padding: 0; }
+.part-list li + li { border-top: 1px solid var(--rule); }
+.part-list a { display: grid; grid-template-columns: auto minmax(16px, 1fr) auto 104px; gap: 12px; align-items: baseline; min-height: 44px; padding: 10px 16px; text-decoration: none; transition: background-color var(--fast) var(--ease); }
+.part-list a:hover, .part-list a:focus-visible { background: var(--raised); }
+.part-list .leader { align-self: end; margin-bottom: 6px; border-bottom: 2px dotted var(--rule-strong); }
+.part-list .num { font-family: var(--mono); font-size: 14px; color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; }
 
-.badge { flex: none; padding: 2px 8px; border-radius: 10px; font-size: 12px; border: 1px solid; }
-.badge-factory { color: #0b5d1e; border-color: #0b5d1e; background: #e8f5ec; }
-.badge-verified { color: #0a58ca; border-color: #0a58ca; background: #e8f0fc; }
-.badge-unverified { color: #7a5300; border-color: #b58a1b; background: #fff8e6; }
+/* Confidence as a paint chip: a small swatch and a quiet word */
+.badge { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 20px; color: var(--ink-2); white-space: nowrap; }
+.badge::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: currentColor; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15); }
+.badge-factory::before { background: var(--chip-factory); }
+.badge-verified::before { background: var(--chip-verified); }
+.badge-unverified::before { background: var(--chip-unverified); }
 
-.part-detail dl, .serial dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
-.part-detail dl { margin: 0 0 16px; }
-.part-detail dt, .serial dt { color: #666; }
-.part-detail dd, .serial dd { margin: 0; }
-.part-detail dd { overflow-wrap: anywhere; }
-.part-detail h2 { font-size: 16px; margin: 16px 0 6px; }
+.part-detail > p:first-of-type { margin: 0 0 16px; font-size: 15px; }
 .part-detail ul { margin: 0; padding-left: 20px; }
-.part-detail li { min-height: 44px; display: list-item; padding: 10px 0; }
-.part-detail a { color: #0a58ca; }
-.part-detail .views { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-.part-detail .views a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid #0a58ca; border-radius: 6px; text-decoration: none; background: #fff; }
+.part-detail li { padding: 8px 0; }
+.part-detail .views { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.part-detail .views a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--sheet); font-weight: 500; text-decoration: none; transition: background-color var(--fast) var(--ease); }
+.part-detail .views a:hover { background: var(--raised); }
 
-.kb-entry { padding: 0 12px 4px; }
-.kb-entry > summary { margin: 0 -12px; }
-.kb-src { font-size: 13px; color: #555; overflow-wrap: anywhere; }
+.kb-entry > summary { font-size: 20px; }
+.kb-entry > :not(summary) { margin-left: 16px; margin-right: 16px; }
+.kb-entry > :last-child { margin-bottom: 16px; }
+.kb-entry ul { padding-left: 20px; }
+.kb-entry p { max-width: 68ch; }
+.kb-src { font-size: 13px; color: var(--ink-3); overflow-wrap: anywhere; }
+
+/* Serial decoder: stamped like the car's own serial */
+.serial { margin-top: 40px; padding: 20px; background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: 12px; }
+main.page .serial h2 { margin: 0 0 16px; }
+.serial .parts-search { margin-bottom: 16px; }
+.serial input { font-family: var(--mono); font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase; }
+.serial dl { margin: 0; }
 .serial dl div { display: contents; }
 .serial dt { text-transform: capitalize; }
+.serial dd { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; }
+
+@media (max-width: 480px) {
+  .part-list a { grid-template-columns: 1fr auto; grid-template-areas: "name badge" "num num"; gap: 2px 12px; }
+  .part-list .name { grid-area: name; }
+  .part-list .leader { display: none; }
+  .part-list .num { grid-area: num; text-align: left; }
+  .part-list .badge { grid-area: badge; }
+}
