@@ -9,7 +9,7 @@ const ringAt = (r: number, n: number, a0 = 0): P2[] => arc(0, 0, r, a0, a0 + 360
 
 /** Two-barrel Holley-Ford AA-1. Origin in the middle of its base, bowl to the front, fuel inlet on the left. */
 export function carburetor() {
-  const m = new Design(), B = -0.3; // center between the bores
+  const m = new Design(0.6), B = -0.3; // center between the bores
   // Outline from above: two bores side by side, with the round float bowl in front of them.
   const plan = (g: number): P2[] => [...arc(B, 0.9, 0.95 + g, 90, 180, 8), ...arc(B, -0.9, 0.95 + g, 180, 270, 8), [0.7, -1.55 - g], ...arc(1.75, 0, 1.45 + g, -70, 70, 16), [0.7, 1.55 + g]];
   // Throttle body, iron.
@@ -48,7 +48,7 @@ export function carburetor() {
 
 /** Water pump casting on the front of the timing cover: round chamber, lug on top, inlet running down the left side. Engine frame. */
 export function waterPump() {
-  const m = new Design(), Y = 6.3, X = 12.1, o = { new: "Pump", color: BLOCK }, join = { join: "Pump" };
+  const m = new Design(0.6), Y = 6.3, X = 12.1, o = { new: "Pump", color: BLOCK }, join = { join: "Pump" };
   m.lathe([[0, 0], [2.75, 0], [2.75, 0.55], [2.6, 0.75], [0, 0.75]], [X, Y, 0], [1, 0, 0], o);
   const lugs: P2[] = [[2.45, 8.35], [-2.45, 8.35], [3.2, 5.6], [2.1, 3.7], [-2.1, 3.7]];
   for (const [z, y] of lugs) {
@@ -88,7 +88,7 @@ export function fuelPump() {
 
 /** Upper and lower radiator tanks. Origin below the cap at the bottom of the upper tank, x through the core. */
 export function radiatorTanks() {
-  const m = new Design(), H = 4.15, R = 2.2, top = (g: number): P2[] => [[R + g, 0], ...arc(0, H - R, R + g, 0, 180, 20), [-R - g, 0]]; // (x, y)
+  const m = new Design(0.6), H = 4.15, R = 2.2, top = (g: number): P2[] => [[R + g, 0], ...arc(0, H - R, R + g, 0, 180, 20), [-R - g, 0]]; // (x, y)
   m.cyl([0, H - R, -12], [0, 0, 1], R, 24, { new: "Top", color: BLACK });
   m.box([0, (H - R) / 2, 0], [2 * R, H - R, 24], { join: "Top" });
   m.fillet("Top", 1.0, ...[12, -12].map((z): P3 => [R * Math.SQRT1_2, H - R + R * Math.SQRT1_2, z]));
@@ -115,7 +115,7 @@ export function radiatorTanks() {
 
 /** Generator without its pulley, fan and shaft. Origin on the drive end face, body to the rear. */
 export function generator() {
-  const m = new Design(), o = (name: string) => ({ new: name, color: GENERATOR }), L = 8.7;
+  const m = new Design(0.6), o = (name: string) => ({ new: name, color: GENERATOR }), L = 8.7;
   m.cyl([-1.05, 0, 0], [-1, 0, 0], 2.15, 6.2, o("Frame"));
   m.lathe([[0.36, 0], [0.8, 0.12], [1.0, 0], [1.9, 0], [2.2, -0.3], [2.2, -1.1], [0.36, -1.1]], [0, 0, 0], [1, 0, 0], o("DriveEnd"));
   for (const [z, y] of ringAt(1.45, 6, 30)) m.cyl([0.2, y, z], [-1, 0, 0], 0.3, 0.8, { cut: "DriveEnd" });
@@ -169,7 +169,7 @@ export function wheelCylinder() {
 
 /** Master cylinder, 1.00 in bore, reservoir cast on top. Origin on the bore at the firewall flange, +x to the front. */
 export function masterCylinder() {
-  const m = new Design(), c = (name: string) => ({ new: name, color: CAST });
+  const m = new Design(0.6), c = (name: string) => ({ new: name, color: CAST });
   m.lathe([[0, 0], [0.86, 0], [0.86, 6.0], [0.62, 6.45], [0, 6.45]], [0, 0, 0], [1, 0, 0], c("Barrel"));
   m.cyl([-0.1, 0, 0], [1, 0, 0], 0.5, 5.9, { cut: "Barrel" });
   m.extrude("y", rect(4.6, 2.9, 3.2, 0), 0.5, 2.15, c("Reservoir"));

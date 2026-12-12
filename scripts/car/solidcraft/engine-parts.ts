@@ -1,5 +1,6 @@
 // SolidCraft versions of the big castings and pressings. Frames and sizes are the ones in ../engine.ts and ../fuel-cooling.ts:
-// published where those files say so, estimated everywhere else.
+// published where those files say so, estimated everywhere else. Where things sit on the outside of the engine is read off Ford's own
+// pictures of it (shop manual supplement 7098-54, page 5, figures 1 and 2).
 import { arc, both, Design, hexagon, rect, type P2, type P3 } from "./sc";
 
 const BORE = 3.5, SPACING = 4.38, MAIN = 2.498, DECK = 9.75, STAGGER = 0.45, FRONT = 9.6, REAR = -10.2, CAM_Y = 4.73;
@@ -7,11 +8,14 @@ const MAINS = [8.76, 4.38, 0, -4.38, -8.76], d = Math.SQRT1_2;
 const BLOCK = 0xc08a2c, CAST = 0x77797b, STEEL = 0xa9adb1, COVER = 0xb02a22, BLACK = 0x1c1c1e, TANK = 0x9a9c98;
 const CS = [1.5, 0.5, -0.5, -1.5].map((k) => k * SPACING);
 const valves = (intake: boolean) => CS.map((c, i) => c + ((i % 2 === 0) === intake ? -1 : 1) * 0.9);
+/** Exhaust ports and spark plugs in bank coordinates: the plugs sit low on the head, the ports above them. */
+const PORT = DECK + 2.4, tilt = (72 * Math.PI) / 180;
+export const PLUG: P3 = [0, DECK + 0.95, 3.55], PLUG_AXIS: P3 = [0, Math.cos(tilt), Math.sin(tilt)], PLUG_TILT = tilt;
 /** Bank coordinates: t up the bore, o away from the valley. Returns [z, y]. */
 const u = (t: number, o: number): P2 => [(t + o) * d, (t - o) * d];
 
 export function block() {
-  const m = new Design(), bank = (s: number, x: number, t: number, o: number): P3 => [x, u(t, o)[1], s * u(t, o)[0]];
+  const m = new Design(0.65), bank = (s: number, x: number, t: number, o: number): P3 => [x, u(t, o)[1], s * u(t, o)[0]];
   const cut = { cut: "Block" }, join = { join: "Block" }, down = (s: number): P3 => [0, -d, -s * d], outward = (s: number): P3 => [0, -d, s * d], inward = (s: number): P3 => [0, d, -s * d];
   m.extrude("x", both([[5.3, -3.3], [5.3, -2.9], [4.9, -2.65], [4.9, 0.4], u(4.4, 2.9), u(DECK, 2.9), u(DECK, -2.8), [2.3, 6.55]]), REAR, FRONT - REAR, { new: "Block", color: BLOCK });
   for (const [r, pts] of [[0.5, [[2.3, 6.55]]], [0.6, [[4.9, 0.4], u(4.4, 2.9)]], [0.2, [[4.9, -2.65]]], [0.1, [[5.3, -2.9], u(DECK, 2.9), u(DECK, -2.8)]]] as [number, P2[]][])
@@ -53,19 +57,18 @@ export function block() {
 
 /** One head in bank coordinates: y up the bore, z away from the valley, no stagger. */
 export function head() {
-  const m = new Design(), L = 18.8, cut = { cut: "Head" }, join = { join: "Head" }, top = DECK + 3.7;
-  m.extrude("x", [[-3.0, DECK + 0.04], [3.1, DECK + 0.04], [3.1, DECK + 2.0], [2.5, DECK + 3.1], [2.5, top], [-2.9, top], [-3.5, DECK + 3.0], [-3.5, DECK + 0.7]], -L / 2, L, { new: "Head", color: BLOCK });
-  m.fillet("Head", 0.3, [0, DECK + 2.0, 3.1], [0, DECK + 3.1, 2.5], [0, DECK + 3.0, -3.5]);
+  const m = new Design(0.6), L = 18.8, cut = { cut: "Head" }, join = { join: "Head" }, top = DECK + 3.7;
+  m.extrude("x", [[-3.0, DECK + 0.04], [3.1, DECK + 0.04], [3.1, DECK + 3.2], [2.6, top], [-2.9, top], [-3.5, DECK + 3.0], [-3.5, DECK + 0.7]], -L / 2, L, { new: "Head", color: BLOCK });
+  m.fillet("Head", 0.2, [0, DECK + 3.2, 3.1], [0, DECK + 3.0, -3.5]);
   const ex = valves(false), inn = valves(true);
-  for (const x of ex) { m.box([x, DECK + 1.2, 3.25], [2.5, 1.9, 0.8], join); }
-  const a = (53 * Math.PI) / 180, plug: P3 = [0, Math.cos(a), Math.sin(a)];
-  for (const c of CS) { // spark plug bosses and wells
-    m.cyl([c, DECK + 2.62 - plug[1] * 1.3, 3.53 - plug[2] * 1.3], plug, 0.62, 1.3, join);
-    m.cyl([c, DECK + 2.62 + plug[1] * 0.1, 3.53 + plug[2] * 0.1], [0, -plug[1], -plug[2]], 0.29, 1.6, cut);
+  for (const x of ex) { m.box([x, PORT, 3.25], [2.5, 1.5, 0.8], join); }
+  for (const c of CS) { // spark plug bosses and wells, low on the head below the ports
+    m.cyl([c, PLUG[1] - PLUG_AXIS[1] * 1.3, PLUG[2] - PLUG_AXIS[2] * 1.3], PLUG_AXIS, 0.6, 1.3, join);
+    m.cyl([c, PLUG[1] + PLUG_AXIS[1] * 0.1, PLUG[2] + PLUG_AXIS[2] * 0.1], [0, -PLUG_AXIS[1], -PLUG_AXIS[2]], 0.29, 1.6, cut);
   }
   for (const x of ex) {
-    m.box([x, DECK + 1.2, 3.3], [1.15, 1.25, 1.6], cut);
-    for (const dx of [-0.95, 0.95]) m.cyl([x + dx, DECK + 1.2, 3.8], [0, 0, -1], 0.16, 0.7, cut);
+    m.box([x, PORT, 3.3], [1.15, 1.0, 1.6], cut);
+    for (const dx of [-0.95, 0.95]) m.cyl([x + dx, PORT, 3.8], [0, 0, -1], 0.16, 0.7, cut);
   }
   for (const k of [0, 2]) for (const h of [1.15, 2.4]) m.box([(inn[k] + inn[k + 1]) / 2, DECK + h, -3.3], [1.7, 0.95, 1.6], cut);
   m.box([0, top - 0.1, -0.2], [17.4, 0.5, 4.5], cut); // valve chest behind the cover rail
@@ -80,7 +83,7 @@ export function head() {
 
 /** One rocker cover in bank coordinates. */
 export function rockerCover() {
-  const m = new Design(), L = 18.8, base = DECK + 3.82, o = -0.35, corners = (w: number, h: number, y: number) => [-1, 1].flatMap((a) => [-1, 1].map((b): P3 => [(a * w) / 2, y, o + (b * h) / 2]));
+  const m = new Design(), L = 17.8, base = DECK + 3.82, o = -0.35, corners = (w: number, h: number, y: number) => [-1, 1].flatMap((a) => [-1, 1].map((b): P3 => [(a * w) / 2, y, o + (b * h) / 2]));
   m.extrude("y", rect(L - 0.3, 4.9, 0, o), base, 2.9, { new: "Cover", color: COVER });
   m.fillet("Cover", 1.1, ...corners(L - 0.3, 4.9, base + 1));
   m.fillet("Cover", 0.8, [0, base + 2.9, o + 2.45]);
@@ -88,7 +91,11 @@ export function rockerCover() {
   m.extrude("y", rect(L, 5.35, 0, o), base, 0.09, { new: "Rail", color: COVER });
   m.fillet("Rail", 1.25, ...corners(L, 5.35, base + 0.045));
   m.box([0, base, o], [L - 1.2, 1, 4.1], { cut: "Rail" });
-  for (const x of [-5.2, 5.2]) {
+  // Raised band low on the outer side with eight pressed windows.
+  m.box([-0.1, base + 0.85, o + 2.5], [11.2, 1.15, 0.3], { new: "Band", color: COVER });
+  m.fillet("Band", 0.25, ...[-1, 1].flatMap((a) => [-1, 1].map((b): P3 => [-0.1 + a * 5.6, base + 0.85 + b * 0.575, o + 2.5])));
+  for (let i = 0; i < 8; i++) m.box([-0.1 + (i - 3.5) * 1.33, base + 0.85, o + 2.62], [1.14, 0.8, 0.22], { cut: "Band" });
+  for (const x of [-6.6, 6.6]) {
     const k = x < 0 ? "R" : "F";
     m.cyl([x, base + 3.2, o], [0, -1, 0], 0.3, 1, { cut: "Cover" });
     m.cyl([x, base + 2.87, o], [0, 1, 0], 0.55, 0.16, { new: `Grommet${k}`, color: BLACK });
@@ -100,7 +107,7 @@ export function rockerCover() {
 }
 
 export function intakeManifold() {
-  const m = new Design();
+  const m = new Design(0.65);
   m.box([0, 11.6, 0], [9.4, 2.3, 3.5], { new: "Plenum", color: BLOCK });
   m.fillet("Plenum", 0.7, ...[-1, 1].flatMap((a) => [-1, 1].map((b): P3 => [a * 4.7, 11.6, b * 1.75])));
   m.fillet("Plenum", 0.35, [0, 12.75, 1.75], [0, 10.45, 1.75]);
@@ -113,6 +120,7 @@ export function intakeManifold() {
   m.cyl([8.2, 12.3, 0], [0, 1, 0], 1.45, 0.25, { new: "Neck", color: BLOCK });
   for (const b of ["Neck", "Water"]) m.cyl([8.2, 12.7, 0], [0, -1, 0], 1.06, 1.6, { cut: b });
   m.box([5.6, 11.2, 0], [3.4, 1.4, 1.6], { new: "Bridge", color: BLOCK });
+  m.lathe([[0, 0], [1.25, 0], [1.0, 1.4], [0.95, 2.9], [0, 2.9]], [7.0, 10.6, 2.55], [0, 1, 0], { new: "Filler", color: BLOCK }); // oil filler
   const inn = valves(true);
   for (const s of [-1, 1]) {
     const tag = s > 0 ? "R" : "L", up = (t: number, o: number): P2 => [s * u(t, o)[0], u(t, o)[1]], flange = `Flange${tag}`;
@@ -128,45 +136,49 @@ export function intakeManifold() {
   return m;
 }
 
-/** One exhaust manifold in bank coordinates. */
-export function exhaustManifold() {
-  const m = new Design(), ex = valves(false), y = DECK + 1.2, end = ex[3] - 2.2, l = Math.hypot(2.6, 1.1), v: P3 = [0, 2.6 / l, -1.1 / l];
-  m.pipe([0, y, 5.1], [1, 0, 0], v, [[ex[0] + 0.9, 0], [end, 0], [end, -l]], 2.0, 1.3, { new: "Log", color: CAST });
+/**
+ * Exhaust manifolds in bank coordinates. The log runs above the ports, right under the edge of the rocker cover. The left one empties at
+ * the front, into the pipe that crosses over ahead of the engine. The right one takes that pipe in at the front and empties at the rear.
+ */
+const manifold = (right: boolean) => () => {
+  const m = new Design(0.65), ex = valves(false), t = DECK + 4.5, o = 4.75, front = ex[0] + 1.5, drop: P3 = [0, -d, d];
+  if (right) m.pipe([0, t, o], [1, 0, 0], drop, [[front, 0], [ex[3] - 1.7, 0], [ex[3] - 1.7, 3.6]], 2.0, 1.5, { new: "Log", color: CAST });
+  else m.pipe([0, t, o], [1, 0, 0], [0, -1, 0], [[front, 0], [ex[3] - 0.2, 0]], 2.0, 1, { new: "Log", color: CAST });
+  if (!right) { m.cyl([ex[3] - 0.15, t, o], [-1, 0, 0], 1.0, 0.75, { new: "End", color: CAST }); m.fillet("End", 0.6, [ex[3] - 0.9, t + 1.0, o]); }
   ex.forEach((x, i) => {
-    m.box([x, y, 4.4], [1.75, 1.75, 1.3], { new: `Port${i}`, color: CAST });
-    m.fillet(`Port${i}`, 0.35, ...[-1, 1].flatMap((a) => [-1, 1].map((b): P3 => [x + a * 0.875, y + b * 0.875, 4.4])));
-    m.box([x, y, 3.8], [2.6, 1.8, 0.3], { new: `Flange${i}`, color: CAST });
-    m.fillet(`Flange${i}`, 0.4, ...[-1, 1].flatMap((a) => [-1, 1].map((b): P3 => [x + a * 1.3, y + b * 0.9, 3.8])));
-    for (const dx of [-0.95, 0.95]) m.extrude("z", hexagon(0.5, x + dx, y), 3.95, 0.25, { new: `Bolt${i}${dx > 0 ? "a" : "b"}`, color: STEEL });
+    m.pipe([x, 0, 0], [0, 0, 1], [0, 1, 0], [[3.8, PORT], [o, PORT], [o, t]], 1.45, 0.7, { new: `Port${i}`, color: CAST });
+    m.box([x, PORT, 3.78], [2.6, 1.45, 0.3], { new: `Flange${i}`, color: CAST });
+    m.fillet(`Flange${i}`, 0.4, ...[-1, 1].flatMap((a) => [-1, 1].map((b): P3 => [x + a * 1.3, PORT + b * 0.725, 3.78])));
+    for (const dx of [-0.95, 0.95]) m.extrude("z", hexagon(0.5, x + dx, PORT), 3.93, 0.25, { new: `Bolt${i}${dx > 0 ? "a" : "b"}`, color: STEEL });
   });
-  const foot: P3 = [end, y - v[1] * l, 5.1 - v[2] * l];
-  m.cyl(foot, v, 1.5, 0.35, { new: "Outlet", color: CAST });
-  m.cyl([foot[0], foot[1] - v[1] * 0.1, foot[2] - v[2] * 0.1], v, 0.85, 1.2, { cut: "Outlet" });
+  m.cyl([front, t, o], [1, 0, 0], 1.5, 0.35, { new: "Front", color: CAST });
+  m.cyl([front + 0.5, t, o], [-1, 0, 0], 0.85, 0.8, { cut: "Front" });
+  if (right) {
+    const k = 3.6, foot: P3 = [ex[3] - 1.7, t + drop[1] * k, o + drop[2] * k];
+    m.cyl(foot, drop, 1.5, 0.35, { new: "Outlet", color: CAST });
+    m.cyl([foot[0], foot[1] - drop[1] * 0.1, foot[2] - drop[2] * 0.1], drop, 0.85, 1.2, { cut: "Outlet" });
+  }
   return m;
-}
+};
+export const exhaustManifoldLeft = manifold(false), exhaustManifoldRight = manifold(true);
 
+/** Deep at the front, sloping up to a shallow rear. */
 export function oilPan() {
-  const m = new Design(), ends = (w: number, x: number, h: number, y: number) => [-1, 1].flatMap((a) => [-1, 1].map((b): P3 => [x + (a * w) / 2, y, (b * h) / 2]));
-  m.extrude("y", rect(19.0, 9.0, -0.3, 0), -5.6, 2.2, { new: "Pan", color: BLACK });
-  m.fillet("Pan", 0.9, ...ends(19.0, -0.3, 9.0, -4.5));
-  m.fillet("Pan", 0.5, [-0.3, -5.6, 4.5]);
-  m.shell("Pan", 0.07, [-0.3, -3.4, 0]);
-  m.box([-4.9, -5.6, 0], [7.6, 0.6, 6.4], { cut: "Pan" }); // opening into the sump
-  m.extrude("y", rect(9.5, 8.4, -4.9, 0), -9.2, 3.75, { new: "Sump", color: BLACK });
-  m.fillet("Sump", 0.9, ...ends(9.5, -4.9, 8.4, -7.5));
-  m.fillet("Sump", 0.6, [-4.9, -9.2, 4.2]);
-  m.shell("Sump", 0.07, [-4.9, -5.45, 0]);
+  const m = new Design(0.45), ends = (w: number, x: number, h: number, y: number) => [-1, 1].flatMap((a) => [-1, 1].map((b): P3 => [x + (a * w) / 2, y, (b * h) / 2]));
+  m.extrude("z", [[9.1, -3.4], [9.1, -8.3], [8.2, -9.2], [1.7, -9.2], [0.3, -8.5], [-1.4, -6.5], [-9.6, -5.0], [-9.6, -3.4]], -4.3, 8.6, { new: "Pan", color: BLACK });
+  m.fillet("Pan", 0.35, ...([[9.1, -6], [8.65, -8.75], [4.5, -9.2], [1.0, -8.85], [-0.55, -7.5], [-5.5, -5.75]] as P2[]).flatMap(([x, y]): P3[] => [[x, y, 4.3], [x, y, -4.3]]));
+  m.shell("Pan", 0.07, [0, -3.4, 0]);
   m.extrude("y", rect(20.0, 10.6, -0.3, 0), -3.45, 0.12, { new: "Rail", color: BLACK });
   m.fillet("Rail", 0.6, ...ends(20.0, -0.3, 10.6, -3.39));
-  m.box([-0.3, -3.4, 0], [18.8, 1, 8.8], { cut: "Rail" });
+  m.box([-0.25, -3.4, 0], [18.5, 1, 8.4], { cut: "Rail" });
   for (const x of [-9.2, -5.6, -2, 1.6, 5.2, 8.6]) for (const s of [-1, 1]) m.extrude("y", hexagon(0.44, x, s * 4.93), -3.67, 0.22, { new: `Bolt${x}${s}`, color: STEEL });
-  m.cyl([-9.55, -8.2, 0], [-1, 0, 0], 0.55, 0.12, { new: "Boss", color: BLACK });
-  m.extrude("x", hexagon(0.8, 0, -8.2), -10.0, 0.4, { new: "Drain", color: STEEL });
+  m.extrude("y", hexagon(0.8, 4.5, 0), -9.5, 0.4, { new: "Drain", color: STEEL });
+  m.cyl([3.9, -6.2, -4.2], [0, 0, -1], 0.75, 0.4, { new: "Pickup", color: STEEL }); // the pump draws through the side of the pan
   return m;
 }
 
 export function timingCover() {
-  const m = new Design(), x = FRONT + 0.4, side: P2[] = [[3.6, -3.0], [3.9, 0], [3.6, 5.2], [2.6, 7.6]], o = both(side);
+  const m = new Design(0.6), x = FRONT + 0.4, side: P2[] = [[3.6, -3.0], [3.9, 0], [3.6, 5.2], [2.6, 7.6]], o = both(side);
   m.extrude("x", o, x, 2.0, { new: "Cover", color: BLOCK });
   m.fillet("Cover", 0.7, ...side.slice(1).flatMap(([z, y]): P3[] => [[x + 1, y, z], [x + 1, y, -z]]));
   m.fillet("Cover", 0.45, [x + 2, 7.6, 0]);
@@ -181,7 +193,7 @@ export function timingCover() {
 
 /** Gas tank, 28.5 x 23 in over the flange and 7.5 in deep. Origin at the middle of its top. */
 export function gasTank() {
-  const m = new Design(), sides = (w: number, h: number, y: number) => [-1, 1].flatMap((a) => [-1, 1].map((b): P3 => [(a * w) / 2, y, (b * h) / 2]));
+  const m = new Design(0.65), sides = (w: number, h: number, y: number) => [-1, 1].flatMap((a) => [-1, 1].map((b): P3 => [(a * w) / 2, y, (b * h) / 2]));
   for (const [name, from, height, edge, r] of [["Top", -3.68, 3.68, 0, 1.1], ["Bottom", -7.5, 3.82, -7.5, 1.4]] as const) {
     m.extrude("y", rect(21, 26.5), from, height, { new: name, color: TANK });
     m.fillet(name, 3.2, ...sides(21, 26.5, from + height / 2));
@@ -206,4 +218,4 @@ export function gasTank() {
   m.cyl([-17.1, 4.39, 0], [-0.631, 0.775, 0], 1.28, 0.3, { new: "Lip", color: STEEL });
   return m;
 }
-export const designs = { block, head, rockerCover, intakeManifold, exhaustManifold, oilPan, timingCover, gasTank };
+export const designs = { block, head, rockerCover, intakeManifold, exhaustManifoldLeft, exhaustManifoldRight, oilPan, timingCover, gasTank };

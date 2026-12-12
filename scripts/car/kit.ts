@@ -37,6 +37,9 @@ export const C = {
 export const box = (c: P3, s: P3, r = Math.min(...s) * 0.12, seg = 1): Geo =>
   new RoundedBoxGeometry(s[0], s[1], s[2], seg, Math.min(r, Math.min(...s) / 2 - 1e-4)).translate(c[0], c[1], c[2]);
 
+/** Box with sharp edges, for shapes repeated many times. */
+export const plain = (c: P3, s: P3): Geo => new THREE.BoxGeometry(...s).translate(c[0], c[1], c[2]);
+
 const aim = (g: Geo, from: P3, dir: THREE.Vector3) =>
   g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, dir.clone().normalize())).translate(from[0], from[1], from[2]);
 

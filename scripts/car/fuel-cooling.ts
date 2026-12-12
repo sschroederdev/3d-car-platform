@@ -1,5 +1,5 @@
 // Fuel, cooling and exhaust. Tank outline, hose sizes, fan diameter and pipe diameter are sourced; see each part.
-import { C, arc, box, circle, crisp, cyl, deg, hex, hose, ink, inFrame, lathe, notModeled, part, pipe, ring, rod, skin, slab, solid, spring, turn, v3, type P2, type P3 } from "./kit";
+import { C, arc, box, circle, crisp, cyl, deg, hex, hose, ink, inFrame, lathe, notModeled, part, pipe, plain, ring, rod, skin, slab, solid, spring, turn, v3, type P2, type P3 } from "./kit";
 import { BELT_X, FAN_Y } from "./engine";
 import { ENGINE, XR } from "./layout";
 
@@ -16,14 +16,10 @@ function fuelOnEngine() {
       ink(C.brass, turn(rod([-0.3, 5.0, 0], "y", 1.07, 0.06, 24), "z", deg(70), [-0.3, 5.0, 0])),
       ink(C.copper, spring([-0.3, 2.0, -2.65], [1.4, 1.0, -2.65], 0.14, 0.03, 8, 8, 4)),
     ], { sourced: "Two barrels, Holley-Ford AA-1 with a manual choke, 1 1/4 in throttle bores. Outline read off a photo of the same type.", need: "Photos from the front, left and above, the height from base to air horn, and how many studs hold it.", value: 1 });
-    const pleats = Array.from({ length: 72 }, (_, i): P2 => { const r = i % 2 ? 4.5 : 4.05, a = (i / 72) * Math.PI * 2; return [r * Math.cos(a), r * Math.sin(a)]; });
-    inFrame([0, 1.05, 0], () => part("fuel", "fuel_air_cleaner", "paint", [0, 27, 0], [
-      ink(C.black, lathe([[1.36, 0], [1.4, 0.5], [2.2, 0.75], [4.7, 0.8], [5.0, 0.95], [5.05, 1.2], [5.05, 2.7], [5.0, 2.9]], [-0.3, 4.1, 0], "y", 40),
-        pipe([[3.2, 6.0, 2.6], [5.0, 6.0, 4.1], [6.6, 5.9, 5.4]], 0.85, 8, 16, false), lathe([[0.84, 0], [1.2, 0.5], [1.25, 0.5]], [6.6, 5.9, 5.4], [0.78, -0.04, 0.63], 18),
-        lathe([[0, 4.5], [1.1, 4.45], [1.5, 4.2], [3.9, 4.1], [4.9, 3.85], [5.25, 3.5], [5.25, 3.3], [4.8, 3.45], [0, 3.8]], [-0.3, 4.1, 0], "y", 40)),
-      ink(C.gasket, slab(pleats, "y", 5.1, 2.45, { holes: [circle(0, 0, 3.4, 24)] }).translate(-0.3, 0, 0)),
-      ink(C.steel, cyl([-0.3, 8.5, 0], [-0.3, 8.95, 0], 0.16, 0.16, 10), box([-0.3, 8.95, 0], [0.2, 0.35, 1.2], 0.08)),
-    ], { sourced: "Dry type, as standard.", need: "Diameter and height, and whether the car has the dry or the oil bath type.", value: 1 }));
+    part("fuel", "fuel_air_cleaner", "paint", [0, 27, 0], [
+      ink(C.black, lathe([[1.36, 0], [1.4, 0.5], [3.9, 0.55], [4.35, 0.7], [4.5, 1.0], [4.5, 2.85], [4.68, 2.9], [4.68, 3.05], [4.5, 3.1], [4.5, 4.6], [4.35, 4.85], [3.8, 4.95], [3.75, 5.0], [3.75, 5.45], [3.95, 5.5], [4.05, 5.65], [3.9, 5.85], [2.7, 6.0], [2.5, 6.15], [0, 6.2]], [-0.3, 4.75, 0], "y", 48)),
+      ink(C.steel, cyl([-0.3, 10.9, 0], [-0.3, 11.2, 0], 0.16, 0.16, 10), box([-0.3, 11.2, 0], [0.2, 0.35, 1.2], 0.08)),
+    ], { sourced: "Dry type, as standard. Tall can with a smaller lid, read off the engine picture in the shop manual supplement, p. 5.", need: "Diameter and height, and whether the car has the dry or the oil bath type.", value: 1 });
   });
   // Pump: on the left of the timing cover, upside down, with the glass bowl that holds the filter on top.
   inFrame(onEngine([10.9, 1.2, -3.95]), () => {
@@ -65,8 +61,8 @@ function tank() {
 function cooling() {
   const RX = 66.9; // radiator center
   const topNeck: P3 = [RX - 2.2, 40.2, 1.5], lowNeck: P3 = [RX - 2.0, 19.35, -8.6], outlet = onEngine([9.6, 14.75, 0.55]), inlet = onEngine([13.05, 2.3, -3.2]);
-  const fins = Array.from({ length: 46 }, (_, i) => box([RX, 21.2 + i * 0.375, 0], [2.3, 0.07, 23], 0.02));
-  const tubes = Array.from({ length: 24 }, (_, i) => box([RX, 29.6, -11.2 + i * 0.974], [2.5, 17.4, 0.14], 0.03));
+  const fins = Array.from({ length: 46 }, (_, i) => plain([RX, 21.2 + i * 0.375, 0], [2.3, 0.07, 23]));
+  const tubes = Array.from({ length: 24 }, (_, i) => plain([RX, 29.6, -11.2 + i * 0.974], [2.5, 17.4, 0.14]));
   part("cooling", "cooling_radiator", "steel", [20, 0, 0], [
     ink(0x3a3a3c, ...fins), ink(0x6f5a35, ...tubes),
     solid("radiatorTanks").translate(RX, 38.2, 0),
@@ -107,16 +103,18 @@ function cooling() {
 }
 
 function exhaust() {
-  const L: P3 = [37.1, 20.6, -10.4], R: P3 = [38.0, 20.6, 10.4], joint: P3 = [30, 11.0, 10.2];
-  const flange = (p: P3) => ring(p, [0.1, -1, 0], 0.95, 1.5, 0.3);
-  part("engine", "engine_exhaust_crossover_v8", "iron", [-8, -32, 0], [
-    ink(0x8a7f74, pipe([L, [36.6, 17, -10.6], [35.5, 12.5, -9.2], [34.6, 10.4, -5], [33.6, 10.3, 2], [31.8, 10.6, 7.5], joint], 1.0, 44, 16), pipe([R, [37.2, 16.5, 10.6], [34.5, 12.6, 10.6], joint, [26, 10.4, 10.2]], 1.0, 30, 16), flange(L), flange(R)),
-    ink(C.steel, ring([27, 10.45, 10.2], "x", 1.0, 1.12, 1.2)),
-  ], { sourced: "2 in pipe. Single exhaust with a crossover on the V8.", need: "Photo from underneath showing which way the crossover runs.", value: 2 });
+  // Out of the front of the left manifold, up and across ahead of the engine, into the front of the right one. One pipe leaves the right rear.
+  const left: P3[] = [[8.87, 6.72, -13.43], [10.1, 7.4, -13.1], [11.4, 10.2, -11.4], [12.2, 12.3, -8.2], [12.45, 12.9, -4]], R: P3 = [38.28, 22.27, 13.43], tail: P3[] = [R, [38.2, 19, 13.1], [37.2, 13, 11], [34.5, 8.8, 9.8], [30, 7.5, 9.7]];
+  const across: P3[] = [...left, ...[...left].reverse().map(([x, y, z], i): P3 => [i === 4 ? 9.77 : x, y, -z])];
+  const flange = (p: P3, d: P3) => ring(p, d, 0.95, 1.5, 0.3);
+  part("engine", "engine_exhaust_crossover_v8", "iron", [18, 10, 0], [
+    ink(0x8a7f74, pipe(across.map(onEngine), 1.0, 72, 16), pipe(tail, 1.0, 30, 16), flange(onEngine([9.0, 6.72, -13.43]), [1, 0, 0]), flange(onEngine([9.9, 6.72, 13.43]), [1, 0, 0]), flange(R, [0, 1, 0])),
+    ink(C.steel, ...[-13.43, 13.43].flatMap((z) => [-1, 1].map((k) => hex(onEngine([z < 0 ? 9.1 : 10.0, 6.72 + k * 0.85, z + k * 0.85]), "x", 0.5, 0.3)))),
+  ], { sourced: "2 in pipe. It crosses over the front of the engine, and a single pipe leaves the right manifold at the rear: shop manual supplement, p. 5.", need: "Photo of the front of the engine with the pipe in view.", value: 2 });
   const body = [-7, -27];
   part("engine", "engine_muffler", "iron", [-30, -30, 0], [
     ink(0x9a958c, lathe([[1.0, 0], [2.6, 0.5], [3.1, 1.2], [3.1, 18.8], [2.6, 19.5], [1.0, 20]], [body[1], 10.4, 12.5], "x", 30), ...[2, 18].map((d) => ring([body[1] + d, 10.4, 12.5], "x", 3.05, 3.2, 0.35, 30))),
-    ink(0x8a7f74, pipe([[26, 10.4, 10.2], [14, 10.2, 10.6], [0, 10.4, 12.3], [-7.5, 10.4, 12.5]], 1.0, 24, 14), pipe([[-26.5, 10.4, 12.5], [-38, 10.8, 13.5], [-47, 15.2, 15], [XR, 20.2, 16], [-67, 17.5, 18], [-76, 13.4, 19.5], [-90, 12.4, 20], [-103, 11.4, 20]], 1.0, 60, 14, false), pipe([[-26.5, 10.4, 12.5], [-30, 10.4, 12.6]], 1.1, 2, 14, false)),
+    ink(0x8a7f74, pipe([[30, 7.5, 9.7], [20, 7.2, 10], [10, 7.5, 10.8], [0, 9.4, 12.2], [-7.5, 10.4, 12.5]], 1.0, 30, 14), pipe([[-26.5, 10.4, 12.5], [-38, 10.8, 13.5], [-47, 15.2, 15], [XR, 20.2, 16], [-67, 17.5, 18], [-76, 13.4, 19.5], [-90, 12.4, 20], [-103, 11.4, 20]], 1.0, 60, 14, false), pipe([[-26.5, 10.4, 12.5], [-30, 10.4, 12.6]], 1.1, 2, 14, false)),
   ], { sourced: "2 in pipes and one reverse-flow muffler.", need: "Muffler length and diameter, and a photo of the tail pipe route over the axle.", value: 2 });
 }
 

@@ -1,6 +1,6 @@
 // Electrical parts. Sourced: battery case (group 2), pinion teeth and gear mesh, belt length (which places the generator),
 // plug thread, bulb numbers. Locations of the regulator, relay and coil are estimated. No wires: none of their routes are sourced.
-import { C, ball, bothSides, box, circle, crisp, cyl, deg, gear, hex, ink, inFrame, lathe, mirror, part, pipe, ring, slab, solid, spring, turn, type P3 } from "./kit";
+import { C, ball, bothSides, box, crisp, cyl, deg, gear, hex, ink, inFrame, lathe, mirror, part, pipe, ring, slab, solid, spring, turn, type P3 } from "./kit";
 import { BELT_X, GEN_PULLEY, GEN_Y, GEN_Z } from "./engine";
 import { DASH_X, ENGINE } from "./layout";
 
@@ -19,6 +19,9 @@ function engineBay() {
     ], { sourced: "Group 2 case, 10 3/8 x 7 1/8 x 9 3/8 in, at the right front of the engine bay.", need: "Distance from the battery to the radiator and to the fender.", value: 3 });
     part(s, "standin_battery_tray", "iron", [0, -8, 12], ink(C.black, box([0, -0.12, 0], [11, 0.15, 7.7], 0.05), box([0, 0.3, 3.8], [11, 0.9, 0.12], 0.04), box([0, 0.3, -3.8], [11, 0.9, 0.12], 0.04), ...[-5.45, 5.45].map((x) => cyl([x, -0.2, 0], [x, 9.6, 0], 0.14, 0.14, 8)), box([0, 9.15, 0], [11.4, 0.14, 0.7], 0.04)));
   });
+
+  // Heater blower: behind the battery, with a ribbed duct to the firewall.
+  part(s, "standin_heater_blower", "paint", [0, 14, 16], solid("heaterBlower").translate(39.2, 36.4, 18.6), { sourced: "Behind the battery on the right, read off a photo of a 1954 Victoria. The size is estimated." });
 
   // Relay: round can on a bracket, two large studs and one small one.
   inFrame([50.5, 33.5, APRON], () => part(s, "starter_relay", "steel", [0, 10, 14], [
@@ -49,25 +52,19 @@ function engineBay() {
     // Starter: nine teeth in mesh with the 146 on the flywheel, so its center line is 7.56 in from the crank.
     const ringX = -10.75 - 0.42, cd = (7.12 * (146 + 9)) / 146, y = -2.7, z = Math.sqrt(cd * cd - y * y);
     part(s, "starter", "steel", [0, -12, 20], [
-      ink(C.black, cyl([ringX + 1.9, 0, 0], [ringX + 8.6, 0, 0], 2.2, 2.2, 34), lathe(crisp([[2.25, 0], [2.25, 1.0], [1.9, 1.25], [0, 1.25]]), [ringX + 8.6, 0, 0], "x", 32), ring([ringX + 7.4, 0, 0], "x", 2.2, 2.28, 1.6, 34)),
-      ink(C.cast, lathe(crisp([[0.5, 0.75], [2.3, 0.75], [2.4, 1.1], [2.25, 1.9], [0.5, 1.9]]), [ringX, 0, 0], "x", 30), slab([[-3.4, -0.7], [-2.6, -1.3], [2.6, -1.3], [3.4, -0.7], [3.4, 0.7], [2.6, 1.3], [-2.6, 1.3], [-3.4, 0.7]], "x", ringX + 0.75, 0.4, { bevel: 0.08 })),
-      ink(C.alu, gear([ringX, 0, 0], "x", (7.12 * 9) / 146, 9, 0.7, 0.16)), ink(C.steel, cyl([ringX - 0.9, 0, 0], [ringX + 0.8, 0, 0], 0.22, 0.22, 12), ...[-2.85, 2.85].map((k) => hex([ringX + 1.15, 0, k], "x", 0.75, 0.35)), ...[-1, 1].map((k) => cyl([ringX + 1.9, k * 1.5, 0], [ringX + 10.1, k * 1.5, 0], 0.13, 0.13, 8))),
-      ink(C.copper, cyl([ringX + 4.2, 0.9, 2.0], [ringX + 4.2, 1.3, 2.9], 0.19, 0.19, 12)), ink(C.brass, hex([ringX + 4.2, 1.1, 2.45], [0, 0.4, 0.9], 0.6, 0.25)),
-    ].map((g) => g.translate(0, y, z)), { sourced: "Nine-tooth pinion in mesh with the 146-tooth flywheel.", need: "Length and diameter of the body.", value: 2 });
+      solid("starter"), ink(C.alu, gear([0, 0, 0], "x", (7.12 * 9) / 146, 9, 0.7, 0.16)), ink(C.steel, cyl([-1.3, 0, 0], [0.8, 0, 0], 0.22, 0.22, 12)),
+    ].map((g) => g.translate(ringX, y, z)), { sourced: "Nine-tooth pinion in mesh with the 146-tooth flywheel: shop manual supplement, p. 158. At the right rear, as pictured on p. 5.", need: "Length and diameter of the body.", value: 2 });
 
     // Distributor at the rear of the engine, leaning to the passenger side, driven by the gear at the back of the cam.
     inFrame([-8.95, 9.0, 1.9], () => part(s, "distributor", "steel", [-6, 22, 8], [
-      ink(C.cast, lathe(crisp([[0, -4.4], [0.48, -4.4], [0.55, -1.2], [1.25, -1.0], [1.25, -0.8], [0.8, -0.6], [0.85, 0.5], [2.0, 1.0], [2.05, 2.2], [0, 2.2]]), [0, 0, 0], "y", 30)), ink(C.steel, gear([0, -4.6, 0], "y", 0.5, 14, 0.8, 0.14), box([1.5, -0.95, 0], [1.6, 0.14, 0.7], 0.04), hex([2.0, -0.9, 0], "y", 0.5, 0.25)),
-      ink(0x5d2a1a, lathe(crisp([[2.0, 2.2], [2.02, 3.0], [1.75, 3.5], [0, 3.6]]), [0, 0, 0], "y", 32), ...circle(0, 0, 1.3, 8).map(([x, zz]) => lathe(crisp([[0.34, 3.4], [0.32, 4.3], [0.2, 4.3], [0.2, 4.0]]), [x, 0, zz], "y", 14)), lathe(crisp([[0.36, 3.5], [0.34, 4.6], [0.2, 4.6], [0.2, 4.3]]), [0, 0, 0], "y", 14)),
-      // Vacuum can: the only advance this distributor has.
-      ink(C.alu, lathe([[0, -0.5], [1.0, -0.4], [1.35, -0.1], [1.35, 0.1], [1.0, 0.45], [0.3, 0.6], [0.2, 1.1]], [0.6, 1.5, 3.2], "z", 26), box([0.4, 1.5, 2.2], [0.8, 0.16, 1.6], 0.04)), ink(C.steel, ...[-1, 1].map((k) => pipe([[0, 1.9, k * 2.08], [0, 2.5, k * 2.2], [0, 3.1, k * 2.06], [0, 3.25, k * 1.9]], 0.06, 10, 6))),
-    ], { sourced: "Vacuum advance only. Fourteen-tooth gear and points for a V8.", need: "Photo from the passenger side with the air cleaner off.", value: 1 }), [deg(17), 0, 0]);
+      solid("distributor"), ink(C.steel, gear([0, -4.6, 0], "y", 0.5, 14, 0.8, 0.14)), ink(C.steel, ...[-1, 1].map((k) => pipe([[k * 2.04, 1.8, 0.5], [k * 2.2, 2.5, 0.5], [k * 2.08, 3.0, 0.5], [k * 1.85, 3.2, 0.5]], 0.07, 10, 6))),
+    ], { sourced: "Ford Loadomatic, vacuum advance only, with a fourteen-tooth gear and points for a V8. Outline follows the shop manual supplement, p. 5 and 41.", need: "Photo from the passenger side with the air cleaner off.", value: 1 }), [deg(17), 0, 0]);
 
-    // Coil on the intake manifold beside the distributor.
-    inFrame([-4.6, 12.6, 4.4], () => part(s, "coil", "steel", [0, 18, 14], [
+    // Coil across the rear of the intake manifold, its tower toward the passenger side.
+    inFrame([-4.5, 13.45, 0.9], () => part(s, "coil", "steel", [0, 18, 14], [
       ink(C.black, lathe(crisp([[0, -2.6], [1.05, -2.6], [1.1, -2.5], [1.1, 2.3], [0.95, 2.45]]), [0, 0, 0], "x", 28)), ink(C.bakelite, lathe(crisp([[1.0, 2.4], [0.9, 2.75], [0.5, 2.9], [0.4, 3.5], [0.24, 3.5], [0.24, 3.1], [0, 3.1]]), [0, 0, 0], "x", 24)), ink(C.brass, ...[-0.68, 0.68].flatMap((k) => [cyl([2.6, 0, k], [3.2, 0, k], 0.1, 0.1, 8), hex([2.8, 0, k], "x", 0.36, 0.16)])),
       ink(C.steel, ring([0, 0, 0], "x", 1.1, 1.18, 1.1, 28), box([0, -1.3, -0.3], [1.1, 0.5, 1.6], 0.06)),
-    ], { need: "Photo showing where the coil is bolted.", value: 1 }));
+    ], { sourced: "Lies across the rear of the intake manifold: shop manual supplement, p. 5.", need: "Photo showing where the coil is bolted.", value: 2 }), [0, deg(-90), 0]);
   });
 }
 

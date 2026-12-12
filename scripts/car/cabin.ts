@@ -46,7 +46,7 @@ function dash() {
   const on = (y: number, z: number, g: Geo, lift = 0) => g.translate(face(z, lift), y, z);
   const strip = ink(SILVER, skin([37.4, 40.5].map((y) => Z.filter((z) => Math.abs(z) < 28.5).map((z): P3 => [face(z, 0.12), y, z]))));
   // Engine-turned pattern: small rings on the bright strip.
-  const turned = ink(0xa9b0b4, ...range(-26, 26, 52).filter((z) => Math.abs(z) > 0.1).flatMap((z) => [38.2, 39.7].map((y) => on(y, z, slab(circle(0, 0, 0.42, 8), "x", -0.02, 0.02, { holes: [circle(0, 0, 0.28, 8)] }), 0.16))));
+  const turned = ink(0xa9b0b4, ...range(-26, 26, 52).filter((z) => Math.abs(z) > 0.1).flatMap((z) => [38.2, 39.7].map((y) => on(y, z, skin([0.28, 0.42].map((r) => circle(0, 0, r, 8).map(([zz, yy]): P3 => [-0.02, yy, zz])), true), 0.16))));
   const bead = (y: number) => ink(C.chrome, pipe(Z.filter((z) => Math.abs(z) < 28.9).map((z): P3 => [face(z, 0.2), y, z]), 0.16, 40, 6));
   part(s, "standin_cabin_instrument_panel", "paint", [10, 0, 0], [ink(C.cream, skin(profile.map(([dx, y]) => Z.map((z): P3 => [Math.min(dashX(z) + dx, windshieldBase(Math.abs(z) / 30.3)[0] - 1.2), y, z]))))], { need: "Photo of the instrument panel straight on.", value: 1 });
   part(s, "standin_cabin_panel_trim", "steel", [4, 0, 0], [strip, turned, bead(37.3), bead(40.6)]);

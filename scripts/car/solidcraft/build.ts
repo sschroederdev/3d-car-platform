@@ -6,11 +6,12 @@ import { mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { accessories } from "./accessory-parts";
+import { chassis } from "./chassis-parts";
 import { designs } from "./engine-parts";
 
 const cli = process.env.SOLIDCRAFT_CLI ?? "solidcraft-cli", asked = process.argv.slice(2), work = mkdtempSync(join(tmpdir(), "solids-"));
 let failed = 0;
-for (const [name, build] of Object.entries({ ...designs, ...accessories })) {
+for (const [name, build] of Object.entries({ ...designs, ...accessories, ...chassis })) {
   if (asked.length && !asked.includes(name)) continue;
   const script = join(work, `${name}.json`), out = `scripts/car/solidcraft/${name}.glb`, d = build(), s = d.toScript();
   s.commands.push({ command: "file.export", params: { path: join(process.cwd(), out), chord: d.chord } });
