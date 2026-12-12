@@ -4,19 +4,21 @@ import { Wiring } from "./pages/Wiring";
 import { Parts } from "./pages/Parts";
 import { PartDetail } from "./pages/PartDetail";
 import { Viewer3D } from "./pages/Viewer3D";
+import { Editor } from "./pages/Editor";
 import { Kb } from "./pages/Kb";
 import { vehicle } from "./data";
 
 const NAV: [string, string, Route["page"][]][] = [
   ["Parts", href.parts, ["parts", "part"]],
   ["3D", href.viewer3d, ["3d"]],
+  ["Editor", href.editor, ["edit"]],
   ["Knowledge", href.kb, ["kb"]],
 ];
 
 const APP_NAME = "1954 Ford Restoration Notes";
 const SITE = "https://sschroeder.dev";
 const TITLES: Record<Route["page"], string> = {
-  wiring: "Wiring", parts: "Parts", part: "Part", "3d": "3D", kb: "Knowledge", notfound: "Page not found",
+  wiring: "Wiring", parts: "Parts", part: "Part", "3d": "3D", edit: "Editor", kb: "Knowledge", notfound: "Page not found",
 };
 
 // The wiring page stays hidden until real wires are entered.
@@ -29,6 +31,7 @@ function Page({ route }: { route: Route }) {
     case "parts": return <Parts />;
     case "part": return <PartDetail id={route.id} />;
     case "3d": return <Viewer3D />;
+    case "edit": return <Editor />;
     case "kb": return <Kb />;
     case "notfound": return <main className="page"><h1>Page not found</h1><p><a href={href.parts}>Browse all parts</a></p></main>;
   }
