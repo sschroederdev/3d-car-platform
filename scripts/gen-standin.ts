@@ -9,8 +9,10 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import * as THREE from "three";
 import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { buildBody, tailLamp, type Finish } from "./car-body";
+import { engine } from "./car/engine";
+import { fuelAndCooling } from "./car/fuel-cooling";
+import { entries, FINISH as FINISHES, info, notModeled } from "./car/kit";
 import { optimizeGlb } from "./optimize-glb";
 
 // shortcut: GLTFExporter's binary path only needs FileReader.readAsArrayBuffer; Node has Blob but no FileReader.
@@ -118,45 +120,6 @@ for (const [side, z] of [["lh", -17], ["rh", 17]] as const) {
 box(S.body, "standin_frame_crossmember_front", 0x2b2b2b, [XF + 6, 11, 0], [4, 4, 34]);
 box(S.body, "standin_frame_crossmember_rear", 0x2b2b2b, [XR - 14, 13, 0], [3, 4, 34]);
 
-// Engine: box from the sourced Y-block envelope, about 29 L x 29 H x 28 W in.
-// The shape inside that envelope (block, two heads, pan, air cleaner, fan) is approximate.
-const tint = (g: THREE.BufferGeometry, color: number) => {
-  const c = new THREE.Color(color), n = g.getAttribute("position").count;
-  g.setAttribute("color", new THREE.Float32BufferAttribute(Array.from({ length: n }, () => [c.r, c.g, c.b]).flat(), 3));
-  return g.index ? g.toNonIndexed() : g;
-};
-const rbox = (x: number, y: number, z: number, lx: number, ly: number, lz: number) => new RoundedBoxGeometry(lx, ly, lz, 2, 0.8).translate(x, y, z);
-const rod = (x: number, y: number, z: number, r: number, len: number, axis: "x" | "y") => {
-  const g = new THREE.CylinderGeometry(r, r, len, 32);
-  return (axis === "x" ? g.rotateZ(Math.PI / 2) : g).translate(x, y, z);
-};
-const painted = (parent: THREE.Object3D, name: string, gs: THREE.BufferGeometry[], at: number[], rough = 0.5) => {
-  const g = mergeGeometries(gs).scale(IN, IN, IN);
-  return mesh(parent, name, g, 0xffffff, (m) => {
-    m.material = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, metalness: 0.25, roughness: rough });
-    m.position.set(at[0] * IN, at[1] * IN, at[2] * IN);
-  });
-};
-const ENGINE = 0x8f2f24, DARK = 0x26262a, METAL = 0x8d9196;
-painted(S.engine, "engine_block_239", [
-  tint(rbox(0, -1, 0, 23, 11, 14), ENGINE),
-  tint(rbox(-1, -10.5, 0, 21, 8, 10), DARK),
-  ...[-1, 1].flatMap((side) => [
-    tint(new RoundedBoxGeometry(22, 7, 7, 2, 0.8).rotateX(side * 0.78).translate(0, 4.6, side * 8), ENGINE),
-    tint(new RoundedBoxGeometry(20, 3.2, 5, 2, 1.2).rotateX(side * 0.78).translate(0, 8.2, side * 11.4), METAL),
-    tint(rod(0, 1, side * 12.2, 1.3, 20, "x"), DARK),
-  ]),
-  tint(rbox(0, 7.6, 0, 16, 3, 9), ENGINE),
-  tint(rod(0, 10, 0, 2, 3, "y"), METAL),
-  tint(rod(0, 12.4, 0, 6, 3.8, "y"), DARK),
-  tint(rod(12.4, -5, 0, 3.4, 1.8, "x"), DARK),
-  tint(rod(12.4, 3, 0, 2.6, 1.8, "x"), METAL),
-  ...[0, 1, 2, 3].map((i) => tint(new THREE.BoxGeometry(0.5, 14, 2.6).rotateY(0.4).rotateX((i * Math.PI) / 4).translate(14, 3, 0), METAL)),
-], [XF - 14, 25, 0]);
-box(S.cooling, "standin_radiator", 0x8b4a2b, [XF + 16, 27, 0], [3, 20, 26]);
-// Tank size from the C&G BA-9002 repro note, 30 L x 23 W x 7-1/2 in deep (its specs table says 12/33/24, no units).
-// Under the trunk floor, centered: inferred from a forum post on the sender access panel. Which axis is "L" is a guess.
-box(S.fuel, "fuel_tank", 0x777766, [XR - 28, 18, 0], [23, 7.5, 30]);
 box(S.drivetrain, "standin_transmission", 0x4a4a4a, [XF - 42, 20, 0], [20, 11, 11]);
 cyl(S.drivetrain, "standin_driveshaft", 0x3d3d3d, [(XF - 52 + XR + 6) / 2, 17, 0], 1.5, XF - 52 - XR - 6, "x");
 cyl(S.drivetrain, "standin_rear_axle", 0x3d3d3d, [XR, WY, 0], 1.8, TRACK_R - 10, "z");
@@ -236,12 +199,22 @@ car.traverse((o) => {
   m.position.set(0, 0, 0); m.rotation.set(0, 0, 0); m.scale.set(1, 1, 1);
 });
 
+// Parts modeled in scripts/car. Materials are shared between meshes with the same finish, so the file stays small.
+engine(); fuelAndCooling();
+const shared = Object.fromEntries(Object.entries(FINISHES).map(([k, f]) => [k, new THREE.MeshStandardMaterial({ ...f, color: 0xffffff, vertexColors: true, side: THREE.DoubleSide })]));
+for (const e of entries) {
+  const m = new THREE.Mesh(e.geometry.scale(IN, IN, IN), shared[e.finish]);
+  m.name = e.name;
+  m.userData.out = e.out.map((v) => Number((v * 0.8 * IN).toFixed(3))); // exploded view offset, meters
+  S[e.system].add(m);
+}
+
 mkdirSync("public/models", { recursive: true });
 await write(brakeScene, "public/models/front-brake-standin.glb");
 await write(car, "public/models/car-standin.glb");
 await optimizeGlb("public/models/car-standin.glb", "public/models/car-standin.glb", 1); // compress only, no simplifying
 const models = JSON.parse(readFileSync("src/three/models.json", "utf8"));
-models.car = { label: "Car", url: "/models/car-standin.glb", note: "Stand-in hardtop, shaped by eye. Overall size, wheelbase, track and tire size follow published specs. Body shape, trim, colors and every placement are approximate.", nodes: meshNames(car) };
+models.car = { label: "Car", url: "/models/car-standin.glb", note: "Stand-in hardtop, shaped by eye. Overall size, wheelbase, track and tire size follow published specs. Body shape, trim, colors and every placement are approximate.", nodes: meshNames(car), parts: info, notModeled };
 models.brake = { label: "Front brake", url: "/models/front-brake-standin.glb", note: "Stand-in model built from simple shapes. Not to scale.", nodes: meshNames(brakeScene) };
 writeFileSync("src/three/models.json", JSON.stringify(models, null, 2) + "\n");
 console.log("wrote src/three/models.json");

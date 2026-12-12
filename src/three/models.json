@@ -22,8 +22,76 @@
       "standin_frame_crossmember_front",
       "standin_frame_crossmember_rear",
       "engine_block_239",
-      "standin_radiator",
+      "engine_crankshaft_239",
+      "engine_main_bearings_239",
+      "engine_connecting_rods_239",
+      "engine_connecting_rods_239__rh",
+      "engine_rod_bearings_239",
+      "engine_rod_bearings_239__rh",
+      "engine_piston_pins_239",
+      "engine_piston_pins_239__rh",
+      "engine_pistons_239",
+      "engine_pistons_239__rh",
+      "engine_piston_rings_239",
+      "engine_piston_rings_239__rh",
+      "engine_heads_239",
+      "engine_heads_239__rh",
+      "engine_valves_intake_239",
+      "engine_valves_intake_239__rh",
+      "engine_valves_exhaust_239",
+      "engine_valves_exhaust_239__rh",
+      "engine_valve_springs_239",
+      "engine_valve_springs_239__rh",
+      "engine_rocker_arms_239",
+      "engine_rocker_arms_239__rh",
+      "engine_rocker_cover_gaskets",
+      "engine_rocker_cover_gaskets__rh",
+      "engine_rocker_covers_239",
+      "engine_rocker_covers_239__rh",
+      "standin_exhaust_manifold",
+      "standin_exhaust_manifold__rh",
+      "engine_cam_239",
+      "engine_tappets_239",
+      "standin_pushrods",
+      "engine_tappets_239__rh",
+      "standin_pushrods__rh",
+      "engine_intake_manifold_239",
+      "engine_breather_screen",
+      "engine_cam_sprocket",
+      "standin_crank_sprocket",
+      "engine_timing_chain",
+      "standin_timing_cover",
+      "engine_crank_pulley_239",
+      "standin_oil_pan",
+      "engine_oil_pump_239",
+      "engine_oil_filter_adapter",
+      "engine_oil_filter_239",
+      "engine_oil_pressure_sender",
+      "engine_mount_front_v8",
+      "engine_mount_front_v8__rh",
+      "engine_exhaust_crossover_v8",
+      "engine_muffler",
+      "cooling_fan_belt_v8",
+      "cooling_radiator",
+      "cooling_upper_hose",
+      "cooling_lower_hose",
+      "cooling_thermostat_housing",
+      "cooling_thermostat",
+      "cooling_temp_sender",
+      "cooling_water_pump_v8",
+      "standin_fan_pulley",
+      "cooling_fan_v8",
+      "carburetor",
+      "fuel_air_cleaner",
+      "fuel_pump_v8",
+      "standin_fuel_pump_bowl",
+      "fuel_filter",
       "fuel_tank",
+      "fuel_tank_straps",
+      "fuel_sending_unit",
+      "fuel_sending_unit_float",
+      "fuel_filler_neck_grommet",
+      "fuel_cap",
       "standin_transmission",
       "standin_driveshaft",
       "standin_rear_axle",
@@ -59,7 +127,219 @@
       "battery",
       "tail_l",
       "tail_r"
-    ]
+    ],
+    "parts": {
+      "engine_block_239": {
+        "sourced": "3.50 in bores, 4.38 in bore spacing, 90 degree V and five 2.498 in main bearings follow published figures.",
+        "need": "Block length front to rear, deck height (crank center to head surface) and photos of both sides with the accessories off.",
+        "value": 2
+      },
+      "engine_crankshaft_239": {
+        "sourced": "Stroke 3.10 in, 2.498 in main journals and 2.188 in crankpins, five main bearings.",
+        "need": "Photo of the crank end on and from the side, only if the engine is ever apart.",
+        "value": 3
+      },
+      "engine_main_bearings_239": {
+        "sourced": "2.498 in inside, 0.877 in wide (0.841 in the center one, which takes the end thrust)."
+      },
+      "engine_connecting_rods_239": {
+        "sourced": "6.322 in between centers."
+      },
+      "engine_rod_bearings_239": {
+        "sourced": "Inside diameter fits the 2.188 in crankpin.",
+        "need": "Width of one old insert.",
+        "value": 3
+      },
+      "engine_piston_pins_239": {
+        "sourced": "0.912 in diameter, 2.982 in long."
+      },
+      "engine_pistons_239": {
+        "sourced": "3.50 in bore, flat top, three rings above the pin.",
+        "need": "Height of a piston and pin center to top, only if the engine is ever apart.",
+        "value": 3
+      },
+      "engine_piston_rings_239": {
+        "sourced": "Two compression rings 0.093 in wide and one oil ring 0.186 in wide, 3.50 in across."
+      },
+      "engine_heads_239": {
+        "sourced": "Port order, four stacked intake ports and valve sizes follow published descriptions.",
+        "need": "Length and height of a head, and a photo of the exhaust side.",
+        "value": 2
+      },
+      "engine_valves_intake_239": {
+        "sourced": "Head 1.647 in, stem 0.3415 in, length 5.02 in, 45 degree seat."
+      },
+      "engine_valves_exhaust_239": {
+        "sourced": "Head 1.51 in, stem 0.341 in, length 5.02 in, 45 degree seat."
+      },
+      "engine_valve_springs_239": {
+        "sourced": "1.821 in tall with the valve closed.",
+        "need": "Outside diameter and wire thickness of one spring.",
+        "value": 3
+      },
+      "engine_rocker_arms_239": {
+        "sourced": "Arms on shafts with a 1.43 to 1 ratio.",
+        "need": "Photo with a rocker cover off.",
+        "value": 2
+      },
+      "engine_rocker_cover_gaskets": {
+        "need": "Trace of an old gasket on paper.",
+        "value": 2
+      },
+      "engine_rocker_covers_239": {
+        "sourced": "Two studs through a domed top, as published. The size is estimated.",
+        "need": "Length, width and height of a rocker cover.",
+        "value": 1
+      },
+      "engine_cam_239": {
+        "sourced": "0.331 in valve lift and the valve timing set the lobes. Its height follows from the 56-link chain."
+      },
+      "engine_tappets_239": {
+        "need": "Length and foot diameter of one tappet.",
+        "value": 3
+      },
+      "engine_intake_manifold_239": {
+        "sourced": "One two-barrel carburetor and intake ports stacked one above the other, as published.",
+        "need": "Photo from above with the air cleaner off.",
+        "value": 1
+      },
+      "engine_breather_screen": {
+        "need": "Where it sits on this engine, and its diameter.",
+        "value": 2
+      },
+      "engine_cam_sprocket": {
+        "sourced": "Cast iron, cut for the 1.00 in wide, 0.375 in pitch chain. The tooth count is estimated.",
+        "need": "Tooth count.",
+        "value": 3
+      },
+      "engine_timing_chain": {
+        "sourced": "56 links, 0.375 in pitch, 1.00 in wide."
+      },
+      "engine_crank_pulley_239": {
+        "sourced": "Timing marks on this pulley, no vibration damper. Sized so the fan turns at 0.97 of crank speed.",
+        "need": "Outside diameter of the crank, fan and generator pulleys.",
+        "value": 1
+      },
+      "cooling_fan_belt_v8": {
+        "sourced": "44.0 in around the outside, 0.38 in wide, 38 degree V."
+      },
+      "engine_oil_pump_239": {
+        "need": "Photo of the lower left side of the engine with the pump and filter in view.",
+        "value": 1
+      },
+      "engine_oil_filter_adapter": {
+        "need": "Whether this car has the canister or a spin-on adapter, and its diameter.",
+        "value": 2
+      },
+      "engine_oil_filter_239": {
+        "need": "Diameter and length of the oil filter can.",
+        "value": 2
+      },
+      "engine_oil_pressure_sender": {
+        "need": "Photo showing where it screws in.",
+        "value": 2
+      },
+      "engine_mount_front_v8": {
+        "sourced": "Two mounts at the sides in front, one at the transmission.",
+        "need": "Photo and the size of the rubber block.",
+        "value": 2
+      },
+      "carburetor": {
+        "sourced": "Two barrels, Holley-Ford AA-1 with a manual choke.",
+        "need": "Photos from the front, left and above, and the height from base to air horn.",
+        "value": 1
+      },
+      "fuel_air_cleaner": {
+        "sourced": "Dry type, as standard.",
+        "need": "Diameter and height, and whether the car has the dry or the oil bath type.",
+        "value": 1
+      },
+      "fuel_pump_v8": {
+        "sourced": "Mechanical, at the lower left front of the engine.",
+        "need": "Photo of the pump from the left side, and whether it has the second (vacuum) chamber.",
+        "value": 1
+      },
+      "fuel_filter": {
+        "sourced": "Laminated paper, in the sediment bowl of the pump.",
+        "need": "Diameter and height of one element.",
+        "value": 3
+      },
+      "fuel_tank": {
+        "sourced": "28.5 x 23 in over the flange, 26.5 x 21 in without it, 7.5 in deep, measured by two sellers on the reproduction tank.",
+        "need": "Where the filler neck leaves the tank, and how far the tank sits behind the axle.",
+        "value": 1
+      },
+      "fuel_tank_straps": {
+        "sourced": "One pair, with pads and bolts.",
+        "need": "Width and spacing of the two straps.",
+        "value": 2
+      },
+      "fuel_sending_unit": {
+        "sourced": "Round, on top of the tank, 6 volt.",
+        "need": "Flange diameter and bolt circle.",
+        "value": 2
+      },
+      "fuel_sending_unit_float": {
+        "need": "Diameter and length of the float.",
+        "value": 3
+      },
+      "fuel_filler_neck_grommet": {
+        "need": "Hole size in the rear panel.",
+        "value": 3
+      },
+      "fuel_cap": {
+        "need": "Diameter of the cap.",
+        "value": 3
+      },
+      "cooling_radiator": {
+        "sourced": "Tube and fin, with a pressure cap. The size is estimated.",
+        "need": "Height, width and thickness of the core, and the distance from core to fan.",
+        "value": 1
+      },
+      "cooling_upper_hose": {
+        "sourced": "1.50 in inside, 11.8 in long, molded L shape."
+      },
+      "cooling_lower_hose": {
+        "sourced": "1.50 in inside, 10.6 in long, molded S shape."
+      },
+      "cooling_thermostat_housing": {
+        "need": "Photo of the water outlet from the front and from the side.",
+        "value": 2
+      },
+      "cooling_thermostat": {
+        "need": "Flange diameter.",
+        "value": 3
+      },
+      "cooling_temp_sender": {
+        "sourced": "One prong.",
+        "need": "Photo showing where it screws in.",
+        "value": 2
+      },
+      "cooling_water_pump_v8": {
+        "sourced": "4 in impeller. One pump on the V8.",
+        "need": "Photo of the front of the engine with the fan off, and the distance between pump shaft and crankshaft.",
+        "value": 1
+      },
+      "cooling_fan_v8": {
+        "sourced": "Three unequally spaced blades, 18.50 in across.",
+        "need": "Angles between the blades, and blade width.",
+        "value": 2
+      },
+      "engine_exhaust_crossover_v8": {
+        "sourced": "2 in pipe. Single exhaust with a crossover on the V8.",
+        "need": "Photo from underneath showing which way the crossover runs.",
+        "value": 2
+      },
+      "engine_muffler": {
+        "sourced": "2 in pipes and one reverse-flow muffler.",
+        "need": "Muffler length and diameter, and a photo of the tail pipe route over the axle.",
+        "value": 2
+      }
+    },
+    "notModeled": {
+      "fuel_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump.",
+      "cooling_water_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump."
+    }
   },
   "brake": {
     "label": "Front brake",

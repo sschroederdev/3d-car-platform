@@ -15,6 +15,8 @@ import "./viewer.css";
 type ModelId = string;
 const MODELS = MODEL_DATA as Record<ModelId, {
   label: string; url: string; note?: string; nodes: string[];
+  /** What each shape is based on. A modeled part without `sourced` is an estimate. */
+  parts?: Record<string, { sourced?: string; need?: string }>;
   attribution?: { title: string; author: string; authorUrl?: string; source: string; license: string; licenseUrl: string };
 }>;
 // The exact car, on the owner's machine only. It replaces the stand-in's exterior; the parts inside stay.
@@ -26,10 +28,15 @@ const EYE: Vec3 = [-0.75, 1.25, 0.1], LOOK: Vec3 = [0.6, 0.9, -0.1];
 // These sit on the body shell, so the exploded view moves them with it.
 const ON_SHELL = ["trim", "glass", "headlamps", "seats", "underbody", "soft_top", "fittings", "lamp_glass", "interior"].map((n) => `standin_body_${n}`);
 
-function Model({ scene, meshes, offsets, selected, exploded, seeThrough, onSelect }: {
-  scene: Object3D; meshes: Mesh[]; offsets: Record<string, Vec3>; selected: string | null; exploded: boolean; seeThrough: boolean; onSelect: (n: string | null) => void;
+function Model({ scene, meshes, shown, offsets, selected, exploded, seeThrough, onSelect }: {
+  scene: Object3D; meshes: Mesh[]; shown: Mesh[]; offsets: Record<string, Vec3>; selected: string | null; exploded: boolean; seeThrough: boolean; onSelect: (n: string | null) => void;
 }) {
-  useEffect(() => meshes.forEach((m) => {
+  useEffect(() => {
+    const on = new Set(shown);
+    // Hidden meshes are still hit by the raycaster, so that goes too.
+    meshes.forEach((m) => { if (!on.has(m)) { m.visible = false; m.raycast = () => {}; } });
+  }, [meshes, shown]);
+  useEffect(() => shown.forEach((m) => {
     const mat = m.material as MeshStandardMaterial;
     const own = (m.userData.opacity ??= mat.opacity) as number;
     const on = !selected || baseNode(m.name) === baseNode(selected);
@@ -46,10 +53,10 @@ function Model({ scene, meshes, offsets, selected, exploded, seeThrough, onSelec
     m.castShadow = on && base === 1;
     m.receiveShadow = true;
     mat.emissive.setHex(on && selected ? 0x882222 : 0);
-  }), [meshes, selected, exploded, seeThrough]);
+  }), [shown, selected, exploded, seeThrough]);
 
   const target = new Vector3();
-  useFrame((_, dt) => meshes.forEach((m) => {
+  useFrame((_, dt) => shown.forEach((m) => {
     target.copy(m.userData.base);
     if (exploded) target.add(new Vector3(...offsets[m.name]));
     m.position.lerp(target, Math.min(1, dt * 8));
@@ -187,30 +194,40 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
     });
     return { scene, meshes: [...kept.values()] };
   }, [gltfs]);
+  const bySystem = useMemo(() => groupBySystem(meshes.map((m) => {
+    const ancestors: string[] = [];
+    m.traverseAncestors((a) => ancestors.push(a.name));
+    return { name: m.name, ancestors };
+  })), [meshes]);
+  const start = meshes.some((m) => m.name === preselect) ? preselect : null;
+  const [selected, setSelected] = useState(start);
+  // A part opened from its own page starts with only its system in view: most parts sit deep inside the car.
+  const [system, setSystem] = useState(() => (start && Object.keys(bySystem).find((id) => bySystem[id].includes(start))) || "");
+  const shown = useMemo(() => {
+    const names = new Set(bySystem[system]);
+    return system ? meshes.filter((m) => names.has(m.name)) : meshes;
+  }, [meshes, bySystem, system]);
   const offsets = useMemo(() => {
-    const bySystem = groupBySystem(meshes.map((m) => {
-      const ancestors: string[] = [];
-      m.traverseAncestors((a) => ancestors.push(a.name));
-      return { name: m.name, ancestors };
-    }));
     const systemOf = Object.fromEntries(Object.entries(bySystem).flatMap(([id, ns]) => ns.map((n) => [n, id])));
     // The loader caches the meshes, so they may still sit where an earlier exploded view left them.
     meshes.forEach((m) => { m.position.copy(m.userData.base ??= m.position.clone()); });
-    const centers = Object.fromEntries(meshes.map((m) => [m.name, new Box3().setFromObject(m).getCenter(new Vector3()).toArray()]));
+    const centers = Object.fromEntries(shown.map((m) => [m.name, new Box3().setFromObject(m).getCenter(new Vector3()).toArray()]));
+    const own = Object.fromEntries(shown.filter((m) => m.userData.out).map((m) => [m.name, m.userData.out as Vec3]));
     const radius = new Box3().setFromObject(scene).getBoundingSphere(new Sphere()).radius;
-    const out = explodeBySystem(centers, systemOf, radius * 0.5);
+    const out = explodeBySystem(centers, systemOf, radius * 0.5, own);
     for (const n of ON_SHELL) if (n in out) out[n] = out.standin_body_shell;
     return out;
-  }, [meshes, scene]);
+  }, [meshes, shown, bySystem, scene]);
 
-  const [selected, setSelected] = useState(() => (meshes.some((m) => m.name === preselect) ? preselect : null));
   const [exploded, setExploded] = useState(false);
   const [seeThrough, setSeeThrough] = useState(false);
   const [inside, setInside] = useState(false);
   const goInside = () => { setInside(!inside); setSelected(null); setExploded(false); setSeeThrough(false); };
-  const frame = useMemo(() => (selected ? meshes.filter((m) => m.name === selected) : meshes), [meshes, selected]);
+  const pickSystem = (id: string) => { setSystem(id); setInside(false); setSelected(null); setSeeThrough(false); };
+  const frame = useMemo(() => (selected ? shown.filter((m) => m.name === selected) : shown), [shown, selected]);
   const part = selected ? partForNode(selected, vehicle.parts) : undefined;
-  const hasBody = meshes.some((m) => isBody(m.name));
+  const { parts: basisOf } = MODELS[model], basis = part && basisOf?.[part.id];
+  const hasBody = !system && meshes.some((m) => isBody(m.name));
   const credit = MODELS[model].attribution;
   const stated = exact ? (gltfs[1].asset.extras as Record<string, string> | undefined) : undefined;
 
@@ -220,8 +237,8 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
       <div className="v3d-stage">
         <div className="v3d-canvas">
           <Canvas shadows camera={{ position: HOME, fov: FOV }} dpr={[1, 2]} onPointerMissed={() => setSelected(null)}>
-            <Studio scene={scene} floor={!exploded} />
-            <Model scene={scene} meshes={meshes} offsets={offsets} selected={selected} exploded={exploded} seeThrough={seeThrough} onSelect={inside ? () => {} : setSelected} />
+            <Studio scene={scene} floor={!exploded && !system} />
+            <Model scene={scene} meshes={meshes} shown={shown} offsets={offsets} selected={selected} exploded={exploded} seeThrough={seeThrough} onSelect={inside ? () => {} : setSelected} />
             <Controls frame={frame} offsets={offsets} exploded={exploded} inside={inside} pad={selected ? 3 : 1} />
           </Canvas>
         </div>
@@ -243,9 +260,24 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
             <button key={id} type="button" aria-pressed={id === model} onClick={() => onModel(id)}>{MODELS[id].label}</button>
           ))}
         </div>
+        {Object.keys(bySystem).length > 1 && (
+          <label className="v3d-system">
+            Show
+            <select value={system} onChange={(e) => pickSystem(e.target.value)}>
+              <option value="">Whole car</option>
+              {vehicle.systems.filter((s) => bySystem[s.id]).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+            </select>
+          </label>
+        )}
         <div aria-live="polite">
           {selected
-            ? <h2>{part ? <a href={href.part(part.id)}>{label(selected)}</a> : label(selected)}</h2>
+            ? <>
+              <h2>{part ? <a href={href.part(part.id)}>{label(selected)}</a> : label(selected)}</h2>
+              {basisOf && <p>{!part ? "Shown for context. It is not in the parts list, and its shape is estimated."
+                : basis?.sourced ? `From published figures: ${basis.sourced} The rest of the shape is estimated.`
+                : "Size and shape are estimated. No published figures were found."}</p>}
+              {basis?.need && <p>To make it exact: {basis.need}</p>}
+            </>
             : inside ? <p>Drag to look around.</p>
             : <p>Drag to turn, pinch or scroll to zoom. {hasBody && !seeThrough && !exploded ? "Use See-through to tap the parts inside." : "Tap a part to see its name."}</p>}
         </div>
@@ -258,7 +290,7 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
         <details>
           <summary>Parts in this model</summary>
           <ul className="v3d-nodes">
-            {meshes.filter((m) => inData(m.name) && baseNode(m.name) === m.name).map((m) => (
+            {shown.filter((m) => inData(m.name) && baseNode(m.name) === m.name).map((m) => (
               <li key={m.name}>
                 <button type="button" aria-pressed={m.name === selected} onClick={() => { setInside(false); setSelected(m.name); }}>{label(m.name)}</button>
               </li>

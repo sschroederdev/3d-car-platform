@@ -22,7 +22,7 @@ export async function optimizeGlb(input: string, out: string, ratio: number) {
     dedup(),
     weld(),
     simplify({ simplifier: MeshoptSimplifier, ratio, error: 0.001 }),
-    meshopt({ encoder: MeshoptEncoder, level: "medium" }),
+    meshopt({ encoder: MeshoptEncoder, level: "high" }),
   );
   mkdirSync(dirname(out), { recursive: true });
   await io.write(out, doc);
