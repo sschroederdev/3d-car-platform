@@ -13,7 +13,7 @@ Only use licenses that allow redistribution. Own scans are credited to the perso
 
 ## car-standin.glb
 
-The whole car in meters: a 1954 Crestline Victoria hardtop with the 239 V8 and a cabin. Built by `npm run gen:standin` from the shapes in `scripts/car/`, one module per system, and compressed by `scripts/optimize-glb.ts`. No other 3D model was copied, traced or measured for it.
+The whole car in meters: a 1954 Crestline Victoria hardtop with the 239 V8 and a cabin. Built by `npm run gen:standin` from the shapes in `scripts/car/`, one module per system, and compressed by `scripts/optimize-glb.ts`. The block, heads, rocker covers, both manifolds, oil pan, timing cover and gas tank are solids built in [SolidCraft](https://github.com/tangency-labs/solidcraft) by `npm run gen:solids` from `scripts/car/solidcraft/engine-parts.ts`. No other 3D model was copied, traced or measured for it.
 
 It is not a scan. Each shape follows published dimensions where they exist and is estimated everywhere else. The viewer says which is which for every part, and `docs/3D-MEASUREMENTS.md` (written by the same command) lists what to measure or photograph to make the estimated ones exact. Estimated sizes live only in `scripts/car/`. Do not copy them into `data/`.
 

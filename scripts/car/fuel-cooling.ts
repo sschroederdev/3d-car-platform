@@ -1,5 +1,5 @@
 // Fuel, cooling and exhaust. Tank outline, hose sizes, fan diameter and pipe diameter are sourced; see each part.
-import { C, arc, box, circle, crisp, cyl, deg, hex, hose, ink, inFrame, lathe, notModeled, part, pipe, ring, rod, rrect, skin, slab, spring, turn, v3, type P2, type P3 } from "./kit";
+import { C, arc, box, circle, crisp, cyl, deg, hex, hose, ink, inFrame, lathe, notModeled, part, pipe, ring, rod, skin, slab, solid, spring, turn, v3, type P2, type P3 } from "./kit";
 import { BELT_X, FAN_Y } from "./engine";
 import { ENGINE, XR } from "./layout";
 
@@ -48,14 +48,7 @@ function fuelOnEngine() {
 export const TANK = { x: -77.5, top: 19.4 };
 function tank() {
   inFrame([TANK.x, TANK.top, 0], () => {
-    const half = (inset: number): P2[] => rrect(21 - inset, 26.5 - inset, 3.2 - inset / 4, 6);
-    const ribs = [-7, 0, 7].map((z) => box([0.5, -0.02, z], [13, 0.35, 1.1], 0.17)), foot = [-6, 6].map((z) => box([0, -7.45, z], [15, 0.3, 1.6], 0.14));
-    part("fuel", "fuel_tank", "steel", [0, 0, 0], [
-      ink(0x9a9c98, slab(half(0), "y", -3.6, 3.6, { bevel: 1.1, seg: 4 }), slab(half(0), "y", -7.5, 3.9, { bevel: 1.4, seg: 4 }), ...ribs, ...foot),
-      ink(0x8a8c88, slab(rrect(23, 28.5, 3.6, 6), "y", -3.68, 0.14)),
-      ink(0x9a9c98, pipe([[-8.6, -1.6, 0], [-11.6, -0.9, 0], [-14.6, 2.0, 0], [-17.6, 5.0, 0]], 1.12, 18, 16), ring([-9.7, -1.5, 0], [-0.9, 0.2, 0], 0.9, 1.6, 0.25)),
-      ink(C.steel, ring([1.2, 0.1, 0], "y", 1.15, 1.75, 0.2), hex([4, -7.5, 5], [0, -1, 0], 0.8, 0.3)),
-    ], { sourced: "28.5 x 23 in over the flange, 26.5 x 21 in without it, 7.5 in deep, measured by two sellers on the reproduction tank.", need: "Where the filler neck leaves the tank, and how far the tank sits behind the axle.", value: 1 });
+    part("fuel", "fuel_tank", "steel", [0, 0, 0], solid("gasTank"), { sourced: "28.5 x 23 in over the flange, 26.5 x 21 in without it, 7.5 in deep, measured by two sellers on the reproduction tank.", need: "Where the filler neck leaves the tank, and how far the tank sits behind the axle.", value: 1 });
     const strap = (z: number) => {
       const p: P2[] = [[-11.8, 1.0], [-11.75, -3.6], [-10.8, -6.4], [-9.4, -7.75], [9.4, -7.75], [10.8, -6.4], [11.75, -3.6], [11.8, 1.0]];
       return skin(p.map(([x, y]) => [[x, y, z - 0.75], [x, y, z + 0.75]]));

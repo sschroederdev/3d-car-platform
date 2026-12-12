@@ -1,5 +1,6 @@
 // Shared shape builders for the car model. Everything is in inches; gen-standin.ts scales to meters on export.
 // Axes: +X forward, +Y up, +Z to the car's right. Origin on the ground at mid-wheelbase.
+import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -223,6 +224,29 @@ export function ink(color: number, ...gs: Geo[]): Geo {
   for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3);
   g.setAttribute("color", new THREE.BufferAttribute(a, 3));
   return g;
+}
+
+/** A part built in SolidCraft (scripts/car/solidcraft/), in inches and in the frame it was designed in. Reads the plain GLB that `npm run gen:solids` writes. */
+export function solid(name: string): Geo {
+  const b = readFileSync(new URL(`./solidcraft/${name}.glb`, import.meta.url)), end = 20 + b.readUInt32LE(12), j = JSON.parse(b.toString("utf8", 20, end));
+  const read = (i: number) => {
+    const a = j.accessors[i], v = j.bufferViews[a.bufferView], n = a.count * ({ SCALAR: 1, VEC3: 3 } as Record<string, number>)[a.type], from = end + 8 + (v.byteOffset ?? 0) + (a.byteOffset ?? 0);
+    const bytes = b.buffer.slice(b.byteOffset + from, b.byteOffset + from + n * (a.componentType === 5123 ? 2 : 4));
+    return a.componentType === 5126 ? new Float32Array(bytes) : a.componentType === 5123 ? new Uint16Array(bytes) : new Uint32Array(bytes);
+  };
+  type Node = { mesh?: number; children?: number[]; matrix?: number[]; translation?: P3; rotation?: [number, number, number, number]; scale?: P3 };
+  const walk = (i: number, parent: THREE.Matrix4): Geo[] => {
+    const n: Node = j.nodes[i], own = n.matrix ? new THREE.Matrix4().fromArray(n.matrix) : new THREE.Matrix4().compose(v3(n.translation ?? [0, 0, 0]), new THREE.Quaternion(...(n.rotation ?? [0, 0, 0, 1])), v3(n.scale ?? [1, 1, 1]));
+    const m = parent.clone().multiply(own), primitives: { attributes: Record<string, number>; indices: number; material: number }[] = n.mesh === undefined ? [] : j.meshes[n.mesh].primitives;
+    return [...primitives.map((p) => {
+      const g = new THREE.BufferGeometry(), [r, gr, bl] = j.materials[p.material].pbrMetallicRoughness.baseColorFactor;
+      for (const [k, at] of [["position", "POSITION"], ["normal", "NORMAL"]]) g.setAttribute(k, new THREE.Float32BufferAttribute(read(p.attributes[at]), 3));
+      g.setIndex([...read(p.indices)]);
+      return ink(new THREE.Color(r, gr, bl).getHex(), g).applyMatrix4(m);
+    }), ...(n.children ?? []).flatMap((c) => walk(c, m))];
+  };
+  const inches = new THREE.Matrix4().makeScale(1 / 0.0254, 1 / 0.0254, 1 / 0.0254);
+  return fuse((j.scenes[0].nodes as number[]).flatMap((i) => walk(i, inches)));
 }
 
 // ---- the model: named meshes grouped by system ----
