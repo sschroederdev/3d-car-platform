@@ -824,16 +824,34 @@
         "value": 2
       },
       "standin_tire_front": {
-        "sourced": "6.70-15 tire at the radius that gives 753 turns per mile."
+        "sourced": "6.70-15 tire at the radius that gives 753 turns per mile. Whitewall as wide as on a photo of a 1954 Victoria.",
+        "need": "Brand and tread of the tires on the car, and the width of the whitewall.",
+        "value": 3
       },
       "standin_wheel_front": {
-        "sourced": "15 x 5 in rim, five studs on a 4.5 in circle."
+        "sourced": "15 x 5K rim with a 0.062 in offset, five studs on a 4.5 in circle: shop manual supplement, p. 151.",
+        "need": "Photo of a wheel with its cover off, from the front and from the back.",
+        "value": 2
+      },
+      "standin_wheel_cover_front": {
+        "sourced": "Full cover with a ribbed step and the crest on red, read off photos of two 1954 Victorias.",
+        "need": "Diameter of a cover, and how far its center stands out.",
+        "value": 3
       },
       "standin_tire_rear": {
-        "sourced": "6.70-15 tire at the radius that gives 753 turns per mile."
+        "sourced": "6.70-15 tire at the radius that gives 753 turns per mile. Whitewall as wide as on a photo of a 1954 Victoria.",
+        "need": "Brand and tread of the tires on the car, and the width of the whitewall.",
+        "value": 3
       },
       "standin_wheel_rear": {
-        "sourced": "15 x 5 in rim, five studs on a 4.5 in circle."
+        "sourced": "15 x 5K rim with a 0.062 in offset, five studs on a 4.5 in circle: shop manual supplement, p. 151.",
+        "need": "Photo of a wheel with its cover off, from the front and from the back.",
+        "value": 2
+      },
+      "standin_wheel_cover_rear": {
+        "sourced": "Full cover with a ribbed step and the crest on red, read off photos of two 1954 Victorias.",
+        "need": "Diameter of a cover, and how far its center stands out.",
+        "value": 3
       },
       "battery": {
         "sourced": "Group 2 case, 10 3/8 x 7 1/8 x 9 3/8 in, at the right front of the engine bay.",

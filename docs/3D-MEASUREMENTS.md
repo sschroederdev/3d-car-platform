@@ -76,6 +76,8 @@ Five sets of photos settle the most:
 | Idler arm kit, manual steering | Length of the arm between centers. |
 | Outer tie rod end | Length from the center of the stud to the end of the thread. |
 | Tie rod adjusting sleeve | Length of the sleeve. |
+| Wheel front (not in the parts list) | Photo of a wheel with its cover off, from the front and from the back. |
+| Wheel rear (not in the parts list) | Photo of a wheel with its cover off, from the front and from the back. |
 | Voltage regulator | Length, width and height of the cover. |
 | Starter motor | Length and diameter of the body. |
 | Ignition coil | Photo showing where the coil is bolted. |
@@ -137,6 +139,10 @@ Five sets of photos settle the most:
 | Horn ring insulator | Diameter and thickness. |
 | Horn button / horn ring spring | Diameter and free length. |
 | Drag link seals, set of 4 | Outside diameter of one seal. |
+| Tire front (not in the parts list) | Brand and tread of the tires on the car, and the width of the whitewall. |
+| Wheel cover front (not in the parts list) | Diameter of a cover, and how far its center stands out. |
+| Tire rear (not in the parts list) | Brand and tread of the tires on the car, and the width of the whitewall. |
+| Wheel cover rear (not in the parts list) | Diameter of a cover, and how far its center stands out. |
 | Battery | Distance from the battery to the radiator and to the fender. |
 | Trunk lid (not in the parts list) | Length of the lid over the curve. |
 | Front bumper (not in the parts list) | Height of the bumper face. |

@@ -1,28 +1,34 @@
-// Wheels, tires and wheel covers. Sourced: 6.70-15 tire, 15 x 5 rim, five studs on a 4.5 in circle (Ford's 1954 sheet and shop manual supplement p. 151).
+// Wheels, tires and wheel covers, built in SolidCraft (solidcraft/wheel-parts.ts). Sourced: 6.70-15 tire, 15 x 5K rim, 0.062 in offset,
+// five studs on a 4.5 in circle (Ford's shop manual supplement 7098-54, p. 151, and the 1954 sheet).
 import * as THREE from "three";
-import { C, bothSides, box, circle, crisp, flip, hex, ink, lathe, turn, type P2, type P3 } from "./kit";
+import { bothSides, part, soft, solid, turn, type Geo, type P3 } from "./kit";
 import { TRACK_F, TRACK_R, WHEEL_Y, XF, XR } from "./layout";
+import { TIRE } from "./solidcraft/wheel-parts";
+
+/** The solid's tread ribs are straight. Shift every other point sideways, which turns their edges into the zigzag of a bias ply tread, and paint the whitewall. */
+function tread(g: Geo): Geo {
+  const p = g.getAttribute("position"), c = g.getAttribute("color"), white = new THREE.Color(0xeee9dc), [w0, w1] = TIRE.white;
+  const at = (i: number) => Math.hypot(p.getX(i), p.getY(i)), angle = (i: number) => Math.round(((Math.atan2(p.getY(i), p.getX(i)) * 180) / Math.PI + 360) * 20) % 7200;
+  const belt = (i: number) => at(i) > TIRE.radius - 0.5 && Math.abs(p.getZ(i)) < TIRE.groove;
+  const order = [...new Set(Array.from({ length: p.count }, (_, i) => i).filter(belt).map(angle))].sort((a, b) => a - b);
+  const side = new Map(order.map((a, i) => [a, i % 2 ? 0.07 : -0.07]));
+  for (let i = 0; i < p.count; i++) {
+    const r = at(i), z = p.getZ(i);
+    if (z > 0 && r > w0 && r < w1) c.setXYZ(i, white.r, white.g, white.b);
+    if (belt(i)) p.setZ(i, z + side.get(angle(i))!);
+  }
+  return soft(g);
+}
 
 export function wheels() {
-  // 6.70-15 tire at its published rolling radius, on a 15 x 5 rim. Whitewalls and full covers are a style choice.
-  const R = WHEEL_Y, HW = 3.35, BEAD = 7.5, white = (r: number) => r > BEAD + 1.15 && r < BEAD + 3.35;
-  const side: P2[] = [[BEAD, 2.5], [BEAD + 0.5, 2.85], [BEAD + 1.1, 3.0], [BEAD + 1.2, 3.02], [BEAD + 2.6, HW], [BEAD + 3.3, 3.33], [BEAD + 3.4, 3.32], [R - 1.3, 3.0], [R - 0.55, 2.72], [R - 0.2, 2.45], [R - 0.06, 2.1], [R, 1.6]];
-  const grooves: P2[] = [1.55, 0.75, 0].flatMap((z): P2[] => (z ? [[R, z + 0.12], [R - 0.28, z + 0.1], [R - 0.28, z - 0.1], [R, z - 0.12]] : [[R, 0.12], [R - 0.28, 0.1]]));
-  const half = [...side, ...crisp(grooves)], full = [...half, ...[...half].reverse().map(([r, z]) => [r, -z] as const)];
-  const tire = (c: P3) => {
-    const g = lathe(full, [0, 0, 0], "z", 60), p = g.getAttribute("position"), b = new THREE.Color(0x1b1b1c), w = new THREE.Color(0xeee9dc), col = new Float32Array(p.count * 3);
-    for (let i = 0; i < p.count; i++) (white(Math.hypot(p.getX(i), p.getY(i))) && p.getZ(i) > 0 ? w : b).toArray(col, i * 3);
-    g.setAttribute("color", new THREE.BufferAttribute(col, 3));
-    return flip(g).translate(c[0], c[1], c[2]);
-  };
-  const rim = (c: P3) => [ink(0x2f7f86, lathe([[7.95, 2.75], [7.6, 2.7], [7.45, 2.1], [7.4, 1.6], [6.6, 1.2], [6.6, -0.9], [7.4, -1.6], [7.45, -2.1], [7.6, -2.7], [7.95, -2.75]], c, "z", 44), lathe([[6.6, 0.6], [5.9, 1.2], [5.0, 1.15], [4.2, 0.75], [3.5, 0.55], [3.0, 0.45], [1.5, 0.45], [1.5, 0.6], [3.0, 0.62]], c, "z", 40)),
-    ink(C.steel, ...circle(0, 0, 2.25, 5).map(([x, y]) => hex([c[0] + x, c[1] + y, c[2] + 0.5], "z", 0.81, 0.5)))];
-  const cover = (c: P3) => ink(C.chrome, lathe([[0, 3.75], [1.0, 3.7], [1.7, 3.45], [1.9, 3.1], [2.1, 3.02], [2.6, 3.05], [3.0, 2.7], [3.4, 2.4], [5.2, 2.75], [6.2, 2.7], [6.6, 2.5], [7.2, 2.75], [7.75, 2.7], [7.8, 2.4], [7.6, 2.2]], c, "z", 48),
-    ...Array.from({ length: 24 }, (_, i) => turn(box([4.6, 0, 2.66], [2.2, 0.16, 0.12], 0.05), "z", (i / 24) * Math.PI * 2).translate(c[0], c[1], c[2])));
+  const tire = tread(solid("tire")), rim = soft(solid("steelWheel")), cover = soft(solid("wheelCover"));
   for (const [end, x, track] of [["front", XF, TRACK_F], ["rear", XR, TRACK_R]] as const) {
-    const c: P3 = [x, WHEEL_Y, track / 2];
-    bothSides("suspension", `standin_tire_${end}`, "rubber", [0, 0, 46], tire(c), { sourced: "6.70-15 tire at the radius that gives 753 turns per mile." });
-    bothSides("suspension", `standin_wheel_${end}`, "paint", [0, 0, 56], rim(c), { sourced: "15 x 5 in rim, five studs on a 4.5 in circle." });
-    bothSides("suspension", `standin_wheel_cover_${end}`, "chrome", [0, 0, 66], cover(c));
+    const c: P3 = [x, WHEEL_Y, track / 2], on = (g: Geo) => g.clone().translate(...c);
+    bothSides("suspension", `standin_tire_${end}`, "rubber", [0, 0, 46], on(tire), { sourced: "6.70-15 tire at the radius that gives 753 turns per mile. Whitewall as wide as on a photo of a 1954 Victoria.", need: "Brand and tread of the tires on the car, and the width of the whitewall.", value: 3 });
+    bothSides("suspension", `standin_wheel_${end}`, "paint", [0, 0, 56], on(rim), { sourced: "15 x 5K rim with a 0.062 in offset, five studs on a 4.5 in circle: shop manual supplement, p. 151.", need: "Photo of a wheel with its cover off, from the front and from the back.", value: 2 });
+    // Turned around, not mirrored, so the crest reads right on both sides of the car.
+    const name = `standin_wheel_cover_${end}`;
+    part("suspension", `${name}__rh`, "chrome", [0, 0, 66], on(cover));
+    part("suspension", name, "chrome", [0, 0, -66], turn(on(cover), "y", Math.PI, [x, 0, 0]), { sourced: "Full cover with a ribbed step and the crest on red, read off photos of two 1954 Victorias.", need: "Diameter of a cover, and how far its center stands out.", value: 3 });
   }
 }

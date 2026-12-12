@@ -2,6 +2,7 @@
 // 10 in drums, lining length, width and thickness, cylinder bores, hose length, 4.5 in bolt circle, spindle bearing bores.
 import { C, arc, ball, beam, bothSides, box, circle, crisp, cyl, deg, fuse, gear, hex, hose, ink, lathe, move, notModeled, part, pipe, ring, rod, rrect, slab, solid, spring, turn, type Finish, type Geo, type Info, type P2, type P3 } from "./kit";
 import { ENGINE, REAR_JOINT, TRACK_F, TRACK_R, WHEEL_Y, XF, XR } from "./layout";
+import { MOUNT } from "./solidcraft/wheel-parts";
 
 const CY = ENGINE[1], SHAFT = 53.06;
 const DROP = Math.atan2(CY - REAR_JOINT[1], Math.sqrt(SHAFT ** 2 - (CY - REAR_JOINT[1]) ** 2));
@@ -66,9 +67,9 @@ const corner = (name: string, finish: Finish, x: number, track: number, out: P3,
 
 function brakes() {
   const f = (name: string, finish: Finish, out: number, shapes: Geo | Geo[], about?: Info, dx = 0, dy = 0) => corner(name, finish, XF, TRACK_F, [dx, dy, out], shapes, about);
-  const FACE = 0.55, SHOE_Z = -1.25, PLATE = -2.75, R = 5; // hub face, shoe center and backing plate, measured from the wheel center plane
+  const FACE = MOUNT + 0.05, IN = MOUNT - 0.4, SHOE_Z = -1.25, PLATE = -2.75, R = 5; // hub face, shoe center and backing plate, measured from the wheel center plane. The drums were drawn with their outer face 0.4 in out; IN moves it to the face of the wheel
 
-  f("brake_front_drum", "iron", 25, solid("drumFront"), { sourced: "10 in inside, steel disc with a cast iron drum, wide enough for the 2.25 in lining.", need: "Depth and outside diameter of a drum.", value: 2 });
+  f("brake_front_drum", "iron", 25, solid("drumFront").translate(0, 0, IN), { sourced: "10 in inside, steel disc with a cast iron drum, wide enough for the 2.25 in lining.", need: "Depth and outside diameter of a drum.", value: 2 });
   f("brake_front_hub", "steel", 18, [
     ink(C.cast, lathe(crisp([[0.95, -2.6], [1.5, -2.6], [1.5, -1.2], [1.35, -0.8], [1.35, FACE - 0.45], [2.95, FACE - 0.45], [2.95, FACE - 0.17], [1.4, FACE - 0.1], [1.3, 1.9], [0.8, 1.9]]), [0, 0, 0], "z", 36)),
     ink(C.steel, ...circle(0, 0, 2.25, 5).flatMap(([x, y]) => [cyl([x, y, FACE - 0.5], [x, y, FACE + 0.95], 0.25, 0.25, 14), cyl([x, y, FACE - 0.62], [x, y, FACE - 0.45], 0.4, 0.4, 14)]), lathe([[1.16, 1.9], [1.16, 2.6], [0.95, 2.95], [0, 3.05]], [0, 0, 0], "z", 24)),
@@ -124,7 +125,7 @@ function brakes() {
 
   // Rear: drum, with plain shapes for the shoes and plate behind it.
   const r = (name: string, finish: Finish, out: number, shapes: Geo | Geo[], about?: Info, dx = 0, dy = 0) => corner(name, finish, XR, TRACK_R, [dx, dy, out], shapes, about);
-  r("brake_rear_drum", "iron", 12, [solid("drumRear"), ink(C.steel, ...circle(0, 0, 2.25, 5).map(([x, y]) => cyl([x, y, 0.3], [x, y, FACE + 0.9], 0.25, 0.25, 12)), lathe([[1.45, 0.3], [1.3, 0.7], [0.7, 0.9], [0, 0.95]], [0, 0, 0], "z", 24))], { sourced: "10 in inside, wide enough for the 1.75 in rear lining.", need: "Depth and outside diameter of a drum.", value: 2 });
+  r("brake_rear_drum", "iron", 12, [solid("drumRear").translate(0, 0, IN), ink(C.steel, ...circle(0, 0, 2.25, 5).map(([x, y]) => cyl([x, y, 0.3], [x, y, FACE + 0.9], 0.25, 0.25, 12)), lathe([[1.45, 0.3], [1.3, 0.7], [0.7, 0.9], [0, 0.95]], [0, 0, 0], "z", 24))], { sourced: "10 in inside, wide enough for the 1.75 in rear lining.", need: "Depth and outside diameter of a drum.", value: 2 });
   r("standin_rear_shoes", "cloth", 4, [...shoe(1, 0.187, 1.75), ...shoe(-1, 0.187, 1.75)].map((g) => g.translate(0, 0, 0.1)), { sourced: "Lining 10.85 x 1.75 x 0.187 in." });
   r("standin_rear_backing_plate", "iron", -4, [ink(C.black, ring([0, 0, -2.35], "z", 1.6, 5.75, 0.1, 48), lathe(crisp([[5.75, -0.06], [5.75, 0.3], [5.85, 0.3], [5.85, -0.06]]), [0, 0, -2.35], "z", 48)), ink(C.cast, lathe(crisp([[0, -0.9], [0.68, -0.9], [0.68, 0.9], [0, 0.9]]), [0, wy, SHOE_Z + 0.1], "x", 20), box([0, wy, -1.9], [1.6, 1, 0.8], 0.15))]);
   r("brake_parking_lever_clip", "steel", 8, ink(C.steel, slab([...arc(0, 0, 0.36, deg(40), deg(320), 16), ...arc(0, 0, 0.25, deg(320), deg(40), 16)], "z", -0.03, 0.06).translate(-3.6, 2.0, SHOE_Z + 0.32)), { need: "Photo of the parking brake lever on a rear shoe.", value: 3 }, -6, 6);
