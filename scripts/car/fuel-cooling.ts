@@ -1,6 +1,5 @@
 // Fuel, cooling and exhaust. Tank outline, hose sizes, fan diameter and pipe diameter are sourced; see each part.
-import { C, arc, box, circle, crisp, cyl, deg, hex, ink, inFrame, lathe, notModeled, part, pipe, ring, rod, rrect, skin, slab, spring, turn, v3, type P2, type P3 } from "./kit";
-import * as THREE from "three";
+import { C, arc, box, circle, crisp, cyl, deg, hex, hose, ink, inFrame, lathe, notModeled, part, pipe, ring, rod, rrect, skin, slab, spring, turn, v3, type P2, type P3 } from "./kit";
 import { BELT_X, FAN_Y } from "./engine";
 import { ENGINE, XR } from "./layout";
 
@@ -73,16 +72,6 @@ function tank() {
     part("fuel", "fuel_filler_neck_grommet", "rubber", [-7, 7, 0], ink(C.rubber, lathe([[1.13, -0.35], [1.75, -0.4], [1.85, -0.15], [1.5, 0], [1.85, 0.15], [1.75, 0.4], [1.13, 0.35]], [-16.4, 3.85, 0], away, 28)), { need: "Hole size in the rear panel.", value: 3 });
     part("fuel", "fuel_cap", "chrome", [-13, 13, 0], ink(C.chrome, lathe([[1.0, -0.4], [1.45, -0.4], [1.5, 0.2], [1.35, 0.4], [0.6, 0.48], [0, 0.5]], mouth, away, 28), turn(box([0, 0, 0], [0.9, 0.35, 0.4], 0.12), "z", deg(135)).translate(mouth[0] - 0.35, mouth[1] + 0.34, 0)), { need: "Diameter of the cap.", value: 3 });
   });
-}
-
-/** Curve through points, bowed until the centerline has the wanted length. */
-function hose(from: P3, to: P3, dirA: P3, dirB: P3, length: number): P3[] {
-  const a = v3(from), b = v3(to);
-  const at = (k: number) => [a, a.clone().addScaledVector(v3(dirA).normalize(), k), b.clone().addScaledVector(v3(dirB).normalize(), k), b];
-  let lo = 0.1, hi = length;
-  for (let i = 0; i < 30; i++) { const k = (lo + hi) / 2; const [p, q, r, s] = at(k); if (new THREE.CubicBezierCurve3(p, q, r, s).getLength() < length) lo = k; else hi = k; }
-  const [p, q, r, s] = at(lo);
-  return new THREE.CubicBezierCurve3(p, q, r, s).getPoints(12).map((v) => v.toArray() as unknown as P3);
 }
 
 function cooling() {

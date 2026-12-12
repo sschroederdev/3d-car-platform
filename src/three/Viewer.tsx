@@ -224,7 +224,7 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
   const [inside, setInside] = useState(false);
   const goInside = () => { setInside(!inside); setSelected(null); setExploded(false); setSeeThrough(false); };
   const pickSystem = (id: string) => { setSystem(id); setInside(false); setSelected(null); setSeeThrough(false); };
-  const frame = useMemo(() => (selected ? shown.filter((m) => m.name === selected) : shown), [shown, selected]);
+  const frame = useMemo(() => (selected ? shown.filter((m) => baseNode(m.name) === baseNode(selected)) : shown), [shown, selected]);
   const part = selected ? partForNode(selected, vehicle.parts) : undefined;
   const { parts: basisOf } = MODELS[model], basis = part && basisOf?.[part.id];
   const hasBody = !system && meshes.some((m) => isBody(m.name));
@@ -255,11 +255,13 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
         )}
       </div>
       <section className="v3d-panel">
-        <div className="v3d-buttons" role="group" aria-label="Model">
-          {Object.keys(MODELS).map((id) => (
-            <button key={id} type="button" aria-pressed={id === model} onClick={() => onModel(id)}>{MODELS[id].label}</button>
-          ))}
-        </div>
+        {Object.keys(MODELS).length > 1 && (
+          <div className="v3d-buttons" role="group" aria-label="Model">
+            {Object.keys(MODELS).map((id) => (
+              <button key={id} type="button" aria-pressed={id === model} onClick={() => onModel(id)}>{MODELS[id].label}</button>
+            ))}
+          </div>
+        )}
         {Object.keys(bySystem).length > 1 && (
           <label className="v3d-system">
             Show

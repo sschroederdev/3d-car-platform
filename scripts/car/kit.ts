@@ -140,6 +140,28 @@ export function thick(g: Geo, t: number): Geo {
   return fuse([g, flip(inner)]);
 }
 
+/** Curve through points, leaving each end in a given direction and bowed until the centerline has the wanted length. */
+export function hose(from: P3, to: P3, dirA: P3, dirB: P3, length: number): P3[] {
+  const a = v3(from), b = v3(to);
+  const at = (k: number) => [a, a.clone().addScaledVector(v3(dirA).normalize(), k), b.clone().addScaledVector(v3(dirB).normalize(), k), b];
+  let lo = 0.1, hi = length;
+  for (let i = 0; i < 30; i++) { const k = (lo + hi) / 2; const [p, q, r, s] = at(k); if (new THREE.CubicBezierCurve3(p, q, r, s).getLength() < length) lo = k; else hi = k; }
+  const [p, q, r, s] = at(lo);
+  return new THREE.CubicBezierCurve3(p, q, r, s).getPoints(12).map((v) => v.toArray() as unknown as P3);
+}
+
+/** Square tube along a path: width sideways, height upright. */
+export function beam(path: readonly P3[], w: number, h: number, round = false): Geo {
+  const pts = round ? new THREE.CatmullRomCurve3(path.map(v3), false, "centripetal").getPoints(path.length * 4) : path.map(v3);
+  const rows = pts.map((p, i) => {
+    const d = pts[Math.min(i + 1, pts.length - 1)].clone().sub(pts[Math.max(i - 1, 0)]).normalize();
+    const side = new THREE.Vector3().crossVectors(d, UP).normalize(), up = new THREE.Vector3().crossVectors(side, d).normalize();
+    return ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const).map(([a, b]) => p.clone().addScaledVector(side, (a * w) / 2).addScaledVector(up, (b * h) / 2).toArray() as unknown as P3);
+  });
+  const cap = (r: P3[]) => skin([[r[0], r[1]], [r[3], r[2]]]);
+  return soft(fuse([skin(rows, true), cap(rows[0]), cap(rows[rows.length - 1])]));
+}
+
 // ---- editing ----
 /** Reverse the triangles and normals: needed after mirroring. */
 export function flip(g: Geo): Geo {

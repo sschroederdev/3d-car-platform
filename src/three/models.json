@@ -92,10 +92,15 @@
       "fuel_sending_unit_float",
       "fuel_filler_neck_grommet",
       "fuel_cap",
+      "standin_flywheel",
+      "clutch_disc_v8",
+      "standin_pressure_plate",
+      "standin_bell_housing",
       "standin_transmission",
       "standin_driveshaft",
+      "driveshaft_rear_ujoint",
+      "standin_driveshaft_front_joint",
       "standin_rear_axle",
-      "standin_rear_axle_center",
       "standin_steering_gear",
       "steering_worm_shaft",
       "standin_steering_wheel",
@@ -109,21 +114,56 @@
       "standin_wheel_cover_rr",
       "susp_front_shock",
       "susp_front_shock__rh",
-      "brake_master_cylinder",
-      "brake_rear_drum",
-      "brake_rear_drum__rh",
-      "brake_front_backing_plate",
-      "brake_front_drum",
-      "brake_front_shoe_primary",
-      "brake_front_shoe_secondary",
-      "brake_front_wheel_cylinder",
-      "brake_front_hose",
-      "brake_front_backing_plate__rh",
       "brake_front_drum__rh",
+      "brake_front_drum",
+      "brake_front_hub__rh",
+      "brake_front_hub",
+      "brake_front_wheel_bearings__rh",
+      "brake_front_wheel_bearings",
+      "brake_front_backing_plate__rh",
+      "brake_front_backing_plate",
+      "brake_front_baffle_gasket__rh",
+      "brake_front_baffle_gasket",
+      "brake_front_adjusting_hole_cover__rh",
+      "brake_front_adjusting_hole_cover",
+      "brake_front_anchor_pin__rh",
+      "brake_front_anchor_pin",
       "brake_front_shoe_primary__rh",
+      "brake_front_shoe_primary",
       "brake_front_shoe_secondary__rh",
+      "brake_front_shoe_secondary",
+      "brake_front_retracting_spring__rh",
+      "brake_front_retracting_spring",
+      "brake_front_adjusting_screw__rh",
+      "brake_front_adjusting_screw",
+      "brake_front_adjusting_screw_spring__rh",
+      "brake_front_adjusting_screw_spring",
+      "brake_front_hold_down_kit__rh",
+      "brake_front_hold_down_kit",
       "brake_front_wheel_cylinder__rh",
+      "brake_front_wheel_cylinder",
+      "brake_front_wheel_cylinder_kit__rh",
+      "brake_front_wheel_cylinder_kit",
+      "brake_front_wheel_cylinder_hardware__rh",
+      "brake_front_wheel_cylinder_hardware",
       "brake_front_hose__rh",
+      "brake_front_hose",
+      "brake_front_hose_bolt__rh",
+      "brake_front_hose_bolt",
+      "brake_front_hose_gasket__rh",
+      "brake_front_hose_gasket",
+      "brake_front_hose_clip__rh",
+      "brake_front_hose_clip",
+      "brake_rear_drum__rh",
+      "brake_rear_drum",
+      "standin_rear_shoes__rh",
+      "standin_rear_shoes",
+      "standin_rear_backing_plate__rh",
+      "standin_rear_backing_plate",
+      "brake_parking_lever_clip__rh",
+      "brake_parking_lever_clip",
+      "brake_master_cylinder",
+      "brake_line_kit",
       "battery",
       "tail_l",
       "tail_r"
@@ -334,24 +374,129 @@
         "sourced": "2 in pipes and one reverse-flow muffler.",
         "need": "Muffler length and diameter, and a photo of the tail pipe route over the axle.",
         "value": 2
+      },
+      "standin_flywheel": {
+        "sourced": "146 teeth with a 3/8 in face."
+      },
+      "clutch_disc_v8": {
+        "sourced": "10 in outside, 6.75 in inside, two facings 0.125 in thick, 10 splines."
+      },
+      "standin_driveshaft": {
+        "sourced": "2.75 in tube, 53.06 in from joint to joint."
+      },
+      "driveshaft_rear_ujoint": {
+        "sourced": "Cross type with 1 in caps and wings 3.125 in across."
+      },
+      "standin_rear_axle": {
+        "sourced": "The lowest point clears the road by 8.1 in, as published."
+      },
+      "brake_front_drum": {
+        "sourced": "10 in inside, steel disc with a cast iron drum, wide enough for the 2.25 in lining.",
+        "need": "Depth and outside diameter of a drum.",
+        "value": 2
+      },
+      "brake_front_hub": {
+        "sourced": "Five 1/2 in studs on a 4.5 in circle.",
+        "need": "Overall length of the hub.",
+        "value": 3
+      },
+      "brake_front_wheel_bearings": {
+        "sourced": "Spindle fits: 1.2495 in inner bearing, 0.7495 in outer bearing.",
+        "need": "Numbers stamped on the bearings, which give their outside sizes.",
+        "value": 2
+      },
+      "brake_front_backing_plate": {
+        "need": "Outside diameter of the plate and a photo of its back.",
+        "value": 2
+      },
+      "brake_front_baffle_gasket": {
+        "need": "Trace of the old gasket on paper.",
+        "value": 3
+      },
+      "brake_front_adjusting_hole_cover": {
+        "need": "Size of the slot in the backing plate.",
+        "value": 3
+      },
+      "brake_front_anchor_pin": {
+        "sourced": "One per wheel, which is how a duo-servo brake works.",
+        "need": "Diameter of the pin.",
+        "value": 3
+      },
+      "brake_front_shoe_primary": {
+        "sourced": "Lining 10.85 x 2.25 x 0.187 in, riveted, for a 10 in drum.",
+        "need": "Photo of the assembled brake with the drum off.",
+        "value": 1
+      },
+      "brake_front_shoe_secondary": {
+        "sourced": "Lining 10.85 x 2.25 x 0.232 in, riveted, for a 10 in drum."
+      },
+      "brake_front_retracting_spring": {
+        "need": "Length of one spring, free.",
+        "value": 3
+      },
+      "brake_front_adjusting_screw": {
+        "need": "Overall length screwed in.",
+        "value": 3
+      },
+      "brake_front_adjusting_screw_spring": {
+        "need": "Length of the spring, free.",
+        "value": 3
+      },
+      "brake_front_hold_down_kit": {
+        "need": "Photo of the pins, springs and cups.",
+        "value": 3
+      },
+      "brake_front_wheel_cylinder": {
+        "sourced": "1.125 in bore.",
+        "need": "Length of the cylinder body.",
+        "value": 3
+      },
+      "brake_front_wheel_cylinder_kit": {
+        "sourced": "Boots, cups, pistons and spring for the 1.125 in bore."
+      },
+      "brake_front_wheel_cylinder_hardware": {
+        "need": "Bolt size.",
+        "value": 3
+      },
+      "brake_front_hose": {
+        "sourced": "14.25 in long."
+      },
+      "brake_front_hose_bolt": {
+        "need": "Thread size and length.",
+        "value": 3
+      },
+      "brake_front_hose_clip": {
+        "need": "Photo of the bracket on the frame.",
+        "value": 3
+      },
+      "brake_rear_drum": {
+        "sourced": "10 in inside, wide enough for the 1.75 in rear lining.",
+        "need": "Depth and outside diameter of a drum.",
+        "value": 2
+      },
+      "standin_rear_shoes": {
+        "sourced": "Lining 10.85 x 1.75 x 0.187 in."
+      },
+      "brake_parking_lever_clip": {
+        "need": "Photo of the parking brake lever on a rear shoe.",
+        "value": 3
+      },
+      "brake_master_cylinder": {
+        "sourced": "1.00 in bore, stop lamp switch on the cylinder.",
+        "need": "Photo of the cylinder on the firewall with a ruler beside it.",
+        "value": 1
+      },
+      "brake_line_kit": {
+        "sourced": "Six pieces.",
+        "need": "Photos from underneath showing where each brake line runs. The routes shown are a guess.",
+        "value": 1
       }
     },
     "notModeled": {
       "fuel_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump.",
-      "cooling_water_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump."
+      "cooling_water_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump.",
+      "clutch_disc_six": "Fits the 223 six. The model shows the V8, which has a 10 in disc.",
+      "brake_overhaul_kit_1954": "A kit. The parts in it are shown one by one under their own names."
     }
-  },
-  "brake": {
-    "label": "Front brake",
-    "url": "/models/front-brake-standin.glb",
-    "note": "Stand-in model built from simple shapes. Not to scale.",
-    "nodes": [
-      "brake_front_backing_plate",
-      "brake_front_drum",
-      "brake_front_shoe_primary",
-      "brake_front_shoe_secondary",
-      "brake_front_wheel_cylinder",
-      "brake_front_hose"
-    ]
   }
 }

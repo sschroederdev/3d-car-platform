@@ -19,7 +19,7 @@ const glb = (json: object) => {
 
 describe("externalUris", () => {
   it("passes the committed stand-in model", () => {
-    expect(externalUris(readFileSync("public/models/front-brake-standin.glb"))).toEqual([]);
+    expect(externalUris(readFileSync("public/models/car-standin.glb"))).toEqual([]);
   });
 
   it("allows embedded buffers and data: URIs", () => {

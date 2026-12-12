@@ -1,6 +1,5 @@
-// Generates the STAND-IN models from three.js primitives:
-// - public/models/front-brake-standin.glb: not to scale, arbitrary units.
-// - public/models/car-standin.glb: whole car in meters, sized from sourced overall dimensions where we have them
+// Generates the STAND-IN model from three.js primitives:
+// public/models/car-standin.glb: whole car in meters, sized from sourced overall dimensions where we have them
 //   (see public/models/README.md), everything else approximate.
 // Also updates the stand-in entries in src/three/models.json (label, url, note, mesh node names); imported models are kept.
 // Node names equal part ids where a part exists; "__rh" marks a right-hand twin of the same part; others start with "standin_".
@@ -10,6 +9,7 @@ import * as THREE from "three";
 import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { buildBody, tailLamp, type Finish } from "./car-body";
+import { drivetrainAndBrakes } from "./car/drivetrain-brakes";
 import { engine } from "./car/engine";
 import { fuelAndCooling } from "./car/fuel-cooling";
 import { entries, FINISH as FINISHES, info, notModeled } from "./car/kit";
@@ -31,32 +31,6 @@ const mesh = (parent: THREE.Object3D, name: string, geometry: THREE.BufferGeomet
   return m;
 };
 
-/** Front brake assembly. Axle axis is +Z (outboard). Arbitrary units, backing plate radius 1.1. */
-function addBrake(parent: THREE.Object3D, suffix = "") {
-  const add = (name: string, g: THREE.BufferGeometry, c: number, s?: (m: THREE.Mesh) => void) => mesh(parent, name + suffix, g, c, s);
-  add("brake_front_backing_plate", new THREE.CylinderGeometry(1.1, 1.1, 0.06, 48), 0x555a60, (m) => {
-    m.rotation.x = Math.PI / 2;
-    m.position.z = -0.1;
-  });
-  add("brake_front_drum", new THREE.CylinderGeometry(1.05, 1.05, 0.5, 48, 1, true), 0x3a3a3a, (m) => {
-    m.rotation.x = Math.PI / 2;
-    m.position.z = 0.25;
-    (m.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
-  });
-  // Shoes: arcs on each side, gap at the top for the wheel cylinder.
-  const shoe = () => new THREE.TorusGeometry(0.9, 0.07, 8, 32, Math.PI * 0.8);
-  add("brake_front_shoe_primary", shoe(), 0x8a6d3b, (m) => { m.rotation.z = Math.PI * 0.6; m.position.z = 0.15; });
-  add("brake_front_shoe_secondary", shoe(), 0x8a6d3b, (m) => { m.rotation.z = -Math.PI * 0.4; m.position.z = 0.15; });
-  add("brake_front_wheel_cylinder", new THREE.CylinderGeometry(0.1, 0.1, 0.45, 16), 0x9aa0a6, (m) => {
-    m.rotation.z = Math.PI / 2;
-    m.position.set(0, 0.8, 0.15);
-  });
-  const hosePath = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, 0.85, -0.15), new THREE.Vector3(0.3, 1.3, -0.35), new THREE.Vector3(0.9, 1.6, -0.5),
-  ]);
-  add("brake_front_hose", new THREE.TubeGeometry(hosePath, 24, 0.05, 8), 0x1f1f1f);
-}
-
 const meshNames = (root: THREE.Object3D) => {
   const names: string[] = [];
   root.traverse((o) => { if ((o as THREE.Mesh).isMesh) names.push(o.name); });
@@ -68,10 +42,6 @@ async function write(scene: THREE.Scene, path: string) {
   writeFileSync(path, Buffer.from(glb as ArrayBuffer));
   console.log(`wrote ${path}`);
 }
-
-// ---- front brake ----
-const brakeScene = new THREE.Scene();
-addBrake(brakeScene);
 
 // ---- whole car ----
 // Axes: +X forward, +Y up, +Z to the right (RH). Origin on the ground at mid-wheelbase, car centerline.
@@ -120,10 +90,6 @@ for (const [side, z] of [["lh", -17], ["rh", 17]] as const) {
 box(S.body, "standin_frame_crossmember_front", 0x2b2b2b, [XF + 6, 11, 0], [4, 4, 34]);
 box(S.body, "standin_frame_crossmember_rear", 0x2b2b2b, [XR - 14, 13, 0], [3, 4, 34]);
 
-box(S.drivetrain, "standin_transmission", 0x4a4a4a, [XF - 42, 20, 0], [20, 11, 11]);
-cyl(S.drivetrain, "standin_driveshaft", 0x3d3d3d, [(XF - 52 + XR + 6) / 2, 17, 0], 1.5, XF - 52 - XR - 6, "x");
-cyl(S.drivetrain, "standin_rear_axle", 0x3d3d3d, [XR, WY, 0], 1.8, TRACK_R - 10, "z");
-mesh(S.drivetrain, "standin_rear_axle_center", new THREE.SphereGeometry(5.5 * IN, 20, 14), 0x3d3d3d, (m) => m.position.set(XR * IN, WY * IN, 0));
 // Steering box on the left frame rail ahead of the axle; worm and shaft run up the column to the wheel.
 box(S.steering, "standin_steering_gear", 0x6d6d6d, [XF + 3, 18, -19], [6, 8, 5]);
 const colFrom = new THREE.Vector3(XF + 3, 20, -19).multiplyScalar(IN), colTo = new THREE.Vector3(XF - 50, 40, -16).multiplyScalar(IN);
@@ -137,8 +103,6 @@ box(S.electrical, "battery", 0x222222, [XF + 6, 32, 22], [10, 9, 7]);
 for (const [name, side] of [["tail_l", -1], ["tail_r", 1]] as const) {
   mesh(S.electrical, name, tailLamp(xRear, side).scale(IN, IN, IN), 0xb01818, (m) => { (m.material as THREE.MeshStandardMaterial).roughness = 0.2; });
 }
-box(S.brakes, "brake_master_cylinder", 0x9aa0a6, [XF - 34, 15, -14], [8, 4, 4]);
-
 // Tires and front shocks under suspension (there is no wheels system).
 // Tire outline as [radius, half width] from the inner bead over the tread to the outer bead. Whitewalls are a style choice, not a spec.
 const R = TIRE_D / 2, HW = SECTION / 2, BEAD = RIM / 2;
@@ -171,25 +135,6 @@ for (const [corner, x, track] of [["lf", XF, -TRACK_F], ["rf", XF, TRACK_F], ["l
 }
 cyl(S.suspension, "susp_front_shock", 0x7a7a7a, [XF - 2, 14, -TRACK_F / 2 + 11], 1, 10, "y");
 cyl(S.suspension, "susp_front_shock__rh", 0x7a7a7a, [XF - 2, 14, TRACK_F / 2 - 11], 1, 10, "y");
-cyl(S.brakes, "brake_rear_drum", 0x3a3a3a, [XR, WY, -TRACK_R / 2 + 3.5], 5, 2.5, "z");
-cyl(S.brakes, "brake_rear_drum__rh", 0x3a3a3a, [XR, WY, TRACK_R / 2 - 3.5], 5, 2.5, "z");
-
-// Front brake assembly at each front wheel: built in its own units, then baked into world meters so every
-// mesh sits directly under an identity sys_ group (the viewer's explode math relies on that).
-const BRAKE_SCALE = (5.5 * IN) / 1.1; // backing plate about 11 in across, approximate (front drum size is unsourced)
-for (const [suffix, z, turn] of [["", -TRACK_F / 2 + 4, Math.PI], ["__rh", TRACK_F / 2 - 4, 0]] as const) {
-  const rig = new THREE.Group();
-  rig.position.set(XF * IN, WY * IN, z * IN);
-  rig.rotation.y = turn; // LH: outboard is -Z
-  rig.scale.setScalar(BRAKE_SCALE);
-  addBrake(rig, suffix);
-  rig.updateMatrixWorld(true);
-  for (const m of [...rig.children] as THREE.Mesh[]) {
-    m.geometry.applyMatrix4(m.matrixWorld);
-    m.position.set(0, 0, 0); m.rotation.set(0, 0, 0); m.scale.set(1, 1, 1);
-    S.brakes.add(m);
-  }
-}
 // Bake per-mesh transforms too, so the GLB nodes carry only names (keeps explode offsets in world space).
 car.traverse((o) => {
   const m = o as THREE.Mesh;
@@ -200,7 +145,7 @@ car.traverse((o) => {
 });
 
 // Parts modeled in scripts/car. Materials are shared between meshes with the same finish, so the file stays small.
-engine(); fuelAndCooling();
+engine(); fuelAndCooling(); drivetrainAndBrakes();
 const shared = Object.fromEntries(Object.entries(FINISHES).map(([k, f]) => [k, new THREE.MeshStandardMaterial({ ...f, color: 0xffffff, vertexColors: true, side: THREE.DoubleSide })]));
 for (const e of entries) {
   const m = new THREE.Mesh(e.geometry.scale(IN, IN, IN), shared[e.finish]);
@@ -210,11 +155,10 @@ for (const e of entries) {
 }
 
 mkdirSync("public/models", { recursive: true });
-await write(brakeScene, "public/models/front-brake-standin.glb");
 await write(car, "public/models/car-standin.glb");
 await optimizeGlb("public/models/car-standin.glb", "public/models/car-standin.glb", 1); // compress only, no simplifying
 const models = JSON.parse(readFileSync("src/three/models.json", "utf8"));
 models.car = { label: "Car", url: "/models/car-standin.glb", note: "Stand-in hardtop, shaped by eye. Overall size, wheelbase, track and tire size follow published specs. Body shape, trim, colors and every placement are approximate.", nodes: meshNames(car), parts: info, notModeled };
-models.brake = { label: "Front brake", url: "/models/front-brake-standin.glb", note: "Stand-in model built from simple shapes. Not to scale.", nodes: meshNames(brakeScene) };
+delete models.brake;
 writeFileSync("src/three/models.json", JSON.stringify(models, null, 2) + "\n");
 console.log("wrote src/three/models.json");
