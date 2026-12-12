@@ -20,6 +20,9 @@ const MODELS = MODEL_DATA as Record<ModelId, {
 // The exact car, on the owner's machine only. It replaces the stand-in's exterior; the parts inside stay.
 const LOCAL_CAR = __LOCAL_CAR__ ? "/local-models/crestline.glb" : null;
 const SEE_THROUGH = 0.12;
+const HOME: Vec3 = [4, 1.5, 4.2], FOV = 32;
+// Interior view: eye height above the rear seat, looking at the dash. Meters in the model's axes, placed by eye.
+const EYE: Vec3 = [-0.75, 1.25, 0.1], LOOK: Vec3 = [0.6, 0.9, -0.1];
 // These sit on the body shell, so the exploded view moves them with it.
 const ON_SHELL = ["trim", "glass", "headlamps", "seats", "underbody", "soft_top", "fittings", "lamp_glass", "interior"].map((n) => `standin_body_${n}`);
 
@@ -76,12 +79,28 @@ function targetBounds(meshes: Mesh[], offsets: Record<string, Vec3>, exploded: b
   return box;
 }
 
-function Controls({ frame, offsets, exploded, pad }: { frame: Mesh[]; offsets: Record<string, Vec3>; exploded: boolean; pad: number }) {
-  const { camera, gl, size } = useThree();
-  const controls = useMemo(() => new OrbitControls(camera, gl.domElement), [camera, gl]);
+function Controls({ frame, offsets, exploded, inside, pad }: { frame: Mesh[]; offsets: Record<string, Vec3>; exploded: boolean; inside: boolean; pad: number }) {
+  const { camera, gl, size, get } = useThree();
+  const controls = useMemo(() => {
+    const c = new OrbitControls(camera, gl.domElement);
+    // Orbiting a point just ahead of the eye turns the head; the minus makes the view follow the finger.
+    if (inside) Object.assign(c, { enableZoom: false, enablePan: false, rotateSpeed: -0.4 });
+    return c;
+  }, [camera, gl, inside]);
   useEffect(() => () => controls.dispose(), [controls]);
   useEffect(() => {
-    if (!frame.length) return;
+    if (!inside) return;
+    const cam = get().camera as PerspectiveCamera;
+    const eye = new Vector3(...EYE);
+    cam.position.copy(eye);
+    cam.fov = 70;
+    cam.updateProjectionMatrix();
+    controls.target.set(...LOOK).sub(eye).setLength(0.01).add(eye);
+    controls.update();
+    return () => { cam.position.set(...HOME); cam.fov = FOV; cam.updateProjectionMatrix(); };
+  }, [get, controls, inside]);
+  useEffect(() => {
+    if (inside || !frame.length) return;
     const cam = camera as PerspectiveCamera;
     const box = targetBounds(frame, offsets, exploded);
     const { center, radius } = box.getBoundingSphere(new Sphere());
@@ -93,7 +112,7 @@ function Controls({ frame, offsets, exploded, pad }: { frame: Mesh[]; offsets: R
     cam.position.copy(center).addScaledVector(dir, pad * Math.max(radius / Math.sin(hfov / 2), tall / Math.sin(vfov / 2)));
     controls.target.copy(center);
     controls.update();
-  }, [camera, controls, frame, offsets, exploded, size, pad]);
+  }, [camera, controls, frame, offsets, exploded, inside, size, pad]);
   return null;
 }
 
@@ -187,6 +206,8 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
   const [selected, setSelected] = useState(() => (meshes.some((m) => m.name === preselect) ? preselect : null));
   const [exploded, setExploded] = useState(false);
   const [seeThrough, setSeeThrough] = useState(false);
+  const [inside, setInside] = useState(false);
+  const goInside = () => { setInside(!inside); setSelected(null); setExploded(false); setSeeThrough(false); };
   const frame = useMemo(() => (selected ? meshes.filter((m) => m.name === selected) : meshes), [meshes, selected]);
   const part = selected ? partForNode(selected, vehicle.parts) : undefined;
   const hasBody = meshes.some((m) => isBody(m.name));
@@ -198,10 +219,10 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
       <h1 className="sr-only">3D viewer</h1>
       <div className="v3d-stage">
         <div className="v3d-canvas">
-          <Canvas shadows camera={{ position: [4, 1.5, 4.2], fov: 32 }} dpr={[1, 2]} onPointerMissed={() => setSelected(null)}>
+          <Canvas shadows camera={{ position: HOME, fov: FOV }} dpr={[1, 2]} onPointerMissed={() => setSelected(null)}>
             <Studio scene={scene} floor={!exploded} />
-            <Model scene={scene} meshes={meshes} offsets={offsets} selected={selected} exploded={exploded} seeThrough={seeThrough} onSelect={setSelected} />
-            <Controls frame={frame} offsets={offsets} exploded={exploded} pad={selected ? 3 : 1} />
+            <Model scene={scene} meshes={meshes} offsets={offsets} selected={selected} exploded={exploded} seeThrough={seeThrough} onSelect={inside ? () => {} : setSelected} />
+            <Controls frame={frame} offsets={offsets} exploded={exploded} inside={inside} pad={selected ? 3 : 1} />
           </Canvas>
         </div>
         {credit && (
@@ -225,23 +246,26 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
         <div aria-live="polite">
           {selected
             ? <h2>{part ? <a href={href.part(part.id)}>{label(selected)}</a> : label(selected)}</h2>
+            : inside ? <p>Drag to look around.</p>
             : <p>Drag to turn, pinch or scroll to zoom. {hasBody && !seeThrough && !exploded ? "Use See-through to tap the parts inside." : "Tap a part to see its name."}</p>}
         </div>
         <div className="v3d-buttons">
-          {hasBody && <button type="button" aria-pressed={seeThrough} onClick={() => setSeeThrough(!seeThrough)}>See-through</button>}
-          <button type="button" aria-pressed={exploded} onClick={() => setExploded(!exploded)}>Exploded</button>
+          {/* shortcut: only the local car has a cabin. Show this for the public car once it has one too. */}
+          {exact && <button type="button" aria-pressed={inside} onClick={goInside}>Interior</button>}
+          {hasBody && <button type="button" aria-pressed={seeThrough} onClick={() => { setInside(false); setSeeThrough(!seeThrough); }}>See-through</button>}
+          <button type="button" aria-pressed={exploded} onClick={() => { setInside(false); setExploded(!exploded); }}>Exploded</button>
         </div>
         <details>
           <summary>Parts in this model</summary>
           <ul className="v3d-nodes">
             {meshes.filter((m) => inData(m.name) && baseNode(m.name) === m.name).map((m) => (
               <li key={m.name}>
-                <button type="button" aria-pressed={m.name === selected} onClick={() => setSelected(m.name)}>{label(m.name)}</button>
+                <button type="button" aria-pressed={m.name === selected} onClick={() => { setInside(false); setSelected(m.name); }}>{label(m.name)}</button>
               </li>
             ))}
           </ul>
         </details>
-        <p className="v3d-note">{exact ? "The parts inside are simple stand-ins. Their shapes and placement are approximate." : MODELS[model].note}</p>
+        <p className="v3d-note">{inside ? "This cabin has no gauges, radio or pedals yet." : exact ? "The parts inside are simple stand-ins. Their shapes and placement are approximate." : MODELS[model].note}</p>
       </section>
     </main>
   );
