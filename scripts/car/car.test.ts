@@ -1,0 +1,33 @@
+import { Box3 } from "three";
+import { expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import models from "../../src/three/models.json";
+import { body } from "./body";
+import { cabin } from "./cabin";
+import { drivetrainAndBrakes } from "./drivetrain-brakes";
+import { electrical } from "./electrical";
+import { engine } from "./engine";
+import { fuelAndCooling } from "./fuel-cooling";
+import { entries } from "./kit";
+import { HEIGHT, WIDTH, X_FRONT, X_REAR } from "./layout";
+import { suspensionAndSteering } from "./suspension-steering";
+import { vehicle } from "../../src/data";
+
+engine(); fuelAndCooling(); drivetrainAndBrakes(); suspensionAndSteering(); electrical(); body(); cabin();
+
+it("fills Ford's published length, width and height, and stands on the ground", () => {
+  const box = new Box3();
+  for (const e of entries) { e.geometry.computeBoundingBox(); box.union(e.geometry.boundingBox!); }
+  for (const [got, want] of [[box.max.x, X_FRONT], [box.min.x, X_REAR], [box.max.z - box.min.z, WIDTH], [box.max.y, HEIGHT], [box.min.y, 0]]) expect(Math.abs(got - want)).toBeLessThan(0.3);
+});
+
+it("has only finite vertices", () => {
+  for (const e of entries) expect(Array.from(e.geometry.getAttribute("position").array).every(Number.isFinite), e.name).toBe(true);
+});
+
+it("gives every part a shape or a reason it has none", () => {
+  const { nodes, notModeled } = models.car as { nodes: string[]; notModeled: Record<string, string> };
+  expect([...nodes].sort()).toEqual(entries.map((e) => e.name).sort()); // the committed model is the one these scripts build
+  expect(vehicle.parts.filter((p) => (p.geometry_node ? !nodes.includes(p.geometry_node) : !notModeled[p.id])).map((p) => p.id)).toEqual([]);
+  expect(readFileSync("public/models/car-standin.glb").length).toBeLessThan(3.2e6); // it is loaded on phones
+});

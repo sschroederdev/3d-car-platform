@@ -23,13 +23,13 @@ const MODELS = MODEL_DATA as Record<ModelId, {
 const LOCAL_CAR = __LOCAL_CAR__ ? "/local-models/crestline.glb" : null;
 const SEE_THROUGH = 0.12;
 const HOME: Vec3 = [4, 1.5, 4.2], FOV = 32;
-// Interior view: eye height above the rear seat, looking at the dash. Meters in the model's axes, placed by eye.
-const EYE: Vec3 = [-0.75, 1.25, 0.1], LOOK: Vec3 = [0.6, 0.9, -0.1];
+// Interior view: eye height in the front seat, looking at the dash. Meters in the model's axes, placed by eye.
+const EYE: Vec3 = [-0.2, 1.22, 0], LOOK: Vec3 = [0.66, 0.97, -0.07];
 // These sit on the body shell, so the exploded view moves them with it.
 const ON_SHELL = ["trim", "glass", "headlamps", "seats", "underbody", "soft_top", "fittings", "lamp_glass", "interior"].map((n) => `standin_body_${n}`);
 
-function Model({ scene, meshes, shown, offsets, selected, exploded, seeThrough, onSelect }: {
-  scene: Object3D; meshes: Mesh[]; shown: Mesh[]; offsets: Record<string, Vec3>; selected: string | null; exploded: boolean; seeThrough: boolean; onSelect: (n: string | null) => void;
+function Model({ scene, meshes, shown, offsets, selected, exploded, seeThrough, bodyOnly, onSelect }: {
+  scene: Object3D; meshes: Mesh[]; shown: Mesh[]; offsets: Record<string, Vec3>; selected: string | null; exploded: boolean; seeThrough: boolean; bodyOnly: boolean; onSelect: (n: string | null) => void;
 }) {
   useEffect(() => {
     const on = new Set(shown);
@@ -45,7 +45,7 @@ function Model({ scene, meshes, shown, offsets, selected, exploded, seeThrough, 
     // The simple parts inside were not shaped for the exact car, so they stay out of sight until it is opened up.
     m.visible = !m.userData.inside || seeThrough || exploded || !!selected;
     // A faded body lets taps reach the parts inside. Hidden meshes are still hit by the raycaster too.
-    m.raycast = m.visible && !(isBody(m.name) && (seeThrough || selected)) ? Mesh.prototype.raycast : () => {};
+    m.raycast = m.visible && !(isBody(m.name) && (seeThrough || (selected && !bodyOnly))) ? Mesh.prototype.raycast : () => {};
     mat.transparent = !on || base < 1;
     mat.opacity = on ? base : Math.min(base, isBody(m.name) ? 0.05 : 0.15);
     mat.depthWrite = on && base === 1;
@@ -53,7 +53,7 @@ function Model({ scene, meshes, shown, offsets, selected, exploded, seeThrough, 
     m.castShadow = on && base === 1;
     m.receiveShadow = true;
     mat.emissive.setHex(on && selected ? 0x882222 : 0);
-  }), [shown, selected, exploded, seeThrough]);
+  }), [shown, selected, exploded, seeThrough, bodyOnly]);
 
   const target = new Vector3();
   useFrame((_, dt) => shown.forEach((m) => {
@@ -68,7 +68,7 @@ function Model({ scene, meshes, shown, offsets, selected, exploded, seeThrough, 
       onClick={(e: { delta: number; object: Mesh; stopPropagation: () => void }) => {
         if (e.delta > 6) return; // a drag to orbit, not a tap
         e.stopPropagation();
-        onSelect(isBody(e.object.name) ? null : e.object.name);
+        onSelect(isBody(e.object.name) && !bodyOnly ? null : e.object.name);
       }}
     />
   );
@@ -165,7 +165,7 @@ function Studio({ scene, floor }: { scene: Object3D; floor: boolean }) {
   );
 }
 
-const pretty = (n: string) => { const s = n.replace(/^standin_(body_(?!shell))?/, "").replace(/_/g, " ").replace(/ [lr][hfr]$/, (x) => x.toUpperCase()); return s[0].toUpperCase() + s.slice(1); };
+const pretty = (n: string) => { const s = n.replace(/^standin_((body_(?!shell))|cabin_)?/, "").replace(/_/g, " ").replace(/ [lr][hfr]$/, (x) => x.toUpperCase()); return s[0].toUpperCase() + s.slice(1); };
 const label = (n: string) => (partForNode(n, vehicle.parts)?.name ?? pretty(n)) + (n.endsWith("__rh") ? " (RH)" : "");
 const withoutUrl = (s = "unknown") => s.replace(/ \(http.*\)$/, "");
 const inData = (n: string) => !!partForNode(n, vehicle.parts);
@@ -222,12 +222,12 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
   const [exploded, setExploded] = useState(false);
   const [seeThrough, setSeeThrough] = useState(false);
   const [inside, setInside] = useState(false);
-  const goInside = () => { setInside(!inside); setSelected(null); setExploded(false); setSeeThrough(false); };
+  const goInside = () => { setInside(!inside); setSystem(""); setSelected(null); setExploded(false); setSeeThrough(false); };
   const pickSystem = (id: string) => { setSystem(id); setInside(false); setSelected(null); setSeeThrough(false); };
   const frame = useMemo(() => (selected ? shown.filter((m) => baseNode(m.name) === baseNode(selected)) : shown), [shown, selected]);
   const part = selected ? partForNode(selected, vehicle.parts) : undefined;
-  const { parts: basisOf } = MODELS[model], basis = part && basisOf?.[part.id];
-  const hasBody = !system && meshes.some((m) => isBody(m.name));
+  const { parts: basisOf } = MODELS[model], basis = selected ? basisOf?.[baseNode(selected)] : undefined;
+  const hasBody = shown.some((m) => isBody(m.name)), hasCabin = !!exact || meshes.some((m) => m.name.startsWith("standin_cabin_"));
   const credit = MODELS[model].attribution;
   const stated = exact ? (gltfs[1].asset.extras as Record<string, string> | undefined) : undefined;
 
@@ -238,7 +238,7 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
         <div className="v3d-canvas">
           <Canvas shadows camera={{ position: HOME, fov: FOV }} dpr={[1, 2]} onPointerMissed={() => setSelected(null)}>
             <Studio scene={scene} floor={!exploded && !system} />
-            <Model scene={scene} meshes={meshes} shown={shown} offsets={offsets} selected={selected} exploded={exploded} seeThrough={seeThrough} onSelect={inside ? () => {} : setSelected} />
+            <Model scene={scene} meshes={meshes} shown={shown} offsets={offsets} selected={selected} exploded={exploded} seeThrough={seeThrough} bodyOnly={system === "body"} onSelect={inside ? () => {} : setSelected} />
             <Controls frame={frame} offsets={offsets} exploded={exploded} inside={inside} pad={selected ? 3 : 1} />
           </Canvas>
         </div>
@@ -275,17 +275,16 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
           {selected
             ? <>
               <h2>{part ? <a href={href.part(part.id)}>{label(selected)}</a> : label(selected)}</h2>
-              {basisOf && <p>{!part ? "Shown for context. It is not in the parts list, and its shape is estimated."
-                : basis?.sourced ? `From published figures: ${basis.sourced} The rest of the shape is estimated.`
+              {basisOf && !part && <p>Shown for context. It is not in the parts list.</p>}
+              {basisOf && <p>{basis?.sourced ? `From published figures: ${basis.sourced} The rest of the shape is estimated.`
                 : "Size and shape are estimated. No published figures were found."}</p>}
               {basis?.need && <p>To make it exact: {basis.need}</p>}
             </>
             : inside ? <p>Drag to look around.</p>
-            : <p>Drag to turn, pinch or scroll to zoom. {hasBody && !seeThrough && !exploded ? "Use See-through to tap the parts inside." : "Tap a part to see its name."}</p>}
+            : <p>Drag to turn, pinch or scroll to zoom. {hasBody && !system && !seeThrough && !exploded ? "Use See-through to tap the parts inside." : "Tap a part to see its name."}</p>}
         </div>
         <div className="v3d-buttons">
-          {/* shortcut: only the local car has a cabin. Show this for the public car once it has one too. */}
-          {exact && <button type="button" aria-pressed={inside} onClick={goInside}>Interior</button>}
+          {hasCabin && <button type="button" aria-pressed={inside} onClick={goInside}>Interior</button>}
           {hasBody && <button type="button" aria-pressed={seeThrough} onClick={() => { setInside(false); setSeeThrough(!seeThrough); }}>See-through</button>}
           <button type="button" aria-pressed={exploded} onClick={() => { setInside(false); setExploded(!exploded); }}>Exploded</button>
         </div>
@@ -299,7 +298,7 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
             ))}
           </ul>
         </details>
-        <p className="v3d-note">{inside ? "This cabin has no gauges, radio or pedals yet." : exact ? "The parts inside are simple stand-ins. Their shapes and placement are approximate." : MODELS[model].note}</p>
+        <p className="v3d-note">{exact ? inside ? "This cabin has no gauges, radio or pedals." : "The parts inside are simple stand-ins. Their shapes and placement are approximate." : MODELS[model].note}</p>
       </section>
     </main>
   );

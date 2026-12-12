@@ -95,7 +95,7 @@ function front() {
 function frameAndRear() {
   const s = "suspension";
   // Side rails: box section, narrow between the front wheels, kicked up over the rear axle. The route is estimated.
-  const rail: P3[] = [[91, 15.6, 14.4], [72, 16.0, 14.2], [XF, 15.5, 13.9], [44, 14.2, 15.4], [31, 12.6, 17.2], [0, 12.2, 17.5], [-34, 12.2, 17.5], [-44, 15.2, 17.4], [-52, 19.6, 17.3], [XR - 5, 20.2, 17.2], [-72, 17.6, 17.2], [-84, 16.6, 17.2], [-100, 16.6, 17.2]];
+  const rail: P3[] = [[91, 15.6, 14.4], [72, 16.0, 14.2], [XF, 15.5, 13.9], [44, 13.4, 15.4], [31, 11.2, 17.2], [0, 10.9, 17.5], [-34, 11.2, 17.5], [-44, 14.8, 17.4], [-52, 19.6, 17.3], [XR - 5, 20.2, 17.2], [-72, 17.6, 17.2], [-84, 16.6, 17.2], [-100, 16.6, 17.2]];
   const cross = (x: number, y: number, half: number, w: number, h: number, dip = 0) => beam([[x, y, -half], [x, y - dip, -half + 4], [x, y - dip, half - 4], [x, y, half]], w, h);
   const tower = (k: number) => [lathe(([[3.1, 0.9], [3.15, 0.2], [2.9, -0.1], [1.0, -0.1]] as const).map(([r, h]) => [r, -h] as const), [COIL_TOP[0], COIL_TOP[1] + 0.95, k * COIL_TOP[2]], "y", 30),
     box([XF, 18.5, k * 14.6], [8.2, 1.8, 1.7], 0.3), box([XF, 14.6, k * 14.8], [8.6, 7.2, 2.2], 0.3), box([XF, 15.7, k * 20.2], [2.6, 0.5, 3.4], 0.1), box([XF, 17.6, k * 19.6], [3.2, 2.4, 1.0], 0.2)];

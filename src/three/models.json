@@ -2,21 +2,8 @@
   "car": {
     "label": "Car",
     "url": "/models/car-standin.glb",
-    "note": "Stand-in hardtop, shaped by eye. Overall size, wheelbase, track and tire size follow published specs. Body shape, trim, colors and every placement are approximate.",
+    "note": "Crestline Victoria hardtop with the 239 V8. Published dimensions are used where they exist; everything else is estimated. Colors are not factory paint matches. Wires are left out until their routes are known.",
     "nodes": [
-      "standin_body_shell",
-      "standin_body_hood",
-      "standin_body_decklid",
-      "standin_body_door_lh",
-      "standin_body_door_rh",
-      "standin_body_roof",
-      "standin_body_glass",
-      "standin_body_trim",
-      "standin_body_bumper_front",
-      "standin_body_bumper_rear",
-      "standin_body_underbody",
-      "standin_body_seats",
-      "standin_body_headlamps",
       "engine_block_239",
       "engine_crankshaft_239",
       "engine_main_bearings_239",
@@ -32,6 +19,8 @@
       "engine_piston_rings_239__rh",
       "engine_heads_239",
       "engine_heads_239__rh",
+      "spark_plugs",
+      "spark_plugs__rh",
       "engine_valves_intake_239",
       "engine_valves_intake_239__rh",
       "engine_valves_exhaust_239",
@@ -58,6 +47,7 @@
       "engine_timing_chain",
       "standin_timing_cover",
       "engine_crank_pulley_239",
+      "cooling_fan_belt_v8",
       "standin_oil_pan",
       "engine_oil_pump_239",
       "engine_oil_filter_adapter",
@@ -65,18 +55,6 @@
       "engine_oil_pressure_sender",
       "engine_mount_front_v8",
       "engine_mount_front_v8__rh",
-      "engine_exhaust_crossover_v8",
-      "engine_muffler",
-      "cooling_fan_belt_v8",
-      "cooling_radiator",
-      "cooling_upper_hose",
-      "cooling_lower_hose",
-      "cooling_thermostat_housing",
-      "cooling_thermostat",
-      "cooling_temp_sender",
-      "cooling_water_pump_v8",
-      "standin_fan_pulley",
-      "cooling_fan_v8",
       "carburetor",
       "fuel_air_cleaner",
       "fuel_pump_v8",
@@ -88,6 +66,17 @@
       "fuel_sending_unit_float",
       "fuel_filler_neck_grommet",
       "fuel_cap",
+      "cooling_radiator",
+      "cooling_upper_hose",
+      "cooling_lower_hose",
+      "cooling_thermostat_housing",
+      "cooling_thermostat",
+      "cooling_temp_sender",
+      "cooling_water_pump_v8",
+      "standin_fan_pulley",
+      "cooling_fan_v8",
+      "engine_exhaust_crossover_v8",
+      "engine_muffler",
       "standin_flywheel",
       "clutch_disc_v8",
       "standin_pressure_plate",
@@ -97,28 +86,56 @@
       "driveshaft_rear_ujoint",
       "standin_driveshaft_front_joint",
       "standin_rear_axle",
-      "steering_worm_shaft",
-      "steering_worm_gear",
-      "steering_worm_bearing",
-      "steering_worm_bearing_race",
-      "standin_steering_sector",
-      "standin_steering_box",
-      "standin_steering_column",
-      "steering_upper_tube_bearing_kit",
-      "standin_steering_wheel",
-      "standin_horn_ring",
-      "steering_horn_ring_insulator",
-      "steering_horn_ring_spring",
-      "standin_pitman_arm",
-      "standin_drag_link",
-      "steering_drag_link_seals",
-      "steering_idler_arm_kit",
-      "steering_tie_rod_end__rh",
-      "steering_tie_rod_end",
-      "steering_tie_rod_sleeve__rh",
-      "steering_tie_rod_sleeve",
-      "standin_tie_rod_inner__rh",
-      "standin_tie_rod_inner",
+      "brake_front_drum__rh",
+      "brake_front_drum",
+      "brake_front_hub__rh",
+      "brake_front_hub",
+      "brake_front_wheel_bearings__rh",
+      "brake_front_wheel_bearings",
+      "brake_front_backing_plate__rh",
+      "brake_front_backing_plate",
+      "brake_front_baffle_gasket__rh",
+      "brake_front_baffle_gasket",
+      "brake_front_adjusting_hole_cover__rh",
+      "brake_front_adjusting_hole_cover",
+      "brake_front_anchor_pin__rh",
+      "brake_front_anchor_pin",
+      "brake_front_shoe_primary__rh",
+      "brake_front_shoe_primary",
+      "brake_front_shoe_secondary__rh",
+      "brake_front_shoe_secondary",
+      "brake_front_retracting_spring__rh",
+      "brake_front_retracting_spring",
+      "brake_front_adjusting_screw__rh",
+      "brake_front_adjusting_screw",
+      "brake_front_adjusting_screw_spring__rh",
+      "brake_front_adjusting_screw_spring",
+      "brake_front_hold_down_kit__rh",
+      "brake_front_hold_down_kit",
+      "brake_front_wheel_cylinder__rh",
+      "brake_front_wheel_cylinder",
+      "brake_front_wheel_cylinder_kit__rh",
+      "brake_front_wheel_cylinder_kit",
+      "brake_front_wheel_cylinder_hardware__rh",
+      "brake_front_wheel_cylinder_hardware",
+      "brake_front_hose__rh",
+      "brake_front_hose",
+      "brake_front_hose_bolt__rh",
+      "brake_front_hose_bolt",
+      "brake_front_hose_gasket__rh",
+      "brake_front_hose_gasket",
+      "brake_front_hose_clip__rh",
+      "brake_front_hose_clip",
+      "brake_rear_drum__rh",
+      "brake_rear_drum",
+      "standin_rear_shoes__rh",
+      "standin_rear_shoes",
+      "standin_rear_backing_plate__rh",
+      "standin_rear_backing_plate",
+      "brake_parking_lever_clip__rh",
+      "brake_parking_lever_clip",
+      "brake_master_cylinder",
+      "brake_line_kit",
       "standin_front_coil_spring__rh",
       "standin_front_coil_spring",
       "susp_coil_spring_insulator__rh",
@@ -175,58 +192,28 @@
       "standin_wheel_rear",
       "standin_wheel_cover_rear__rh",
       "standin_wheel_cover_rear",
-      "brake_front_drum__rh",
-      "brake_front_drum",
-      "brake_front_hub__rh",
-      "brake_front_hub",
-      "brake_front_wheel_bearings__rh",
-      "brake_front_wheel_bearings",
-      "brake_front_backing_plate__rh",
-      "brake_front_backing_plate",
-      "brake_front_baffle_gasket__rh",
-      "brake_front_baffle_gasket",
-      "brake_front_adjusting_hole_cover__rh",
-      "brake_front_adjusting_hole_cover",
-      "brake_front_anchor_pin__rh",
-      "brake_front_anchor_pin",
-      "brake_front_shoe_primary__rh",
-      "brake_front_shoe_primary",
-      "brake_front_shoe_secondary__rh",
-      "brake_front_shoe_secondary",
-      "brake_front_retracting_spring__rh",
-      "brake_front_retracting_spring",
-      "brake_front_adjusting_screw__rh",
-      "brake_front_adjusting_screw",
-      "brake_front_adjusting_screw_spring__rh",
-      "brake_front_adjusting_screw_spring",
-      "brake_front_hold_down_kit__rh",
-      "brake_front_hold_down_kit",
-      "brake_front_wheel_cylinder__rh",
-      "brake_front_wheel_cylinder",
-      "brake_front_wheel_cylinder_kit__rh",
-      "brake_front_wheel_cylinder_kit",
-      "brake_front_wheel_cylinder_hardware__rh",
-      "brake_front_wheel_cylinder_hardware",
-      "brake_front_hose__rh",
-      "brake_front_hose",
-      "brake_front_hose_bolt__rh",
-      "brake_front_hose_bolt",
-      "brake_front_hose_gasket__rh",
-      "brake_front_hose_gasket",
-      "brake_front_hose_clip__rh",
-      "brake_front_hose_clip",
-      "brake_rear_drum__rh",
-      "brake_rear_drum",
-      "standin_rear_shoes__rh",
-      "standin_rear_shoes",
-      "standin_rear_backing_plate__rh",
-      "standin_rear_backing_plate",
-      "brake_parking_lever_clip__rh",
-      "brake_parking_lever_clip",
-      "brake_master_cylinder",
-      "brake_line_kit",
-      "spark_plugs",
-      "spark_plugs__rh",
+      "steering_worm_shaft",
+      "steering_worm_gear",
+      "steering_worm_bearing",
+      "steering_worm_bearing_race",
+      "standin_steering_sector",
+      "standin_steering_box",
+      "standin_steering_column",
+      "steering_upper_tube_bearing_kit",
+      "standin_steering_wheel",
+      "standin_horn_ring",
+      "steering_horn_ring_insulator",
+      "steering_horn_ring_spring",
+      "standin_pitman_arm",
+      "standin_drag_link",
+      "steering_drag_link_seals",
+      "steering_idler_arm_kit",
+      "steering_tie_rod_end__rh",
+      "steering_tie_rod_end",
+      "steering_tie_rod_sleeve__rh",
+      "steering_tie_rod_sleeve",
+      "standin_tie_rod_inner__rh",
+      "standin_tie_rod_inner",
       "battery",
       "standin_battery_tray",
       "starter_relay",
@@ -243,7 +230,109 @@
       "standin_headlamp_ring__rh",
       "standin_headlamp_ring",
       "tail_r",
-      "tail_l"
+      "tail_l",
+      "standin_body_front_fender__rh",
+      "standin_body_front_fender",
+      "standin_body_door__rh",
+      "standin_body_door",
+      "standin_body_quarter_panel__rh",
+      "standin_body_quarter_panel",
+      "standin_body_hood",
+      "standin_body_front_panel",
+      "standin_body_grille_opening",
+      "standin_body_cowl",
+      "standin_body_roof",
+      "standin_body_trunk_lid",
+      "standin_body_rear_panel",
+      "standin_body_windshield",
+      "standin_body_rear_window",
+      "standin_body_vent_glass__rh",
+      "standin_body_vent_glass",
+      "standin_body_door_glass__rh",
+      "standin_body_door_glass",
+      "standin_body_quarter_glass__rh",
+      "standin_body_quarter_glass",
+      "standin_body_floor",
+      "standin_body_firewall",
+      "standin_body_inner_fender__rh",
+      "standin_body_inner_fender",
+      "standin_body_radiator_support",
+      "standin_body_rear_wheelhouse__rh",
+      "standin_body_rear_wheelhouse",
+      "standin_body_side_trim__rh",
+      "standin_body_side_trim",
+      "standin_body_window_trim__rh",
+      "standin_body_window_trim",
+      "standin_body_glass_trim",
+      "standin_body_grille",
+      "standin_body_front_bumper",
+      "standin_body_rear_bumper",
+      "standin_body_plate",
+      "standin_body_hood_ornament",
+      "standin_body_door_handle__rh",
+      "standin_body_door_handle",
+      "body_crestline_script",
+      "body_crestline_script__rh",
+      "body_crest_emblem",
+      "body_hood_emblem_bezel",
+      "body_fender_emblem_v8__rh",
+      "body_fender_emblem_v8",
+      "body_trunk_emblem",
+      "body_windshield_seal_hardtop",
+      "body_cowl_lace",
+      "body_roof_rail_seal_hardtop__rh",
+      "body_roof_rail_seal_hardtop",
+      "body_door_seals_hardtop__rh",
+      "body_door_seals_hardtop",
+      "body_vent_window_seals_hardtop__rh",
+      "body_vent_window_seals_hardtop",
+      "body_vent_window_back_edge_seals__rh",
+      "body_vent_window_back_edge_seals",
+      "body_door_glass_channel_lh",
+      "body_quarter_window_front_seals__rh",
+      "body_quarter_window_front_seals",
+      "body_quarter_window_lower_pad__rh",
+      "body_quarter_window_lower_pad",
+      "body_quarter_window_anti_rattlers__rh",
+      "body_quarter_window_anti_rattlers",
+      "standin_body_hood_hinge__rh",
+      "standin_body_hood_hinge",
+      "body_hood_hinge_spring__rh",
+      "body_hood_hinge_spring",
+      "body_hood_hinge_pads__rh",
+      "body_hood_hinge_pads",
+      "body_hood_bumper_kit",
+      "body_trunk_lid_seal",
+      "body_fender_skirt_seal__rh",
+      "body_fender_skirt_seal",
+      "standin_cabin_front_seat",
+      "standin_cabin_rear_seat",
+      "standin_cabin_package_shelf",
+      "standin_cabin_instrument_panel",
+      "standin_cabin_panel_trim",
+      "standin_cabin_speedometer",
+      "standin_cabin_speedometer_lens",
+      "standin_cabin_gauges",
+      "standin_cabin_radio",
+      "standin_cabin_clock",
+      "standin_cabin_glove_box",
+      "standin_cabin_heater_control",
+      "standin_cabin_speaker_grille",
+      "standin_cabin_parking_brake",
+      "standin_cabin_pedals",
+      "standin_cabin_dimmer_switch",
+      "standin_cabin_carpet",
+      "standin_cabin_door_trim__rh",
+      "standin_cabin_door_trim",
+      "standin_cabin_door_hardware__rh",
+      "standin_cabin_door_hardware",
+      "standin_cabin_quarter_trim__rh",
+      "standin_cabin_quarter_trim",
+      "standin_cabin_headliner",
+      "standin_cabin_garnish",
+      "standin_cabin_sun_visors",
+      "standin_cabin_mirror",
+      "standin_cabin_dome_lamp"
     ],
     "parts": {
       "engine_block_239": {
@@ -780,6 +869,200 @@
         "sourced": "One 1154 bulb for tail, stop and turn.",
         "need": "Outside diameter of the chrome ring and how far the lens stands out.",
         "value": 2
+      },
+      "standin_body_front_fender": {
+        "sourced": "The front and the width of the car match the published overhang and width.",
+        "need": "Photo straight from the side, taken from far away.",
+        "value": 1
+      },
+      "standin_body_door": {
+        "need": "Length of the door at the belt and at the sill.",
+        "value": 2
+      },
+      "standin_body_quarter_panel": {
+        "sourced": "The tail matches the published rear overhang.",
+        "need": "Length from the door to the tail lamp.",
+        "value": 2
+      },
+      "standin_body_hood": {
+        "need": "Length of the hood and its width at the back.",
+        "value": 2
+      },
+      "standin_body_roof": {
+        "sourced": "Highest point 62.3 in above the road.",
+        "need": "Photo straight from the side, taken from far away.",
+        "value": 1
+      },
+      "standin_body_trunk_lid": {
+        "sourced": "Opening 50.1 in wide at the top and 44.0 in at the bottom.",
+        "need": "Length of the lid over the curve.",
+        "value": 3
+      },
+      "standin_body_windshield": {
+        "sourced": "56.0 in wide and 44 degrees from upright, one piece."
+      },
+      "standin_body_rear_window": {
+        "sourced": "43 degrees from upright, as published."
+      },
+      "standin_body_side_trim": {
+        "sourced": "Follows the published width over the moldings.",
+        "need": "Photo of the trim behind the door.",
+        "value": 2
+      },
+      "standin_body_grille": {
+        "need": "Photo straight from the front.",
+        "value": 1
+      },
+      "standin_body_front_bumper": {
+        "sourced": "Lower edge 14.3 in above the road, guards 13.4 in, 35.1 in ahead of the front axle.",
+        "need": "Height of the bumper face.",
+        "value": 3
+      },
+      "standin_body_rear_bumper": {
+        "sourced": "Lower edge 12.8 in above the road, guards 12.0 in, 47.6 in behind the rear axle.",
+        "need": "Height of the bumper face.",
+        "value": 3
+      },
+      "body_crestline_script": {
+        "sourced": "Two, one on each rear quarter.",
+        "need": "Length of the script and its distance from the door.",
+        "value": 2
+      },
+      "body_crest_emblem": {
+        "sourced": "Used on the doors, the quarters and the rear seat.",
+        "need": "Which of those places carry one on your car, and its height.",
+        "value": 2
+      },
+      "body_hood_emblem_bezel": {
+        "need": "Height and width of the bezel.",
+        "value": 3
+      },
+      "body_fender_emblem_v8": {
+        "need": "Height of the emblem and its distance from the headlamp.",
+        "value": 3
+      },
+      "body_trunk_emblem": {
+        "need": "Width across the emblem and its height above the plate.",
+        "value": 3
+      },
+      "body_windshield_seal_hardtop": {
+        "sourced": "Fits the 56.0 in wide glass.",
+        "need": "Length around the windshield opening.",
+        "value": 2
+      },
+      "body_cowl_lace": {
+        "need": "Width of the lace.",
+        "value": 3
+      },
+      "body_roof_rail_seal_hardtop": {
+        "need": "Length from the windshield post to the end of the quarter window.",
+        "value": 2
+      },
+      "body_door_seals_hardtop": {
+        "need": "Length around the door opening.",
+        "value": 3
+      },
+      "body_vent_window_seals_hardtop": {
+        "need": "Height and length of the vent window.",
+        "value": 3
+      },
+      "body_vent_window_back_edge_seals": {
+        "need": "Height of the vent window post.",
+        "value": 3
+      },
+      "body_door_glass_channel_lh": {
+        "need": "Length of the channel.",
+        "value": 3
+      },
+      "body_quarter_window_front_seals": {
+        "need": "Height of the front edge of the quarter window.",
+        "value": 3
+      },
+      "body_quarter_window_lower_pad": {
+        "need": "Photo of the lower front corner of the quarter window.",
+        "value": 3
+      },
+      "body_quarter_window_anti_rattlers": {
+        "need": "Photo showing where the pads sit.",
+        "value": 3
+      },
+      "body_hood_hinge_spring": {
+        "need": "Length of the spring with the hood open.",
+        "value": 3
+      },
+      "body_hood_hinge_pads": {
+        "need": "Photo of the hinge with the hood open.",
+        "value": 3
+      },
+      "body_hood_bumper_kit": {
+        "need": "How many there are, and where.",
+        "value": 3
+      },
+      "body_trunk_lid_seal": {
+        "sourced": "Follows the trunk opening, 50.1 in wide at the top and 44.0 in at the bottom.",
+        "need": "Length around the lid.",
+        "value": 3
+      },
+      "body_fender_skirt_seal": {
+        "need": "Whether your car has fender skirts. The seal sits where one would close the opening.",
+        "value": 3
+      },
+      "standin_cabin_front_seat": {
+        "sourced": "Cushion edge 13.0 in above the floor, cushion 18.2 in deep, seat back 13.8 in behind the wheel.",
+        "need": "Photo of the seat with its pattern, and the height of the seat back.",
+        "value": 2
+      },
+      "standin_cabin_rear_seat": {
+        "sourced": "Cushion edge 13.5 in above the floor, cushion 19.0 in deep.",
+        "need": "Photo of the rear seat.",
+        "value": 3
+      },
+      "standin_cabin_instrument_panel": {
+        "need": "Photo of the instrument panel straight on.",
+        "value": 1
+      },
+      "standin_cabin_speedometer": {
+        "need": "Diameter of the dial.",
+        "value": 2
+      },
+      "standin_cabin_gauges": {
+        "sourced": "Electric fuel and temperature gauges, and lamps for charge and oil.",
+        "need": "Photo of the instrument panel straight on.",
+        "value": 1
+      },
+      "standin_cabin_radio": {
+        "need": "Photo of the radio.",
+        "value": 3
+      },
+      "standin_cabin_clock": {
+        "need": "Photo of the clock.",
+        "value": 3
+      },
+      "standin_cabin_glove_box": {
+        "need": "Width and height of the glove box door.",
+        "value": 3
+      },
+      "standin_cabin_heater_control": {
+        "need": "Photo of the controls below the radio.",
+        "value": 3
+      },
+      "standin_cabin_parking_brake": {
+        "sourced": "Pull handle under the panel at the left.",
+        "need": "Distance from the steering column.",
+        "value": 3
+      },
+      "standin_cabin_pedals": {
+        "sourced": "6.5 in of pedal travel.",
+        "need": "Distance between the pedals.",
+        "value": 3
+      },
+      "standin_cabin_dimmer_switch": {
+        "sourced": "On the toe board."
+      },
+      "standin_cabin_door_trim": {
+        "sourced": "Follows the published shoulder and hip room.",
+        "need": "Photo of a door panel.",
+        "value": 2
       }
     },
     "notModeled": {
@@ -789,7 +1072,9 @@
       "brake_overhaul_kit_1954": "A kit. The parts in it are shown one by one under their own names.",
       "susp_control_arm_bushing_kit": "A kit. Its upper and lower bushings are shown one by one.",
       "steering_idler_arm_power": "Only for power steering. The model shows manual steering.",
-      "steering_box_rebuild_kit": "A kit. The bearings and races in the box are shown one by one."
+      "steering_box_rebuild_kit": "A kit. The bearings and races in the box are shown one by one.",
+      "body_door_quarter_anti_rattler_kit": "A kit of small pads with no published contents.",
+      "body_interior_trim_screw_kit_victoria": "A kit of screws."
     }
   }
 }

@@ -265,14 +265,7 @@ export function part(system: string, name: string, finish: Finish, out: P3, shap
   entries.push({ system, name, finish, out, geometry: clean(fuse([shapes].flat()).applyMatrix4(frame)) });
   if (about) info[name] = about;
 }
-/** Left part plus its right-hand twin, mirrored across the car's centerline. */
-export function pair(system: string, name: string, finish: Finish, out: P3, shapes: Geo | Geo[], about?: Info) {
-  const g = fuse([shapes].flat());
-  part(system, name, finish, out, g, about);
-  // standin_ meshes have no part to share, the suffix only tells them apart
-  part(system, `${name}__rh`, finish, [out[0], out[1], -out[2]], mirror(g));
-}
-/** Same, for shapes drawn on the car's right side. */
+/** A part on both sides of the car, drawn on the right. The right one gets the "__rh" name. */
 export function bothSides(system: string, name: string, finish: Finish, out: P3, shapes: Geo | Geo[], about?: Info) {
   const g = fuse([shapes].flat());
   part(system, `${name}__rh`, finish, out, g);
