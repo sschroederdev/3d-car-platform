@@ -32,6 +32,8 @@ const round = curve([88, 5], [50, 4.6], [40, 3.2], [31, 2.2], [-30, 2.2], [-45, 
 export const innerZ = curve([88, 22.5], [75, 24], [60, 25.5], [45, 27], [38, 29.5], [31, 31.2], [0, 31.2], [-38, 31.2], [-46, 30], [-60, 27.6], [-69, 25.6], [-95, 25.2]);
 export const innerY = curve([88, 37.8], [80, 39.4], [75, 40], [60, 40.6], [45, 41.2], [38, 42], [31, 42.2], [0, 41.9], [-38, 41.4], [-46, 41.6], [-60, 41.4], [-69, 41.2], [-80, 39.2], [-88, 37.2], [-95, 34.6]);
 
+/** Center of the right headlamp, on the front edge of the fender opening. Height 34 9/16 in and 29 5/16 in from the center line: Ford manual 7098-54, page 159 (page 108 gives the same pair as 58 11/16 in apart). The distance along the car is estimated. */
+export const HEADLAMP: P3 = [85.5, 34.5625, 29.3125];
 /** Lower edge of the side: wheel openings, sill, and the run up to the bumpers. */
 export function bottom(x: number) {
   const f = (x - XF) / 15.3, r = (x - XR) / 15.2;
@@ -91,7 +93,7 @@ function panels() {
   const fender = [...range(31.15, XF - 15.35, 6), ...arch(XF, 15.3).reverse(), ...range(XF + 15.35, 84.5, 6)];
   const nose = [0.25, 0.5, 0.75, 1].map((u) => section(84.5 + u, 1.0 * (1 - Math.sqrt(1 - u * u))));
   const lip = (c: number, r: number, lift = -0.15) => pipe(arch(c, r, 30).map((x) => leanBack(onSide(x, bottom(x), lift))), 0.3, 48, 6, false);
-  bothSides(s, "standin_body_front_fender", "paint", [14, 4, 26], [ink(PAINT, panel(fender), skin([section(84.5), ...nose]), face(85.5, 1.0, [29.5, 36.5], 3.5), lip(XF, 15.3))], { sourced: "The front and the width of the car match the published overhang and width.", need: "Photo straight from the side, taken from far away.", value: 1 });
+  bothSides(s, "standin_body_front_fender", "paint", [14, 4, 26], [ink(PAINT, panel(fender), skin([section(84.5), ...nose]), face(HEADLAMP[0], 1.0, [HEADLAMP[2], HEADLAMP[1]], 3.5), lip(XF, 15.3))], { sourced: "The front and the width of the car match the published overhang and width.", need: "Photo straight from the side, taken from far away.", value: 1 });
   bothSides(s, "standin_body_door", "paint", [0, 0, 34], ink(PAINT, panel(range(-16.5, 30.9, 14))), { need: "Length of the door at the belt and at the sill.", value: 2 });
   const quarter = [...range(-16.8, -23, 4), ...range(-24, -38, 18), ...range(-39, XR + 15.25, 2), ...arch(XR, 15.2), ...range(XR - 15.25, -93.8, 7)];
   const tail = [0.4, 0.75, 1].map((u) => section(-93.8 - u, 1.1 * (1 - Math.sqrt(1 - u * u))));
