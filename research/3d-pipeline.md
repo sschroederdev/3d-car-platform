@@ -142,3 +142,27 @@ Common pattern: part = mesh, assembly = group, metadata (center, bounds, groupin
 - getoutlines/the-blueprints license for derived 3D models.
 - All passenger-car frame and component placement dimensions.
 - Blocked: docs.blender.org manual pages (robots), roadsterrepublic.com/atlas (permission request unanswered).
+
+## 6. Model sources checked again (2026-12-11, night)
+
+Wanted: a 1954 Crestline Victoria hardtop (60B) with cabin and 239 Y-block, under a license that allows a public website whose GLB files visitors can download.
+
+**Nothing found meets that.** No source lists a 1954 Victoria hardtop at all.
+
+| Source | What it is | License | Result |
+|---|---|---|---|
+| The local Sunliner file (section 1) | Convertible. Opened and rendered: the cabin is one gray shape with seats, wheel and a blank dash, with no gauges, radio or pedals. No engine or chassis | CC BY as stated, not trusted | Does not cover the interior or engine even if the license were sound |
+| https://www.renderhub.com/bug-irl/ford-crestline-sunliner-1954 | Convertible with interior, $89, no engine mentioned, no GLB | "Editorial Use Only Restriction" | No |
+| https://sketchfab.com/3d-models/none-ca707e0914e044a69eb8c613c76f45c1 | Low poly convertible, 18k faces | Editorial (Sketchfab API) | No |
+| https://3dmodels.org/3d-models/ford-crestline-sunliner-1954/ | Convertible. A search summary gives about 438k polygons and $50 to $600 by format | Not read: the site shows a bot check | Unknown, wrong body |
+| https://www.turbosquid.com/3d-models/old-rusty-ford-yblock-v8-engine-scan-3d-model-1994163 | Y-block scan, one rusty piece. Also on Sketchfab, not downloadable | Page refused. A search summary says Ford limits it to editorial, non-commercial use | No, unless the license page says otherwise |
+| https://cults3d.com/en/3d-model/game/1-24-scale-ford-y-block-v8-motor | 1/24 Y-block print kit | Private use (search summary) | No |
+| https://sketchfab.com/3d-models/none-ff3bf2e2a795461b84a16a691395e017 | 1955 Crown Victoria, same uploader as the Sunliner | CC BY as stated | No: wrong car, same doubt about origin |
+
+Sketchfab's search API was queried for "1954 ford", "ford crestline", "ford victoria 1954", "ford 1953", "1952 ford", "ford y-block", "y block v8", "ford 292" and "1955 ford engine".
+
+Commission prices: not confirmed. Fiverr and 3DModels.org refused the pages.
+
+Phone scanning: KIRI Engine's free plan takes up to 150 photos per scan and exports GLB (https://www.kiriengine.app/pricing). Its own blog says photo scanning does badly on shiny, reflective or transparent objects (https://www.kiriengine.app/blog/featureless-object-scan), which covers paint, chrome and glass.
+
+Fuel tank shape: the BA-9002 reproduction is two stamped halves joined by a flat flange, with a round sender opening on top and a straight filler neck rising from one edge (photo at https://carpenterv12.store.commercebuild.com/cars/fuel-system/gas-tank/ba-9002-os-gas-tank-1952-54-ford-pas). The same page gives 28-1/2 x 23 in with the flange and 26-1/2 x 21 in without. C&G's 30 x 23 x 7-1/2 in does not match it exactly.

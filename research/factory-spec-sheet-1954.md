@@ -26,6 +26,23 @@ The Automobile Manufacturers Association's Consolidated Specification Questionna
 | Water pumps on the V8 | One. The app said two | 7 |
 | Oil pressure | Warning lamp | 10 |
 
+## 239 V8 parts taken from it
+
+Read again 2026-12-11 for the engine, fuel and cooling parts, each value twice, the second time enlarged.
+
+| Part | Values | Page |
+|---|---|---|
+| Layout | 90 degree V, right bank 1-2-3-4, left bank 5-6-7-8, two side mounts in front and one at the transmission extension | 2 |
+| Heads, pistons | Cast iron, 7.2 to 1, no optional head. Aluminum flat head pistons, 17.78 oz | 2 |
+| Rings, pins, rods | Three rings. Pin 0.9120-0.9123 x 2.979-2.985 in. Rod 6.320-6.324 in center to center | 3 |
+| Crankshaft | 49.50 lb, five mains, journal 2.4980 in, crankpin 2.1880-2.1888 in. No vibration damper on the V8, timing marks on the crank pulley | 3, 4 |
+| Cam drive | Chain, 56 links, 1.00 in wide, 0.375 in pitch, cast iron sprockets | 4 |
+| Valves | Intake head 1.642-1.652 in, exhaust 1.505-1.515 in, rocker ratio 1.4272, solid tappets | 4, 5 |
+| Exhaust | Single with crossover, reverse-flow muffler, 2 in pipes | 6 |
+| Fan and belt | Three unequally spaced blades, 18.50 in. One belt for fan, pump and generator, 44.0 in outside | 7 |
+
+Page 10 also places the ignition switch at the lower left of the instrument panel and the dimmer on the toe board, and says charge and oil are lamps while temperature and fuel are electric gauges. That is useful for an interior view.
+
 ## Where it disagrees with itself
 - Standard axle with Fordomatic: page 1 gives 3.31 for both engines, page 15 gives 3.31 for the six and 3.54 for the V8.
 - Overall steering ratio: 25.4 on page 1, 25.3 on page 17. The app gives neither.
