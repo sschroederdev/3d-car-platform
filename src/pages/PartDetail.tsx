@@ -27,7 +27,7 @@ export function PartDetail({ id }: { id: string }) {
   }
 
   const system = vehicle.systems.find((s) => s.id === part.system_id);
-  const connections = vehicle.connections.filter((c) => c.source_ref !== "PLACEHOLDER" && [c.from, c.to].some((end) => partOf(end) === id));
+  const connections = vehicle.connections.filter((c) => [c.from, c.to].some((end) => partOf(end) === id));
   const kb = vehicle.kb.filter((k) => k.related_ids.includes(id));
 
   return (

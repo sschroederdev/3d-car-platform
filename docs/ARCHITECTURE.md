@@ -14,8 +14,8 @@ public/diagrams/*.svg   ->  (ids must match)  ->
 - **Data is the product.** One folder per vehicle, plain JSON in git. Review happens in pull requests; history is free.
 - **Part-centric.** `Part` is the node, `Connection` the edge (`kind`: wire, brake_line, fuel_line, hose, cable, linkage), `System` the top-level grouping, `Group` a named set of connections (a circuit, for electrical). Types in `src/lib/types.ts`.
 - **Views read the same data.** The wiring SVG is one view: hand-traced in Inkscape from an original Ford-printed sheet, every wire `<path>` and electrical part `<g>` carries `data-id` matching the JSON. Parts browser, KB and 3D are others.
-- **The app is thin.** React + TS, hash routes (`src/lib/router.ts`): `#/parts` (also `#/`), `#/part/:id`, `#/3d`, `#/kb`, `#/wiring`, one page each in `src/pages/`. Wiring is not linked from anywhere until the real diagram replaces the sample layout. Highlight logic is a breadth-first walk over the connection graph (`src/lib/graph.ts`).
-- **The build is the guard.** `npm run build` runs `scripts/validate-data.ts` first and fails on duplicate ids, broken references, missing pins, unknown systems or connection kinds, wire attributes on non-wires, parts filed under the wrong system, SVG/data drift, unsafe SVG content (script, event handlers, `javascript:`, `foreignObject`), system ids that are not path-safe, empty `source_ref`, or invalid `confidence`.
+- **The app is thin.** React + TS, hash routes (`src/lib/router.ts`): `#/parts` (also `#/`), `#/part/:id`, `#/3d`, `#/kb`, `#/wiring`, one page each in `src/pages/`. `#/wiring` answers "Page not found" until `connections/electrical.json` holds real wires; the sample layout is gone. Highlight logic is a breadth-first walk over the connection graph (`src/lib/graph.ts`).
+- **The build is the guard.** `npm run build` runs `scripts/validate-data.ts` first and fails on duplicate ids, broken references, missing pins, unknown systems or connection kinds, wire attributes on non-wires, parts filed under the wrong system, SVG/data drift, unsafe SVG content (script, event handlers, `javascript:`, `foreignObject`), system ids that are not path-safe, empty `source_ref`, `PLACEHOLDER` sources, or invalid `confidence`.
 
 ## Data layout
 ```
@@ -28,7 +28,7 @@ data/<vehicle>/
   parts/<system>.json        Part[], every system_id equals <system>
   connections/<system>.json  Connection[]
 ```
-Add a system by dropping files into `parts/` and `connections/`; `src/data.ts` (Vite `import.meta.glob`) and `scripts/read-vehicle.ts` (fs) collect them with no code change. One file per system keeps parallel edits conflict-free. Endpoints are `partId:pin` when the part has `pins`, else `partId`. The SVG must hold exactly the electrical parts and the wire connections.
+Add a system by dropping files into `parts/` and `connections/`; `src/data.ts` (Vite `import.meta.glob`) and `scripts/read-vehicle.ts` (fs) collect them with no code change. One file per system keeps parallel edits conflict-free. Endpoints are `partId:pin` when the part has `pins`, else `partId`. Once there is a diagram or a wire, the SVG must hold exactly the electrical parts and the wire connections.
 
 ## Layers
 
@@ -51,7 +51,7 @@ Add a system by dropping files into `parts/` and `connections/`; `src/data.ts` (
 - Non-highlighted elements fade (opacity), never disappear. "Isolate circuit" fades harder.
 
 ## Provenance
-Every part, connection, and KB entry has `source_ref` (e.g. `MP0114 p3`, `owner:stefan 2026-12-01`). Parts and connections also carry `confidence`: `factory`, `verified` (checked on a real car), or `unverified`. `PLACEHOLDER` marks scaffold data and triggers a build warning.
+Every part, connection, and KB entry has `source_ref` (e.g. `MP0114 p3`, `owner:stefan 2026-12-01`). Parts and connections also carry `confidence`: `factory`, `verified` (checked on a real car), or `unverified`. A `PLACEHOLDER` source fails the build: an unknown fact stays out.
 
 ## Adding a vehicle
 1. `data/<id>/` in the layout above.

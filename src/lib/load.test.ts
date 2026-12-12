@@ -10,7 +10,7 @@ describe("load", () => {
 
   it("collects per-system files", () => {
     expect(vehicle.parts.some((p) => p.id === "battery")).toBe(true);
-    expect(vehicle.connections.filter((c) => c.kind === "wire")).toHaveLength(16);
+    expect(vehicle.connections.map((c) => c.id)).toContain("brake_front_hose_to_wheel_cylinder");
     expect(vehicle.systems.map((s) => s.id)).toContain("brakes");
   });
 

@@ -1,7 +1,7 @@
 {
   "id": "1954-ford",
   "name": "1954 Ford passenger car",
-  "system_voltage": null,
-  "ground_polarity": null,
-  "_note": "Electrical data is PLACEHOLDER until replaced from MP0114."
+  "system_voltage": 6,
+  "ground_polarity": "positive",
+  "_source": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=8"
 }

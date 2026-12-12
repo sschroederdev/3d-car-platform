@@ -53,7 +53,7 @@ Never fill a color, gauge or terminal you cannot read on the page. Leave it blan
 
 | Value | Use when |
 |---|---|
-| `factory` | Printed in a Ford publication (parts book, shop manual, factory wiring diagram). `source_ref` names the book and page. |
+| `factory` | Stated by Ford: printed in a Ford publication (parts book, shop manual, factory wiring diagram) or typed by Ford into the 1954 AMA specification sheet. `source_ref` names the document and page. Vendor details on such a record stay in `notes`, named as the vendor's. |
 | `verified` | You checked it on a real car (metered, traced, measured). `source_ref` like `owner:stefan 2026-12-05`. |
 | `unverified` | Anything else: reproduction catalogs, forums, a guess you want to keep. Never use `factory` for these. |
 
@@ -65,7 +65,8 @@ If the book and the car disagree, enter what the book says as `factory` and put 
 - An updated record takes the CSV row as a whole, so a blank cell clears that field.
 - Any error (missing column, bad value, duplicate id) prints the spreadsheet row number and writes nothing. Fix and rerun.
 - The importer checks each row on its own. `npm run validate` then checks that parts, pins and groups referenced by connections exist and that the SVG matches.
-- New electrical parts and wires also need a matching `data-id` in `public/diagrams/1954-ford.svg`, or validation fails.
+- There is no wiring diagram yet. From the first wire on, every electrical part and wire needs a matching `data-id` in `public/diagrams/1954-ford.svg`, or validation fails.
+- A `PLACEHOLDER` source fails validation.
 
 ## 5. Scanning parts with KIRI Engine
 
@@ -90,7 +91,7 @@ Store the raw scans in `scans/` (git-ignored), not in the repo.
 
 1. Scan an original Ford-printed sheet at 600 dpi into `scans/` (git-ignored; upload to R2).
 2. Enter the electrical parts, then the wires, with sections 1 and 2, citing page numbers in `source_ref`.
-3. Trace in Inkscape into `public/diagrams/1954-ford.svg`. Every wire `<path>` and electrical part `<g>` gets a `data-id` equal to its JSON id (Object Properties).
+3. Trace in Inkscape into a new `public/diagrams/1954-ford.svg`. Every wire `<path>` and electrical part `<g>` gets a `data-id` equal to its JSON id (Object Properties).
 4. `npm run validate`.
 5. Cross-check crop by crop: give a model one cropped region plus the JSON rows for that region and ask only for disagreements. Never let a model build the netlist.
 6. Meter 3 to 5 circuits on the real car and mark those wires `verified`.
