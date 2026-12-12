@@ -13,6 +13,8 @@ type Op = { new: string; color: number } | { join: string } | { cut: string };
 const op = (o: Op) => ("new" in o ? { operation: "new", body_name: o.new } : "join" in o ? { operation: "join", targets: [o.join] } : { operation: "cut", targets: [o.cut] });
 
 export class Design {
+  /** Largest gap in mm between a curve and the flat faces drawn for it. Coarser keeps the file small. */
+  constructor(readonly chord = 0.35) {}
   commands: { command: string; params: object }[] = [];
   private colors = new Map<number, string[]>();
   private n = 0;
@@ -33,6 +35,17 @@ export class Design {
   }
   box([x, y, z]: P3, [w, h, d]: P3, o: Op) {
     this.run("solid.box", { center: at([x, y, z]), length: mm(w), width: mm(d), height: mm(h), ...op(o) });
+    this.note(o);
+  }
+  /** Turned shape: closed half section as [radius, distance along the axis] from `base`. */
+  lathe(profile: P2[], base: P3, axis: P3, o: Op) {
+    const name = `S${++this.n}`, side: P3 = Math.abs(axis[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], k = axis[0] * side[0] + axis[1] * side[1] + axis[2] * side[2];
+    const r = [0, 1, 2].map((i) => side[i] - axis[i] * k), l = Math.hypot(...r), out: P3 = [r[0] / l, r[1] / l, r[2] / l];
+    this.run("sketch.create", { plane: { origin: at(base), x_dir: dir(out), y_dir: dir(axis) }, name });
+    this.run("sketch.line", { points: profile.map(([a, b]) => [mm(a), mm(b)]), closed: true });
+    this.run("sketch.line", { points: [[0, mm(-40)], [0, mm(-41)]] });
+    this.run("sketch.finish");
+    this.run("solid.revolve", { sketch: name, axis: { sketch: name, curve: `l${profile.length + 1}` }, ...op(o) });
     this.note(o);
   }
   fillet(body: string, r: number, ...edges: P3[]) { this.run("solid.fillet", { body, radius: mm(r), edges: edges.map(at) }); }

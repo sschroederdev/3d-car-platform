@@ -456,8 +456,8 @@
         "value": 2
       },
       "carburetor": {
-        "sourced": "Two barrels, Holley-Ford AA-1 with a manual choke.",
-        "need": "Photos from the front, left and above, and the height from base to air horn.",
+        "sourced": "Two barrels, Holley-Ford AA-1 with a manual choke, 1 1/4 in throttle bores. Outline read off a photo of the same type.",
+        "need": "Photos from the front, left and above, the height from base to air horn, and how many studs hold it.",
         "value": 1
       },
       "fuel_air_cleaner": {
@@ -466,7 +466,7 @@
         "value": 1
       },
       "fuel_pump_v8": {
-        "sourced": "Mechanical, at the lower left front of the engine.",
+        "sourced": "Mechanical, at the front left of the engine. The 1954 pump sits upside down, with its glass bowl on top and a straight arm.",
         "need": "Photo of the pump from the left side, and whether it has the second (vacuum) chamber.",
         "value": 1
       },
@@ -503,7 +503,7 @@
         "value": 3
       },
       "cooling_radiator": {
-        "sourced": "Tube and fin, with a pressure cap. The size is estimated.",
+        "sourced": "Tube and fin, with a pressure cap. Rounded upper tank with pressed bands, read off a photo of a 1954 Victoria. The size is estimated.",
         "need": "Height, width and thickness of the core, and the distance from core to fan.",
         "value": 1
       },
@@ -527,7 +527,7 @@
         "value": 2
       },
       "cooling_water_pump_v8": {
-        "sourced": "4 in impeller. One pump on the V8.",
+        "sourced": "4 in impeller. One pump on the V8. The inlet runs down the left side, as in a photo of a 1954 Victoria.",
         "need": "Photo of the front of the engine with the fan off, and the distance between pump shaft and crankshaft.",
         "value": 1
       },

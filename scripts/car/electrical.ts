@@ -1,6 +1,6 @@
 // Electrical parts. Sourced: battery case (group 2), pinion teeth and gear mesh, belt length (which places the generator),
 // plug thread, bulb numbers. Locations of the regulator, relay and coil are estimated. No wires: none of their routes are sourced.
-import { C, ball, bothSides, box, circle, crisp, cyl, deg, gear, hex, ink, inFrame, lathe, mirror, part, pipe, ring, rod, slab, spring, turn, type P3 } from "./kit";
+import { C, ball, bothSides, box, circle, crisp, cyl, deg, gear, hex, ink, inFrame, lathe, mirror, part, pipe, ring, slab, solid, spring, turn, type P3 } from "./kit";
 import { BELT_X, GEN_PULLEY, GEN_Y, GEN_Z } from "./engine";
 import { DASH_X, ENGINE } from "./layout";
 
@@ -38,12 +38,10 @@ function engineBay() {
     inFrame([0, GEN_Y, GEN_Z], () => {
       const X = BELT_X, b = X - 1.3;
       part(s, "generator", "steel", [10, -6, 18], [
-        ink(0x9a2320, lathe(crisp([[0.6, 0], [1.9, 0], [2.2, -0.3], [2.2, -1.1]]), [b, 0, 0], "x", 32), cyl([b - 1.1, 0, 0], [b - 7.2, 0, 0], 2.15, 2.15, 34), lathe(crisp([[2.2, 0], [2.2, -1.2], [1.8, -1.5], [0, -1.5]]), [b - 7.2, 0, 0], "x", 32)),
-        ink(C.black, ...circle(0, 0, 1.35, 8).map(([z, y]) => rod([b - 0.02, y, z], "x", 0.3, 0.06, 12)), ...[0.5, 1.5, 2.5].map((a) => turn(box([b - 8, 2.2, 0], [0.8, 0.1, 1.3], 0.03), "x", a * 1.2))),
-        ink(C.cast, ...[0, 1].flatMap((k) => [box([b - 0.6 - k * 7.4, -2.5, 0], [0.45, 1.1, 1.1], 0.12), ring([b - 0.6 - k * 7.4, -2.95, 0], "x", 0.2, 0.5, 0.5, 16)]), box([b - 0.5, 2.4, 0], [0.4, 0.7, 0.8], 0.1)),
-        ink(C.steel, ...[-1, 1].map((k) => cyl([b + 0.05, 0, k * 1.65], [b - 8.8, 0, k * 1.65], 0.1, 0.1, 8)), lathe(crisp([[0.34, 0.45], [GEN_PULLEY + 0.02, 0.28], [GEN_PULLEY - 0.4, 0.04], [GEN_PULLEY - 0.4, -0.04], [GEN_PULLEY + 0.02, -0.28], [0.34, -0.4]]), [X, 0, 0], "x", 34), cyl([b, 0, 0], [X + 0.6, 0, 0], 0.33, 0.33, 14), hex([X + 0.45, 0, 0], "x", 0.95, 0.35),
+        solid("generator").translate(b, 0, 0),
+        ink(C.cast, ring([b - 0.45, -2.95, 0], "x", 0.19, 0.42, 0.62, 16), ring([b - 7.95, -2.95, 0], "x", 0.19, 0.42, 0.62, 16)),
+        ink(C.steel, lathe(crisp([[0.34, 0.45], [GEN_PULLEY + 0.02, 0.28], [GEN_PULLEY - 0.4, 0.04], [GEN_PULLEY - 0.4, -0.04], [GEN_PULLEY + 0.02, -0.28], [0.34, -0.4]]), [X, 0, 0], "x", 34), cyl([b, 0, 0], [X + 0.6, 0, 0], 0.33, 0.33, 14), hex([X + 0.45, 0, 0], "x", 0.95, 0.35),
           ...Array.from({ length: 10 }, (_, i) => turn(box([X - 0.75, 1.15, 0], [0.5, 1.2, 0.06], 0.02), "x", (i / 10) * Math.PI * 2))),
-        ink(C.brass, ...[-0.5, 0.5].map((z) => cyl([b - 7.9, 2.0, z], [b - 7.9, 2.65, z], 0.12, 0.12, 8))),
       ], { sourced: "The 44.0 in belt and the pulley ratio set where it sits: it turns at twice crank speed.", need: "Length and diameter of the body, and a photo of its bracket.", value: 1 });
     });
     part(s, "standin_generator_bracket", "iron", [4, -10, 8], ink(C.cast, ...[12.7, 5.3].map((x) => slab([[4.6, -3.4], [GEN_Z + 0.5, GEN_Y - 3.45], [GEN_Z + 0.5, GEN_Y - 2.5], [4.6, -0.8]], "x", x - 0.75, 0.3)), box([9.2, -2.1, 4.8], [8.2, 2.6, 0.4], 0.1), cyl([13.2, GEN_Y - 2.95, GEN_Z], [4.3, GEN_Y - 2.95, GEN_Z], 0.19, 0.19, 10)));

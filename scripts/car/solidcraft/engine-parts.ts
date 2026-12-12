@@ -106,8 +106,8 @@ export function intakeManifold() {
   m.fillet("Plenum", 0.35, [0, 12.75, 1.75], [0, 10.45, 1.75]);
   m.box([0.2, 12.85, 0], [4.6, 0.7, 4.4], { new: "Pad", color: BLOCK });
   m.fillet("Pad", 0.5, ...[-1, 1].flatMap((a) => [-1, 1].map((b): P3 => [0.2 + a * 2.3, 12.85, b * 2.2])));
-  for (const z of [-0.72, 0.72]) for (const b of ["Pad", "Plenum"]) m.cyl([0.2, 13.3, z], [0, -1, 0], 0.6, 1.8, { cut: b });
-  for (const x of [-1.5, 1.9]) for (const z of [-1.5, 1.5]) m.cyl([x, 13.3, z], [0, -1, 0], 0.16, 0.7, { cut: "Pad" });
+  for (const z of [-0.86, 0.86]) for (const b of ["Pad", "Plenum"]) m.cyl([-0.1, 13.3, z], [0, -1, 0], 0.625, 1.8, { cut: b });
+  for (const [x, z] of [[-0.1, 1.75], [-0.1, -1.75], [-1.75, 0]]) m.cyl([x, 13.3, z], [0, -1, 0], 0.16, 0.7, { cut: "Pad" });
   m.box([8.2, 11.2, 0], [2.8, 2.4, 3.0], { new: "Water", color: BLOCK }); // water outlet, with a passage to each head
   m.fillet("Water", 0.6, ...[-1, 1].flatMap((a) => [-1, 1].map((b): P3 => [8.2 + a * 1.4, 11.2, b * 1.5])));
   m.cyl([8.2, 12.3, 0], [0, 1, 0], 1.45, 0.25, { new: "Neck", color: BLOCK });
@@ -172,6 +172,7 @@ export function timingCover() {
   m.fillet("Cover", 0.45, [x + 2, 7.6, 0]);
   m.shell("Cover", 0.18, [x, 2, 0]);
   m.cyl([x + 2.15, 0, 0], [-1, 0, 0], 1.0, 0.6, { cut: "Cover" });
+  for (const s of [1, -1]) for (const [z, y] of [[3.2, 5.6], [2.45, 8.35]]) m.cyl([x + 0.1, y, s * z], [1, 0, 0], 0.4, 2.0, { new: `Boss${s}${y}`, color: BLOCK }); // long water pump bolts
   m.extrude("x", both([[4.0, -3.0], [4.3, 0], [4.0, 5.4], [2.9, 8.0]]), x, 0.25, { new: "Flange", color: BLOCK });
   m.extrude("x", both([[3.3, -3.2], [3.6, 0], [3.3, 5.0], [2.4, 7.3]]), x - 0.1, 0.5, { cut: "Flange" });
   for (const s of [1, -1]) for (const [z, y] of [[3.65, -2.2], [3.95, 0.6], [3.8, 3.2], [3.45, 5.9]]) m.extrude("x", hexagon(0.5, s * z, y), x + 0.25, 0.25, { new: `Bolt${s}${y}`, color: STEEL });

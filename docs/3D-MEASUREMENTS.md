@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 139 parts in the list, 130 have a shape in the 3D model and 9 do not. 46 of the shapes are built to at least one published size. 23 follow a published description, with an estimated size. 61 are estimated from the parts around them. No shape is exact in every detail.
+Of 139 parts in the list, 130 have a shape in the 3D model and 9 do not. 47 of the shapes are built to at least one published size. 22 follow a published description, with an estimated size. 61 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -20,7 +20,7 @@ Five sets of photos settle the most:
 | Intake manifold, 239 V8 | Photo from above with the air cleaner off. |
 | Crankshaft pulley, 239 V8 | Outside diameter of the crank, fan and generator pulleys. |
 | Oil pump, 239 V8 | Photo of the lower left side of the engine with the pump and filter in view. |
-| Carburetor | Photos from the front, left and above, and the height from base to air horn. |
+| Carburetor | Photos from the front, left and above, the height from base to air horn, and how many studs hold it. |
 | Air cleaner | Diameter and height, and whether the car has the dry or the oil bath type. |
 | Fuel pump, 239 V8 | Photo of the pump from the left side, and whether it has the second (vacuum) chamber. |
 | Gas tank | Where the filler neck leaves the tank, and how far the tank sits behind the axle. |

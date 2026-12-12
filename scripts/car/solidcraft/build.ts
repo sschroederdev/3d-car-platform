@@ -5,14 +5,15 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { accessories } from "./accessory-parts";
 import { designs } from "./engine-parts";
 
 const cli = process.env.SOLIDCRAFT_CLI ?? "solidcraft-cli", asked = process.argv.slice(2), work = mkdtempSync(join(tmpdir(), "solids-"));
 let failed = 0;
-for (const [name, build] of Object.entries(designs)) {
+for (const [name, build] of Object.entries({ ...designs, ...accessories })) {
   if (asked.length && !asked.includes(name)) continue;
-  const script = join(work, `${name}.json`), out = `scripts/car/solidcraft/${name}.glb`, s = build().toScript();
-  s.commands.push({ command: "file.export", params: { path: join(process.cwd(), out), chord: 0.35 } });
+  const script = join(work, `${name}.json`), out = `scripts/car/solidcraft/${name}.glb`, d = build(), s = d.toScript();
+  s.commands.push({ command: "file.export", params: { path: join(process.cwd(), out), chord: d.chord } });
   writeFileSync(script, JSON.stringify(s));
   try {
     execFileSync(cli, ["run", script, "--save", join(process.env.SOLIDS_KEEP ?? work, `${name}.sc`), "--quiet"], { stdio: ["ignore", "ignore", "pipe"] });

@@ -162,11 +162,15 @@ function trim() {
   // Side molding with the dip behind the door, sill strip, stone shields and gold panel.
   const line = curve([75, 31.8], [30, 30.8], [0, 29.6], [-30, 28.6], [-85, 27.1], [-93, 26.9]);
   const patch = (a: P2, b: P2, c: P2, d: P2, lift: number, n = 6) => skin(range(0, 1, n).map((v) => range(0, 1, 4).map((u): P3 => onSide(mix(mix(a[0], b[0], u), mix(d[0], c[0], u), v), mix(mix(a[1], b[1], u), mix(d[1], c[1], u), v), lift))));
+  const wedge: P2[] = [[-16.7, 0.3], [-18.6, 0.7], [-20.4, 1.5], [-22.0, 2.7], [-23.3, 4.0], [-24.2, 4.0], [-24.6, 2.9], [-25.4, 1.6], [-26.4, 0.8], [-28.0, 0.3]];
+  const ridge = (p: P2[], r = 0.2) => fuse(p.slice(1).map((b, i) => pipe(range(0, 1, 2).map((t) => onSide(mix(p[i][0], b[0], t), mix(p[i][1], b[1], t), 0.12)), r, 4, 8)));
   const run = (a: number, b: number, n: number) => range(a, b, n).map((x) => onSide(x, line(x), 0.12));
   bothSides(s, "standin_body_side_trim", "chrome", [0, 0, 44], [
-    ink(C.chrome, bar(run(75, -13.5, 26), 0.95), bar(run(-22, -93, 24), 0.95), bar(range(43, -42, 18).map((x) => onSide(x, 10.7, 0.15)), 2.2, 0.5),
-      bar([onSide(-13.5, line(-13.5), 0.15), onSide(-16.5, 28.3, 0.15), onSide(-19.2, 26.2, 0.15), onSide(-20.8, 26.2, 0.15), onSide(-22, line(-22), 0.15)], 0.4), ...[0, 1, 2].map((k) => patch([-34.2 - k * 1.7, 17.6], [-35.0 - k * 1.7, 17.6], [-37.6 - k * 1.7, 13.4], [-36.8 - k * 1.7, 13.4], 0.22, 4))),
-    ink(GOLD, patch([-14.2, 28.9], [-21.6, 28.2], [-20.6, 26.6], [-19.3, 26.6], 0.1), patch([-30.6, 17.6], [-34.0, 17.6], [-36.6, 13.4], [-33.0, 13.4], 0.18, 4)),
+    ink(C.chrome, bar(run(75, -93, 60), 0.95), bar(range(43, -42, 18).map((x) => onSide(x, 10.7, 0.15)), 2.2, 0.5),
+      // Wedge behind the door, under the molding.
+      skin(range(0, 1, 4).map((v) => wedge.map(([x, drop]) => onSide(x, line(x) - drop * v, 0.08)))), ridge(wedge.map(([x, drop]): P2 => [x, line(x) - drop]), 0.14),
+      // Stone shield ahead of the rear wheel: a framed panel and three rounded bars.
+      patch([-27.5, 17.6], [-31.7, 17.4], [-35.1, 12.8], [-31.1, 12.9], 0.17, 8), ridge([[-31.1, 12.9], [-27.4, 17.65], [-31.2, 17.5], [-32.0, 17.1], [-35.2, 12.7], [-31.1, 12.9]]), ...[0, 1, 2].map((k) => ridge([[-32.5 - k * 1.4, 17.45], [-33.2 - k * 1.4, 17.1], [-36.6 - k * 1.4, 12.75]]))),
   ], { sourced: "Follows the published width over the moldings.", need: "Photo of the trim behind the door.", value: 2 });
   // Belt, drip rail, window frames and the panel under the rear roof post.
   const belt = (a: number, b: number) => range(a, b, 12).map((x): P3 => [x, innerY(x) + 0.15, innerZ(x) + 0.1]), tube = (p: P3[], r: number, n = p.length * 3) => pipe(p, r, n, 6);
