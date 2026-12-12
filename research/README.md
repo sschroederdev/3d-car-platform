@@ -1,6 +1,6 @@
 # Research
 
-Web research, 2026-12-04 and 2026-12-05. Every fact links to a page that was fetched. Nothing is from model memory. Verify against the factory shop manual or parts book before treating anything in `data/` as factory.
+Web research, 2026-12-04, 2026-12-05 and 2026-12-11. Every fact links to a page that was fetched. Nothing is from model memory. Verify against the factory shop manual or parts book before treating anything in `data/` as factory.
 
 | File | What's in it |
 |---|---|
@@ -16,21 +16,30 @@ Web research, 2026-12-04 and 2026-12-05. Every fact links to a page that was fet
 | [ocmp-bulletins-detail.md](ocmp-bulletins-detail.md) | Attempt to read the OCMP bulletin scans: gallery structure, index corrections, no content extracted |
 | [3d-pipeline.md](3d-pipeline.md) | Plan from stand-ins to a real model: Sketchfab CC BY Sunliner, blueprints, placement data, tooling |
 | [3d-models-dimensions-scanning.md](3d-models-dimensions-scanning.md) | Usable 3D models and licenses, dimensions, blueprints, scanning apps |
+| [2026-12-11-crestline-deep-research.md](2026-12-11-crestline-deep-research.md) | Third pass: production by body, Ford form numbers, Midwest Early Ford part numbers, 1954 tune-up table, copyright evidence, full conflict status table |
+| [2026-12-11-crestline-notes/](2026-12-11-crestline-notes/) | Raw cited notes behind that report; each finding tagged NEW or REPO |
 
 ## Resolved
-- Wheelbase, torque rpm, tune-up values, capacities, front drum size and the 239 distributor: see factory-spec-sheet-1954.md
+- Wheelbase, torque rpm, tune-up values, capacities, front drum size, carburetor models (Holley-Ford AA-1 and Holley 1904-F) and the 239 distributor: see factory-spec-sheet-1954.md
 - Serial body letter G: Mainline/Customline sedans and coupes (dealer plate readouts show 73B; see codes-electrical.md 1.4)
 
 ## Open conflicts
+Values and sources as of the third pass: [2026-12-11-crestline-deep-research.md](2026-12-11-crestline-deep-research.md#open-conflicts-status). That table predates the reading of Ford's sheet; this list is current.
 - 239 oil pump: gear (Ford's sheet) vs rotor (forum post for B5AE-6600-A)
 - Standard axle, V8 with Fordomatic: 3.31 vs 3.54 inside Ford's own sheet
-- Front wheel cylinder AD-2061 RH (vendors) vs LH (econoline.org)
+- Front wheel cylinder AD-2061: RH (vendors, Midwest agrees) vs LH (econoline.org)
+- Front drum part number: B5A-1125 for 1954-56 (Midwest) vs 11 in, 1955-56 Ford only (C&G). Ford's sheet gives 10 in and no number
+- Master cylinder suffix: B5A-2140-A (Midwest) vs B5A-2140-B (Mac's). Ford's sheet gives the 1.00 in bore and no number
 - Paint codes E and Glacier Blue; stabilizer end link 1954 fitment
+
+Low priority, out of scope (no effect on the diagram or parts data): Sunliner production 33,685 vs 36,685.
+
+## Copyright note (2026-12-11)
+Decision 0003 stands: Stefan reviewed the 1952-54 documents and found them expired. For the record only, Detroit Iron and Forel sell their 1952-55 reprints "under a license from Ford Motor Company"; that does not show a renewal. Filling in 0003's evidence fields (titles, where searched, date) is optional housekeeping, not a blocker.
 
 ## Needs the factory manual or parts book
 Wiring diagram, battery group, front drum part number, full paint/trim/body type tables, serial plate location, brake line routing, wheel cylinder sides and bearing cone/cup numbers, rear springs and shocks, radiator, exhaust, full parts list.
 
 ## Access notes
 - OCMP (oldcarmanualproject.com) robots.txt disallows automated fetching of the bulletin pages and scans. That was respected; the scans need a human read.
-- One lead needs manual reading or an approved fetch:
-  - C&G 1932-56 car catalog PDF: https://cdn.shopify.com/s/files/1/0698/4879/3225/files/CG-32-56-Car-Catalog.pdf?v=1756120375
+- C&G 1932-56 car catalog PDF (read 2026-12-11: no 1954 Ford front drum, no AD-2061): https://cdn.shopify.com/s/files/1/0698/4879/3225/files/CG-32-56-Car-Catalog.pdf?v=1756120375
