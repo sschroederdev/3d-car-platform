@@ -7,9 +7,9 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import * as THREE from "three";
 import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { buildBody, tailLamp, type Finish } from "./car-body";
+import { buildBody, type Finish } from "./car-body";
 import { drivetrainAndBrakes } from "./car/drivetrain-brakes";
+import { electrical } from "./car/electrical";
 import { engine } from "./car/engine";
 import { fuelAndCooling } from "./car/fuel-cooling";
 import { entries, FINISH as FINISHES, info, notModeled } from "./car/kit";
@@ -59,11 +59,6 @@ const XF = WHEELBASE / 2, XR = -WHEELBASE / 2, WY = TIRE_D / 2;
 const car = new THREE.Scene();
 const sys = (id: string) => { const g = new THREE.Group(); g.name = `sys_${id}`; car.add(g); return g; };
 const S = Object.fromEntries(["body", "engine", "cooling", "fuel", "drivetrain", "steering", "suspension", "brakes", "electrical"].map((id) => [id, sys(id)]));
-/** Box in inches: center (x, y, z), size (lx, ly, lz). Geometry stays in place; mesh carries the position. */
-const box = (parent: THREE.Object3D, name: string, c: number, [x, y, z]: number[], [lx, ly, lz]: number[]) =>
-  mesh(parent, name, new RoundedBoxGeometry(lx * IN, ly * IN, lz * IN, 2, Math.min(lx, ly, lz) * 0.15 * IN), c, (m) => m.position.set(x * IN, y * IN, z * IN));
-
-
 const xFront = XF + FRONT_OH, xRear = XR - REAR_OH;
 // Body: hardtop shape lofted by eye inside the sourced length, width and height. Colors are not factory paint matches.
 const FINISH: Record<Finish, THREE.MeshStandardMaterialParameters> = {
@@ -79,10 +74,6 @@ for (const p of buildBody({ xFront, xRear, axleF: XF, axleR: XR, wheelY: WY, wid
   p.geometry.scale(IN, IN, IN);
   mesh(S.body, p.name, p.geometry, 0xffffff, (m) => { m.material = new THREE.MeshStandardMaterial(FINISH[p.finish]); });
 }
-box(S.electrical, "battery", 0x222222, [XF + 6, 32, 22], [10, 9, 7]);
-for (const [name, side] of [["tail_l", -1], ["tail_r", 1]] as const) {
-  mesh(S.electrical, name, tailLamp(xRear, side).scale(IN, IN, IN), 0xb01818, (m) => { (m.material as THREE.MeshStandardMaterial).roughness = 0.2; });
-}
 // Bake per-mesh transforms too, so the GLB nodes carry only names (keeps explode offsets in world space).
 car.traverse((o) => {
   const m = o as THREE.Mesh;
@@ -93,7 +84,7 @@ car.traverse((o) => {
 });
 
 // Parts modeled in scripts/car. Materials are shared between meshes with the same finish, so the file stays small.
-engine(); fuelAndCooling(); drivetrainAndBrakes(); suspensionAndSteering();
+engine(); fuelAndCooling(); drivetrainAndBrakes(); suspensionAndSteering(); electrical();
 const shared = Object.fromEntries(Object.entries(FINISHES).map(([k, f]) => [k, new THREE.MeshStandardMaterial({ ...f, color: 0xffffff, vertexColors: true, side: THREE.DoubleSide })]));
 for (const e of entries) {
   const m = new THREE.Mesh(e.geometry.scale(IN, IN, IN), shared[e.finish]);

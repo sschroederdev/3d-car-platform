@@ -10,3 +10,5 @@ export const WHEEL_Y = (5280 * 12) / 753 / (2 * Math.PI);
 export const ENGINE = [47, 19.5, 0] as const;
 /** Rear joint of the drive shaft, and the front one 53.06 in ahead of it. */
 export const REAR_JOINT = [XR + 11, WHEEL_Y + 0.4, 0] as const;
+/** Face of the instrument panel and front of the cabin. Estimated. */
+export const DASH_X = 26, FIREWALL_X = 35;

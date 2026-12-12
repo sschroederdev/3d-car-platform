@@ -46,10 +46,10 @@ export const GEN_Z = (() => {
 type Side = 1 | -1;
 const centers = (s: Side) => [1.5, 0.5, -0.5, -1.5].map((k) => k * SPACING + s * STAGGER);
 /** Build a part for the right bank, and its left twin: the same shape mirrored, with the bank offset reversed. */
-function banks(name: string, finish: Finish, up: number, build: (s: Side, cs: number[]) => Geo[], about?: Info, outboard = 0, dx = 0) {
+function banks(name: string, finish: Finish, up: number, build: (s: Side, cs: number[]) => Geo[], about?: Info, outboard = 0, dx = 0, system = "engine") {
   const d = Math.SQRT1_2, y = (up - outboard) * d, z = (up + outboard) * d;
-  part("engine", name, finish, [dx, y, -z], mirror(fuse(build(-1, centers(-1))).rotateX(Math.PI / 4)), about);
-  part("engine", `${name}__rh`, finish, [dx, y, z], fuse(build(1, centers(1))).rotateX(Math.PI / 4));
+  part(system, name, finish, [dx, y, -z], mirror(fuse(build(-1, centers(-1))).rotateX(Math.PI / 4)), about);
+  part(system, `${name}__rh`, finish, [dx, y, z], fuse(build(1, centers(1))).rotateX(Math.PI / 4));
 }
 /** Crank throw of cylinder i seen in bank coordinates: angle from the bore axis, positive to the outboard side. */
 const throwAngle = (s: Side, i: number) => s * (THROWS[i] + CRANK_AT) - Math.PI / 4;
@@ -164,6 +164,15 @@ function heads() {
       ink(C.steel, ...[-2, -1, 0, 1, 2].flatMap((k) => [-2.45, 2.2].map((o) => hex([cs[0] - SPACING * 1.5 + k * SPACING, DECK + 3.7, o], "y", 0.75, 0.35)))),
     ];
   }, { sourced: "Port order, four stacked intake ports and valve sizes follow published descriptions.", need: "Length and height of a head, and a photo of the exhaust side.", value: 2 });
+
+  // Spark plugs, one per cylinder on the outside of the head.
+  banks("spark_plugs", "steel", 26, (_, cs) => cs.flatMap((c) => {
+    const g = [
+      ink(C.steel, lathe(crisp([[0, -0.6], [0.265, -0.6], [0.275, 0.02], [0.45, 0.04], [0.45, 0.12], [0.36, 0.3], [0.36, 0.5], [0, 0.5]]), [0, 0, 0], "y", 18), hex([0, 0.14, 0], "y", 0.81, 0.34), cyl([0, 2.0, 0], [0, 2.35, 0], 0.11, 0.11, 8)),
+      ink(C.white, lathe([[0.33, 0.5], [0.3, 0.75], [0.22, 1.5], [0.2, 2.0], [0, 2.02]], [0, 0, 0], "y", 18)),
+    ];
+    return g.map((h) => turn(h, "x", deg(53)).translate(c, DECK + 2.62, 3.53));
+  }), { sourced: "Champion H-10, 14 mm thread.", need: "Photo of the side of the engine showing the angle of the plugs.", value: 3 }, 34, 0, "electrical");
 
   const valve = (xs: number[], head: number, stem: number, color: number) => xs.map((x) => ink(color, lathe(crisp([[0, 0], [head / 2 - 0.02, 0], [head / 2, 0.07], [head / 2 - 0.16, 0.2]]).concat([[0.36, 0.42], [stem / 2 + 0.03, 0.85], [stem / 2, 1.1], [stem / 2, 5.0], [stem / 2 - 0.03, 5.02], [0, 5.02]]), [x, SEAT_Y - 0.1, 0], "y", 24)));
   banks("engine_valves_intake_239", "steel", 18, (_, cs) => valve(valves(cs, true), 1.647, 0.3415, C.bright), { sourced: "Head 1.647 in, stem 0.3415 in, length 5.02 in, 45 degree seat." });

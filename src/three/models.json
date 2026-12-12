@@ -225,9 +225,25 @@
       "brake_parking_lever_clip",
       "brake_master_cylinder",
       "brake_line_kit",
+      "spark_plugs",
+      "spark_plugs__rh",
       "battery",
-      "tail_l",
-      "tail_r"
+      "standin_battery_tray",
+      "starter_relay",
+      "regulator",
+      "generator",
+      "standin_generator_bracket",
+      "starter",
+      "distributor",
+      "coil",
+      "ign_switch",
+      "light_switch",
+      "standin_headlamp__rh",
+      "standin_headlamp",
+      "standin_headlamp_ring__rh",
+      "standin_headlamp_ring",
+      "tail_r",
+      "tail_l"
     ],
     "parts": {
       "engine_block_239": {
@@ -266,6 +282,11 @@
         "sourced": "Port order, four stacked intake ports and valve sizes follow published descriptions.",
         "need": "Length and height of a head, and a photo of the exhaust side.",
         "value": 2
+      },
+      "spark_plugs": {
+        "sourced": "Champion H-10, 14 mm thread.",
+        "need": "Photo of the side of the engine showing the angle of the plugs.",
+        "value": 3
       },
       "engine_valves_intake_239": {
         "sourced": "Head 1.647 in, stem 0.3415 in, length 5.02 in, 45 degree seat."
@@ -701,6 +722,63 @@
       },
       "steering_tie_rod_sleeve": {
         "need": "Length of the sleeve.",
+        "value": 2
+      },
+      "battery": {
+        "sourced": "Group 2 case, 10 3/8 x 7 1/8 x 9 3/8 in, at the right front of the engine bay.",
+        "need": "Distance from the battery to the radiator and to the fender.",
+        "value": 3
+      },
+      "starter_relay": {
+        "sourced": "6 volt solenoid switch.",
+        "need": "Photo of the right inner fender showing the relay and the regulator.",
+        "value": 1
+      },
+      "regulator": {
+        "sourced": "Three coils.",
+        "need": "Length, width and height of the cover.",
+        "value": 2
+      },
+      "generator": {
+        "sourced": "The 44.0 in belt and the pulley ratio set where it sits: it turns at twice crank speed.",
+        "need": "Length and diameter of the body, and a photo of its bracket.",
+        "value": 1
+      },
+      "starter": {
+        "sourced": "Nine-tooth pinion in mesh with the 146-tooth flywheel.",
+        "need": "Length and diameter of the body.",
+        "value": 2
+      },
+      "distributor": {
+        "sourced": "Vacuum advance only. Fourteen-tooth gear and points for a V8.",
+        "need": "Photo from the passenger side with the air cleaner off.",
+        "value": 1
+      },
+      "coil": {
+        "need": "Photo showing where the coil is bolted.",
+        "value": 1
+      },
+      "ign_switch": {
+        "sourced": "At the lower left of the instrument panel. Four positions.",
+        "need": "Distance from the steering column to the key.",
+        "value": 2
+      },
+      "light_switch": {
+        "sourced": "Pull switch with two stops; turning the knob dims the instruments.",
+        "need": "Photo of the instrument panel straight on.",
+        "value": 1
+      },
+      "standin_headlamp": {
+        "sourced": "Two 4030 sealed beam lamps."
+      },
+      "tail_r": {
+        "sourced": "One 1154 bulb for tail, stop and turn.",
+        "need": "Outside diameter of the chrome ring and how far the lens stands out.",
+        "value": 2
+      },
+      "tail_l": {
+        "sourced": "One 1154 bulb for tail, stop and turn.",
+        "need": "Outside diameter of the chrome ring and how far the lens stands out.",
         "value": 2
       }
     },
