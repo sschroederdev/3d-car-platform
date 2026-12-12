@@ -1,6 +1,6 @@
 // Clutch to rear axle, and the brakes. Sourced: clutch facings, flywheel teeth, drive shaft length and diameter, joint sizes,
 // 10 in drums, lining length, width and thickness, cylinder bores, hose length, 4.5 in bolt circle, spindle bearing bores.
-import { C, arc, ball, beam, box, circle, crisp, cyl, deg, fuse, gear, hex, hose, ink, lathe, mirror, move, notModeled, part, pipe, ring, rod, rrect, slab, spring, turn, type Finish, type Geo, type Info, type P2, type P3 } from "./kit";
+import { C, arc, ball, beam, bothSides, box, circle, crisp, cyl, deg, fuse, gear, hex, hose, ink, lathe, move, notModeled, part, pipe, ring, rod, rrect, slab, spring, turn, type Finish, type Geo, type Info, type P2, type P3 } from "./kit";
 import { ENGINE, REAR_JOINT, TRACK_F, TRACK_R, WHEEL_Y, XF, XR } from "./layout";
 
 const CY = ENGINE[1], SHAFT = 53.06;
@@ -60,15 +60,12 @@ function drivetrain() {
   notModeled.clutch_disc_six = "Fits the 223 six. The model shows the V8, which has a 10 in disc.";
 }
 
-/** Shapes drawn around the wheel center, +z pointing away from the car. Adds the left one under the part's name and the right one as __rh. */
-export function corner(system: string, name: string, finish: Finish, x: number, track: number, out: P3, shapes: Geo | Geo[], about?: Info) {
-  const g = fuse([shapes].flat()).translate(x, WHEEL_Y, track / 2);
-  part(system, `${name}__rh`, finish, out, g);
-  part(system, name, finish, [out[0], out[1], -out[2]], mirror(g), about);
-}
+/** Shapes drawn around the right wheel center, +z pointing away from the car. */
+const corner = (name: string, finish: Finish, x: number, track: number, out: P3, shapes: Geo | Geo[], about?: Info) =>
+  bothSides("brakes", name, finish, out, fuse([shapes].flat()).translate(x, WHEEL_Y, track / 2), about);
 
 function brakes() {
-  const f = (name: string, finish: Finish, out: number, shapes: Geo | Geo[], about?: Info, dx = 0, dy = 0) => corner("brakes", name, finish, XF, TRACK_F, [dx, dy, out], shapes, about);
+  const f = (name: string, finish: Finish, out: number, shapes: Geo | Geo[], about?: Info, dx = 0, dy = 0) => corner(name, finish, XF, TRACK_F, [dx, dy, out], shapes, about);
   const FACE = 0.55, SHOE_Z = -1.25, PLATE = -2.75, R = 5; // hub face, shoe center and backing plate, measured from the wheel center plane
 
   const drum = (w: number) => [
@@ -131,7 +128,7 @@ function brakes() {
   f("brake_front_hose_clip", "steel", -15, ink(C.steel, slab([[-0.5, 0.45], [0.5, 0.45], [0.5, -0.5], [0.3, -0.5], [0.3, 0.1], ...arc(0, 0.1, 0.3, 0, Math.PI, 8), [-0.3, -0.5], [-0.5, -0.5]], "z", -0.03, 0.06).translate(end[0], end[1], end[2] + 0.12)), { need: "Photo of the bracket on the frame.", value: 3 }, -4, 4);
 
   // Rear: drum, with plain shapes for the shoes and plate behind it.
-  const r = (name: string, finish: Finish, out: number, shapes: Geo | Geo[], about?: Info, dx = 0, dy = 0) => corner("brakes", name, finish, XR, TRACK_R, [dx, dy, out], shapes, about);
+  const r = (name: string, finish: Finish, out: number, shapes: Geo | Geo[], about?: Info, dx = 0, dy = 0) => corner(name, finish, XR, TRACK_R, [dx, dy, out], shapes, about);
   r("brake_rear_drum", "iron", 12, [...drum(2.05), ink(C.steel, ...circle(0, 0, 2.25, 5).map(([x, y]) => cyl([x, y, 0.3], [x, y, FACE + 0.9], 0.25, 0.25, 12)), lathe([[1.45, 0.3], [1.3, 0.7], [0.7, 0.9], [0, 0.95]], [0, 0, 0], "z", 24))], { sourced: "10 in inside, wide enough for the 1.75 in rear lining.", need: "Depth and outside diameter of a drum.", value: 2 });
   r("standin_rear_shoes", "cloth", 4, [...shoe(1, 0.187, 1.75), ...shoe(-1, 0.187, 1.75)].map((g) => g.translate(0, 0, 0.1)), { sourced: "Lining 10.85 x 1.75 x 0.187 in." });
   r("standin_rear_backing_plate", "iron", -4, [ink(C.black, ring([0, 0, -2.35], "z", 1.6, 5.75, 0.1, 48), lathe(crisp([[5.75, -0.06], [5.75, 0.3], [5.85, 0.3], [5.85, -0.06]]), [0, 0, -2.35], "z", 48)), ink(C.cast, lathe(crisp([[0, -0.9], [0.68, -0.9], [0.68, 0.9], [0, 0.9]]), [0, wy, SHOE_Z + 0.1], "x", 20), box([0, wy, -1.9], [1.6, 1, 0.8], 0.15))]);

@@ -17,10 +17,6 @@
       "standin_body_underbody",
       "standin_body_seats",
       "standin_body_headlamps",
-      "standin_frame_rail_lh",
-      "standin_frame_rail_rh",
-      "standin_frame_crossmember_front",
-      "standin_frame_crossmember_rear",
       "engine_block_239",
       "engine_crankshaft_239",
       "engine_main_bearings_239",
@@ -101,19 +97,84 @@
       "driveshaft_rear_ujoint",
       "standin_driveshaft_front_joint",
       "standin_rear_axle",
-      "standin_steering_gear",
       "steering_worm_shaft",
+      "steering_worm_gear",
+      "steering_worm_bearing",
+      "steering_worm_bearing_race",
+      "standin_steering_sector",
+      "standin_steering_box",
+      "standin_steering_column",
+      "steering_upper_tube_bearing_kit",
       "standin_steering_wheel",
-      "standin_tire_lf",
-      "standin_wheel_cover_lf",
-      "standin_tire_rf",
-      "standin_wheel_cover_rf",
-      "standin_tire_lr",
-      "standin_wheel_cover_lr",
-      "standin_tire_rr",
-      "standin_wheel_cover_rr",
-      "susp_front_shock",
+      "standin_horn_ring",
+      "steering_horn_ring_insulator",
+      "steering_horn_ring_spring",
+      "standin_pitman_arm",
+      "standin_drag_link",
+      "steering_drag_link_seals",
+      "steering_idler_arm_kit",
+      "steering_tie_rod_end__rh",
+      "steering_tie_rod_end",
+      "steering_tie_rod_sleeve__rh",
+      "steering_tie_rod_sleeve",
+      "standin_tie_rod_inner__rh",
+      "standin_tie_rod_inner",
+      "standin_front_coil_spring__rh",
+      "standin_front_coil_spring",
+      "susp_coil_spring_insulator__rh",
+      "susp_coil_spring_insulator",
+      "standin_upper_arm__rh",
+      "standin_upper_arm",
+      "standin_lower_arm__rh",
+      "standin_lower_arm",
+      "susp_upper_ball_joint__rh",
+      "susp_upper_ball_joint",
+      "susp_lower_ball_joint__rh",
+      "susp_lower_ball_joint",
+      "susp_ball_joint_washer_kit__rh",
+      "susp_ball_joint_washer_kit",
+      "standin_spindle__rh",
+      "standin_spindle",
+      "susp_upper_arm_shaft_kit__rh",
+      "susp_upper_arm_shaft_kit",
+      "susp_upper_arm_bushing_front__rh",
+      "susp_upper_arm_bushing_front",
+      "susp_upper_arm_bushing_rear__rh",
+      "susp_upper_arm_bushing_rear",
+      "susp_lower_arm_inner_bushing__rh",
+      "susp_lower_arm_inner_bushing",
+      "susp_upper_arm_bumper__rh",
+      "susp_upper_arm_bumper",
+      "susp_lower_arm_bumper__rh",
+      "susp_lower_arm_bumper",
       "susp_front_shock__rh",
+      "susp_front_shock",
+      "standin_stabilizer_bar",
+      "susp_stabilizer_frame_bushing__rh",
+      "susp_stabilizer_frame_bushing",
+      "susp_stabilizer_end_link_kit__rh",
+      "susp_stabilizer_end_link_kit",
+      "standin_frame",
+      "standin_rear_leaf_spring__rh",
+      "standin_rear_leaf_spring",
+      "standin_rear_shackle__rh",
+      "standin_rear_shackle",
+      "standin_rear_u_bolts__rh",
+      "standin_rear_u_bolts",
+      "standin_rear_shock__rh",
+      "standin_rear_shock",
+      "standin_tire_front__rh",
+      "standin_tire_front",
+      "standin_wheel_front__rh",
+      "standin_wheel_front",
+      "standin_wheel_cover_front__rh",
+      "standin_wheel_cover_front",
+      "standin_tire_rear__rh",
+      "standin_tire_rear",
+      "standin_wheel_rear__rh",
+      "standin_wheel_rear",
+      "standin_wheel_cover_rear__rh",
+      "standin_wheel_cover_rear",
       "brake_front_drum__rh",
       "brake_front_drum",
       "brake_front_hub__rh",
@@ -490,13 +551,167 @@
         "sourced": "Six pieces.",
         "need": "Photos from underneath showing where each brake line runs. The routes shown are a guess.",
         "value": 1
+      },
+      "standin_front_coil_spring": {
+        "sourced": "4.03 in inside, 9.9 in tall under load (V8)."
+      },
+      "susp_coil_spring_insulator": {
+        "sourced": "Inside diameter follows the 4.03 in spring.",
+        "need": "Thickness of the pad.",
+        "value": 3
+      },
+      "susp_upper_ball_joint": {
+        "need": "Photo of the joint from below with a ruler, and the stud diameter.",
+        "value": 2
+      },
+      "susp_lower_ball_joint": {
+        "need": "Photo of the joint with a ruler, and the stud diameter.",
+        "value": 2
+      },
+      "susp_ball_joint_washer_kit": {
+        "need": "Outside and inside diameter of the washers.",
+        "value": 3
+      },
+      "standin_spindle": {
+        "sourced": "Spindle 1.25 in at the inner bearing and 0.75 in at the outer one, leaning 7 degrees 7 minutes."
+      },
+      "susp_upper_arm_shaft_kit": {
+        "need": "Length of the shaft and the distance between its two bolts.",
+        "value": 2
+      },
+      "susp_upper_arm_bushing_front": {
+        "need": "Outside diameter and length.",
+        "value": 3
+      },
+      "susp_upper_arm_bushing_rear": {
+        "need": "Outside diameter and length.",
+        "value": 3
+      },
+      "susp_lower_arm_inner_bushing": {
+        "need": "Outside diameter and length.",
+        "value": 3
+      },
+      "susp_upper_arm_bumper": {
+        "need": "Photo showing where it bolts on.",
+        "value": 3
+      },
+      "susp_lower_arm_bumper": {
+        "need": "Photo showing where it bolts on.",
+        "value": 3
+      },
+      "susp_front_shock": {
+        "sourced": "Direct acting tube shock. Ford gives a 1.0 to 1.18 in piston.",
+        "need": "Closed and open length, and tube diameter.",
+        "value": 2
+      },
+      "susp_stabilizer_frame_bushing": {
+        "need": "Diameter of the stabilizer bar.",
+        "value": 2
+      },
+      "susp_stabilizer_end_link_kit": {
+        "need": "Length of the link bolt and its spacer.",
+        "value": 3
+      },
+      "standin_frame": {
+        "sourced": "Ladder frame with box side rails, five crossmembers and K bracing.",
+        "need": "Width across the rails at the front, the middle and the rear, and the rail height.",
+        "value": 1
+      },
+      "standin_rear_leaf_spring": {
+        "sourced": "53 x 2 in, five leaves."
+      },
+      "standin_tire_front": {
+        "sourced": "6.70-15 tire at the radius that gives 753 turns per mile."
+      },
+      "standin_wheel_front": {
+        "sourced": "15 x 5 in rim, five studs on a 4.5 in circle."
+      },
+      "standin_tire_rear": {
+        "sourced": "6.70-15 tire at the radius that gives 753 turns per mile."
+      },
+      "standin_wheel_rear": {
+        "sourced": "15 x 5 in rim, five studs on a 4.5 in circle."
+      },
+      "steering_worm_shaft": {
+        "sourced": "Runs to the center of the wheel, 15.0 in from the center of the car.",
+        "need": "Overall length of the shaft, and the angle of the column.",
+        "value": 2
+      },
+      "steering_worm_gear": {
+        "sourced": "Made for a two-tooth roller, 20.1 to 1.",
+        "need": "Number stamped on the gear.",
+        "value": 3
+      },
+      "steering_worm_bearing": {
+        "need": "Outside diameter.",
+        "value": 3
+      },
+      "steering_worm_bearing_race": {
+        "need": "Outside diameter.",
+        "value": 3
+      },
+      "standin_steering_sector": {
+        "sourced": "Two-tooth roller."
+      },
+      "standin_steering_box": {
+        "sourced": "Worm and two-tooth roller, 20.1 to 1.",
+        "need": "Photo of the box on the frame from above.",
+        "value": 1
+      },
+      "standin_steering_column": {
+        "sourced": "Column shift.",
+        "need": "Photo of the column from the driver's door.",
+        "value": 2
+      },
+      "steering_upper_tube_bearing_kit": {
+        "need": "Outside and inside diameter.",
+        "value": 3
+      },
+      "standin_steering_wheel": {
+        "sourced": "18 in across, centered 15.0 in from the center of the car.",
+        "need": "Photo straight on, and the thickness of the rim.",
+        "value": 2
+      },
+      "standin_horn_ring": {
+        "need": "Photo straight on.",
+        "value": 2
+      },
+      "steering_horn_ring_insulator": {
+        "need": "Diameter and thickness.",
+        "value": 3
+      },
+      "steering_horn_ring_spring": {
+        "need": "Diameter and free length.",
+        "value": 3
+      },
+      "standin_drag_link": {
+        "sourced": "Cross link behind the wheels."
+      },
+      "steering_drag_link_seals": {
+        "need": "Outside diameter of one seal.",
+        "value": 3
+      },
+      "steering_idler_arm_kit": {
+        "need": "Length of the arm between centers.",
+        "value": 2
+      },
+      "steering_tie_rod_end": {
+        "need": "Length from the center of the stud to the end of the thread.",
+        "value": 2
+      },
+      "steering_tie_rod_sleeve": {
+        "need": "Length of the sleeve.",
+        "value": 2
       }
     },
     "notModeled": {
       "fuel_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump.",
       "cooling_water_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump.",
       "clutch_disc_six": "Fits the 223 six. The model shows the V8, which has a 10 in disc.",
-      "brake_overhaul_kit_1954": "A kit. The parts in it are shown one by one under their own names."
+      "brake_overhaul_kit_1954": "A kit. The parts in it are shown one by one under their own names.",
+      "susp_control_arm_bushing_kit": "A kit. Its upper and lower bushings are shown one by one.",
+      "steering_idler_arm_power": "Only for power steering. The model shows manual steering.",
+      "steering_box_rebuild_kit": "A kit. The bearings and races in the box are shown one by one."
     }
   }
 }

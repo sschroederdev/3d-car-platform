@@ -13,6 +13,7 @@ import { drivetrainAndBrakes } from "./car/drivetrain-brakes";
 import { engine } from "./car/engine";
 import { fuelAndCooling } from "./car/fuel-cooling";
 import { entries, FINISH as FINISHES, info, notModeled } from "./car/kit";
+import { suspensionAndSteering } from "./car/suspension-steering";
 import { optimizeGlb } from "./optimize-glb";
 
 // shortcut: GLTFExporter's binary path only needs FileReader.readAsArrayBuffer; Node has Blob but no FileReader.
@@ -48,7 +49,7 @@ async function write(scene: THREE.Scene, path: string) {
 const IN = 0.0254;
 // Sourced (research/3d-models-dimensions-scanning.md, Over-Drive 1954 fact sheet):
 // Wheelbase CONFLICT: 115.5 in (Over-Drive, HowStuffWorks) vs 115 in (Wikipedia 1952 Ford). Using 115.5 until the shop manual settles it.
-const WHEELBASE = 115.5, LENGTH = 198.3, WIDTH = 74.2, HEIGHT = 62.3, TRACK_F = 58.0, TRACK_R = 56.0;
+const WHEELBASE = 115.5, LENGTH = 198.3, WIDTH = 74.2, HEIGHT = 62.3;
 const RIM = 15, SECTION = 6.70; // 6.70x15 tire
 // Approximate (not sourced): section height ratio, overhangs, ride height, and every placement below.
 const TIRE_D = RIM + 2 * SECTION * 0.92;
@@ -61,13 +62,7 @@ const S = Object.fromEntries(["body", "engine", "cooling", "fuel", "drivetrain",
 /** Box in inches: center (x, y, z), size (lx, ly, lz). Geometry stays in place; mesh carries the position. */
 const box = (parent: THREE.Object3D, name: string, c: number, [x, y, z]: number[], [lx, ly, lz]: number[]) =>
   mesh(parent, name, new RoundedBoxGeometry(lx * IN, ly * IN, lz * IN, 2, Math.min(lx, ly, lz) * 0.15 * IN), c, (m) => m.position.set(x * IN, y * IN, z * IN));
-/** Cylinder in inches along an axis. */
-const cyl = (parent: THREE.Object3D, name: string, c: number, [x, y, z]: number[], r: number, len: number, axis: "x" | "y" | "z") =>
-  mesh(parent, name, new THREE.CylinderGeometry(r * IN, r * IN, len * IN, 24), c, (m) => {
-    m.position.set(x * IN, y * IN, z * IN);
-    if (axis === "x") m.rotation.z = Math.PI / 2;
-    if (axis === "z") m.rotation.x = Math.PI / 2;
-  });
+
 
 const xFront = XF + FRONT_OH, xRear = XR - REAR_OH;
 // Body: hardtop shape lofted by eye inside the sourced length, width and height. Colors are not factory paint matches.
@@ -84,57 +79,10 @@ for (const p of buildBody({ xFront, xRear, axleF: XF, axleR: XR, wheelY: WY, wid
   p.geometry.scale(IN, IN, IN);
   mesh(S.body, p.name, p.geometry, 0xffffff, (m) => { m.material = new THREE.MeshStandardMaterial(FINISH[p.finish]); });
 }
-for (const [side, z] of [["lh", -17], ["rh", 17]] as const) {
-  box(S.body, `standin_frame_rail_${side}`, 0x2b2b2b, [-6, 13, z], [WHEELBASE + 40, 5, 2.5]);
-}
-box(S.body, "standin_frame_crossmember_front", 0x2b2b2b, [XF + 6, 11, 0], [4, 4, 34]);
-box(S.body, "standin_frame_crossmember_rear", 0x2b2b2b, [XR - 14, 13, 0], [3, 4, 34]);
-
-// Steering box on the left frame rail ahead of the axle; worm and shaft run up the column to the wheel.
-box(S.steering, "standin_steering_gear", 0x6d6d6d, [XF + 3, 18, -19], [6, 8, 5]);
-const colFrom = new THREE.Vector3(XF + 3, 20, -19).multiplyScalar(IN), colTo = new THREE.Vector3(XF - 50, 40, -16).multiplyScalar(IN);
-mesh(S.steering, "steering_worm_shaft", new THREE.TubeGeometry(new THREE.LineCurve3(colFrom, colTo), 1, 1 * IN, 12), 0x6d6d6d);
-mesh(S.steering, "standin_steering_wheel", new THREE.TorusGeometry(8.5 * IN, 0.5 * IN, 8, 32), 0x1f1f1f, (m) => {
-  m.position.copy(colTo);
-  m.rotation.y = Math.PI / 2;
-  m.rotation.x = -0.35;
-});
 box(S.electrical, "battery", 0x222222, [XF + 6, 32, 22], [10, 9, 7]);
 for (const [name, side] of [["tail_l", -1], ["tail_r", 1]] as const) {
   mesh(S.electrical, name, tailLamp(xRear, side).scale(IN, IN, IN), 0xb01818, (m) => { (m.material as THREE.MeshStandardMaterial).roughness = 0.2; });
 }
-// Tires and front shocks under suspension (there is no wheels system).
-// Tire outline as [radius, half width] from the inner bead over the tread to the outer bead. Whitewalls are a style choice, not a spec.
-const R = TIRE_D / 2, HW = SECTION / 2, BEAD = RIM / 2;
-const wall: [number, number][] = [[BEAD, 0.72], [BEAD + 1.2, 0.88], [BEAD + 1.25, 0.885], [BEAD + 3.4, 1], [BEAD + 3.45, 1], [R - 1.1, 0.93], [R - 0.3, 0.8], [R, 0.6]];
-const tireProfile = [...wall.map(([r, w]) => [r, -w * HW]), ...[...wall].reverse().map(([r, w]) => [r, w * HW])];
-const tireGeometry = () => {
-  const g = new THREE.LatheGeometry(tireProfile.map(([r, y]) => new THREE.Vector2(r, y)), 64);
-  const p = g.getAttribute("position"), black = new THREE.Color(0x1b1b1c), white = new THREE.Color(0xeee9dc), colors: number[] = [];
-  for (let i = 0; i < p.count; i++) {
-    const r = Math.hypot(p.getX(i), p.getZ(i)), c = r > BEAD + 1.22 && r < BEAD + 3.42 ? white : black;
-    colors.push(c.r, c.g, c.b);
-  }
-  g.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
-  return g.rotateX(Math.PI / 2).scale(IN, IN, IN);
-};
-// Full wheel cover: shallow dish with a raised center.
-const coverGeometry = (side: number) => new THREE.LatheGeometry(
-  [[0, 2.6], [1.6, 2.4], [2.6, 1.7], [3.4, 1.2], [5.6, 1.6], [6.6, 1.5], [7.4, 1.9], [7.7, 1.6], [7.5, 0.6]].map(([r, y]) => new THREE.Vector2(r, y)), 64,
-).rotateX(side * Math.PI / 2).scale(IN, IN, IN);
-for (const [corner, x, track] of [["lf", XF, -TRACK_F], ["rf", XF, TRACK_F], ["lr", XR, -TRACK_R], ["rr", XR, TRACK_R]] as const) {
-  const at = new THREE.Vector3(x, WY, track / 2).multiplyScalar(IN);
-  mesh(S.suspension, `standin_tire_${corner}`, tireGeometry(), 0xffffff, (m) => {
-    m.material = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, metalness: 0, roughness: 0.85, side: THREE.DoubleSide });
-    m.position.copy(at);
-  });
-  mesh(S.suspension, `standin_wheel_cover_${corner}`, coverGeometry(Math.sign(track)), 0xffffff, (m) => {
-    m.material = new THREE.MeshStandardMaterial({ ...FINISH.chrome, side: THREE.DoubleSide });
-    m.position.copy(at);
-  });
-}
-cyl(S.suspension, "susp_front_shock", 0x7a7a7a, [XF - 2, 14, -TRACK_F / 2 + 11], 1, 10, "y");
-cyl(S.suspension, "susp_front_shock__rh", 0x7a7a7a, [XF - 2, 14, TRACK_F / 2 - 11], 1, 10, "y");
 // Bake per-mesh transforms too, so the GLB nodes carry only names (keeps explode offsets in world space).
 car.traverse((o) => {
   const m = o as THREE.Mesh;
@@ -145,7 +93,7 @@ car.traverse((o) => {
 });
 
 // Parts modeled in scripts/car. Materials are shared between meshes with the same finish, so the file stays small.
-engine(); fuelAndCooling(); drivetrainAndBrakes();
+engine(); fuelAndCooling(); drivetrainAndBrakes(); suspensionAndSteering();
 const shared = Object.fromEntries(Object.entries(FINISHES).map(([k, f]) => [k, new THREE.MeshStandardMaterial({ ...f, color: 0xffffff, vertexColors: true, side: THREE.DoubleSide })]));
 for (const e of entries) {
   const m = new THREE.Mesh(e.geometry.scale(IN, IN, IN), shared[e.finish]);

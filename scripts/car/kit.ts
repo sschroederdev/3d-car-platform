@@ -272,3 +272,9 @@ export function pair(system: string, name: string, finish: Finish, out: P3, shap
   // standin_ meshes have no part to share, the suffix only tells them apart
   part(system, `${name}__rh`, finish, [out[0], out[1], -out[2]], mirror(g));
 }
+/** Same, for shapes drawn on the car's right side. */
+export function bothSides(system: string, name: string, finish: Finish, out: P3, shapes: Geo | Geo[], about?: Info) {
+  const g = fuse([shapes].flat());
+  part(system, `${name}__rh`, finish, out, g);
+  part(system, name, finish, [out[0], out[1], -out[2]], mirror(g), about);
+}
