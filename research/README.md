@@ -18,6 +18,7 @@ Web research, 2026-12-04, 2026-12-05 and 2026-12-11. Every fact links to a page 
 | [3d-models-dimensions-scanning.md](3d-models-dimensions-scanning.md) | Usable 3D models and licenses, dimensions, blueprints, scanning apps |
 | [2026-12-11-crestline-deep-research.md](2026-12-11-crestline-deep-research.md) | Third pass: production by body, Ford form numbers, Midwest Early Ford part numbers, 1954 tune-up table, copyright evidence, full conflict status table |
 | [2026-12-11-crestline-notes/](2026-12-11-crestline-notes/) | Raw cited notes behind that report; each finding tagged NEW or REPO |
+| [sources/](sources/) | Primary source scans Stefan owns: 1954 shop manual supplement 7098-54 (page index in sources/README.md) |
 
 ## Resolved
 - Wheelbase, torque rpm, tune-up values, capacities, front drum size, carburetor models (Holley-Ford AA-1 and Holley 1904-F) and the 239 distributor: see factory-spec-sheet-1954.md
