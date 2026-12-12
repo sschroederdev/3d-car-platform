@@ -43,7 +43,7 @@ Researched 2026-12-04 by web search. URLs at bottom were all seen by the researc
 | Bob Drake (Shopify) | Mostly 1932-48; 124 items tagged 1954 | Ford-style SKUs | Browse free; structured JSON | ToS not found |
 | Mac's Auto Parts | 49-59 Ford/Merc, 10k+ parts | Own SKU + "legacy #" (sometimes later-year) | Browse free | Affiliate paused |
 | C&G Ford Parts | 1932-56 car PDF | Own SKUs, no Ford cross-ref | Free PDF | Terms not read |
-| Dennis Carpenter | No 1952-56 car parts in PDF checked | Original Ford numbers | Free PDF | |
+| Dennis Carpenter | Sells 1952-56 car parts online (e.g. BA-7603110-D windshield seal, 1954 Skyliner and 1952-54 Victoria/convertible); the PDF checked earlier had none, see 2026-12-11 notes | Original Ford numbers | Free PDF | |
 | The Henry Ford drawings | 1903-57 engineering drawings by part number | No online index (except Model A/T) | $30/drawing | No reproduction rights conferred |
 | Factory 1949-59 parts books | Authoritative master list | Text + illustrated | Paid | Copyright unclear |
 
