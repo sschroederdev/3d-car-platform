@@ -1,5 +1,6 @@
 // Builds public/models/car-standin.glb, the whole car in meters, from the shapes in scripts/car/ (see public/models/README.md),
-// and its entry in src/three/models.json (label, note, mesh names, what each shape is based on). Imported models there are kept.
+// its entry in src/three/models.json (label, note, mesh names, what each shape is based on; imported models there are kept),
+// and docs/3D-MEASUREMENTS.md, the list of what to measure on the real car.
 // Node names equal part ids where a part exists; "__rh" marks a right-hand twin of the same part; others start with "standin_".
 // Run: npm run gen:standin
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -14,6 +15,8 @@ import { fuelAndCooling } from "./car/fuel-cooling";
 import { entries, FINISH, info, notModeled } from "./car/kit";
 import { suspensionAndSteering } from "./car/suspension-steering";
 import { optimizeGlb } from "./optimize-glb";
+import { loadVehicle } from "../src/lib/load";
+import { readVehicleFiles } from "./read-vehicle";
 
 // shortcut: GLTFExporter's binary path only needs FileReader.readAsArrayBuffer; Node has Blob but no FileReader.
 (globalThis as Record<string, unknown>).FileReader = class {
@@ -23,6 +26,8 @@ import { optimizeGlb } from "./optimize-glb";
 };
 
 engine(); fuelAndCooling(); drivetrainAndBrakes(); suspensionAndSteering(); electrical(); body(); cabin();
+// Ford's sheet describes the Customline. The two emblem notes come from part listings instead.
+for (const [n, i] of Object.entries(info)) if (/^(body|standin_(body|cabin))_(?!cr)/.test(n) && i.sourced) i.sourced += " Ford gives this for the Customline sedan, so a Crestline may differ.";
 
 const IN = 0.0254, FILE = "public/models/car-standin.glb";
 const car = new THREE.Scene(), groups: Record<string, THREE.Group> = {};
@@ -47,3 +52,36 @@ models.car = {
 };
 writeFileSync("src/three/models.json", JSON.stringify(models, null, 2) + "\n");
 console.log(`wrote ${FILE} and src/three/models.json: ${entries.length} meshes`);
+
+const { parts } = loadVehicle(readVehicleFiles("data/1954-ford")), nameOf = (id: string) => parts.find((p) => p.id === id)?.name;
+// A published size, as opposed to a published description such as "one on each side".
+const sized = (id: string) => /\d (in|mm|to 1|degrees?)\b|\d x \d|\d-tooth|-tooth/.test(info[id]?.sourced ?? ""), made = parts.filter((p) => !notModeled[p.id]);
+const pretty = (id: string) => { const s = id.replace(/^standin_((body|cabin)_)?/, "").replace(/_/g, " "); return `${s[0].toUpperCase()}${s.slice(1)} (not in the parts list)`; };
+const rows = (value: number) => Object.entries(info).filter(([, i]) => i.need && i.value === value).map(([id, i]) => `| ${nameOf(id) ?? pretty(id)} | ${i.need} |`).join("\n");
+const table = (value: number) => `| Part | What would make it exact |\n|---|---|\n${rows(value)}\n`;
+writeFileSync("docs/3D-MEASUREMENTS.md", `# What to measure on the car
+
+Written by \`npm run gen:standin\`. Edit the \`need\` and \`value\` notes in \`scripts/car/\` instead of this file.
+
+Of ${parts.length} parts in the list, ${made.length} have a shape in the 3D model and ${parts.length - made.length} do not. ${made.filter((p) => sized(p.id)).length} of the shapes are built to at least one published size. ${made.filter((p) => !sized(p.id) && info[p.id]?.sourced).length} follow a published description, with an estimated size. ${made.filter((p) => !info[p.id]?.sourced).length} are estimated from the parts around them. No shape is exact in every detail.
+
+Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
+
+Five sets of photos settle the most:
+1. The whole car straight from the side, then straight from the front and the rear, from about 50 feet away with the zoom in.
+2. The instrument panel straight on, with the doors open for light.
+3. The engine from above, from both sides and from the front, with the air cleaner off.
+4. Each side of the engine bay, showing where the coil, relay, regulator, battery and master cylinder sit.
+5. Underneath: the brake lines, the exhaust and the frame.
+
+## First: these change the most of what you see
+${table(1)}
+## Next
+${table(2)}
+## Small things, when a part is off the car anyway
+${table(3)}
+## Parts without a shape
+| Part | Why |
+|---|---|
+${Object.entries(notModeled).map(([id, why]) => `| ${nameOf(id) ?? id} | ${why} |`).join("\n")}
+`);

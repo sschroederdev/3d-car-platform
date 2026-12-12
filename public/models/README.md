@@ -11,33 +11,39 @@ Every model not made in this repo needs an entry here before it is committed, in
 
 Only use licenses that allow redistribution. Own scans are credited to the person who scanned the part.
 
-## front-brake-standin.glb
-
-STAND-IN, not to scale. Built from three.js primitives by `scripts/gen-standin.ts` (`npm run gen:standin`). It does not show the real shape or size of any 1954 Ford part. It exists so the viewer has something to select until real scans replace it.
-
-Node names equal part ids in `data/1954-ford/parts/`:
-
-- brake_front_drum
-- brake_front_backing_plate
-- brake_front_shoe_primary
-- brake_front_shoe_secondary
-- brake_front_wheel_cylinder
-- brake_front_hose
-
 ## car-standin.glb
 
-STAND-IN whole car in meters, built by the same script, with the hardtop body lofted in `scripts/car-body.ts` and the file compressed by `scripts/optimize-glb.ts`. It shows where systems sit relative to each other so parts can be found in context. The body is shaped by eye inside the sourced length, width and height. It is not traced from a car, a drawing or another model, so do not take panel shapes, trim or colors from it.
+The whole car in meters: a 1954 Crestline Victoria hardtop with the 239 V8 and a cabin. Built by `npm run gen:standin` from the shapes in `scripts/car/`, one module per system, and compressed by `scripts/optimize-glb.ts`. No other 3D model was copied, traced or measured for it.
+
+It is not a scan. Each shape follows published dimensions where they exist and is estimated everywhere else. The viewer says which is which for every part, and `docs/3D-MEASUREMENTS.md` (written by the same command) lists what to measure or photograph to make the estimated ones exact. Estimated sizes live only in `scripts/car/`. Do not copy them into `data/`.
 
 Axes: +X forward, +Y up, +Z to the right. Origin on the ground at mid-wheelbase.
 
-Sourced dimensions (see `research/3d-models-dimensions-scanning.md`, secondary sources, not the shop manual):
+Published dimensions come from:
+- Ford's 1954 specification sheet, see `research/factory-spec-sheet-1954.md`. Its body figures are for the Customline sedan.
+- `research/3d-models-dimensions-scanning.md` for length, width, height, tracks and tires. **Conflict:** the sheet, Over-Drive and HowStuffWorks say a 115.5 in wheelbase, Wikipedia (1952 Ford) says 115. The model uses 115.5.
+- The part listings cited in `data/1954-ford/parts/`.
 
-- Overall length 198.3 in, width 74.2 in, height 62.3 in (Over-Drive; Wikipedia gives width 73.9, height 62.1)
-- Wheelbase 115.5 in. **Conflict:** Over-Drive and HowStuffWorks say 115.5 in, Wikipedia (1952 Ford) says 115 in. 115.5 is used until the 1954 shop manual settles it.
-- Track front 58.0 in, rear 56.0 in; tires 6.70x15 (Over-Drive)
-- Engine box 29 L x 29 H x 28 W in, from the Y-block envelope (teambuick.com engine dimensions, not 239-specific)
-- Fuel tank 30 x 23 x 7.5 in, from the spec note on the C&G BA-9002 reproduction tank page (its specs table disagrees: 12/33/24, no units). Placed under the trunk floor, centered, inferred from a forum post about the sender access panel (see `research/3d-pipeline.md` section 3). Orientation is a guess.
+Estimated: body panel shapes between the published points, trim, colors, the cabin, castings, and nearly every placement. Wires are left out until their routes are known.
 
-Approximate (not sourced): body shape, panel lines, glass, trim, grille, lamps, bumpers, seats, all colors, whitewalls and wheel covers, the engine shape inside its envelope, overhang split, tire section height, frame, radiator, transmission, driveshaft, rear axle, steering gear and column, battery, tail lamps, shocks, master cylinder, rear drums, the size of the front brake assembly, and every placement. Each part JSON that points at this model notes "3D placement approximate".
+Proportions of the body, instrument panel and engine were judged by eye from freely licensed photos on Wikimedia Commons. No photo is stored here or used as a texture:
+- [1954 Ford Crestline Victoria; Hastings, MN (29264138408)](https://commons.wikimedia.org/wiki/File:1954_Ford_Crestline_Victoria;_Hastings,_MN_%2829264138408%29.jpg) by Greg Gjerdingen from Willmar, USA, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- [1954 Ford Crestline Victoria; Hastings, MN (29264141328)](https://commons.wikimedia.org/wiki/File:1954_Ford_Crestline_Victoria;_Hastings,_MN_%2829264141328%29.jpg) by Greg Gjerdingen from Willmar, USA, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- [1954 Ford Crestline Victoria; Hastings, MN (43085602562)](https://commons.wikimedia.org/wiki/File:1954_Ford_Crestline_Victoria;_Hastings,_MN_%2843085602562%29.jpg) by Greg Gjerdingen from Willmar, USA, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- [1954 Ford Crestline Victoria; Hastings, MN (43085622712)](https://commons.wikimedia.org/wiki/File:1954_Ford_Crestline_Victoria;_Hastings,_MN_%2843085622712%29.jpg) by Greg Gjerdingen from Willmar, USA, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- [1954 Ford Crestline Victoria; Hastings, MN (43135661021)](https://commons.wikimedia.org/wiki/File:1954_Ford_Crestline_Victoria;_Hastings,_MN_%2843135661021%29.jpg) by Greg Gjerdingen from Willmar, USA, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- [1955 Ford 292](https://commons.wikimedia.org/wiki/File:1955_Ford_292.jpg) by Customcabf100 at en.wikipedia, Public domain
+- [1955 Thunderbird - The Henry Ford - Engines Exposed Exhibit 2-22-2016 (3) (31310694314)](https://commons.wikimedia.org/wiki/File:1955_Thunderbird_-_The_Henry_Ford_-_Engines_Exposed_Exhibit_2-22-2016_%283%29_%2831310694314%29.jpg) by Joe Ross from Lansing, Michigan, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- [FordVictoria54Oct07Backleft](https://commons.wikimedia.org/wiki/File:FordVictoria54Oct07Backleft.jpg) by Infrogmation of New Orleans, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [FordVictoria54Oct07Dash](https://commons.wikimedia.org/wiki/File:FordVictoria54Oct07Dash.jpg) by Infrogmation of New Orleans, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [FordVictoria54Oct07Engine](https://commons.wikimedia.org/wiki/File:FordVictoria54Oct07Engine.jpg) by Infrogmation of New Orleans, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [FordVictoria54Oct07FrontLeft](https://commons.wikimedia.org/wiki/File:FordVictoria54Oct07FrontLeft.jpg) by Infrogmation of New Orleans, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [FordVictoria54Oct07HoodRocket](https://commons.wikimedia.org/wiki/File:FordVictoria54Oct07HoodRocket.jpg) by Infrogmation of New Orleans, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [FordVictoria54Oct07Hubcap](https://commons.wikimedia.org/wiki/File:FordVictoria54Oct07Hubcap.jpg) by Infrogmation of New Orleans, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [FordVictoria54Oct07Leftside](https://commons.wikimedia.org/wiki/File:FordVictoria54Oct07Leftside.jpg) by Infrogmation of New Orleans, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [FordVictoria54Oct07MarqueCrestline](https://commons.wikimedia.org/wiki/File:FordVictoria54Oct07MarqueCrestline.jpg) by Infrogmation of New Orleans, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [FordVictoria54Oct07Marque](https://commons.wikimedia.org/wiki/File:FordVictoria54Oct07Marque.jpg) by Infrogmation of New Orleans, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [FordVictoria54Oct07RightGlove](https://commons.wikimedia.org/wiki/File:FordVictoria54Oct07RightGlove.jpg) by Infrogmation of New Orleans, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [FordVictoria54Oct07SteerWheel](https://commons.wikimedia.org/wiki/File:FordVictoria54Oct07SteerWheel.jpg) by Infrogmation of New Orleans, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 
-Node layout: top-level groups `sys_<system_id>` (ids from `data/1954-ford/systems.json`). Tires sit under `sys_suspension` and the frame under `sys_body`, since there is no wheels or frame system. Mesh names equal part ids where a part exists (the part's `geometry_node`); a `__rh` suffix marks the right-hand twin of the same part (the left-hand one carries the bare id). Everything else starts with `standin_`. Body panels start with `standin_body_`; the viewer's see-through mode fades those and lets taps pass through them. The front brake assembly from `front-brake-standin.glb` is placed at both front wheels. `src/three/models.json` holds label, url, note and mesh names per model; the generator rewrites the two stand-in entries and keeps imported ones (`npm run import:model`, see `docs/DATA-ENTRY.md` section 7).
+Node layout: top-level groups `sys_<system_id>` (ids from `data/1954-ford/systems.json`). Mesh names equal part ids where a part exists (the part's `geometry_node`). A `__rh` suffix marks the right-hand twin of the same part, and the left-hand one carries the bare id. Everything else starts with `standin_`. Body panels start with `standin_body_` and the cabin with `standin_cabin_`; the see-through mode fades both and lets taps pass through them. Each mesh carries its exploded-view offset in `extras.out`, in meters. `src/three/models.json` holds label, url, note, mesh names and the basis of each shape; the generator rewrites the `car` entry and keeps imported ones (`npm run import:model`, see `docs/DATA-ENTRY.md` section 7).

@@ -41,13 +41,13 @@ function Model({ scene, meshes, shown, offsets, selected, exploded, seeThrough, 
     const own = (m.userData.opacity ??= mat.opacity) as number;
     const on = !selected || baseNode(m.name) === baseNode(selected);
     const faded = seeThrough && isBody(m.name) && !(selected && on);
-    const base = faded ? Math.min(own, SEE_THROUGH) : own;
+    const base = faded ? Math.min(own, SEE_THROUGH) : selected && on ? Math.max(own, 0.7) : own; // glass too, or a picked window stays invisible
     // The simple parts inside were not shaped for the exact car, so they stay out of sight until it is opened up.
     m.visible = !m.userData.inside || seeThrough || exploded || !!selected;
     // A faded body lets taps reach the parts inside. Hidden meshes are still hit by the raycaster too.
     m.raycast = m.visible && !(isBody(m.name) && (seeThrough || (selected && !bodyOnly))) ? Mesh.prototype.raycast : () => {};
     mat.transparent = !on || base < 1;
-    mat.opacity = on ? base : Math.min(base, isBody(m.name) ? 0.05 : 0.15);
+    mat.opacity = on ? base : Math.min(base, isBody(m.name) && !bodyOnly ? 0.05 : 0.15);
     mat.depthWrite = on && base === 1;
     mat.needsUpdate = true;
     m.castShadow = on && base === 1;
@@ -166,7 +166,7 @@ function Studio({ scene, floor }: { scene: Object3D; floor: boolean }) {
 }
 
 const pretty = (n: string) => { const s = n.replace(/^standin_((body_(?!shell))|cabin_)?/, "").replace(/_/g, " ").replace(/ [lr][hfr]$/, (x) => x.toUpperCase()); return s[0].toUpperCase() + s.slice(1); };
-const label = (n: string) => (partForNode(n, vehicle.parts)?.name ?? pretty(n)) + (n.endsWith("__rh") ? " (RH)" : "");
+const label = (n: string) => (partForNode(n, vehicle.parts)?.name ?? pretty(baseNode(n))) + (n.endsWith("__rh") ? " (RH)" : "");
 const withoutUrl = (s = "unknown") => s.replace(/ \(http.*\)$/, "");
 const inData = (n: string) => !!partForNode(n, vehicle.parts);
 
@@ -276,7 +276,7 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
             ? <>
               <h2>{part ? <a href={href.part(part.id)}>{label(selected)}</a> : label(selected)}</h2>
               {basisOf && !part && <p>Shown for context. It is not in the parts list.</p>}
-              {basisOf && <p>{basis?.sourced ? `From published figures: ${basis.sourced} The rest of the shape is estimated.`
+              {basisOf && <p>{basis?.sourced ? `Published: ${basis.sourced} The rest of the size and shape is estimated.`
                 : "Size and shape are estimated. No published figures were found."}</p>}
               {basis?.need && <p>To make it exact: {basis.need}</p>}
             </>

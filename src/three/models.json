@@ -871,7 +871,7 @@
         "value": 2
       },
       "standin_body_front_fender": {
-        "sourced": "The front and the width of the car match the published overhang and width.",
+        "sourced": "The front and the width of the car match the published overhang and width. Ford gives this for the Customline sedan, so a Crestline may differ.",
         "need": "Photo straight from the side, taken from far away.",
         "value": 1
       },
@@ -880,7 +880,7 @@
         "value": 2
       },
       "standin_body_quarter_panel": {
-        "sourced": "The tail matches the published rear overhang.",
+        "sourced": "The tail matches the published rear overhang. Ford gives this for the Customline sedan, so a Crestline may differ.",
         "need": "Length from the door to the tail lamp.",
         "value": 2
       },
@@ -889,23 +889,23 @@
         "value": 2
       },
       "standin_body_roof": {
-        "sourced": "Highest point 62.3 in above the road.",
+        "sourced": "Highest point 62.3 in above the road. Ford gives this for the Customline sedan, so a Crestline may differ.",
         "need": "Photo straight from the side, taken from far away.",
         "value": 1
       },
       "standin_body_trunk_lid": {
-        "sourced": "Opening 50.1 in wide at the top and 44.0 in at the bottom.",
+        "sourced": "Opening 50.1 in wide at the top and 44.0 in at the bottom. Ford gives this for the Customline sedan, so a Crestline may differ.",
         "need": "Length of the lid over the curve.",
         "value": 3
       },
       "standin_body_windshield": {
-        "sourced": "56.0 in wide and 44 degrees from upright, one piece."
+        "sourced": "56.0 in wide and 44 degrees from upright, one piece. Ford gives this for the Customline sedan, so a Crestline may differ."
       },
       "standin_body_rear_window": {
-        "sourced": "43 degrees from upright, as published."
+        "sourced": "43 degrees from upright, as published. Ford gives this for the Customline sedan, so a Crestline may differ."
       },
       "standin_body_side_trim": {
-        "sourced": "Follows the published width over the moldings.",
+        "sourced": "Follows the published width over the moldings. Ford gives this for the Customline sedan, so a Crestline may differ.",
         "need": "Photo of the trim behind the door.",
         "value": 2
       },
@@ -914,12 +914,12 @@
         "value": 1
       },
       "standin_body_front_bumper": {
-        "sourced": "Lower edge 14.3 in above the road, guards 13.4 in, 35.1 in ahead of the front axle.",
+        "sourced": "Lower edge 14.3 in above the road, guards 13.4 in, 35.1 in ahead of the front axle. Ford gives this for the Customline sedan, so a Crestline may differ.",
         "need": "Height of the bumper face.",
         "value": 3
       },
       "standin_body_rear_bumper": {
-        "sourced": "Lower edge 12.8 in above the road, guards 12.0 in, 47.6 in behind the rear axle.",
+        "sourced": "Lower edge 12.8 in above the road, guards 12.0 in, 47.6 in behind the rear axle. Ford gives this for the Customline sedan, so a Crestline may differ.",
         "need": "Height of the bumper face.",
         "value": 3
       },
@@ -946,7 +946,7 @@
         "value": 3
       },
       "body_windshield_seal_hardtop": {
-        "sourced": "Fits the 56.0 in wide glass.",
+        "sourced": "Fits the 56.0 in wide glass. Ford gives this for the Customline sedan, so a Crestline may differ.",
         "need": "Length around the windshield opening.",
         "value": 2
       },
@@ -999,7 +999,7 @@
         "value": 3
       },
       "body_trunk_lid_seal": {
-        "sourced": "Follows the trunk opening, 50.1 in wide at the top and 44.0 in at the bottom.",
+        "sourced": "Follows the trunk opening, 50.1 in wide at the top and 44.0 in at the bottom. Ford gives this for the Customline sedan, so a Crestline may differ.",
         "need": "Length around the lid.",
         "value": 3
       },
@@ -1008,12 +1008,12 @@
         "value": 3
       },
       "standin_cabin_front_seat": {
-        "sourced": "Cushion edge 13.0 in above the floor, cushion 18.2 in deep, seat back 13.8 in behind the wheel.",
+        "sourced": "Cushion edge 13.0 in above the floor, cushion 18.2 in deep, seat back 13.8 in behind the wheel. Ford gives this for the Customline sedan, so a Crestline may differ.",
         "need": "Photo of the seat with its pattern, and the height of the seat back.",
         "value": 2
       },
       "standin_cabin_rear_seat": {
-        "sourced": "Cushion edge 13.5 in above the floor, cushion 19.0 in deep.",
+        "sourced": "Cushion edge 13.5 in above the floor, cushion 19.0 in deep. Ford gives this for the Customline sedan, so a Crestline may differ.",
         "need": "Photo of the rear seat.",
         "value": 3
       },
@@ -1026,7 +1026,7 @@
         "value": 2
       },
       "standin_cabin_gauges": {
-        "sourced": "Electric fuel and temperature gauges, and lamps for charge and oil.",
+        "sourced": "Electric fuel and temperature gauges, and lamps for charge and oil. Ford gives this for the Customline sedan, so a Crestline may differ.",
         "need": "Photo of the instrument panel straight on.",
         "value": 1
       },
@@ -1047,20 +1047,20 @@
         "value": 3
       },
       "standin_cabin_parking_brake": {
-        "sourced": "Pull handle under the panel at the left.",
+        "sourced": "Pull handle under the panel at the left. Ford gives this for the Customline sedan, so a Crestline may differ.",
         "need": "Distance from the steering column.",
         "value": 3
       },
       "standin_cabin_pedals": {
-        "sourced": "6.5 in of pedal travel.",
+        "sourced": "6.5 in of pedal travel. Ford gives this for the Customline sedan, so a Crestline may differ.",
         "need": "Distance between the pedals.",
         "value": 3
       },
       "standin_cabin_dimmer_switch": {
-        "sourced": "On the toe board."
+        "sourced": "On the toe board. Ford gives this for the Customline sedan, so a Crestline may differ."
       },
       "standin_cabin_door_trim": {
-        "sourced": "Follows the published shoulder and hip room.",
+        "sourced": "Follows the published shoulder and hip room. Ford gives this for the Customline sedan, so a Crestline may differ.",
         "need": "Photo of a door panel.",
         "value": 2
       }

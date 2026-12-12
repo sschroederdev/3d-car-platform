@@ -15,7 +15,7 @@ function seat(profile: P2[], face: P2[], z0: number, z1: number): Geo[] {
   const w = z1 - z0, inset = 3.2, n = Math.round((w - 2 * inset) / 1.7), steps = n * 4;
   const pleat = skin(range(0, 1, face.length - 1).map((_, i) => {
     const a = face[Math.max(0, i - 1)], b = face[Math.min(face.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]), out: P2 = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l];
-    return range(0, steps, steps).map((k): P3 => { const r = 0.12 + 0.22 * Math.abs(Math.sin((k / steps) * n * Math.PI)); return [face[i][0] + out[0] * r, face[i][1] + out[1] * r, z0 + inset + (k / steps) * (w - 2 * inset)]; });
+    return range(0, steps, steps).map((k): P3 => { const r = 0.42 + 0.22 * Math.abs(Math.sin((k / steps) * n * Math.PI)); return [face[i][0] + out[0] * r, face[i][1] + out[1] * r, z0 + inset + (k / steps) * (w - 2 * inset)]; });
   }));
   return [ink(TRIM, slab(profile, "z", z0, w, { bevel: 1.1, seg: 4 })), ink(C.cream, pleat)];
 }
@@ -48,7 +48,7 @@ function dash() {
   // Engine-turned pattern: small rings on the bright strip.
   const turned = ink(0xa9b0b4, ...range(-26, 26, 52).filter((z) => Math.abs(z) > 0.1).flatMap((z) => [38.2, 39.7].map((y) => on(y, z, slab(circle(0, 0, 0.42, 8), "x", -0.02, 0.02, { holes: [circle(0, 0, 0.28, 8)] }), 0.16))));
   const bead = (y: number) => ink(C.chrome, pipe(Z.filter((z) => Math.abs(z) < 28.9).map((z): P3 => [face(z, 0.2), y, z]), 0.16, 40, 6));
-  part(s, "standin_cabin_instrument_panel", "paint", [10, 0, 0], [ink(C.cream, skin(profile.map(([dx, y]) => Z.map((z): P3 => [dashX(z) + dx, y, z]))))], { need: "Photo of the instrument panel straight on.", value: 1 });
+  part(s, "standin_cabin_instrument_panel", "paint", [10, 0, 0], [ink(C.cream, skin(profile.map(([dx, y]) => Z.map((z): P3 => [Math.min(dashX(z) + dx, windshieldBase(Math.abs(z) / 30.3)[0] - 1.2), y, z]))))], { need: "Photo of the instrument panel straight on.", value: 1 });
   part(s, "standin_cabin_panel_trim", "steel", [4, 0, 0], [strip, turned, bead(37.3), bead(40.6)]);
 
   // Speedometer under a half-round hood with a clear top, ahead of the wheel.
