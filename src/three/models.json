@@ -182,18 +182,6 @@
       "standin_rear_u_bolts",
       "standin_rear_shock__rh",
       "standin_rear_shock",
-      "standin_tire_front__rh",
-      "standin_tire_front",
-      "standin_wheel_front__rh",
-      "standin_wheel_front",
-      "standin_wheel_cover_front__rh",
-      "standin_wheel_cover_front",
-      "standin_tire_rear__rh",
-      "standin_tire_rear",
-      "standin_wheel_rear__rh",
-      "standin_wheel_rear",
-      "standin_wheel_cover_rear__rh",
-      "standin_wheel_cover_rear",
       "steering_worm_shaft",
       "steering_worm_gear",
       "steering_worm_bearing",
@@ -216,6 +204,18 @@
       "steering_tie_rod_sleeve",
       "standin_tie_rod_inner__rh",
       "standin_tie_rod_inner",
+      "standin_tire_front__rh",
+      "standin_tire_front",
+      "standin_wheel_front__rh",
+      "standin_wheel_front",
+      "standin_wheel_cover_front__rh",
+      "standin_wheel_cover_front",
+      "standin_tire_rear__rh",
+      "standin_tire_rear",
+      "standin_wheel_rear__rh",
+      "standin_wheel_rear",
+      "standin_wheel_cover_rear__rh",
+      "standin_wheel_cover_rear",
       "battery",
       "standin_battery_tray",
       "standin_heater_blower",
@@ -752,18 +752,6 @@
       "standin_rear_leaf_spring": {
         "sourced": "53 x 2 in, five leaves."
       },
-      "standin_tire_front": {
-        "sourced": "6.70-15 tire at the radius that gives 753 turns per mile."
-      },
-      "standin_wheel_front": {
-        "sourced": "15 x 5 in rim, five studs on a 4.5 in circle."
-      },
-      "standin_tire_rear": {
-        "sourced": "6.70-15 tire at the radius that gives 753 turns per mile."
-      },
-      "standin_wheel_rear": {
-        "sourced": "15 x 5 in rim, five studs on a 4.5 in circle."
-      },
       "steering_worm_shaft": {
         "sourced": "Runs to the center of the wheel, 15.0 in from the center of the car.",
         "need": "Overall length of the shaft, and the angle of the column.",
@@ -834,6 +822,18 @@
       "steering_tie_rod_sleeve": {
         "need": "Length of the sleeve.",
         "value": 2
+      },
+      "standin_tire_front": {
+        "sourced": "6.70-15 tire at the radius that gives 753 turns per mile."
+      },
+      "standin_wheel_front": {
+        "sourced": "15 x 5 in rim, five studs on a 4.5 in circle."
+      },
+      "standin_tire_rear": {
+        "sourced": "6.70-15 tire at the radius that gives 753 turns per mile."
+      },
+      "standin_wheel_rear": {
+        "sourced": "15 x 5 in rim, five studs on a 4.5 in circle."
       },
       "battery": {
         "sourced": "Group 2 case, 10 3/8 x 7 1/8 x 9 3/8 in, at the right front of the engine bay.",
