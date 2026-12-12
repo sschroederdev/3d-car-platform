@@ -1,6 +1,6 @@
 // Clutch to rear axle, and the brakes. Sourced: clutch facings, flywheel teeth, drive shaft length and diameter, joint sizes,
 // 10 in drums, lining length, width and thickness, cylinder bores, hose length, 4.5 in bolt circle, spindle bearing bores.
-import { C, arc, ball, beam, bothSides, box, circle, crisp, cyl, deg, fuse, gear, hex, hose, ink, lathe, move, notModeled, part, pipe, ring, rod, rrect, slab, spring, turn, type Finish, type Geo, type Info, type P2, type P3 } from "./kit";
+import { C, arc, ball, beam, bothSides, box, circle, crisp, cyl, deg, fuse, gear, hex, hose, ink, lathe, move, notModeled, part, pipe, ring, rod, rrect, slab, solid, spring, turn, type Finish, type Geo, type Info, type P2, type P3 } from "./kit";
 import { ENGINE, REAR_JOINT, TRACK_F, TRACK_R, WHEEL_Y, XF, XR } from "./layout";
 
 const CY = ENGINE[1], SHAFT = 53.06;
@@ -68,11 +68,7 @@ function brakes() {
   const f = (name: string, finish: Finish, out: number, shapes: Geo | Geo[], about?: Info, dx = 0, dy = 0) => corner(name, finish, XF, TRACK_F, [dx, dy, out], shapes, about);
   const FACE = 0.55, SHOE_Z = -1.25, PLATE = -2.75, R = 5; // hub face, shoe center and backing plate, measured from the wheel center plane
 
-  const drum = (w: number) => [
-    ink(C.castDark, lathe(crisp([[R, 0], [R, -w], [R + 0.16, -w - 0.12], [R + 0.5, -w - 0.12], [R + 0.5, -w + 0.2], [R + 0.36, -w + 0.2], [R + 0.36, -0.3], [R + 0.22, 0]]), [0, 0, FACE - 0.15], "z", 56)),
-    ink(0x55585a, lathe([[R + 0.22, 0], [R - 0.1, 0.12], [R - 0.8, 0.14], [3.4, 0.02], [3.2, -0.05], [1.45, -0.05], [1.45, -0.17], [3.2, -0.17], [R, -0.02]], [0, 0, FACE - 0.1], "z", 48)),
-  ];
-  f("brake_front_drum", "iron", 25, drum(2.55), { sourced: "10 in inside, steel disc with a cast iron drum, wide enough for the 2.25 in lining.", need: "Depth and outside diameter of a drum.", value: 2 });
+  f("brake_front_drum", "iron", 25, solid("drumFront"), { sourced: "10 in inside, steel disc with a cast iron drum, wide enough for the 2.25 in lining.", need: "Depth and outside diameter of a drum.", value: 2 });
   f("brake_front_hub", "steel", 18, [
     ink(C.cast, lathe(crisp([[0.95, -2.6], [1.5, -2.6], [1.5, -1.2], [1.35, -0.8], [1.35, FACE - 0.45], [2.95, FACE - 0.45], [2.95, FACE - 0.17], [1.4, FACE - 0.1], [1.3, 1.9], [0.8, 1.9]]), [0, 0, 0], "z", 36)),
     ink(C.steel, ...circle(0, 0, 2.25, 5).flatMap(([x, y]) => [cyl([x, y, FACE - 0.5], [x, y, FACE + 0.95], 0.25, 0.25, 14), cyl([x, y, FACE - 0.62], [x, y, FACE - 0.45], 0.4, 0.4, 14)]), lathe([[1.16, 1.9], [1.16, 2.6], [0.95, 2.95], [0, 3.05]], [0, 0, 0], "z", 24)),
@@ -88,9 +84,8 @@ function brakes() {
   f("brake_front_wheel_bearings", "steel", 13, [...bearing(1.2495, 2.45, 0.7, -2.1, -1), ...bearing(0.7495, 1.75, 0.6, 1.45, 1)], { sourced: "Spindle fits: 1.2495 in inner bearing, 0.7495 in outer bearing.", need: "Numbers stamped on the bearings, which give their outside sizes.", value: 2 });
 
   f("brake_front_backing_plate", "iron", -5, [
-    ink(C.black, slab(circle(0, 0, 5.75, 48), "z", PLATE - 0.06, 0.1, { holes: [circle(0, 0, 1.55, 28), rrect(0.9, 0.4, 0.18, 3, 0, -4.55)] }), lathe(crisp([[5.75, -0.06], [5.75, 0.3], [5.85, 0.3], [5.85, -0.06]]), [0, 0, PLATE], "z", 48),
-      lathe([[1.6, 0.02], [1.75, -0.3], [2.6, -0.3], [2.9, 0.02]], [0, 0, PLATE], "z", 36), ...[35, 145, 215, 325].map((a) => lathe([[0.45, 0], [0.4, 0.28], [0, 0.3]], [4.2 * Math.cos(deg(a)), 4.2 * Math.sin(deg(a)), PLATE], "z", 14))),
-    ink(C.steel, ...[45, 135, 225, 315].map((a) => hex([2.2 * Math.cos(deg(a)), 2.2 * Math.sin(deg(a)), PLATE - 0.3], [0, 0, -1], 0.6, 0.25))),
+    solid("backingPlate"),
+    ink(C.steel, ...[45, 135, 225, 315].map((a) => hex([2.2 * Math.cos(deg(a)), 2.2 * Math.sin(deg(a)), PLATE - 0.48], [0, 0, -1], 0.6, 0.25))),
   ], { need: "Outside diameter of the plate and a photo of its back.", value: 2 });
   f("brake_front_baffle_gasket", "rubber", -9, ink(C.gasket, slab(circle(0, 0, 2.6, 36), "z", PLATE - 0.4, 0.06, { holes: [circle(0, 0, 1.6, 28), ...[45, 135, 225, 315].map((a) => circle(2.2 * Math.cos(deg(a)), 2.2 * Math.sin(deg(a)), 0.22, 12))] })), { need: "Trace of the old gasket on paper.", value: 3 });
   f("brake_front_adjusting_hole_cover", "rubber", -8, ink(C.rubber, slab(rrect(1.15, 0.65, 0.28, 4, 0, -4.55), "z", PLATE - 0.16, 0.1), slab(rrect(0.86, 0.36, 0.16, 4, 0, -4.55), "z", PLATE - 0.1, 0.22)), { need: "Size of the slot in the backing plate.", value: 3 }, 0, -4);
@@ -117,7 +112,7 @@ function brakes() {
 
   // Wheel cylinder, 1.125 in bore.
   const wy = 3.05;
-  f("brake_front_wheel_cylinder", "iron", 1, [ink(C.cast, lathe(crisp([[0.5625, -1.05], [0.78, -1.05], [0.78, 1.05], [0.5625, 1.05], [0.5625, -1.05]]), [0, wy, SHOE_Z], "x", 26), box([0, wy, SHOE_Z - 0.85], [1.9, 1.15, 0.9], 0.2)), ink(C.steel, cyl([0.35, wy + 0.65, SHOE_Z - 0.2], [0.35, wy + 1.05, SHOE_Z - 0.5], 0.12, 0.1, 10))], { sourced: "1.125 in bore.", need: "Length of the cylinder body.", value: 3 }, 0, -2);
+  f("brake_front_wheel_cylinder", "iron", 1, [solid("wheelCylinder").translate(0, wy, SHOE_Z)], { sourced: "1.125 in bore.", need: "Length of the cylinder body.", value: 3 }, 0, -2);
   f("brake_front_wheel_cylinder_kit", "rubber", 7, [ink(C.rubber, ...[-1, 1].flatMap((s) => [lathe([[0.82, 0.8], [0.86, 1.05], [0.6, 1.2], [0.62, 1.35], [0.3, 1.5], [0.16, 1.5]], [0, wy, SHOE_Z], [s, 0, 0], 24), lathe(crisp([[0, 0.3], [0.55, 0.3], [0.56, 0.12]]), [0, wy, SHOE_Z], [s, 0, 0], 22)])), ink(C.alu, ...[-1, 1].map((s) => lathe(crisp([[0, 0.32], [0.555, 0.32], [0.555, 0.95], [0.2, 0.95]]), [0, wy, SHOE_Z], [s, 0, 0], 24))), ink(C.steel, spring([-0.25, wy, SHOE_Z], [0.25, wy, SHOE_Z], 0.3, 0.035, 4, 10, 5), ...[-1, 1].map((s) => cyl([s * 0.9, wy, SHOE_Z], [s * 1.75, wy + 0.1, SHOE_Z], 0.13, 0.13, 10)))], { sourced: "Boots, cups, pistons and spring for the 1.125 in bore." }, 0, 3);
   f("brake_front_wheel_cylinder_hardware", "steel", -9, ink(C.steel, ...[-0.65, 0.65].flatMap((x) => [hex([x, wy, PLATE - 0.16], [0, 0, -1], 0.5, 0.24), ring([x, wy, PLATE - 0.12], "z", 0.16, 0.28, 0.08, 14), cyl([x, wy, PLATE - 0.1], [x, wy, PLATE + 0.6], 0.14, 0.14, 10)])), { need: "Bolt size.", value: 3 }, 0, 3);
   // Hose, 14.25 in: from the wheel cylinder to a bracket on the frame, in wheel coordinates.
@@ -129,7 +124,7 @@ function brakes() {
 
   // Rear: drum, with plain shapes for the shoes and plate behind it.
   const r = (name: string, finish: Finish, out: number, shapes: Geo | Geo[], about?: Info, dx = 0, dy = 0) => corner(name, finish, XR, TRACK_R, [dx, dy, out], shapes, about);
-  r("brake_rear_drum", "iron", 12, [...drum(2.05), ink(C.steel, ...circle(0, 0, 2.25, 5).map(([x, y]) => cyl([x, y, 0.3], [x, y, FACE + 0.9], 0.25, 0.25, 12)), lathe([[1.45, 0.3], [1.3, 0.7], [0.7, 0.9], [0, 0.95]], [0, 0, 0], "z", 24))], { sourced: "10 in inside, wide enough for the 1.75 in rear lining.", need: "Depth and outside diameter of a drum.", value: 2 });
+  r("brake_rear_drum", "iron", 12, [solid("drumRear"), ink(C.steel, ...circle(0, 0, 2.25, 5).map(([x, y]) => cyl([x, y, 0.3], [x, y, FACE + 0.9], 0.25, 0.25, 12)), lathe([[1.45, 0.3], [1.3, 0.7], [0.7, 0.9], [0, 0.95]], [0, 0, 0], "z", 24))], { sourced: "10 in inside, wide enough for the 1.75 in rear lining.", need: "Depth and outside diameter of a drum.", value: 2 });
   r("standin_rear_shoes", "cloth", 4, [...shoe(1, 0.187, 1.75), ...shoe(-1, 0.187, 1.75)].map((g) => g.translate(0, 0, 0.1)), { sourced: "Lining 10.85 x 1.75 x 0.187 in." });
   r("standin_rear_backing_plate", "iron", -4, [ink(C.black, ring([0, 0, -2.35], "z", 1.6, 5.75, 0.1, 48), lathe(crisp([[5.75, -0.06], [5.75, 0.3], [5.85, 0.3], [5.85, -0.06]]), [0, 0, -2.35], "z", 48)), ink(C.cast, lathe(crisp([[0, -0.9], [0.68, -0.9], [0.68, 0.9], [0, 0.9]]), [0, wy, SHOE_Z + 0.1], "x", 20), box([0, wy, -1.9], [1.6, 1, 0.8], 0.15))]);
   r("brake_parking_lever_clip", "steel", 8, ink(C.steel, slab([...arc(0, 0, 0.36, deg(40), deg(320), 16), ...arc(0, 0, 0.25, deg(320), deg(40), 16)], "z", -0.03, 0.06).translate(-3.6, 2.0, SHOE_Z + 0.32)), { need: "Photo of the parking brake lever on a rear shoe.", value: 3 }, -6, 6);
@@ -137,14 +132,13 @@ function brakes() {
   // Master cylinder on the firewall, ahead of the hanging pedals. 1.00 in bore.
   const M: P3 = [35.2, 32.5, -13.2];
   part("brakes", "brake_master_cylinder", "iron", [10, 8, 0], [
-    ink(C.cast, lathe(crisp([[0.5, 0], [0.82, 0], [0.82, 6.2], [0.6, 6.5], [0, 6.5]]), M, "x", 26), box([M[0] + 3.3, M[1] + 1.65, M[2]], [4.4, 2.1, 2.9], 0.4, 3), slab([[-2.2, -0.75], [2.2, -0.75], [2.2, 0.75], [-2.2, 0.75]].map(([z, y]) => [z + M[2], y + M[1]] as P2), "x", M[0] - 0.1, 0.4, { bevel: 0.1 })),
-    ink(C.steel, hex([M[0] + 3.3, M[1] + 2.7, M[2]], "y", 1.5, 0.45), cyl([M[0] + 6.5, M[1], M[2]], [M[0] + 7.1, M[1], M[2]], 0.35, 0.35, 12), ...[-1.7, 1.7].map((z) => hex([M[0] + 0.3, M[1], M[2] + z], "x", 0.6, 0.3))),
+    solid("masterCylinder").translate(...M), ink(C.steel, cyl([M[0] + 6.4, M[1], M[2]], [M[0] + 7.1, M[1], M[2]], 0.35, 0.35, 12)),
     ink(C.bakelite, cyl([M[0] + 7.1, M[1], M[2]], [M[0] + 8.0, M[1], M[2]], 0.55, 0.55, 16)),
   ], { sourced: "1.00 in bore, stop lamp switch on the cylinder.", need: "Photo of the cylinder on the firewall with a ruler beside it.", value: 1 });
-  const px = M[0] + 6.6, tee: P3 = [58, 14.2, -13.2], frontEnd = (s: 1 | -1): P3 => [XF - 6.6, WHEEL_Y + 5.2, s * (TRACK_F / 2 - 11.2)];
+  const px = M[0] + 5.4, tee: P3 = [58, 14.2, -13.2], frontEnd = (s: 1 | -1): P3 => [XF - 6.6, WHEEL_Y + 5.2, s * (TRACK_F / 2 - 11.2)];
   const t = 0.13, bend = (p: P3[], n = 40) => pipe(p, t, n, 7, true, 0.2);
   part("brakes", "brake_line_kit", "steel", [0, -10, 0], ink(C.bright,
-    bend([[px, M[1] - 0.6, M[2]], [px, 27, -13.4], [44, 18, -14.2], [50, 14.6, -13.6], tee]), bend([tee, [57.5, 13.8, -15], [54, 16, -16.6], frontEnd(-1)], 24), bend([tee, [58.6, 12.2, -8], [58.6, 12.2, 8], [57, 14, 14], frontEnd(1)], 50),
+    bend([[px, M[1] - 1.4, M[2]], [px, 27, -13.4], [44, 18, -14.2], [50, 14.6, -13.6], tee]), bend([tee, [57.5, 13.8, -15], [54, 16, -16.6], frontEnd(-1)], 24), bend([tee, [58.6, 12.2, -8], [58.6, 12.2, 8], [57, 14, 14], frontEnd(1)], 50),
     bend([tee, [52, 13.4, -14.2], [38, 11.5, -16.3], [20, 11, -18.9], [-30, 11, -18.9], [-40, 13, -17], [-44, 16.5, -12]], 70),
     bend([[XR + 0.6, WHEEL_Y + 2.9, -2], [XR + 0.4, WHEEL_Y + 1.7, -8], [XR + 0.3, WHEEL_Y + 1.6, -20], [XR, WHEEL_Y + 3.0, -TRACK_R / 2 + 3.2]], 30), bend([[XR + 0.6, WHEEL_Y + 2.9, -2], [XR + 0.4, WHEEL_Y + 1.7, 8], [XR + 0.3, WHEEL_Y + 1.6, 20], [XR, WHEEL_Y + 3.0, TRACK_R / 2 - 3.2]], 30), box(tee, [0.9, 0.7, 0.7], 0.1)),
   { sourced: "Six pieces.", need: "Photos from underneath showing where each brake line runs. The routes shown are a guess.", value: 1 });

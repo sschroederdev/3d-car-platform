@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 139 parts in the list, 130 have a shape in the 3D model and 9 do not. 46 of the shapes are built to at least one published size. 23 follow a published description, with an estimated size. 61 are estimated from the parts around them. No shape is exact in every detail.
+Of 139 parts in the list, 130 have a shape in the 3D model and 9 do not. 48 of the shapes are built to at least one published size. 26 follow a published description, with an estimated size. 56 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -20,7 +20,8 @@ Five sets of photos settle the most:
 | Intake manifold, 239 V8 | Photo from above with the air cleaner off. |
 | Crankshaft pulley, 239 V8 | Outside diameter of the crank, fan and generator pulleys. |
 | Oil pump, 239 V8 | Photo of the lower left side of the engine with the pump and filter in view. |
-| Carburetor | Photos from the front, left and above, and the height from base to air horn. |
+| Front engine mounts, V8 | Distance from the front crossmember to the crank pulley, and the size of the rubber. |
+| Carburetor | Photos from the front, left and above, the height from base to air horn, and how many studs hold it. |
 | Air cleaner | Diameter and height, and whether the car has the dry or the oil bath type. |
 | Fuel pump, 239 V8 | Photo of the pump from the left side, and whether it has the second (vacuum) chamber. |
 | Gas tank | Where the filler neck leaves the tank, and how far the tank sits behind the axle. |
@@ -29,12 +30,11 @@ Five sets of photos settle the most:
 | Front brake shoe, primary | Photo of the assembled brake with the drum off. |
 | Brake master cylinder | Photo of the cylinder on the firewall with a ruler beside it. |
 | Brake line kit, 6 pieces | Photos from underneath showing where each brake line runs. The routes shown are a guess. |
-| Frame (not in the parts list) | Width across the rails at the front, the middle and the rear, and the rail height. |
+| Frame (not in the parts list) | Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground. |
 | Steering box (not in the parts list) | Photo of the box on the frame from above. |
 | Starter relay | Photo of the right inner fender showing the relay and the regulator. |
 | Generator | Length and diameter of the body, and a photo of its bracket. |
 | Distributor | Photo from the passenger side with the air cleaner off. |
-| Ignition coil | Photo showing where the coil is bolted. |
 | Headlamp switch | Photo of the instrument panel straight on. |
 | Front fender (not in the parts list) | Photo straight from the side, taken from far away. |
 | Roof (not in the parts list) | Photo straight from the side, taken from far away. |
@@ -53,13 +53,12 @@ Five sets of photos settle the most:
 | Spin-on oil filter adapter kit | Whether this car has the canister or a spin-on adapter, and its diameter. |
 | Oil filter, 239 V8 | Diameter and length of the oil filter can. |
 | Oil pressure sending unit | Photo showing where it screws in. |
-| Front engine mounts, V8 | Photo and the size of the rubber block. |
 | Gas tank straps | Width and spacing of the two straps. |
 | Gas tank sending unit, 6 V | Flange diameter and bolt circle. |
 | Thermostat housing, Y-block | Photo of the water outlet from the front and from the side. |
 | Temperature sender, 6 V | Photo showing where it screws in. |
 | Cooling fan, 239 V8 | Angles between the blades, and blade width. |
-| Exhaust crossover pipe, V8 | Photo from underneath showing which way the crossover runs. |
+| Exhaust crossover pipe, V8 | Photo of the front of the engine with the pipe in view. |
 | Muffler and tail pipe | Muffler length and diameter, and a photo of the tail pipe route over the axle. |
 | Front brake drum, 10 in | Depth and outside diameter of a drum. |
 | Front wheel bearings and cups | Numbers stamped on the bearings, which give their outside sizes. |
@@ -79,6 +78,7 @@ Five sets of photos settle the most:
 | Tie rod adjusting sleeve | Length of the sleeve. |
 | Voltage regulator | Length, width and height of the cover. |
 | Starter motor | Length and diameter of the body. |
+| Ignition coil | Photo showing where the coil is bolted. |
 | Ignition switch | Distance from the steering column to the key. |
 | Right tail lamp | Outside diameter of the chrome ring and how far the lens stands out. |
 | Left tail lamp | Outside diameter of the chrome ring and how far the lens stands out. |

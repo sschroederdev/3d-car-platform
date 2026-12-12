@@ -1,8 +1,9 @@
 // The 239 Y-block. Frame: crankshaft centerline at the middle main bearing, +x to the front, +y up, +z to the car's right.
 // Bore, stroke, bore spacing, rod length, journals, pins, valves, springs, rings, chain, belt length and fan size are sourced.
-// Casting shapes are estimated from photos of Y-blocks. Cylinder numbers: right bank 1-4, left bank 5-8, front to rear.
-import { C, arc, box, circle, crisp, cyl, deg, fuse, gear, hex, ink, inFrame, lathe, mirror, move, part, pipe, ring, rod, rrect, skin, slab, spring, turn, type Finish, type Geo, type Info, type P2 } from "./kit";
+// Casting shapes are estimated from photos of Y-blocks. The big ones are built in SolidCraft, see solidcraft/engine-parts.ts. Cylinder numbers: right bank 1-4, left bank 5-8, front to rear.
+import { C, arc, beam, box, circle, crisp, cyl, deg, fuse, gear, hex, ink, inFrame, lathe, mirror, move, part, pipe, plain, ring, rod, rrect, skin, slab, solid, spring, turn, type Finish, type Geo, type Info, type P2 } from "./kit";
 import { ENGINE } from "./layout";
+import { PLUG, PLUG_TILT } from "./solidcraft/engine-parts";
 
 const BORE = 3.5, STROKE = 3.1, SPACING = 4.38, ROD = 6.322, MAIN = 2.498, PIN = 2.1884, CRANK_R = STROKE / 2;
 const DECK = 9.75; // forum estimate, nothing published was found
@@ -10,7 +11,6 @@ const COMP = DECK - CRANK_R - ROD - 0.02; // pin center to piston top
 const STAGGER = 0.45; // half the offset between the banks, about half a rod width
 const CRANK_AT = deg(20); // how far the crank is turned in the model
 const THROWS = [0, 90, 270, 180].map(deg);
-const FRONT = 9.6, REAR = -10.2; // block faces
 const CAM_Y = 4.73; // height at which a 56-link, 0.375 in pitch chain closes around 20 and 40 teeth
 const CHAIN_X = 11, PITCH = 0.375, R_CAM = (40 * PITCH) / (2 * Math.PI), R_CRANK = (20 * PITCH) / (2 * Math.PI);
 export const BELT_X = 14.6, FAN_Y = 6.3, GEN_Y = 0.9, GEN_PULLEY = 1.45;
@@ -60,31 +60,7 @@ const valves = (cs: number[], intake: boolean) => cs.map((c, i) => c + ((i % 2 =
 const SEAT_Y = DECK + 0.42, TIP_Y = SEAT_Y + 5.02, SPRING_SEAT = TIP_Y - 0.25 - 1.821;
 
 function block() {
-  // Half section as [z, y], right side. The deep skirt below the crank is what gives the Y-block its name.
-  const u = (t: number, o: number): P2 => [(t + o) * Math.SQRT1_2, (t - o) * Math.SQRT1_2];
-  const half: P2[] = [[4.6, -3.3], [5.3, -3.3], [5.3, -2.9], [4.9, -2.7], [4.9, 0.4], u(4.2, 3.0), u(DECK - 0.45, 3.0)];
-  const inner: P2[] = [u(DECK - 0.45, -2.9), [2.3, 6.55]];
-  const bankOpen = [...half, ...inner];
-  const section: P2[] = [...bankOpen, ...bankOpen.map(([z, y]) => [-z, y] as P2).reverse()];
-  const cores = [FRONT - 3.2, -0.3, REAR + 3.4].map((x) => lathe(crisp([[0, 0.02], [0.75, 0.02], [0.85, 0.12], [0.85, 0]]), [x, 6.6, 3.0], "z", 18));
-  const deck = (cs: number[]) => {
-    const plate = slab(rrect(FRONT - REAR, 5.9, 0.15, 1, (FRONT + REAR) / 2, 0.05), "y", DECK - 0.45, 0.45, { holes: cs.map((c) => circle(c, 0, BORE / 2, 28)) });
-    const bores = cs.flatMap((c) => [
-      lathe([[BORE / 2, 0], [BORE / 2, 5.4]], [c, DECK - 5.4, 0], "y", 28),
-      lathe([[BORE / 2, 5.4], [BORE / 2, 0]], [c, DECK - 5.4, 0], "y", 28), // seen from inside
-    ]);
-    const bolts = cs.flatMap((c) => [-2.65, 2.55].map((o) => cyl([c - SPACING / 2, DECK, o], [c - SPACING / 2, DECK + 0.012, o], 0.23, 0.23, 10)));
-    return [ink(C.block, plate), ink(C.steel, ...bores), ink(C.black, ...bolts)];
-  };
-  const bank = (s: Side) => fuse([...deck(centers(s)), ink(C.steel, ...cores.map((g) => g.clone()))]).rotateX(Math.PI / 4);
-  const caps = [8.76, 4.38, 0, -4.38, -8.76].map((x) => slab([...arc(0, 0, MAIN / 2 + 0.12, Math.PI, Math.PI * 2, 14), [2.6, 0], [2.6, -1.1], [1.7, -2.1], [-1.7, -2.1], [-2.6, -1.1], [-2.6, 0]], "x", x - 0.5, 1));
-  const capBolts = [8.76, 4.38, 0, -4.38, -8.76].flatMap((x) => [-2, 2].map((z) => hex([x, -1.75, z], [0, -1, 0], 0.75, 0.45)));
-  const rear = slab([...arc(0, 0, 7.4, deg(-25), deg(205), 30), [-5.4, -3.3], [5.4, -3.3]], "x", REAR - 0.5, 0.55, { holes: [circle(0, 0, 2.2, 24)] });
-  const front = box([FRONT + 0.1, 2.4, 0], [0.5, 9, 7.4], 0.2);
-  const ribs = [-5.4, 0, 5.2].flatMap((x) => [-1, 1].map((s) => box([x, -0.6, s * 4.95], [0.5, 4.6, 0.5], 0.1)));
-  part("engine", "engine_block_239", "iron", [0, 0, 0], [
-    ink(C.block, slab(section, "x", REAR, FRONT - REAR), rear, front, ...ribs), bank(1), mirror(bank(-1)), ink(C.cast, ...caps), ink(C.steel, ...capBolts),
-  ], {
+  part("engine", "engine_block_239", "iron", [0, 0, 0], [solid("block")], {
     sourced: "3.50 in bores, 4.38 in bore spacing, 90 degree V and five 2.498 in main bearings follow published figures.",
     need: "Block length front to rear, deck height (crank center to head surface) and photos of both sides with the accessories off.", value: 2,
   });
@@ -150,20 +126,7 @@ function crankAndRods() {
 }
 
 function heads() {
-  // Section across the head as [outboard, up the bore].
-  const section: P2[] = [[-3.0, DECK + 0.04], [3.1, DECK + 0.04], [3.1, DECK + 2.0], [2.5, DECK + 3.1], [2.5, DECK + 3.7], [-2.9, DECK + 3.7], [-3.5, DECK + 3.0], [-3.5, DECK + 0.7]];
-  const L = 18.8; // head length, estimated
-  banks("engine_heads_239", "iron", 23, (s, cs) => {
-    const port = (x: number, o: number, y: number, w: number, h: number) => box([x, y, o], [w, h, 0.12], 0.05);
-    const ex = valves(cs, false), inn = valves(cs, true);
-    return [
-      ink(C.block, slab(section, "x", s * STAGGER - L / 2, L, { bevel: 0.12 }), ...ex.map((x) => box([x, DECK + 1.3, 3.3], [1.9, 1.9, 0.7], 0.15)),
-        ...cs.map((c) => cyl([c, DECK + 2.0, 2.7], [c, DECK + 2.6, 3.5], 0.62, 0.55, 16))),
-      ink(C.black, ...ex.map((x) => port(x, 3.62, DECK + 1.3, 1.15, 1.25)), ...[0, 1].flatMap((k) => [1.15, 2.4].map((h) => port((inn[k * 2] + inn[k * 2 + 1]) / 2, -3.46, DECK + h, 1.7, 0.95))),
-        ...cs.map((c) => slab(rrect(3.3, 2.5, 1.1, 5, c, 0), "y", DECK + 0.02, 0.03)), ...cs.map((c) => cyl([c, DECK + 2.6, 3.5], [c, DECK + 2.62, 3.53], 0.35, 0.35, 12))),
-      ink(C.steel, ...[-2, -1, 0, 1, 2].flatMap((k) => [-2.45, 2.2].map((o) => hex([cs[0] - SPACING * 1.5 + k * SPACING, DECK + 3.7, o], "y", 0.75, 0.35)))),
-    ];
-  }, { sourced: "Port order, four stacked intake ports and valve sizes follow published descriptions.", need: "Length and height of a head, and a photo of the exhaust side.", value: 2 });
+  banks("engine_heads_239", "iron", 23, (s) => [solid("head").translate(s * STAGGER, 0, 0)], { sourced: "Port order, four stacked intake ports and valve sizes follow published descriptions.", need: "Length and height of a head, and a photo of the exhaust side.", value: 2 });
 
   // Spark plugs, one per cylinder on the outside of the head.
   banks("spark_plugs", "steel", 26, (_, cs) => cs.flatMap((c) => {
@@ -171,8 +134,8 @@ function heads() {
       ink(C.steel, lathe(crisp([[0, -0.6], [0.265, -0.6], [0.275, 0.02], [0.45, 0.04], [0.45, 0.12], [0.36, 0.3], [0.36, 0.5], [0, 0.5]]), [0, 0, 0], "y", 18), hex([0, 0.14, 0], "y", 0.81, 0.34), cyl([0, 2.0, 0], [0, 2.35, 0], 0.11, 0.11, 8)),
       ink(C.white, lathe([[0.33, 0.5], [0.3, 0.75], [0.22, 1.5], [0.2, 2.0], [0, 2.02]], [0, 0, 0], "y", 18)),
     ];
-    return g.map((h) => turn(h, "x", deg(53)).translate(c, DECK + 2.62, 3.53));
-  }), { sourced: "Champion H-10, 14 mm thread.", need: "Photo of the side of the engine showing the angle of the plugs.", value: 3 }, 34, 0, "electrical");
+    return g.map((h) => turn(h, "x", PLUG_TILT).translate(c, PLUG[1], PLUG[2]));
+  }), { sourced: "Champion H-10, 14 mm thread. Low on the head below the exhaust ports, as in the shop manual supplement, p. 5.", need: "Photo of the side of the engine showing the angle of the plugs.", value: 3 }, 34, 0, "electrical");
 
   const valve = (xs: number[], head: number, stem: number, color: number) => xs.map((x) => ink(color, lathe(crisp([[0, 0], [head / 2 - 0.02, 0], [head / 2, 0.07], [head / 2 - 0.16, 0.2]]).concat([[0.36, 0.42], [stem / 2 + 0.03, 0.85], [stem / 2, 1.1], [stem / 2, 5.0], [stem / 2 - 0.03, 5.02], [0, 5.02]]), [x, SEAT_Y - 0.1, 0], "y", 24)));
   banks("engine_valves_intake_239", "steel", 18, (_, cs) => valve(valves(cs, true), 1.647, 0.3415, C.bright), { sourced: "Head 1.647 in, stem 0.3415 in, length 5.02 in, 45 degree seat." });
@@ -195,24 +158,13 @@ function heads() {
     ];
   }, { sourced: "Arms on shafts with a 1.43 to 1 ratio.", need: "Photo with a rocker cover off.", value: 2 });
 
+  const L = 18.8; // head length, estimated
   const plan = (s: Side, w: number, h: number, r: number) => rrect(w, h, r, 5, s * STAGGER, -0.35), base = DECK + 3.72;
   banks("engine_rocker_cover_gaskets", "rubber", 41, (s) => [ink(C.gasket, slab(plan(s, L, 5.3, 1.1), "y", base, 0.09, { holes: [plan(s, L - 0.9, 4.4, 0.8)] }))], { need: "Trace of an old gasket on paper.", value: 2 });
-  banks("engine_rocker_covers_239", "paint", 47, (s) => [
-    ink(C.cover, slab(plan(s, L - 0.2, 5.1, 1.15), "y", base + 0.1, 2.9, { bevel: 0.75, seg: 5 }), slab(plan(s, L, 5.3, 1.1), "y", base + 0.1, 0.16)),
-    ...[-5.2, 5.2].flatMap((dx) => {
-      const x = s * STAGGER + dx;
-      return [ink(C.black, lathe(crisp([[0, 0], [0.55, 0], [0.5, 0.14], [0, 0.14]]), [x, base + 3.0, -0.35], "y", 18)), ink(C.steel, hex([x, base + 3.12, -0.35], "y", 0.62, 0.32), cyl([x, base + 3.1, -0.35], [x, base + 3.75, -0.35], 0.16, 0.16, 10))];
-    }),
-  ], { sourced: "Two studs through a domed top, as published. The size is estimated.", need: "Length, width and height of a rocker cover.", value: 1 });
+  banks("engine_rocker_covers_239", "paint", 47, (s) => [solid("rockerCover").translate(s * STAGGER, 0, 0)], { sourced: "Two studs, and a row of eight pressed windows along the lower edge, as in the shop manual supplement, p. 5. The size is estimated.", need: "Length, width and height of a rocker cover.", value: 1 });
 
   // Not in the parts list: shown so the engine reads as an engine.
-  banks("standin_exhaust_manifold", "iron", 20, (_, cs) => {
-    const ex = valves(cs, false), y = DECK + 1.3, rearX = ex[3] - 1.3;
-    return [ink(C.cast, pipe([[ex[0] + 0.5, y, 4.9], [ex[1], y - 0.1, 5.0], [ex[2], y - 0.1, 5.0], [ex[3], y - 0.2, 5.0], [rearX - 0.5, y - 1.0, 5.3], [rearX - 0.9, y - 2.6, 6.1]], 0.95, 30, 14),
-      ...ex.flatMap((x) => [box([x, y, 4.2], [1.6, 1.6, 1.2], 0.25), box([x, y, 3.75], [2.5, 1.9, 0.3], 0.08)]),
-      turn(slab([[-1.9, 0], [-0.9, 1.15], [0.9, 1.15], [1.9, 0], [0.9, -1.15], [-0.9, -1.15]], "y", -0.2, 0.4), "x", deg(30)).translate(rearX - 0.9, y - 2.7, 6.1)),
-    ];
-  }, undefined, 24);
+  banks("standin_exhaust_manifold", "iron", 20, (s) => [solid(s > 0 ? "exhaustManifoldRight" : "exhaustManifoldLeft").translate(s * STAGGER, 0, 0)], { sourced: "The left manifold empties at the front, the right one at the rear, right under the rocker covers: shop manual supplement, p. 5." }, 24);
 }
 
 function valley() {
@@ -243,21 +195,12 @@ function valley() {
   }
 
   // Intake manifold: plenum over the valley, two stacked runners to each pair of intake ports.
-  const runners = [-1, 1].flatMap((s) => [0, 1].flatMap((k) => [1.15, 2.4].map((h) => {
-    const cs = centers(s as Side), inn = valves(cs, true), x = (inn[k * 2] + inn[k * 2 + 1]) / 2, y = DECK + h, o = -3.55;
-    const z1 = s * (y + o) * d, y1 = (y - o) * d;
-    return pipe([[x * 0.42, 11.9, s * 0.8], [x * 0.75, 11.9, s * 2.0], [x, y1 + 0.5, s * (Math.abs(z1) - 1.0)], [x, y1, z1]], 0.68, 10, 10);
-  })));
-  const flanges = [-1, 1].map((s) => { const g = box([0, DECK + 1.8, -3.72], [17.6, 3.0, 0.4], 0.12).rotateX(Math.PI / 4); return s === 1 ? g : mirror(g); });
-  part("engine", "engine_intake_manifold_239", "iron", [0, 20, 0], [
-    ink(C.block, ...runners, ...flanges, box([0, 11.6, 0], [8.5, 2.4, 3.4], 0.6, 2), box([0.2, 12.9, 0], [4.6, 0.6, 4.4], 0.15),
-      cyl([8.2, 10.4, 0], [8.2, 12.4, 0], 1.35, 1.2, 20), pipe([[4, 11.2, 0], [8, 10.8, 0]], 0.9, 4), box([8.2, 10.4, 0], [2.6, 1.6, 7.6], 0.4)),
-    ink(C.black, ...[-0.72, 0.72].map((z) => cyl([0.2, 13.19, z], [0.2, 13.215, z], 0.6, 0.6, 18))),
-  ], { sourced: "One two-barrel carburetor and intake ports stacked one above the other, as published.", need: "Photo from above with the air cleaner off.", value: 1 });
+  part("engine", "engine_intake_manifold_239", "iron", [0, 20, 0], [solid("intakeManifold")], { sourced: "One two-barrel carburetor and intake ports stacked one above the other, as published.", need: "Photo from above with the air cleaner off.", value: 1 });
 
   part("engine", "engine_breather_screen", "steel", [-12, 24, 0], [ink(C.steel, ring([-6.6, 7.6, 0], "y", 1.15, 1.3, 1.3, 24)), ink(C.castDark, lathe([[0, 0.05], [1.15, 0.05]], [-6.6, 7.6, 0], "y", 24), ...[-0.8, -0.4, 0, 0.4, 0.8].flatMap((t) => [
     box([-6.6 + t, 7.7, 0], [0.06, 0.06, 2 * Math.sqrt(1.2 - t * t)], 0.01), box([-6.6, 7.7, t], [2 * Math.sqrt(1.2 - t * t), 0.06, 0.06], 0.01)]))],
   { need: "Where it sits on this engine, and its diameter.", value: 2 });
+  part("engine", "standin_oil_filler_cap", "paint", [6, 28, 6], ink(C.black, lathe(crisp([[0.96, 0], [1.3, 0.05], [1.35, 0.2], [1.35, 1.55], [1.25, 1.75], [0.5, 1.85], [0, 1.86]]), [7.0, 13.15, 2.55], "y", 30), ring([7.0, 13.75, 2.55], "y", 1.3, 1.4, 0.12, 30)), { sourced: "At the front of the valley beside the water outlet: shop manual supplement, p. 5." });
 }
 
 function frontEnd() {
@@ -274,15 +217,14 @@ function frontEnd() {
   }
   part("engine", "engine_timing_chain", "steel", [22, 0, 0], pts.map(([z, y], i) => {
     const [z2, y2] = pts[(i + 1) % 56], a = Math.atan2(y2 - y, z2 - z);
-    return ink(i % 2 ? C.steel : C.castDark, box([0, 0, 0], [1.0, 0.24, step * 0.93], 0.05).rotateX(-a).translate(CHAIN_X, (y + y2) / 2, (z + z2) / 2));
+    return ink(i % 2 ? C.steel : C.castDark, plain([0, 0, 0], [1.0, 0.24, step * 0.93]).rotateX(-a).translate(CHAIN_X, (y + y2) / 2, (z + z2) / 2));
   }), { sourced: "56 links, 0.375 in pitch, 1.00 in wide." });
-  const cover: P2[] = [[-3.6, -3.0], [3.6, -3.0], [3.9, 0], [3.6, 5.2], [2.6, 7.6], [-2.6, 7.6], [-3.6, 5.2], [-3.9, 0]];
-  part("engine", "standin_timing_cover", "iron", [29, -6, 0], ink(C.block, slab(cover, "x", FRONT + 0.4, 2.2, { bevel: 0.35, seg: 2, holes: [circle(0, 0, 1.0)] })));
+  part("engine", "standin_timing_cover", "iron", [29, -6, 0], solid("timingCover"));
   part("engine", "engine_crank_pulley_239", "steel", [37, -8, 0], [
     ink(C.black, lathe(crisp([[0.7, -1.9], [1.15, -1.9], [1.15, -0.35], [CRANK_PULLEY - 0.05, -0.3], [CRANK_PULLEY, -0.2], [CRANK_PULLEY - 0.42, -0.03], [CRANK_PULLEY - 0.42, 0.03], [CRANK_PULLEY, 0.2], [CRANK_PULLEY - 0.05, 0.3], [1.3, 0.2], [0.7, 0.2]]), [BELT_X, 0, 0], "x", 40)),
     ink(C.steel, hex([BELT_X + 0.15, 0, 0], "x", 1.1, 0.5), ring([BELT_X + 0.2, 0, 0], "x", 0.5, 0.95, 0.12)),
-    ink(C.white, ...[0, 6, 12].map((a) => box([BELT_X - 0.1, CRANK_PULLEY + 0.005, 0], [0.5, 0.03, 0.05], 0.01).rotateX(deg(a + 20)))),
-  ], { sourced: "Timing marks on this pulley, no vibration damper. Sized so the fan turns at 0.97 of crank speed.", need: "Outside diameter of the crank, fan and generator pulleys.", value: 1 });
+    ink(C.white, ...[0, 2, 4, 6, 8, 10].map((a) => box([BELT_X - 0.1, CRANK_PULLEY + 0.005, 0], [0.5, 0.03, a ? 0.03 : 0.09], 0.01).rotateX(deg(a + 20)))),
+  ], { sourced: "Six timing marks on this pulley: a wide one at top dead center, then 2, 4, 6, 8 and 10 degrees before it. Sized so the fan turns at 0.97 of crank speed.", need: "Outside diameter of the crank, fan and generator pulleys.", value: 1 });
   // Belt with the sourced 38 degree V and 0.38 in width.
   const belt = wrap(beltWheels(GEN_Z), 22).path, half = 0.19, depth = 0.3, inHalf = half - depth * Math.tan(deg(19)), n = belt.length;
   const section: P2[] = [[-half, 0], [half, 0], [inHalf, -depth], [-inHalf, -depth]], rows = belt.map((p, i) => {
@@ -294,28 +236,27 @@ function frontEnd() {
 }
 
 function bottomEnd() {
-  const rail: P2[] = [[REAR + 0.1, -5.3], [FRONT, -5.3], [FRONT, 5.3], [REAR + 0.1, 5.3]];
-  part("engine", "standin_oil_pan", "paint", [0, -38, 0], [ink(C.black, slab(rail, "y", -3.45, 0.15), slab(rrect(19.3, 9.2, 0.8, 3, -0.3, 0), "y", -5.6, 2.2, { bevel: 0.3 }), slab(rrect(9.5, 8.6, 1.2, 4, -4.9, 0), "y", -9.2, 4, { bevel: 0.7, seg: 3 })), ink(C.steel, hex([-9.3, -8.2, 0], [-1, 0, 0], 0.8, 0.35))]);
+  part("engine", "standin_oil_pan", "paint", [0, -38, 0], solid("oilPan"));
 
-  // Oil pump bolts to the outside of the block, low on the left at the rear, and is driven from the distributor.
-  inFrame([-7.2, -1.9, -6.1], () => part("engine", "engine_oil_pump_239", "iron", [-6, -14, -16], [
-    ink(C.cast, lathe(crisp([[0, -1.3], [1.35, -1.3], [1.35, -1.0], [1.7, -1.0], [1.7, 0.2], [1.35, 0.2], [1.2, 1.2], [0.7, 1.5], [0.7, 2.2], [0, 2.2]]), [0, 0, 0], [0, 0.94, 0.34], 26), box([0, 0.1, 1.1], [2.6, 1.6, 1.0], 0.2)),
-    ink(C.steel, ...circle(0, 0, 1.45, 4).map(([a, b]) => hex([a, -1.08 - b * 0.34, b - 0.3], [0, -0.94, -0.34], 0.4, 0.22)), pipe([[0.8, -0.6, 1.2], [2.4, -2.6, 2.4], [3.4, -5.0, 4.0]], 0.36, 14, 10), ring([3.4, -5.2, 4.0], "y", 0, 1.2, 0.5, 18)),
-  ], { need: "Photo of the lower left side of the engine with the pump and filter in view.", value: 1 }));
-  inFrame([-1.2, -0.9, -5.3], () => {
-    const dir = [0, -0.42, -0.91] as const;
+  // Oil pump: outside the block, low on the left at the rear, with its pickup tube running forward along the pan to the sump.
+  inFrame([-8.0, -1.6, -6.7], () => part("engine", "engine_oil_pump_239", "iron", [-6, -14, -16], [solid("oilPump"),
+    ink(C.steel, pipe([[2.3, -0.35, -0.2], [3.6, -0.6, -0.35], [5.5, -2.5, -0.55], [8, -3.9, -0.55], [10.4, -4.5, -0.3], [11.6, -4.6, 0.7], [11.9, -4.6, 2.2]], 0.42, 44, 12)),
+  ], { sourced: "Outside the block at the left rear, drawing oil through a tube into the side of the front sump: shop manual supplement, p. 5.", need: "Photo of the lower left side of the engine with the pump and filter in view.", value: 1 }));
+  inFrame([-4.5, -0.9, -5.3], () => {
+    const dir = [0, -0.34, -0.94] as const;
     part("engine", "engine_oil_filter_adapter", "steel", [2, -8, -13], [ink(C.alu, lathe(crisp([[0.4, 0], [1.9, 0], [1.9, 0.55], [1.5, 0.7], [0.4, 0.7]]), [0, 0, 0], dir, 28)), ink(C.steel, lathe(crisp([[0, 0.7], [0.4, 0.7], [0.4, 1.4], [0, 1.4]]), [0, 0, 0], dir, 14))], { need: "Whether this car has the canister or a spin-on adapter, and its diameter.", value: 2 });
-    part("engine", "engine_oil_filter_239", "paint", [2, -14, -22], [ink(0x8d2a22, lathe(crisp([[0, 0.75], [1.95, 0.75], [2.05, 0.95], [2.05, 6.2], [1.7, 6.9], [0.5, 7.1], [0, 7.1]]), [0, 0, 0], dir, 28)), ink(C.steel, hex([0, -7.1 * 0.42, -7.1 * 0.91], dir, 0.9, 0.45))], { need: "Diameter and length of the oil filter can.", value: 2 });
+    part("engine", "engine_oil_filter_239", "paint", [2, -14, -22], [ink(0x8d2a22, lathe(crisp([[0, 0.75], [1.95, 0.75], [2.05, 0.95], [2.05, 5.6], [1.7, 6.3], [0.5, 6.5], [0, 6.5]]), [0, 0, 0], dir, 28)), ink(C.steel, hex([0, -6.5 * 0.34, -6.5 * 0.94], dir, 0.9, 0.45))], { sourced: "On the left side near the rear: shop manual supplement, p. 5.", need: "Diameter and length of the oil filter can.", value: 2 });
   });
+  part("engine", "standin_road_draft_tube", "paint", [8, -10, -18], solid("draftTube").translate(6.5, -0.9, -5.28), { sourced: "Crankcase ventilation outlet low on the left side, with the tube straight down: shop manual supplement, p. 5." });
   part("engine", "engine_oil_pressure_sender", "steel", [-8, 4, -18], move(fuse([ink(C.brass, hex([0, 0, 0], [0, 0, -1], 0.62, 0.35)), ink(C.steel, lathe(crisp([[0, 0.3], [0.5, 0.3], [0.62, 0.45], [0.62, 1.2], [0.3, 1.3], [0, 1.3]]), [0, 0, 0], [0, 0, -1], 20)), ink(C.black, cyl([0, 0, -1.3], [0, 0, -1.45], 0.3, 0.3, 14)), ink(C.brass, cyl([0, 0, -1.45], [0, 0, -1.75], 0.09, 0.09, 8))]), [-8.6, 1.9, -5.4]), { need: "Photo showing where it screws in.", value: 2 });
 
-  // Front mounts: bracket on the block, rubber cushion on the frame.
+  // Front mounts: an arm from each side of the timing cover, down and forward to a cushion on the frame.
   const mount = [
-    ink(C.black, box([3.2, -2.0, -6.2], [4.4, 3.2, 0.5], 0.1), turn(box([3.2, -3.1, -7.6], [3.6, 0.4, 3.2], 0.08), "x", deg(-35), [3.2, -3.1, -7.6])),
-    ink(C.rubber, turn(box([3.2, -4.1, -8.2], [3.0, 1.5, 2.6], 0.3, 2), "x", deg(-35), [3.2, -4.1, -8.2])),
-    ink(C.steel, turn(fuse([cyl([3.2, -6.3, -8.2], [3.2, -2.5, -8.2], 0.22, 0.22, 10), hex([3.2, -6.1, -8.2], "y", 0.75, 0.4)]), "x", deg(-35), [3.2, -4.1, -8.2])),
+    ink(C.cast, beam([[11.4, -0.6, -4.5], [12.2, -2.2, -4.6], [13.2, -4.6, -4.3], [14.8, -5.5, -3.7], [17.2, -5.6, -2.7], [19.2, -5.5, -2.1]], 1.5, 1.2, true), rod([11.9, -0.7, -4.4], "x", 0.95, 1.2, 20), rod([19.0, -5.5, -2.1], "y", 1.0, 1.1, 22)),
+    ink(C.rubber, lathe([[0.3, 0], [1.2, 0], [1.3, 0.3], [1.3, 0.75], [1.2, 1.0], [0.3, 1.0]], [19.0, -7.05, -2.1], "y", 24)),
+    ink(C.steel, hex([12.5, -0.7, -4.4], "x", 0.75, 0.35), hex([19.0, -4.95, -2.1], "y", 0.75, 0.4), cyl([19.0, -8.0, -2.1], [19.0, -4.8, -2.1], 0.25, 0.25, 12)),
   ];
-  part("engine", "engine_mount_front_v8", "rubber", [0, -14, -12], mount, { sourced: "Two mounts at the sides in front, one at the transmission.", need: "Photo and the size of the rubber block.", value: 2 });
+  part("engine", "engine_mount_front_v8", "rubber", [0, -14, -12], mount, { sourced: "Two mounts in front, one at the transmission. The arms reach forward from the timing cover: shop manual supplement, p. 5.", need: "Distance from the front crossmember to the crank pulley, and the size of the rubber.", value: 1 });
   part("engine", "engine_mount_front_v8__rh", "rubber", [0, -14, 12], mirror(fuse(mount)));
 }
 

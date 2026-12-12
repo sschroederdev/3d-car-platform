@@ -42,6 +42,7 @@
       "standin_pushrods__rh",
       "engine_intake_manifold_239",
       "engine_breather_screen",
+      "standin_oil_filler_cap",
       "engine_cam_sprocket",
       "standin_crank_sprocket",
       "engine_timing_chain",
@@ -52,6 +53,7 @@
       "engine_oil_pump_239",
       "engine_oil_filter_adapter",
       "engine_oil_filter_239",
+      "standin_road_draft_tube",
       "engine_oil_pressure_sender",
       "engine_mount_front_v8",
       "engine_mount_front_v8__rh",
@@ -216,6 +218,7 @@
       "standin_tie_rod_inner",
       "battery",
       "standin_battery_tray",
+      "standin_heater_blower",
       "starter_relay",
       "regulator",
       "generator",
@@ -373,7 +376,7 @@
         "value": 2
       },
       "spark_plugs": {
-        "sourced": "Champion H-10, 14 mm thread.",
+        "sourced": "Champion H-10, 14 mm thread. Low on the head below the exhaust ports, as in the shop manual supplement, p. 5.",
         "need": "Photo of the side of the engine showing the angle of the plugs.",
         "value": 3
       },
@@ -398,9 +401,12 @@
         "value": 2
       },
       "engine_rocker_covers_239": {
-        "sourced": "Two studs through a domed top, as published. The size is estimated.",
+        "sourced": "Two studs, and a row of eight pressed windows along the lower edge, as in the shop manual supplement, p. 5. The size is estimated.",
         "need": "Length, width and height of a rocker cover.",
         "value": 1
+      },
+      "standin_exhaust_manifold": {
+        "sourced": "The left manifold empties at the front, the right one at the rear, right under the rocker covers: shop manual supplement, p. 5."
       },
       "engine_cam_239": {
         "sourced": "0.331 in valve lift and the valve timing set the lobes. Its height follows from the 56-link chain."
@@ -418,6 +424,9 @@
         "need": "Where it sits on this engine, and its diameter.",
         "value": 2
       },
+      "standin_oil_filler_cap": {
+        "sourced": "At the front of the valley beside the water outlet: shop manual supplement, p. 5."
+      },
       "engine_cam_sprocket": {
         "sourced": "Cast iron, cut for the 1.00 in wide, 0.375 in pitch chain. The tooth count is estimated.",
         "need": "Tooth count.",
@@ -427,7 +436,7 @@
         "sourced": "56 links, 0.375 in pitch, 1.00 in wide."
       },
       "engine_crank_pulley_239": {
-        "sourced": "Timing marks on this pulley, no vibration damper. Sized so the fan turns at 0.97 of crank speed.",
+        "sourced": "Six timing marks on this pulley: a wide one at top dead center, then 2, 4, 6, 8 and 10 degrees before it. Sized so the fan turns at 0.97 of crank speed.",
         "need": "Outside diameter of the crank, fan and generator pulleys.",
         "value": 1
       },
@@ -435,6 +444,7 @@
         "sourced": "44.0 in around the outside, 0.38 in wide, 38 degree V."
       },
       "engine_oil_pump_239": {
+        "sourced": "Outside the block at the left rear, drawing oil through a tube into the side of the front sump: shop manual supplement, p. 5.",
         "need": "Photo of the lower left side of the engine with the pump and filter in view.",
         "value": 1
       },
@@ -443,30 +453,34 @@
         "value": 2
       },
       "engine_oil_filter_239": {
+        "sourced": "On the left side near the rear: shop manual supplement, p. 5.",
         "need": "Diameter and length of the oil filter can.",
         "value": 2
+      },
+      "standin_road_draft_tube": {
+        "sourced": "Crankcase ventilation outlet low on the left side, with the tube straight down: shop manual supplement, p. 5."
       },
       "engine_oil_pressure_sender": {
         "need": "Photo showing where it screws in.",
         "value": 2
       },
       "engine_mount_front_v8": {
-        "sourced": "Two mounts at the sides in front, one at the transmission.",
-        "need": "Photo and the size of the rubber block.",
-        "value": 2
+        "sourced": "Two mounts in front, one at the transmission. The arms reach forward from the timing cover: shop manual supplement, p. 5.",
+        "need": "Distance from the front crossmember to the crank pulley, and the size of the rubber.",
+        "value": 1
       },
       "carburetor": {
-        "sourced": "Two barrels, Holley-Ford AA-1 with a manual choke.",
-        "need": "Photos from the front, left and above, and the height from base to air horn.",
+        "sourced": "Two barrels, Holley-Ford AA-1 with a manual choke, 1 1/4 in throttle bores. Outline read off a photo of the same type.",
+        "need": "Photos from the front, left and above, the height from base to air horn, and how many studs hold it.",
         "value": 1
       },
       "fuel_air_cleaner": {
-        "sourced": "Dry type, as standard.",
+        "sourced": "Dry type, as standard. Tall can with a smaller lid, read off the engine picture in the shop manual supplement, p. 5.",
         "need": "Diameter and height, and whether the car has the dry or the oil bath type.",
         "value": 1
       },
       "fuel_pump_v8": {
-        "sourced": "Mechanical, at the lower left front of the engine.",
+        "sourced": "Mechanical, at the front left of the engine. The 1954 pump sits upside down, with its glass bowl on top and a straight arm.",
         "need": "Photo of the pump from the left side, and whether it has the second (vacuum) chamber.",
         "value": 1
       },
@@ -503,7 +517,7 @@
         "value": 3
       },
       "cooling_radiator": {
-        "sourced": "Tube and fin, with a pressure cap. The size is estimated.",
+        "sourced": "Tube and fin, with a pressure cap. Rounded upper tank with pressed bands, read off a photo of a 1954 Victoria. The size is estimated.",
         "need": "Height, width and thickness of the core, and the distance from core to fan.",
         "value": 1
       },
@@ -527,7 +541,7 @@
         "value": 2
       },
       "cooling_water_pump_v8": {
-        "sourced": "4 in impeller. One pump on the V8.",
+        "sourced": "4 in impeller. One pump on the V8. The inlet runs down the left side, as in a photo of a 1954 Victoria.",
         "need": "Photo of the front of the engine with the fan off, and the distance between pump shaft and crankshaft.",
         "value": 1
       },
@@ -537,8 +551,8 @@
         "value": 2
       },
       "engine_exhaust_crossover_v8": {
-        "sourced": "2 in pipe. Single exhaust with a crossover on the V8.",
-        "need": "Photo from underneath showing which way the crossover runs.",
+        "sourced": "2 in pipe. It crosses over the front of the engine, and a single pipe leaves the right manifold at the rear: shop manual supplement, p. 5.",
+        "need": "Photo of the front of the engine with the pipe in view.",
         "value": 2
       },
       "engine_muffler": {
@@ -663,12 +677,18 @@
         "value": 1
       },
       "standin_front_coil_spring": {
-        "sourced": "4.03 in inside, 9.9 in tall under load (V8)."
+        "sourced": "0.678 in wire, 9.59 in tall at normal load: shop manual supplement, p. 153. 4.03 in inside."
       },
       "susp_coil_spring_insulator": {
         "sourced": "Inside diameter follows the 4.03 in spring.",
         "need": "Thickness of the pad.",
         "value": 3
+      },
+      "standin_upper_arm": {
+        "sourced": "Pressed steel wishbone on a shaft bolted to the frame: shop manual supplement, p. 67. The size is estimated."
+      },
+      "standin_lower_arm": {
+        "sourced": "A beam to the second crossmember carries the spring, and a long leg runs forward to the front crossmember. The pivots are 20.7 in apart and 7.1 in from the center of the car: shop manual supplement, p. 66 and 67."
       },
       "susp_upper_ball_joint": {
         "need": "Photo of the joint from below with a ruler, and the stud diameter.",
@@ -683,7 +703,7 @@
         "value": 3
       },
       "standin_spindle": {
-        "sourced": "Spindle 1.25 in at the inner bearing and 0.75 in at the outer one, leaning 7 degrees 7 minutes."
+        "sourced": "Spindle 1.25 in at the inner bearing and 0.75 in at the outer one, leaning 7 degrees 7 minutes. The steering arm is a separate part bolted on."
       },
       "susp_upper_arm_shaft_kit": {
         "need": "Length of the shaft and the distance between its two bolts.",
@@ -702,10 +722,12 @@
         "value": 3
       },
       "susp_upper_arm_bumper": {
+        "sourced": "Hangs under the outer end of the upper arm: shop manual supplement, p. 67.",
         "need": "Photo showing where it bolts on.",
         "value": 3
       },
       "susp_lower_arm_bumper": {
+        "sourced": "Stands on the lower arm beside the spring: shop manual supplement, p. 67.",
         "need": "Photo showing where it bolts on.",
         "value": 3
       },
@@ -723,8 +745,8 @@
         "value": 3
       },
       "standin_frame": {
-        "sourced": "Ladder frame with box side rails, five crossmembers and K bracing.",
-        "need": "Width across the rails at the front, the middle and the rear, and the rail height.",
+        "sourced": "Victoria and Skyliner frame, 178.8 in long with five crossmembers and K bracing, drawn to the widths and distances in the shop manual supplement, p. 66.",
+        "need": "Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground.",
         "value": 1
       },
       "standin_rear_leaf_spring": {
@@ -818,6 +840,9 @@
         "need": "Distance from the battery to the radiator and to the fender.",
         "value": 3
       },
+      "standin_heater_blower": {
+        "sourced": "Behind the battery on the right, read off a photo of a 1954 Victoria. The size is estimated."
+      },
       "starter_relay": {
         "sourced": "6 volt solenoid switch.",
         "need": "Photo of the right inner fender showing the relay and the regulator.",
@@ -834,18 +859,19 @@
         "value": 1
       },
       "starter": {
-        "sourced": "Nine-tooth pinion in mesh with the 146-tooth flywheel.",
+        "sourced": "Nine-tooth pinion in mesh with the 146-tooth flywheel: shop manual supplement, p. 158. At the right rear, as pictured on p. 5.",
         "need": "Length and diameter of the body.",
         "value": 2
       },
       "distributor": {
-        "sourced": "Vacuum advance only. Fourteen-tooth gear and points for a V8.",
+        "sourced": "Ford Loadomatic, vacuum advance only, with a fourteen-tooth gear and points for a V8. Outline follows the shop manual supplement, p. 5 and 41.",
         "need": "Photo from the passenger side with the air cleaner off.",
         "value": 1
       },
       "coil": {
+        "sourced": "Lies across the rear of the intake manifold: shop manual supplement, p. 5.",
         "need": "Photo showing where the coil is bolted.",
-        "value": 1
+        "value": 2
       },
       "ign_switch": {
         "sourced": "At the lower left of the instrument panel. Four positions.",
