@@ -2,21 +2,17 @@
   {
     "id": "kb-problem-rocker-oil",
     "title": "Common problem: Y-block rocker arms starve for oil",
-    "body": "On the 239 Y-block, oil reaches the rocker shafts through passages fed from the center cam bearing. Those passages clog, and the rocker gear runs short of oil.\n\nFixes owners use:\n- an external oil line to the rockers\n- a direct oil feed to the rocker shafts\n- a full-flow oil filter\n\nSource is forum experience, not the shop manual.",
-    "related_ids": [],
+    "body": "On the 239 Y-block, oil reaches the rocker shafts through passages fed from the center cam bearing. Those passages clog, and the rocker gear runs short of oil.\n\nFixes owners use:\n- an external oil line to the rockers\n- a direct oil feed to the rocker shafts\n\nFord's 1954 specification sheet already lists a full flow oil filter, so make sure it is in place.\n\nThe fixes are forum experience, not the shop manual.",
+    "related_ids": ["engine_block_239", "engine_cam_239"],
     "source_type": "web",
-    "source_ref": "https://fordbarn.com/forum/showthread.php?p=2063744",
+    "source_ref": "https://fordbarn.com/forum/showthread.php?p=2063744 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=6",
     "status": "published"
   },
   {
     "id": "kb-problem-12v-conversion",
     "title": "Common problem: bad 6V to 12V conversions",
     "body": "Many cars were converted to 12V and the job was done poorly. Typical faults:\n- the original 6V coil left in place\n- no ballast resistor in the coil feed\n- a solenoid that does not match the new voltage\n\nA rule of thumb quoted on the forum: the coil circuit should total about 3 ohms.\n\nSource is forum experience, not the shop manual.",
-    "related_ids": [
-      "coil",
-      "starter_relay",
-      "ign_switch"
-    ],
+    "related_ids": ["coil", "starter_relay", "ign_switch"],
     "source_type": "web",
     "source_ref": "https://fordbarn.com/forum/showthread.php?p=2241027",
     "status": "published"
@@ -25,12 +21,7 @@
     "id": "kb-problem-harness",
     "title": "Common problem: worn out or hacked wiring harness",
     "body": "After 70 years the harness is often brittle, spliced, or rewired by previous owners. Brake and turn signal circuits wired across each other is a reported example.\n\nReplacement harnesses named on the forum:\n- Mid-Fifty (6V and 12V versions)\n- American Autowire",
-    "related_ids": [
-      "light_switch",
-      "tail_l",
-      "tail_r",
-      "splice_rear"
-    ],
+    "related_ids": ["light_switch", "tail_l", "tail_r"],
     "source_type": "web",
     "source_ref": "https://www.jalopyjournal.com/forum/threads/wiring-suggestions-shoebox-fords.301560/",
     "status": "published"
@@ -39,12 +30,7 @@
     "id": "kb-problem-regulator-polarize",
     "title": "Common problem: regulator and generator wiring on positive ground",
     "body": "Owners get the regulator hookup or the polarizing step wrong. As described in a 1954 Mercury thread:\n- BAT terminal goes to the battery side, at the starter solenoid\n- ARM and FLD terminals go to the generator\n- polarize the generator after everything is wired\n\nThis is forum guidance for a Mercury of the same year. Check it against the shop manual before relying on it.",
-    "related_ids": [
-      "regulator",
-      "generator",
-      "battery",
-      "starter_relay"
-    ],
+    "related_ids": ["regulator", "generator", "battery", "starter_relay"],
     "source_type": "web",
     "source_ref": "https://fordbarn.com/forum/showthread.php?p=2431889",
     "status": "published"
@@ -53,42 +39,36 @@
     "id": "kb-problem-v8-radiator",
     "title": "Common problem: radiator and fan clearance with a V8 in a six car",
     "body": "Putting a V8 into a car that left the factory with the six causes radiator and fan clearance trouble. This comes up in the pinned 1952-59 Ford FAQ on the H.A.M.B. forum.",
-    "related_ids": [],
+    "related_ids": ["engine_block_239"],
     "source_type": "web",
     "source_ref": "https://mail.jalopyjournal.com/forum/threads/52-59-ford-owners-group-faqs.1341543/page-5",
     "status": "published"
   },
   {
     "id": "kb-electrical-system",
-    "title": "Electrical system: 6V positive ground",
-    "body": "The 1954 Ford runs a 6 volt system with the positive battery terminal grounded. Ford's first 12V cars came in 1956.\n\nThis comes from web sources (a forum thread and Wikipedia), not from the shop manual. Confirm it in the manual.\n\nVoltage regulator: C&G lists 51A-10505 as a 6V positive ground regulator for 1939-55 Ford and Mercury cars. The FAQ on that same page says 6V or 12V, so the listing contradicts itself.\n\nStill unverified:\n- generator output in amps\n- battery group (a MAC's 6V group 2HF battery is listed for 1949-53 only)",
-    "related_ids": [
-      "battery",
-      "regulator",
-      "generator"
-    ],
-    "source_type": "web",
-    "source_ref": "https://www.ford-trucks.com/forums/1034130-first-ford-12v-system.html https://en.wikipedia.org/wiki/1955_Ford https://cgfordparts.com/products/voltage-regulator-39-55-pass-merc-pu-6v-positive-ground-51a-10505 https://www.macsautoparts.com/battery-ford-script-6-volt-group-2hf-710-cold-cranking-amps-10-1-2-long-7-wide-9-1-4-high-32-61931-1.html",
+    "title": "Electrical system: 6 volt, positive ground",
+    "body": "The positive battery terminal is the one that goes to ground.\n\nBattery: 6 volts, 17 plates per cell, 90 amp-hours, at the right front of the engine compartment.\n\nGenerator:\n- V8: FBC-10000-A\n- six: FAA-10000-A\n\nRegulator, FAC-10505-A1 or A2:\n- cutout closes at 6.0 to 6.6 volts\n- holds 7.4 to 7.8 volts and 34 to 36 amps\n- test it at 70 to 80 F with a 10 amp load\n\nStarter, FAC-11001-B: the switch is a solenoid, worked by turning the key right past the on position.\n\nDash:\n- charging and oil pressure are warning lamps, not gauges\n- temperature and fuel are electric gauges\n\nSwitches away from the dash:\n- headlamp dimmer on the toe board\n- stop light switch on the brake master cylinder\n- neutral switch on the steering column, with Fordomatic\n- kickdown switch under the accelerator, with overdrive\n\nThe wipers run on vacuum. The two horns draw 16 amps each.\n\nFrom the specification sheet Ford filled in for the 1954 Customline six and V8 (January 1954, revised to March 1954). The Crestline has no column of its own.",
+    "related_ids": ["battery", "generator", "regulator", "starter", "starter_relay", "ign_switch", "light_switch"],
+    "source_type": "factory",
+    "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=8 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=10",
     "status": "published"
   },
   {
     "id": "kb-engine-specs",
     "title": "Engine specs: 223 six and 239 Y-block V8",
-    "body": "223 inline six:\n- bore 3.62 in, stroke 3.60 in (enginefacts gives the bore as 3.625)\n- compression 7.2 to 1\n- 115 hp at 3900 rpm\n- 193 lb-ft at 2200 rpm (enginefacts says 1000 rpm)\n- 4 main bearings\n- Holley one-barrel, EBP-A with manual and EBP-G with automatic\n- firing order 1-5-3-6-2-4\n\n239 Y-block V8:\n- bore 3.50 in, stroke 3.10 in\n- compression 7.2 to 1\n- 130 hp at 4200 rpm\n- 214 lb-ft at 2200 rpm (Wikipedia says 1800 rpm)\n- 5 main bearings\n- Holley two-barrel, EBU-F with manual and EBU-E with automatic\n- firing order 1-5-4-8-6-3-7-2, cylinders 1 to 4 on the passenger bank\n\nNotes specific to 1954:\n- the 1954 239 uses the EBU casting, and its parts do not swap with the 1955 EBV 239 or later engines\n- a 1955 or later cam does not fit a 1954 block; a forum post gives distributor B4A-12127-A and cam B4A-6250-A\n- hot oil pressure of 35 to 55 psi at 2000 rpm, quoted from the shop manual in a forum post\n\nOil and coolant capacities for 1954 are unverified.",
-    "related_ids": [
-      "distributor"
-    ],
-    "source_type": "web",
-    "source_ref": "https://over-drive-magazine.com/2025/10/06/1954-ford-cars-fact-sheet/ https://www.enginefacts.com/ford223/ https://en.wikipedia.org/wiki/Ford_Y-block_engine https://carscounsel.com/ford-239-y-block-firing-order/ https://www.ford-trucks.com/forums/1102430-1954-239-ohv-engine-specs.html https://fordbarn.com/forum/showthread.php?p=2063744",
+    "body": "223 inline six:\n- bore 3.62 in, stroke 3.60 in\n- compression 7.2 to 1\n- 115 hp at 3900 rpm\n- 193 lb-ft from 1000 to 2200 rpm\n- firing order 1-5-3-6-2-4\n- 4 main bearings\n- Holley 1904-F one-barrel\n\n239 Y-block V8:\n- bore 3.50 in, stroke 3.10 in\n- compression 7.2 to 1\n- 130 hp at 4200 rpm\n- 214 lb-ft from 1800 to 2200 rpm\n- firing order 1-5-4-8-6-3-7-2\n- cylinders 1 to 4 on the right bank, 5 to 8 on the left, front to rear\n- 5 main bearings\n- Holley-Ford AA-1 two-barrel\n\nBoth engines:\n- overhead valves with solid lifters\n- cast iron heads\n- 45 degree valve seats\n- valve lift 0.331 in on the V8; 0.329 in intake and 0.325 in exhaust on the six\n- timing chain\n- manual choke\n- full flow oil filter\n\nFrom the specification sheet Ford filled in for the 1954 Customline six and V8 (January 1954, revised to March 1954). The Crestline has no column of its own.\n\nOne thing the sheet does not cover, from a forum post: a 1955 or later cam does not fit an early 1954 V8 block. See 1954 239 Y-block: what is different.",
+    "related_ids": ["engine_block_239", "engine_cam_239", "carburetor", "distributor"],
+    "source_type": "factory",
+    "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=1 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=2 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=4 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=5 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=6 https://www.ford-trucks.com/forums/1102430-1954-239-ohv-engine-specs.html",
     "status": "published"
   },
   {
     "id": "kb-new-for-1954",
     "title": "What changed for 1954",
-    "body": "Engines:\n- the 239 overhead valve Y-block V8 (130 hp) took over from the flathead V8 (110 hp)\n- the six grew to 223 cubic inches and 115 hp\n- a 256 cubic inch, 160 hp V8 went to police cars only\n\nChassis: ball joints took the place of kingpins, and the wheelbase grew half an inch to 115.5 in (see open conflicts).\n\nOptions and their prices:\n- power windows, $102 (not offered on Mainline)\n- 4-way power seat, $64\n- power brakes, $41\n- power steering, $134\n- Ford-O-Matic automatic, $184\n\nAlso new: the Crestline Skyliner with its acrylic roof panel, the Astra-Dial speedometer, and fiberglass wood-look panels on the Country Squire.\n\nOther facts: 6.70x15 tires; 3-speed manual, overdrive or Ford-O-Matic; axle ratios from 3.30 to 4.10; 1,165,942 cars built.",
-    "related_ids": [],
+    "body": "Engines:\n- the 239 overhead valve Y-block V8 (130 hp) took over from the flathead V8 (110 hp)\n- the six grew to 223 cubic inches and 115 hp\n- a 256 cubic inch, 160 hp V8 went to police cars only\n\nChassis: ball joints took the place of kingpins, and the wheelbase grew half an inch to 115.5 in.\n\nOptions and their prices:\n- power windows, $102 (not offered on Mainline)\n- 4-way power seat, $64\n- power brakes, $41\n- power steering, $134\n- Fordomatic automatic, $184\n\nAlso new: the Crestline Skyliner with its acrylic roof panel, the Astra-Dial speedometer, and fiberglass wood-look panels on the Country Squire.\n\nOther facts: 6.70x15 tires; 3-speed manual, overdrive or Fordomatic; axle ratios from 3.31 to 4.10; 1,165,942 cars built.",
+    "related_ids": ["engine_block_239", "susp_upper_ball_joint", "susp_lower_ball_joint"],
     "source_type": "web",
-    "source_ref": "https://en.wikipedia.org/wiki/1952_Ford https://over-drive-magazine.com/2025/10/06/1954-ford-cars-fact-sheet/ https://auto.howstuffworks.com/1954-ford-crestline-sunliner-convertible.htm",
+    "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=1 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=15 https://en.wikipedia.org/wiki/1952_Ford https://over-drive-magazine.com/2025/10/06/1954-ford-cars-fact-sheet/ https://auto.howstuffworks.com/1954-ford-crestline-sunliner-convertible.htm",
     "status": "published"
   },
   {
@@ -103,15 +83,10 @@
   {
     "id": "kb-brakes",
     "title": "Brakes",
-    "body": "Hydraulic drum brakes at all four wheels. A forum post notes they do not adjust themselves.\n\n- Rear drum: 10 in, AB-1126, listed by C&G for 1949-54 cars except wagons and sedan deliveries. The fitment table on that page disagrees about the Courier.\n- Front drum: size unverified for the 1954 Ford. C&G lists an 11 in drum (B5A-1125) for 1955-56 Ford and 1952-54 Mercury, which is not the same thing.\n- Front shoes: C&G lists 10 x 2-1/4 in shoes (154-2001-A). MAC's 11 in shoes (49-37174-1) are for 1955-58 and do not fit a 1954.\n- Master cylinder: mounted on the firewall, inferred from a Speedway kit for 1954-56.\n- Brake line routing: no source found.",
-    "related_ids": [
-      "brake_rear_drum",
-      "brake_front_drum",
-      "brake_master_cylinder",
-      "brake_front_shoe_primary"
-    ],
-    "source_type": "web",
-    "source_ref": "https://fordbarn.com/forum/showthread.php?p=2241027 https://cgfordparts.com/rear-brake-drum-49-54-pass-excluding-wagon-sdn-dly-10-ab-1126.html https://cgfordparts.com/front-brake-drum-55-56-pass-52-54-merc-55-56-t-bird-usa-made-b5a-1125-usa.html https://cgfordparts.com/front-brake-shoes-49-70-pass-10-drum-x-2-1-4-wide-see-list-154-2001-a.html https://www.macsautoparts.com/relined-front-brake-shoes-11-x-2-1-4-ford-except-station-wagon-sedan-delivery-49-37174-1.html https://www.speedwaymotors.com/1954-1956-Ford-Car-Dual-Master-Cylinder-Assembly,500987.html",
+    "body": "Hydraulic drum brakes, duo-servo with a single anchor.\n\nSizes:\n- drums: 10 in front and rear\n- front lining: 10.85 x 2.25 in; 0.187 in thick on the primary shoe, 0.232 in on the secondary\n- rear lining: 10.85 x 1.75 x 0.187 in\n- front wheel cylinders: 1.125 in bore\n- rear wheel cylinders: 0.875 in bore\n- master cylinder: 1.00 in bore\n\nAdjustment:\n- shoe clearance 0.010 in\n- pedal travel 6.5 in\n- about 700 psi of line pressure with 100 lb on the pedal\n\nThe parking brake is a T-handle under the left side of the dash. It works the rear brakes.\n\nThe original linings are molded asbestos. Do not blow or sand the dust.\n\nFrom the specification sheet Ford filled in for the 1954 Customline six and V8 (January 1954, revised to March 1954). The Crestline has no column of its own.\n\nBuying parts: the 11 in front drum C&G sells as B5A-1125 is for 1955-56 Ford and 1952-54 Mercury, and MAC's 11 in shoes are for 1955-58. Neither matches a 10 in 1954 drum.",
+    "related_ids": ["brake_front_drum", "brake_rear_drum", "brake_master_cylinder", "brake_front_wheel_cylinder", "brake_front_shoe_primary", "brake_front_shoe_secondary", "brake_front_anchor_pin"],
+    "source_type": "factory",
+    "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=15 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=16 https://cgfordparts.com/rear-brake-drum-49-54-pass-excluding-wagon-sdn-dly-10-ab-1126.html https://cgfordparts.com/front-brake-drum-55-56-pass-52-54-merc-55-56-t-bird-usa-made-b5a-1125-usa.html https://www.macsautoparts.com/relined-front-brake-shoes-11-x-2-1-4-ford-except-station-wagon-sedan-delivery-49-37174-1.html",
     "status": "published"
   },
   {
@@ -125,57 +100,65 @@
   },
   {
     "id": "kb-tuneup-reference",
-    "title": "Tune-up and capacities: reference values, mostly 1955",
-    "body": "No 1954 factory spec page could be read. Many values here come from the 1955 Ford shop manual (dated November 1954) and are marked 1955. They are not 1954 values: use them as a starting point and check the 1954 manual.\n\n239 V8:\n- valve lash: 0.019 in hot, intake and exhaust (forum posts, one citing \"the book\"). 1955 manual, 272/292: 0.018 in hot\n- dwell: 26 to 28 degrees (forum, 1954 car). 1955 V8: 26 to 28.5\n- plug gap, conflict: 0.025 to 0.029 in (forum quoting a 1954-55 Ford service book, for trucks), 0.035 (forum), 0.032 to 0.036 (1955 manual)\n- point gap, conflict: 0.014 to 0.016 in (service book quote), 0.015 (forum), 0.024 to 0.025 (1955 272/292)\n- initial timing, conflict: 10 degrees BTDC (service book quote), 3 to 6 (forum). 1955 V8: 3 degrees with manual or overdrive, 6 with Ford-O-Matic\n- idle: 450 rpm with standard shift (forum, no source). 1955: 475 to 500, 425 to 450 in Drive\n- oil pressure: 35 to 55 psi hot at 2000 rpm (forum quoting a shop manual, year not stated)\n- 1955 values: oil 5 qt, 6 qt with filter; coolant 19 qt, 20 qt with heater; fuel pump 4 to 5 psi; thermostat 160 F standard, 180 F high temperature\n\n223 six:\n- valve lash: 1955 manual 0.015 in intake and 0.019 exhaust, hot. A forum post says 0.019 hot or cold\n- plug gap 0.035 in, point gap 0.025, dwell 35 to 38 degrees (a tune-up guide row covering 1954-59; the 1955 manual agrees closely)\n- timing, conflict: 4 degrees BTDC manual and 6 automatic, vacuum plugged (tune-up guide, 1954-59), 3 degrees BTDC (1955 manual)\n- idle 500 rpm in neutral, 485 in drive (tune-up guide)\n- fuel pump 3.5 to 5.5 psi, compression 150 psi (tune-up guide)\n- 1955 values: oil 4 qt, 5 qt with filter; coolant 15 qt, 16 qt with heater; thermostat 160 F or 180 F\n\nSpark plugs, 1955 manual, all engines: Champion 870 or Autolite 2954, 18 mm. The tune-up guide lists Autolite BTF6 for the six.\n\nFord-O-Matic fluid, 1955 data: 9.25 qt with the six, 9.75 qt with the V8, Type A originally.",
-    "related_ids": [
-      "distributor"
-    ],
-    "source_type": "web",
-    "source_ref": "https://1955-ford.com/1955-ford-shop-manual-tuneup-oil-change.html https://1955-ford.com/1955-ford-car-engines-transmissions-axles.html https://www.mercurystuff.com/54-67-6cylinder-specs.html https://www.ford-trucks.com/forums/190980-yblock-timing.html https://www.ford-trucks.com/forums/1250571-239-ignition-timing.html https://mail.jalopyjournal.com/forum/threads/how-to-tune-up-a-239-y-block-help-me-out-here.793300 https://fordbarn.com/forum/showthread.php?p=2063744 https://www.ford-trucks.com/forums/1229632-help-with-some-223-specs.html",
+    "title": "Tune-up: 1954 factory settings",
+    "body": "239 V8:\n- timing: 6 degrees before top dead center, mark on the crankshaft pulley\n- point gap: 0.014 to 0.016 in\n- dwell: 26 to 28.5 degrees\n- valve clearance, hot: 0.019 in intake and exhaust\n\n223 six:\n- timing: 3 degrees before top dead center, mark on the vibration damper\n- point gap: 0.024 to 0.026 in\n- dwell: 35 to 38 degrees\n- valve clearance, hot: 0.015 in intake, 0.019 in exhaust\n\nBoth engines:\n- spark plugs: Champion H-10, 14 mm thread\n- plug gap: 0.033 to 0.037 in\n- plug torque: 25 to 30 lb-ft\n- breaker arm tension: 17 to 20 oz\n- idle: 475 to 500 rpm in neutral\n- fuel pump pressure: 4 to 5 psi at 1800 rpm\n\nWatch for 1955 numbers. The 1955 shop manual lists 18 mm plugs and wider V8 points, and neither matches Ford's 1954 figures.\n\nFrom the specification sheet Ford filled in for the 1954 Customline six and V8 (January 1954, revised to March 1954). The Crestline has no column of its own.",
+    "related_ids": ["distributor", "spark_plugs", "coil", "carburetor", "fuel_pump_v8", "fuel_pump_six"],
+    "source_type": "factory",
+    "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=2 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=4 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=6 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=9 https://1955-ford.com/1955-ford-shop-manual-tuneup-oil-change.html",
+    "status": "published"
+  },
+  {
+    "id": "kb-fluids",
+    "title": "Fluids and capacities",
+    "body": "Engine oil, refill without the filter:\n- V8: 5 qt\n- six: 4 qt\n- above 32 F: SAE 20W\n- 32 F down to -10 F: SAE 10 or 10W\n- below -10 F: SAE 5W\n\nCoolant:\n- V8: 21 qt with heater, 20 without\n- six: 16 qt with heater, 15 without\n- radiator cap: 6.25 to 7.75 lb\n- thermostat: opens at 157 to 162 F, or 177 to 182 F for the optional one\n\nTransmission and axle:\n- 3-speed manual: 3 pt, SAE 80 mild extreme pressure\n- overdrive unit: 1.5 pt more of the same\n- Fordomatic: 19 pt refill, automatic transmission fluid Type A\n- rear axle: 3-1/2 pt, SAE 90 hypoid (SAE 80 in extreme cold)\n\nFuel tank: 17 gallons, regular.\n\nFrom the specification sheet Ford filled in for the 1954 Customline six and V8 (January 1954, revised to March 1954). The Crestline has no column of its own.",
+    "related_ids": ["fuel_tank", "cooling_thermostat_housing", "engine_oil_pump_239"],
+    "source_type": "factory",
+    "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=6 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=7 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=13 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=14 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=15",
+    "status": "published"
+  },
+  {
+    "id": "kb-bulbs-fuses",
+    "title": "Bulbs, fuses and circuit breakers",
+    "body": "Bulbs:\n- headlamps: 4030\n- high beam indicator: 51\n- parking lights, tail, stop and turn signals: 1154\n- license plate: 63\n- instruments, ignition lock, clock and dash controls: 55\n- dome light: 209\n\nAccessory bulbs:\n- turn signal indicators: 51\n- map and courtesy lights: 63\n- glove box and heater control: 55\n- radio dial: 55, also 44\n- trunk: 81\n\nCircuit breakers:\n- headlamps and high beam indicator: 30 amp\n- parking, tail, stop, license, instrument, ignition, clock and trunk lights: 15 amp, shared\n- convertible top motor: 40 amp\n\nFuses:\n- dome, map, glove box and courtesy lights: SFE-14, shared\n- turn signals: SFE-14\n- radio: SFE-14\n- clock: SFE-2 or SFE-3\n- heater: SFE-20\n- overdrive: AGC-30\n- cigar lighter: 30 amp thermal fuse\n\nThese are 6 volt bulbs. A car converted to 12 volts needs different ones.\n\nFrom the specification sheet Ford filled in for the 1954 Customline six and V8 (January 1954, revised to March 1954). The Crestline has no column of its own.",
+    "related_ids": ["tail_l", "tail_r", "light_switch"],
+    "source_type": "factory",
+    "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+    "status": "published"
+  },
+  {
+    "id": "kb-alignment-tires",
+    "title": "Wheel alignment, tires and steering",
+    "body": "Alignment at curb weight:\n- caster: 0 to +1 degree, no more than 1/2 degree apart side to side\n- camber: 0 to +1 degree, no more than 1/4 degree apart side to side\n- toe-in: 1/16 to 1/8 in\n\nTires and wheels:\n- 6.70 x 15, 4 ply\n- cold pressure: 26 psi front, 23 psi rear\n- rim: 15 x 5K\n- studs: five 1/2-20 on a 4-1/2 in circle\n\nSteering:\n- worm and two-tooth roller, 20.1 to 1 in the box\n- about 4.5 turns lock to lock\n- optional power steering is a Bendix linkage booster\n\nThe pressures are for the 6.70 x 15 4 ply tires on the sheet. For another size or type, follow the tire maker.\n\nFrom the specification sheet Ford filled in for the 1954 Customline six and V8 (January 1954, revised to March 1954). The Crestline has no column of its own.",
+    "related_ids": ["susp_upper_ball_joint", "susp_lower_ball_joint", "steering_worm_shaft", "steering_tie_rod_end"],
+    "source_type": "factory",
+    "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=1 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=15 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=17 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=18",
     "status": "published"
   },
   {
     "id": "kb-1954-yblock",
     "title": "1954 239 Y-block: what is different",
-    "body": "The 1954 239 (EBU casting) is a one-year engine in several ways. Its parts do not swap with the 1955 EBV 239 or later Y-blocks.\n\n- Early engines built at Dearborn use a 13-tooth distributor drive gear and cam journals of about 2.05 in. Later engines use a 14-tooth gear and journals of about 1.9255 in. Three forum threads agree.\n- Production moved from Dearborn to Cleveland during the 1954 model year. Cleveland blocks carry a CF mark and take the later cam and distributor.\n- A 1955 or later cam will not fit an early 1954 block without sleeving its larger cam bores.\n- Head gaskets differ between Dearborn and Cleveland engines and between 1954 and 1955.\n- One post lists distributors FAE-12127-A (13-tooth) and B4A-12127-A (14-tooth), which fits the Dearborn and Cleveland split.\n- Distributor advance is vacuum only (Load-O-Matic) for 1954-56; mechanical advance came in 1957.\n- Date codes: on top of the timing cover (5B16 is February 16, 1955) and on the block near the starter.\n\nPractical rule: find out whether the engine is a Dearborn or a Cleveland block before ordering a cam, cam bearings, distributor gear or head gaskets.\n\nOther details: solid mushroom lifters that install from below, shaft-mounted rockers, distributor at the rear of the engine. Stock cam 232 degrees duration with 0.331 in intake lift (Over-Drive).\n\nThis is forum and magazine information, not the shop manual.",
-    "related_ids": [
-      "distributor",
-      "engine_block_239",
-      "engine_cam_239"
-    ],
+    "body": "The 1954 239 (EBU casting) is a one-year engine in several ways. Its parts do not swap with the 1955 EBV 239 or later Y-blocks.\n\n- Early engines built at Dearborn use a 13-tooth distributor drive gear and cam journals of about 2.05 in. Later engines use a 14-tooth gear and journals of about 1.9255 in. Three forum threads agree.\n- Production moved from Dearborn to Cleveland during the 1954 model year. Cleveland blocks carry a CF mark and take the later cam and distributor.\n- A 1955 or later cam will not fit an early 1954 block without sleeving its larger cam bores.\n- Head gaskets differ between Dearborn and Cleveland engines and between 1954 and 1955.\n- Ford's 1954 specification sheet lists distributor FAE-12127-A. One forum post adds B4A-12127-A with the 14-tooth gear, which fits the Dearborn and Cleveland split.\n- Distributor advance is vacuum only; the sheet lists no centrifugal advance. Forum posts say mechanical advance came in 1957.\n- Date codes: on top of the timing cover (5B16 is February 16, 1955) and on the block near the starter.\n\nPractical rule: find out whether the engine is a Dearborn or a Cleveland block before ordering a cam, cam bearings, distributor gear or head gaskets.\n\nOther details: solid mushroom lifters that install from below, shaft-mounted rockers, distributor at the rear of the engine. Valve lift is 0.331 in (Ford's sheet).\n\nEverything not credited to Ford's sheet is forum and magazine information.",
+    "related_ids": ["distributor", "engine_block_239", "engine_cam_239"],
     "source_type": "web",
-    "source_ref": "https://en.wikipedia.org/wiki/Ford_Y-block_engine https://www.ford-trucks.com/forums/384545-1955-239-a-54-or-a-55-a.html https://www.ford-trucks.com/forums/55505-239-distributor.html https://www.ford-trucks.com/forums/1102430-1954-239-ohv-engine-specs.html https://www.jalopyjournal.com/forum/posts/12721095/ https://macsmotorcitygarage.com/secrets-of-the-ford-y-block-v8-1954-62/ https://over-drive-magazine.com/2025/10/06/1954-ford-cars-fact-sheet/",
+    "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=5 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=9 https://en.wikipedia.org/wiki/Ford_Y-block_engine https://www.ford-trucks.com/forums/384545-1955-239-a-54-or-a-55-a.html https://www.ford-trucks.com/forums/55505-239-distributor.html https://www.ford-trucks.com/forums/1102430-1954-239-ohv-engine-specs.html https://www.jalopyjournal.com/forum/posts/12721095/ https://macsmotorcitygarage.com/secrets-of-the-ford-y-block-v8-1954-62/ https://over-drive-magazine.com/2025/10/06/1954-ford-cars-fact-sheet/",
     "status": "published"
   },
   {
     "id": "kb-fuel-tank",
     "title": "Fuel tank: capacity and replacement",
-    "body": "The 1952-54 Ford passenger car tank (not wagons or sedan deliveries) is BA-9002.\n\nCapacity conflict: the C&G reproduction page says 17 gallons in its spec table and 17.5 in its feature list. Dennis Carpenter says 17.5. No factory figure was found.\n\nDennis Carpenter says its reproduction tank will not take the original sending unit. C&G points owners who keep the original gauge to its 6 volt sender 01A-9275-DC. Both pages name cap 8A-9030.",
-    "related_ids": [
-      "fuel_tank",
-      "fuel_sending_unit",
-      "fuel_cap"
-    ],
+    "body": "The 1952-54 Ford passenger car tank (not wagons or sedan deliveries) is BA-9002.\n\nCapacity: 17 gallons on Ford's 1954 specification sheet. The filler is at the center of the rear panel, behind the license plate. Vendors give 17 or 17.5 gallons for the reproduction tank.\n\nDennis Carpenter says its reproduction tank will not take the original sending unit. C&G points owners who keep the original gauge to its 6 volt sender 01A-9275-DC. Both pages name cap 8A-9030.",
+    "related_ids": ["fuel_tank", "fuel_sending_unit", "fuel_cap"],
     "source_type": "web",
-    "source_ref": "https://cgfordparts.com/reproduction-gas-tank-52-54-pass-except-wagon-delivery-ba-9002.html https://carpenterv12.store.commercebuild.com/cars/fuel-system/gas-tank/ba-9002-os-gas-tank-1952-54-ford-pas https://cgfordparts.com/gas-tank-sending-unit-36-55-pass-39-55-merc-36-55-pu-6-volt-01a-9275-dc.html",
+    "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=6 https://cgfordparts.com/reproduction-gas-tank-52-54-pass-except-wagon-delivery-ba-9002.html https://carpenterv12.store.commercebuild.com/cars/fuel-system/gas-tank/ba-9002-os-gas-tank-1952-54-ford-pas https://cgfordparts.com/gas-tank-sending-unit-36-55-pass-39-55-merc-36-55-pu-6-volt-01a-9275-dc.html",
     "status": "published"
   },
   {
     "id": "kb-open-conflicts",
     "title": "Open conflicts and unverified facts",
-    "body": "Resolved:\n- serial body letter G means Mainline or Customline (dealer plate readouts; see Reading the serial number)\n\nSources still disagree on:\n- wheelbase: 115.5 in (Over-Drive, HowStuffWorks) or 115 in (Wikipedia, citing Flory)\n- torque rpm: 223 six at 2200 or 1000 rpm, 239 V8 at 2200 or 1800 rpm\n- 223 bore: 3.62 or 3.625 in\n- tune-up values for both engines: plug gap, point gap, timing (see Tune-up and capacities)\n- fuel tank: 17 or 17.5 gallons\n- front wheel cylinder AD-2061: RH (Concours, C&G) or LH (econoline.org)\n- 239 distributor: FAE-12127-A or B4A-12127-A, likely Dearborn vs Cleveland\n- stabilizer end link B4AZ-5A486-A: 1954 fitment (C&G yes, Dennis Carpenter title 1955-57)\n- paint codes: E and Glacier Blue\n- regulator 51A-10505: 6V only, or 6V or 12V\n- rear drum AB-1126: whether it fits the Courier\n\nNot confirmed by any source found:\n- oil, coolant and transmission capacities for 1954 (only 1955 figures)\n- front drum size (indirect evidence points to 10 in on non-wagon cars and 11 in on wagons)\n- battery group, generator output, regulator settings, starter\n- serial plate location\n- brake line routing\n- full paint, trim and body type number tables\n\nAll of these need the 1954 shop manual, parts book or AMA specification sheets.",
-    "related_ids": [],
+    "body": "Sources still disagree on:\n- front wheel cylinder AD-2061: RH (Concours, C&G) or LH (econoline.org)\n- 239 oil pump: gear type on Ford's 1954 specification sheet, rotor type for B5AE-6600-A in a forum post\n- 239 distributor: Ford's sheet lists FAE-12127-A; a forum post adds B4A-12127-A for later engines\n- standard axle with the V8 and Fordomatic: Ford's sheet says 3.31 on page 1 and 3.54 on page 15\n- stabilizer end link B4AZ-5A486-A: 1954 fitment (C&G yes, Dennis Carpenter title 1955-57)\n- rear drum AB-1126: whether it fits the Courier\n- paint codes: E and Glacier Blue\n\nNo source found yet for:\n- wire colors, gauges and routing\n- battery group size\n- part number for the front drum\n- where the serial plate sits\n- brake line routing\n- full paint, trim and body type number tables\n\nThese need the 1954 shop manual, the parts book or the factory wiring diagram.",
+    "related_ids": ["brake_front_wheel_cylinder", "distributor", "engine_oil_pump_239", "susp_stabilizer_end_link_kit", "brake_rear_drum"],
     "source_type": "web",
-    "source_ref": "https://over-drive-magazine.com/2025/10/06/1954-ford-cars-fact-sheet/ https://en.wikipedia.org/wiki/1952_Ford https://auto.howstuffworks.com/1954-ford-crestline-sunliner-convertible.htm https://www.enginefacts.com/ford223/ https://en.wikipedia.org/wiki/Ford_Y-block_engine https://classiccars.com/listings/view/1677906/1954-ford-customline-for-sale-in-morgantown-pennsylvania-19543 https://classiccars.com/listings/view/1374805/1954-ford-crestline-for-sale-in-morgantown-pennsylvania-19543 https://1955-ford.com/1955-ford-shop-manual-tuneup-oil-change.html https://www.ford-trucks.com/forums/190980-yblock-timing.html https://cgfordparts.com/reproduction-gas-tank-52-54-pass-except-wagon-delivery-ba-9002.html https://carpenterv12.store.commercebuild.com/cars/fuel-system/gas-tank/ba-9002-os-gas-tank-1952-54-ford-pas https://cgfordparts.com/front-wheel-cylinder-49-56-pass-other-models-left-hand-ad-2062.html https://econoline.org/part.php?id=297 https://www.ford-trucks.com/forums/1102430-1954-239-ohv-engine-specs.html https://cgfordparts.com/stabilizer-bar-end-link-kit-54-56-passenger-55-57-t-bird-b4az-5a486-a.html https://www.paintscratch.com/touch_up_paint/Ford/1954.html https://www.automotivetouchup.com/touch-up-paint/ford/1954/all-models https://cgfordparts.com/voltage-regulator-for-6-volt-51a-10505.html https://cgfordparts.com/rear-brake-drum-49-54-pass-excluding-wagon-sdn-dly-10-ab-1126.html https://cgfordparts.com/front-brake-shoes-11-x-2-see-listings-191-2001.html",
-    "status": "published"
-  },
-  {
-    "id": "kb-color-legend",
-    "title": "Wire color legend",
-    "body": "Codes follow WireViz two-letter colors. A wire listed as BK/GN is black with a green tracer.",
-    "related_ids": [],
-    "source_type": "owner",
-    "source_ref": "project convention",
+    "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=1 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=6 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=9 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=15 https://classiccars.com/listings/view/1677906/1954-ford-customline-for-sale-in-morgantown-pennsylvania-19543 https://classiccars.com/listings/view/1374805/1954-ford-crestline-for-sale-in-morgantown-pennsylvania-19543 https://cgfordparts.com/front-wheel-cylinder-49-56-pass-other-models-left-hand-ad-2062.html https://econoline.org/part.php?id=297 https://www.ford-trucks.com/forums/1102430-1954-239-ohv-engine-specs.html https://cgfordparts.com/stabilizer-bar-end-link-kit-54-56-passenger-55-57-t-bird-b4az-5a486-a.html https://www.paintscratch.com/touch_up_paint/Ford/1954.html https://www.automotivetouchup.com/touch-up-paint/ford/1954/all-models https://cgfordparts.com/rear-brake-drum-49-54-pass-excluding-wagon-sdn-dly-10-ab-1126.html",
     "status": "published"
   }
 ]

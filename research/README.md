@@ -6,6 +6,7 @@ Web research, 2026-12-04, 2026-12-05 and 2026-12-11. Every fact links to a page 
 |---|---|
 | [free-factory-literature.md](free-factory-literature.md) | What factory docs are free online (few), and the 1954 service bulletins |
 | [free-literature-2.md](free-literature-2.md) | Second pass for free 1952-54 literature: AMA spec sheet leads, 1955 shop manual pages, archives checked |
+| [factory-spec-sheet-1954.md](factory-spec-sheet-1954.md) | Ford's own 1954 AMA specification sheet, read 2026-12-11: what it settles and where it disagrees with itself |
 | [parts-numbers-sources.md](parts-numbers-sources.md) | Ford part number structure, basic number groups, vendor sources, 1954 front brake parts list |
 | [systems-parts.md](systems-parts.md) | Vendor and forum part numbers for suspension, steering, fuel, cooling, electrical and remaining brake items; wheel cylinder side and bearing questions |
 | [codes-electrical.md](codes-electrical.md) | Serial and data plate decoding (plants, body letters, paint, trim, date codes) and electrical facts |
@@ -19,19 +20,16 @@ Web research, 2026-12-04, 2026-12-05 and 2026-12-11. Every fact links to a page 
 | [2026-12-11-crestline-notes/](2026-12-11-crestline-notes/) | Raw cited notes behind that report; each finding tagged NEW or REPO |
 
 ## Resolved
+- Wheelbase, torque rpm, tune-up values, capacities, front drum size, carburetor models (Holley-Ford AA-1 and Holley 1904-F) and the 239 distributor: see factory-spec-sheet-1954.md
 - Serial body letter G: Mainline/Customline sedans and coupes (dealer plate readouts show 73B; see codes-electrical.md 1.4)
 
 ## Open conflicts
-Full table with values and sources: [2026-12-11-crestline-deep-research.md](2026-12-11-crestline-deep-research.md#open-conflicts-status). None is settled by a Ford document yet.
-- Wheelbase: 115 vs 115.5 in (115.5 strongly favored)
-- Torque rpm for both engines (2200 now has two secondary sources)
-- Tune-up values: 239 plug gap, point gap and timing; 223 timing (TPOCR 1954 table agrees with the 1955 figures, uncited)
-- Capacities: six now 4 qt oil, 15 qt coolant, 17 gal fuel (aggregator); V8 and Ford-O-Matic still 1955 only
-- Front drum size: 10 in non-wagon, 11 in wagon now backed by two vendors' shoe listings; part number B5A-1125 disputed (new)
-- Front wheel cylinder AD-2061: leans RH (Midwest agrees with vendors); 1-1/8 in bore backed by a Nov 1953 Ford drawing
-- Master cylinder B5A-2140-A vs -B (new)
-- Carburetor IDs EBP/EBU vs 1904F/AA-1 (new)
-- 239 distributor FAE-12127-A vs B4A-12127-A
+Values and sources as of the third pass: [2026-12-11-crestline-deep-research.md](2026-12-11-crestline-deep-research.md#open-conflicts-status). That table predates the reading of Ford's sheet; this list is current.
+- 239 oil pump: gear (Ford's sheet) vs rotor (forum post for B5AE-6600-A)
+- Standard axle, V8 with Fordomatic: 3.31 vs 3.54 inside Ford's own sheet
+- Front wheel cylinder AD-2061: RH (vendors, Midwest agrees) vs LH (econoline.org)
+- Front drum part number: B5A-1125 for 1954-56 (Midwest) vs 11 in, 1955-56 Ford only (C&G). Ford's sheet gives 10 in and no number
+- Master cylinder suffix: B5A-2140-A (Midwest) vs B5A-2140-B (Mac's). Ford's sheet gives the 1.00 in bore and no number
 - Paint codes E and Glacier Blue; stabilizer end link 1954 fitment
 
 Low priority, out of scope (no effect on the diagram or parts data): Sunliner production 33,685 vs 36,685.
@@ -40,10 +38,8 @@ Low priority, out of scope (no effect on the diagram or parts data): Sunliner pr
 Decision 0003 stands: Stefan reviewed the 1952-54 documents and found them expired. For the record only, Detroit Iron and Forel sell their 1952-55 reprints "under a license from Ford Motor Company"; that does not show a renewal. Filling in 0003's evidence fields (titles, where searched, date) is optional housekeeping, not a blocker.
 
 ## Needs the factory manual or parts book
-Battery group, generator amps, regulator settings, starter, front drum size, fluid capacities, 1954 tune-up values, full paint/trim/body type tables, serial plate location, brake line routing, wheel cylinder sides and bearing cone/cup numbers, rear springs and shocks, radiator, exhaust, full parts list.
+Wiring diagram, battery group, front drum part number, full paint/trim/body type tables, serial plate location, brake line routing, wheel cylinder sides and bearing cone/cup numbers, rear springs and shocks, radiator, exhaust, full parts list.
 
 ## Access notes
 - OCMP (oldcarmanualproject.com) robots.txt disallows automated fetching of the bulletin pages and scans. That was respected; the scans need a human read.
-- Two leads need manual reading or an approved fetch:
-  - Over-Drive's 1954 Ford I-6 and V-8 AMA specification sheets PDF (2026-12-11: scanned image, and the session proxy blocks the host, so it still needs a human read or OCR): https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf
-  - C&G 1932-56 car catalog PDF (read 2026-12-11: no 1954 Ford front drum, no AD-2061): https://cdn.shopify.com/s/files/1/0698/4879/3225/files/CG-32-56-Car-Catalog.pdf?v=1756120375
+- C&G 1932-56 car catalog PDF (read 2026-12-11: no 1954 Ford front drum, no AD-2061): https://cdn.shopify.com/s/files/1/0698/4879/3225/files/CG-32-56-Car-Catalog.pdf?v=1756120375

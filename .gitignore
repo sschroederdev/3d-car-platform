@@ -15,3 +15,6 @@ Thumbs.db
 
 # raw scans (stored on R2, not in git)
 scans/
+
+# local-only car model, never commit or ship (npm run local:car)
+local-models/

@@ -24,7 +24,7 @@ export function InfoPanel({ v, id, onSelect }: { v: Vehicle; id: string; onSelec
           <dl>
             {part.type && (<><dt>Type</dt><dd>{part.type}</dd></>)}
             {part.location && (<><dt>Location</dt><dd>{part.location}</dd></>)}
-            {part.ford_numbers.length ? (<><dt>Ford numbers</dt><dd>{part.ford_numbers.join(", ")}</dd></>) : null}
+            {part.ford_numbers.length ? (<><dt>Ford numbers</dt><dd className="mono">{part.ford_numbers.join(", ")}</dd></>) : null}
             {part.notes && (<><dt>Notes</dt><dd>{part.notes}</dd></>)}
             <dt>Source</dt><dd><Source text={part.source_ref} /></dd>
           </dl>

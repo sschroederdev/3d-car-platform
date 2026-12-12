@@ -2,7 +2,7 @@
 
 Researched 2026-12-05. Every fact cites a page that was fetched. Nothing is from model memory. "Not found" means the fetched pages did not say. Builds on `research/3d-models-dimensions-scanning.md` and the conventions in `public/models/README.md` (node names = part ids, `sys_<system_id>` groups, `__rh` suffix, `scripts/optimize-glb.ts`).
 
-**Bottom line:** the CC BY Sketchfab Sunliner is the only legal whole-car shell, but it is a convertible of unconfirmed year with 18 materials and no textures, and its object split is unknown until downloaded. Free blueprints are ~385 px wide, too small to trace. No sourced passenger-car frame or component placement figures were found online. Placement has to come from the shop manual, a Motor/Mitchell frame book, or measuring the car.
+**Bottom line (updated 2026-12-11):** the Sketchfab Sunliner turned out to carry a commercial seller's watermark (section 1), so no legal whole-car shell is known. Original note: the CC BY Sketchfab Sunliner is the only legal whole-car shell, but it is a convertible of unconfirmed year with 18 materials and no textures, and its object split is unknown until downloaded. Free blueprints are ~385 px wide, too small to trace. No sourced passenger-car frame or component placement figures were found online. Placement has to come from the shop manual, a Motor/Mitchell frame book, or measuring the car.
 
 ## 1. CC BY "Ford Crestline Sunliner" (Sketchfab)
 
@@ -20,6 +20,15 @@ Source: model page https://sketchfab.com/3d-models/none-9a9dbc2ce1b7449d831d30ff
 | Object/node count | **Not exposed** by the page or API. Must be checked after download (or in the viewer's Model Inspector by hand) |
 
 **Body style caveat:** a Sunliner is the convertible. Roof, windshield frame and rear deck will not match a sedan or Victoria.
+
+### Checked after download (2026-12-11): do not use
+
+Stefan downloaded the GLB (`ford_crestline_sunliner.glb`, 28 MB). Inspected with gltf-transform and rendered locally:
+
+- **Likely a re-upload of a commercial model.** The front license plate reads "HUMSTER3D". The node holding every mesh is named `Ford_Crestline_(76B)_Sunliner_1954.obj.cleaner.materialmerger.gles`. A search on hum3d.com (redirects to 3dmodels.org, "© 2006 - 2026 3DModels LTD") lists a paid "Ford Crestline Sunliner 1954" 3D model and blueprints (https://hum3d.com/?s=ford+crestline). The product page itself sat behind a bot check and was not read, so its license terms are unknown. The Sketchfab uploader's CC BY grant cannot be relied on: **not imported, not committed, not published.**
+- Body: 76B Sunliner convertible with the soft top up. Hiding the top mesh leaves an open cockpit, so it is not a Skyliner or a hardtop.
+- Year cues: center bullet in a full-width grille opening with lamps at the bar ends, which fits 1954 in the table below.
+- Structure: 68 meshes named `Object_2` to `Object_69`, one material each, 18 materials, no textures, about 870k triangles. Units are centimeters, Z up, front toward -Y. Bounds 186.5 x 508.5 x 153.4 cm. Wheel centers 294 cm apart (115.7 in), close to the 115.5 in used here. Meshes are grouped by material (all chrome trim in one mesh, all paint in two), not by part, so splitting into parts would still be manual.
 
 ### Download requirements
 - Programmatic: `GET https://api.sketchfab.com/v3/models/{UID}/download` with `Authorization: Bearer`, OAuth 2.0 user token. "Downloading a model requires the user to be authenticated with a Sketchfab account." Response has `gltf` (ZIP: `scene.gltf`, `scene.bin`, `textures/`) and `usdz` links, each with `"expires": 300`; do not cache the URL. (https://sketchfab.com/developers/download-api/downloading-models)

@@ -1,15 +1,16 @@
 // Fails the build if the data and the SVG disagree.
 // Usage: tsx scripts/validate-data.ts <data-dir> <svg-file>
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { loadVehicle, systemOfPath, type Files } from "../src/lib/load";
 import { CONNECTION_KINDS } from "../src/lib/types";
-import { SYSTEM_ID, UNSAFE_SVG, recordErrors } from "./data-checks";
+import { SYSTEM_ID, UNSAFE_SVG, fordNumberIssues, recordErrors } from "./data-checks";
 import { readVehicleFiles } from "./read-vehicle";
 
 const [dir, svgPath] = process.argv.slice(2);
 const files = readVehicleFiles(dir);
 const v = loadVehicle(files);
-const svg = readFileSync(svgPath, "utf8");
+// No diagram until it is traced from the factory sheet; wires without one still fail below.
+const svg = existsSync(svgPath) ? readFileSync(svgPath, "utf8") : "";
 const svgIds = new Set([...svg.matchAll(/data-id="([^"]+)"/g)].map((m) => m[1]));
 
 const errors: string[] = [];
@@ -17,6 +18,12 @@ if (UNSAFE_SVG.test(svg)) errors.push(`${svgPath}: script, event handler, javasc
 for (const s of v.systems) if (!SYSTEM_ID.test(s.id)) errors.push(`system id "${s.id}" must match ${SYSTEM_ID}`);
 for (const x of [...v.parts, ...v.connections]) errors.push(...recordErrors(x, true));
 for (const k of v.kb) errors.push(...recordErrors(k, false));
+const warnings: string[] = [];
+for (const p of v.parts) {
+  const r = fordNumberIssues(p.id, p.ford_numbers);
+  errors.push(...r.errors);
+  warnings.push(...r.warnings);
+}
 const systems = new Set<string>(v.systems.map((s) => s.id));
 const kinds = new Set<string>(CONNECTION_KINDS);
 
@@ -55,13 +62,12 @@ for (const c of v.connections) {
 
 // The SVG is the wiring diagram: it must hold exactly the electrical parts and the wires.
 const wires = v.connections.filter((c) => c.kind === "wire");
-const inSvg = new Set([...v.parts.filter((p) => p.system_id === "electrical").map((p) => p.id), ...wires.map((w) => w.id)]);
+const inSvg = new Set(!svg && !wires.length ? [] : [...v.parts.filter((p) => p.system_id === "electrical").map((p) => p.id), ...wires.map((w) => w.id)]);
 for (const id of inSvg) if (!svgIds.has(id)) errors.push(`${id}: missing from SVG`);
 for (const id of svgIds) if (!inSvg.has(id)) errors.push(`SVG data-id ${id} not in data`);
 for (const k of v.kb) for (const r of k.related_ids) if (!seen.has(r)) errors.push(`${k.id}: related id ${r} not found`);
 
-const placeholders = all.filter((x) => "source_ref" in x && x.source_ref === "PLACEHOLDER").length;
-if (placeholders) console.warn(`warning: ${placeholders} records still PLACEHOLDER`);
+for (const w of warnings) console.warn(`warning: ${w}`);
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);

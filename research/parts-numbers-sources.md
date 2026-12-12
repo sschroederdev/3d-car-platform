@@ -9,6 +9,7 @@ Researched 2026-12-04 by web search. URLs at bottom were all seen by the researc
 - **Suffix:** revision, A first, skips I.
 - Engineering numbers (castings/drawings, e.g. ECG-6015, EBU) are a separate system from service numbers. No authoritative ECG/EBU decode found.
 - Body panels/trim prefix the basic number with a body-style code (B8A-6304290). Hardware uses S suffix (353577-S).
+- **Earlier year prefixes** (MAFCA Tech Q&A "Ford Part Numbers", Rick Black, read 2026-12-11 at https://archive.mafca.com/tqa_partnumbers.html because mafca.com now returns 404): T to 1927, A 1928-31, B 1932 (4 cylinder), 18 1932, 40 1933, 48 1935, 68 1936, 78 1937, 81A 1938, 91A 1939, 01A 1940, 11A 1941, 21A 1942, 69A 1946, 79A 1947, 89A 1948. The table lists 18 and 40 twice with different ranges (18 1932-33 and 1932; 40 1933-34 and 1933); the code uses the first year. It notes the 1937-41 V8-60 used different prefixes than the V8-85. Carryover applies here too: 68-3571 is a 1936-released part still fitted in 1954.
 
 **Basic number groups** (fordification, written for 1964-72 trucks, blocks date to 1940s):
 

@@ -1,18 +1,1 @@
-[
-  { "id": "w1", "kind": "wire", "from": "battery:neg", "to": "gnd_engine:g", "group_id": "starting", "source_ref": "PLACEHOLDER", "confidence": "unverified" },
-  { "id": "w2", "kind": "wire", "from": "battery:pos", "to": "starter_relay:bat", "group_id": "starting", "source_ref": "PLACEHOLDER", "confidence": "unverified" },
-  { "id": "w3", "kind": "wire", "from": "starter_relay:mot", "to": "starter:in", "group_id": "starting", "source_ref": "PLACEHOLDER", "confidence": "unverified" },
-  { "id": "w4", "kind": "wire", "from": "ign_switch:st", "to": "starter_relay:sw", "group_id": "starting", "source_ref": "PLACEHOLDER", "confidence": "unverified" },
-  { "id": "w5", "kind": "wire", "from": "starter_relay:bat", "to": "regulator:bat", "group_id": "charging", "source_ref": "PLACEHOLDER", "confidence": "unverified" },
-  { "id": "w6", "kind": "wire", "from": "generator:arm", "to": "regulator:arm", "group_id": "charging", "source_ref": "PLACEHOLDER", "confidence": "unverified" },
-  { "id": "w7", "kind": "wire", "from": "generator:fld", "to": "regulator:fld", "group_id": "charging", "source_ref": "PLACEHOLDER", "confidence": "unverified" },
-  { "id": "w8", "kind": "wire", "from": "starter_relay:bat", "to": "ign_switch:bat", "group_id": "ignition", "source_ref": "PLACEHOLDER", "confidence": "unverified" },
-  { "id": "w9", "kind": "wire", "from": "ign_switch:ign", "to": "coil:pos", "group_id": "ignition", "source_ref": "PLACEHOLDER", "confidence": "unverified" },
-  { "id": "w10", "kind": "wire", "from": "coil:neg", "to": "distributor:pri", "group_id": "ignition", "source_ref": "PLACEHOLDER", "confidence": "unverified" },
-  { "id": "w11", "kind": "wire", "from": "starter_relay:bat", "to": "light_switch:bat", "group_id": "taillamps", "source_ref": "PLACEHOLDER", "confidence": "unverified" },
-  { "id": "w12", "kind": "wire", "from": "light_switch:tail", "to": "splice_rear:a", "group_id": "taillamps", "source_ref": "PLACEHOLDER", "confidence": "unverified" },
-  { "id": "w13", "kind": "wire", "from": "splice_rear:a", "to": "tail_l:in", "group_id": "taillamps", "source_ref": "PLACEHOLDER", "confidence": "unverified" },
-  { "id": "w14", "kind": "wire", "from": "splice_rear:a", "to": "tail_r:in", "group_id": "taillamps", "source_ref": "PLACEHOLDER", "confidence": "unverified" },
-  { "id": "w15", "kind": "wire", "from": "tail_l:g", "to": "gnd_rear:g", "group_id": "taillamps", "source_ref": "PLACEHOLDER", "confidence": "unverified" },
-  { "id": "w16", "kind": "wire", "from": "tail_r:g", "to": "gnd_rear:g", "group_id": "taillamps", "source_ref": "PLACEHOLDER", "confidence": "unverified" }
-]
+[]

@@ -5,6 +5,7 @@ export type Vec3 = [number, number, number];
 /** Exploded-view offset per node: push each node center away from the assembly center by `factor`. */
 export function explodeOffsets(centers: Record<string, Vec3>, factor: number): Record<string, Vec3> {
   const names = Object.keys(centers);
+  if (names.length < 2) return Object.fromEntries(names.map((n) => [n, [0, 0, 0] as Vec3])); // nothing to spread apart
   const mid = [0, 1, 2].map((i) => names.reduce((s, n) => s + centers[n][i], 0) / (names.length || 1));
   return Object.fromEntries(names.map((n) => {
     const d = centers[n].map((v, i) => v - mid[i]);
@@ -13,6 +14,21 @@ export function explodeOffsets(centers: Record<string, Vec3>, factor: number): R
     return [n, (len < 1e-6 ? [0, 0, factor] : d.map((v) => (v / len) * factor)) as Vec3];
   }));
 }
+
+/** Explode by system first (each sys_ group moves out from the model center by `factor`), then by part inside its group. */
+export function explodeBySystem(centers: Record<string, Vec3>, systemOf: Record<string, string>, factor: number): Record<string, Vec3> {
+  const groups: Record<string, Record<string, Vec3>> = {};
+  for (const [n, c] of Object.entries(centers)) (groups[systemOf[n]] ??= {})[n] = c;
+  const ids = Object.keys(groups);
+  const mean = (cs: Vec3[]) => [0, 1, 2].map((i) => cs.reduce((s, c) => s + c[i], 0) / cs.length) as Vec3;
+  const groupOff = explodeOffsets(Object.fromEntries(ids.map((id) => [id, mean(Object.values(groups[id]))])), factor);
+  const partFactor = ids.length > 1 ? factor * 0.3 : factor;
+  return Object.fromEntries(ids.flatMap((id) => Object.entries(explodeOffsets(groups[id], partFactor))
+    .map(([n, o]) => [n, o.map((v, i) => v + groupOff[id][i]) as Vec3])));
+}
+
+/** Body panels wrap everything. See-through mode fades them and lets taps reach the parts inside. */
+export const isBody = (node: string) => node.startsWith("standin_body_");
 
 /** Node name without an instance suffix: "brake_front_drum__rh" is the RH twin of "brake_front_drum". */
 export const baseNode = (node: string) => node.split("__")[0];

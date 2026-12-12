@@ -3,33 +3,40 @@ import { vehicle } from "../data";
 import { buildIndex, highlightConnection, highlightGroup, highlightPart } from "./graph";
 import { search } from "./search";
 
-const idx = buildIndex(vehicle);
+// Made-up circuits that only exercise the graph walk. Not 1954 wiring.
+const src = { source_ref: "test", confidence: "unverified" as const };
+const part = (id: string, type?: string) => ({ id, name: id, system_id: "electrical" as const, type, ford_numbers: [], pins: ["a"], ...src });
+const wire = (id: string, from: string, to: string, group_id: string) => ({ id, kind: "wire" as const, from: `${from}:a`, to: `${to}:a`, group_id, ...src });
+const sample = {
+  ...vehicle,
+  parts: [part("feed"), part("switch"), part("splice", "splice"), part("lamp_l"), part("lamp_r"), part("coil")],
+  connections: [wire("w1", "feed", "switch", "lamps"), wire("w2", "switch", "splice", "lamps"), wire("w3", "splice", "lamp_l", "lamps"), wire("w4", "splice", "lamp_r", "lamps"), wire("w5", "feed", "coil", "ignition")],
+};
+const idx = buildIndex(sample);
 
 describe("highlight", () => {
-  it("continues through splices to both tail lamps", () => {
-    const h = highlightPart(idx, "light_switch");
-    expect(h.parts).toContain("splice_rear");
-    expect(h.parts).toContain("tail_l");
-    expect(h.parts).toContain("tail_r");
-    expect(h.connections).toContain("w14");
+  it("continues through splices to both lamps", () => {
+    const h = highlightPart(idx, "switch");
+    expect([...h.parts].sort()).toEqual(["feed", "lamp_l", "lamp_r", "splice", "switch"]);
+    expect(h.connections).toContain("w4");
   });
 
   it("stops at real components", () => {
-    const h = highlightPart(idx, "tail_l");
-    expect(h.parts).toContain("splice_rear");
-    expect(h.parts).toContain("light_switch");
-    expect(h.connections).not.toContain("w11"); // beyond the switch
+    const h = highlightPart(idx, "lamp_l");
+    expect(h.parts).toContain("splice");
+    expect(h.parts).toContain("switch");
+    expect(h.connections).not.toContain("w1"); // beyond the switch
   });
 
   it("a wire highlights its circuit", () => {
-    const h = highlightConnection(vehicle, "w10");
-    expect([...h.connections].sort()).toEqual(["w10", "w8", "w9"]);
+    const h = highlightConnection(sample, "w3");
+    expect([...h.connections].sort()).toEqual(["w1", "w2", "w3", "w4"]);
   });
 
   it("a group highlights its connections and their parts", () => {
-    const h = highlightGroup(vehicle, "charging");
-    expect([...h.connections].sort()).toEqual(["w5", "w6", "w7"]);
-    expect([...h.parts].sort()).toEqual(["generator", "regulator", "starter_relay"]);
+    const h = highlightGroup(sample, "ignition");
+    expect([...h.connections]).toEqual(["w5"]);
+    expect([...h.parts].sort()).toEqual(["coil", "feed"]);
   });
 
   it("traverses any connection kind, and pinless parts", () => {
