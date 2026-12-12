@@ -64,6 +64,9 @@ button.link:hover { text-decoration-color: var(--needle); }
 .topnav { display: flex; align-items: stretch; gap: 4px; overflow-x: auto; padding: 0 8px; background: var(--ink); scrollbar-width: none; }
 .topnav a { flex: none; display: flex; align-items: center; min-height: 48px; padding: 0 12px; color: #cfc6b8; text-decoration: none; font-weight: 500; font-size: 15px; transition: color var(--fast) var(--ease); }
 .topnav a:first-child { margin-right: 8px; font-family: var(--display); font-weight: 600; font-size: 19px; color: var(--sheet); }
+.topnav .home-site { margin-left: auto; }
+/* No room beside the tabs on a phone; the footer links to the site there. */
+@media (max-width: 559px) { .topnav .home-site { display: none; } }
 .topnav a:hover { color: var(--sheet); }
 .topnav a[aria-current="page"] { color: var(--sheet); background: linear-gradient(#e0533f, #e0533f) bottom / 100% 3px no-repeat; }
 .topnav a:focus-visible { outline-color: var(--sheet); outline-offset: -4px; }

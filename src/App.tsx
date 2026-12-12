@@ -14,6 +14,7 @@ const NAV: [string, string, Route["page"][]][] = [
 ];
 
 const APP_NAME = "1954 Ford Restoration Notes";
+const SITE = "https://sschroeder.dev";
 const TITLES: Record<Route["page"], string> = {
   wiring: "Wiring", parts: "Parts", part: "Part", "3d": "3D", kb: "Knowledge", notfound: "Page not found",
 };
@@ -47,11 +48,13 @@ export function App() {
         {NAV.map(([label, to, pages]) => (
           <a key={to} href={to} aria-current={pages.includes(route.page) ? "page" : undefined}>{label}</a>
         ))}
+        <a className="home-site" href={SITE}>sschroeder.dev</a>
       </nav>
       <Page route={route} />
       <footer>
         Not affiliated with or endorsed by Ford Motor Company. Data by Stefan Schroeder, licensed{" "}
-        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.{" "}
+        Back to <a href={SITE}>sschroeder.dev</a>.
       </footer>
     </div>
   );
