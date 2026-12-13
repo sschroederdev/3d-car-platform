@@ -52,10 +52,10 @@
     },
     {
       "label": "Regulator current regulation",
-      "value": "34 to 38 A",
+      "value": "34 to 38 A (standard regulator FAC-10505-A)",
       "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)",
       "confidence": "unverified",
-      "notes": "Ford's AMA sheet gives 34 to 36 A; this conflict is open."
+      "notes": "Chosen from the shop manual supplement, which is Ford's service document for setting the regulator. Re-read on 2026-12-13 at 300 dpi: the FAC-10505-A row clearly reads 34 min, 38 max; the heavy duty 8BA-10505-A reads 55 to 60. Ford's AMA specification sheet (January 1954, revised March 1954) was read as 34 to 36 A for FAC-10505-A1 or A2; that page could not be re-checked from here. 34 to 36 A sits inside 34 to 38 A, so a regulator holding 34 to 36 A passes both."
     },
     {
       "label": "Voltage setting at other temperatures",

@@ -32,6 +32,7 @@ Values and sources as of the third pass: [2026-12-11-crestline-deep-research.md]
 - Front drum part number: B5A-1125 for 1954-56 (Midwest) vs 11 in, 1955-56 Ford only (C&G). Ford's sheet gives 10 in and no number
 - Master cylinder suffix: B5A-2140-A (Midwest) vs B5A-2140-B (Mac's). Ford's sheet gives the 1.00 in bore and no number
 - Paint codes E and Glacier Blue; stabilizer end link 1954 fitment
+- Regulator current limit: 34-38 A for FAC-10505-A (7098-54 p.158, re-read 2026-12-13 at 300 dpi) vs 34-36 A for FAC-10505-A1/A2 (Ford's AMA sheet p.8, model reading not re-checked). Walkthroughs use 34-38 A; parts data and KB still say 34-36 A. Settle by reading AMA p.8 by eye
 
 Low priority, out of scope (no effect on the diagram or parts data): Sunliner production 33,685 vs 36,685.
 
