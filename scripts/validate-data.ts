@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { loadVehicle, systemOfPath, type Files } from "../src/lib/load";
 import { CONNECTION_KINDS } from "../src/lib/types";
-import { SYSTEM_ID, UNSAFE_SVG, fordNumberIssues, recordErrors } from "./data-checks";
+import { SYSTEM_ID, UNSAFE_SVG, fordNumberIssues, recordErrors, walkthroughErrors } from "./data-checks";
 import { readVehicleFiles } from "./read-vehicle";
 
 const [dir, svgPath] = process.argv.slice(2);
@@ -39,7 +39,7 @@ checkFiles(files.parts);
 checkFiles(files.connections);
 
 const seen = new Set<string>();
-const all = [...v.systems, ...v.parts, ...v.connections, ...v.groups, ...v.kb];
+const all = [...v.systems, ...v.parts, ...v.connections, ...v.groups, ...v.kb, ...v.walkthroughs];
 for (const x of all) {
   if (seen.has(x.id)) errors.push(`duplicate id: ${x.id}`);
   seen.add(x.id);
@@ -65,6 +65,10 @@ const wires = v.connections.filter((c) => c.kind === "wire");
 const inSvg = new Set(!svg && !wires.length ? [] : [...v.parts.filter((p) => p.system_id === "electrical").map((p) => p.id), ...wires.map((w) => w.id)]);
 for (const id of inSvg) if (!svgIds.has(id)) errors.push(`${id}: missing from SVG`);
 for (const id of svgIds) if (!inSvg.has(id)) errors.push(`SVG data-id ${id} not in data`);
+const partIds = new Set(parts.keys());
+for (const w of v.walkthroughs) errors.push(...walkthroughErrors(w, systems, partIds));
+// One file per walkthrough, named by its id, so links and file names never drift apart.
+for (const [path, w] of Object.entries(files.walkthroughs)) if (systemOfPath(path) !== w.id) errors.push(`${path}: file name must be ${w.id}.json`);
 for (const k of v.kb) for (const r of k.related_ids) if (!seen.has(r)) errors.push(`${k.id}: related id ${r} not found`);
 
 for (const w of warnings) console.warn(`warning: ${w}`);
@@ -72,4 +76,4 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
-console.log(`ok: ${v.parts.length} parts, ${v.connections.length} connections (${wires.length} wires), ${v.groups.length} groups, ${v.systems.length} systems`);
+console.log(`ok: ${v.parts.length} parts, ${v.connections.length} connections (${wires.length} wires), ${v.groups.length} groups, ${v.systems.length} systems, ${v.walkthroughs.length} walkthroughs`);

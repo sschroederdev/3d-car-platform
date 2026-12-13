@@ -5,6 +5,7 @@ import { wireLabel } from "../lib/search";
 import type { Connection } from "../lib/types";
 import { Badge } from "../components/parts/Badge";
 import { Source } from "../components/Source";
+import { walkthroughsForPart } from "../lib/walkthroughs";
 import "../components/parts/parts.css";
 
 function ConnItem({ c, partId }: { c: Connection; partId: string }) {
@@ -29,6 +30,7 @@ export function PartDetail({ id }: { id: string }) {
   const system = vehicle.systems.find((s) => s.id === part.system_id);
   const connections = vehicle.connections.filter((c) => [c.from, c.to].some((end) => partOf(end) === id));
   const kb = vehicle.kb.filter((k) => k.related_ids.includes(id));
+  const services = walkthroughsForPart(vehicle.walkthroughs, id);
 
   return (
     <main className="page part-detail">
@@ -43,9 +45,16 @@ export function PartDetail({ id }: { id: string }) {
         <dt>Source</dt><dd className="src"><Source text={part.source_ref} /></dd>
       </dl>
 
-      {part.geometry_node && <a className="btn" href={`${href.viewer3d}?part=${encodeURIComponent(part.geometry_node)}`}>View in 3D</a>}
+      {part.geometry_node && <a className="btn" href={href.viewer3dPart(part.geometry_node)}>View in 3D</a>}
 
       {connections.length > 0 && (<><h2>Connects to</h2><ul className="links">{connections.map((c) => <ConnItem key={c.id} c={c} partId={id} />)}</ul></>)}
+
+      {services.length > 0 && (
+        <>
+          <h2>Service walkthroughs</h2>
+          <ul className="links">{services.map((w) => <li key={w.id}><a href={href.service(w.id)}>{w.title}</a></li>)}</ul>
+        </>
+      )}
 
       {kb.length > 0 && (
         <>
