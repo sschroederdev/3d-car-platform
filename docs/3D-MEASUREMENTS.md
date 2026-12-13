@@ -39,8 +39,9 @@ Five sets of photos settle the most:
 | Front fender (not in the parts list) | Photo straight from the side, taken from far away. |
 | Roof (not in the parts list) | Photo straight from the side, taken from far away. |
 | Grille (not in the parts list) | Photo straight from the front. |
-| Instrument panel (not in the parts list) | Photo of the instrument panel straight on. |
-| Gauges (not in the parts list) | Photo of the instrument panel straight on. |
+| Front seat (not in the parts list) | Width of the cushion, height of the seat back above it, and a photo of your seat pattern. |
+| Instrument panel (not in the parts list) | Width between the doors at the strip, and the height of the strip above the floor. |
+| Panel trim (not in the parts list) | Length and height of the bright strip. |
 
 ## Next
 | Part | What would make it exact |
@@ -90,9 +91,10 @@ Five sets of photos settle the most:
 | Crest emblem, door, quarter and back seat | Which of those places carry one on your car, and its height. |
 | Windshield seal, hardtop and convertible | Length around the windshield opening. |
 | Roof rail seal, hardtop | Length from the windshield post to the end of the quarter window. |
-| Front seat (not in the parts list) | Photo of the seat with its pattern, and the height of the seat back. |
-| Speedometer (not in the parts list) | Diameter of the dial. |
-| Door trim (not in the parts list) | Photo of a door panel. |
+| Rear seat (not in the parts list) | Width of the cushion and height of the seat back. |
+| Speedometer (not in the parts list) | Width of the dial, and how far the hood stands above the panel. |
+| Gauges (not in the parts list) | Width of the chrome frame around both gauges. |
+| Door trim (not in the parts list) | Height of the chrome strip and of the arm rest above the sill. |
 
 ## Small things, when a part is off the car anyway
 | Part | What would make it exact |
@@ -157,13 +159,26 @@ Five sets of photos settle the most:
 | Hood bumper kit | How many there are, and where. |
 | Trunk lid seal | Length around the lid. |
 | Fender skirt rubber seal | Whether your car has fender skirts. The seal sits where one would close the opening. |
-| Rear seat (not in the parts list) | Photo of the rear seat. |
-| Radio (not in the parts list) | Photo of the radio. |
-| Clock (not in the parts list) | Photo of the clock. |
+| Seat frame (not in the parts list) | Height of the painted skirt under the front seat, and its length. |
+| Panel knobs (not in the parts list) | Photo of the knobs with their lettering, and the distance between them. |
+| Radio (not in the parts list) | Distance between the two radio knobs. |
+| Clock (not in the parts list) | Width and height of the clock. |
 | Glove box (not in the parts list) | Width and height of the glove box door. |
-| Heater control (not in the parts list) | Photo of the controls below the radio. |
+| Ash tray (not in the parts list) | Width of the ash tray door. |
+| Heater control (not in the parts list) | Width of the heater control. |
+| Speaker grille (not in the parts list) | Width of the speaker grille. |
 | Parking brake (not in the parts list) | Distance from the steering column. |
-| Pedals (not in the parts list) | Distance between the pedals. |
+| Pedals (not in the parts list) | Distance between the pedals, and the size of each pad. |
+| Floor mats (not in the parts list) | Photo of the front floor. |
+| Sill plate (not in the parts list) | Length and width of the sill plate. |
+| Door hardware (not in the parts list) | Distance from the front edge of the door to the window crank and to the door handle. |
+| Quarter trim (not in the parts list) | Photo of the panel beside the rear seat. |
+| Headliner (not in the parts list) | Number of seams across the headliner, and its color. |
+| Garnish (not in the parts list) | Photo of the trim around the windshield from inside. |
+| Rear post trim (not in the parts list) | Photo of the rear roof post from inside. |
+| Dome lamp (not in the parts list) | Diameter of the lamp on the rear roof post. |
+| Sun visors (not in the parts list) | Length and depth of a sun visor. |
+| Mirror (not in the parts list) | Width of the mirror, and how far it hangs below the header. |
 
 ## Parts without a shape
 | Part | Why |

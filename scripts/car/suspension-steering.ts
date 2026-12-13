@@ -154,10 +154,8 @@ function steering() {
   ], { sourced: "Column shift.", need: "Photo of the column from the driver's door.", value: 2 });
   part(s, "steering_upper_tube_bearing_kit", "steel", [-6, 16, 0], [ink(C.steel, ring(at(len - 2.7), D, 0.4, 0.52, 0.45, 20), ring(at(len - 2.7), D, 0.82, 0.94, 0.5, 24)), ink(C.bright, ...balls(10, len - 2.7))], { need: "Outside and inside diameter.", value: 3 });
   const flat = (g: Geo) => aimed(g, WHEEL); // drawn level around the hub: +x toward the top of the wheel, z across
-  const spoke = (k: number) => skin([[1.2, 0.0], [3.5, -0.1], [6, -0.35], [8.6, -0.5]].map(([r, h]) => [-1, -0.4, 0.4, 1].map((t): P3 => [t * (r < 2 ? 0.9 : 0.62) + 0.5, h + 0.16 * (1 - t * t), k * r])));
   part(s, "standin_steering_wheel", "paint", [-12, 12, 0], [
-    ink(C.cream, flat(new THREE.TorusGeometry(8.6, 0.4, 12, 64).rotateX(Math.PI / 2).translate(0, -0.4, 0)), flat(spoke(1)), flat(spoke(-1)), flat(lathe([[0.9, -1.9], [1.6, -1.5], [1.75, -0.4], [1.5, -0.1], [0.4, 0]], [0, 0, 0], "y", 28))),
-    ink(0xcfc3a6, ...Array.from({ length: 22 }, (_, i) => { const a = (i / 22) * Math.PI * 2; return flat(ring([8.6 * Math.cos(a), -0.4, 8.6 * Math.sin(a)], [-Math.sin(a), 0, Math.cos(a)], 0.3, 0.43, 0.12, 12)); })),
+    flat(solid("steeringWheel")),
   ], { sourced: "18 in across, centered 15.0 in from the center of the car.", need: "Photo straight on, and the thickness of the rim.", value: 2 });
   part(s, "standin_horn_ring", "chrome", [-18, 18, 0], [
     ink(C.chrome, flat(pipe(arc(0, 0, 5.6, deg(98), deg(262), 22).map(([x, z]): P3 => [x, 0.55, z]), 0.17, 44, 8)), ...[-1, 1].map((k) => flat(pipe([[0.4, 0.4, k * 1.2], [0.2, 0.55, k * 3.4], [-0.78, 0.55, k * 5.5]], 0.15, 10, 8))), flat(lathe([[1.5, 0.05], [1.55, 0.35], [1.2, 0.7], [0.6, 0.85], [0, 0.88]], [0, 0, 0], "y", 30))),
