@@ -40,7 +40,7 @@ export function Wiring() {
     <>
       <header>
         <h1>{v.name} wiring</h1>
-        <input type="search" aria-label="Search wires, parts and circuits" placeholder='Search: "tail lamp", "generator"' value={query} onChange={(e) => setQuery(e.target.value)} />
+        <input type="search" aria-label="Search wires, parts and circuits" placeholder="Search, e.g. tail lamp" value={query} onChange={(e) => setQuery(e.target.value)} />
         {hits.length > 0 && (
           <ul className="hits">
             {hits.map((h) => (
