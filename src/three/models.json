@@ -2,76 +2,1105 @@
   "car": {
     "label": "Car",
     "url": "/models/car-standin.glb",
-    "note": "Stand-in hardtop, shaped by eye. Overall size, wheelbase, track and tire size follow published specs. Body shape, trim, colors and every placement are approximate.",
+    "note": "Crestline Victoria hardtop with the 239 V8. Published dimensions are used where they exist; everything else is estimated. Colors are not factory paint matches. Wires are left out until their routes are known.",
     "nodes": [
-      "standin_body_shell",
-      "standin_body_hood",
-      "standin_body_decklid",
-      "standin_body_door_lh",
-      "standin_body_door_rh",
-      "standin_body_roof",
-      "standin_body_glass",
-      "standin_body_trim",
-      "standin_body_bumper_front",
-      "standin_body_bumper_rear",
-      "standin_body_underbody",
-      "standin_body_seats",
-      "standin_body_headlamps",
-      "standin_frame_rail_lh",
-      "standin_frame_rail_rh",
-      "standin_frame_crossmember_front",
-      "standin_frame_crossmember_rear",
       "engine_block_239",
-      "standin_radiator",
+      "engine_crankshaft_239",
+      "engine_main_bearings_239",
+      "engine_connecting_rods_239",
+      "engine_connecting_rods_239__rh",
+      "engine_rod_bearings_239",
+      "engine_rod_bearings_239__rh",
+      "engine_piston_pins_239",
+      "engine_piston_pins_239__rh",
+      "engine_pistons_239",
+      "engine_pistons_239__rh",
+      "engine_piston_rings_239",
+      "engine_piston_rings_239__rh",
+      "engine_heads_239",
+      "engine_heads_239__rh",
+      "spark_plugs",
+      "spark_plugs__rh",
+      "engine_valves_intake_239",
+      "engine_valves_intake_239__rh",
+      "engine_valves_exhaust_239",
+      "engine_valves_exhaust_239__rh",
+      "engine_valve_springs_239",
+      "engine_valve_springs_239__rh",
+      "engine_rocker_arms_239",
+      "engine_rocker_arms_239__rh",
+      "engine_rocker_cover_gaskets",
+      "engine_rocker_cover_gaskets__rh",
+      "engine_rocker_covers_239",
+      "engine_rocker_covers_239__rh",
+      "standin_exhaust_manifold",
+      "standin_exhaust_manifold__rh",
+      "engine_cam_239",
+      "engine_tappets_239",
+      "standin_pushrods",
+      "engine_tappets_239__rh",
+      "standin_pushrods__rh",
+      "engine_intake_manifold_239",
+      "engine_breather_screen",
+      "standin_oil_filler_cap",
+      "engine_cam_sprocket",
+      "standin_crank_sprocket",
+      "engine_timing_chain",
+      "standin_timing_cover",
+      "engine_crank_pulley_239",
+      "cooling_fan_belt_v8",
+      "standin_oil_pan",
+      "engine_oil_pump_239",
+      "engine_oil_filter_adapter",
+      "engine_oil_filter_239",
+      "standin_road_draft_tube",
+      "engine_oil_pressure_sender",
+      "engine_mount_front_v8",
+      "engine_mount_front_v8__rh",
+      "carburetor",
+      "fuel_air_cleaner",
+      "fuel_pump_v8",
+      "standin_fuel_pump_bowl",
+      "fuel_filter",
       "fuel_tank",
+      "fuel_tank_straps",
+      "fuel_sending_unit",
+      "fuel_sending_unit_float",
+      "fuel_filler_neck_grommet",
+      "fuel_cap",
+      "cooling_radiator",
+      "cooling_upper_hose",
+      "cooling_lower_hose",
+      "cooling_thermostat_housing",
+      "cooling_thermostat",
+      "cooling_temp_sender",
+      "cooling_water_pump_v8",
+      "standin_fan_pulley",
+      "cooling_fan_v8",
+      "engine_exhaust_crossover_v8",
+      "engine_muffler",
+      "standin_flywheel",
+      "clutch_disc_v8",
+      "standin_pressure_plate",
+      "standin_bell_housing",
       "standin_transmission",
       "standin_driveshaft",
+      "driveshaft_rear_ujoint",
+      "standin_driveshaft_front_joint",
       "standin_rear_axle",
-      "standin_rear_axle_center",
-      "standin_steering_gear",
-      "steering_worm_shaft",
-      "standin_steering_wheel",
-      "standin_tire_lf",
-      "standin_wheel_cover_lf",
-      "standin_tire_rf",
-      "standin_wheel_cover_rf",
-      "standin_tire_lr",
-      "standin_wheel_cover_lr",
-      "standin_tire_rr",
-      "standin_wheel_cover_rr",
-      "susp_front_shock",
-      "susp_front_shock__rh",
-      "brake_master_cylinder",
-      "brake_rear_drum",
-      "brake_rear_drum__rh",
-      "brake_front_backing_plate",
-      "brake_front_drum",
-      "brake_front_shoe_primary",
-      "brake_front_shoe_secondary",
-      "brake_front_wheel_cylinder",
-      "brake_front_hose",
-      "brake_front_backing_plate__rh",
       "brake_front_drum__rh",
-      "brake_front_shoe_primary__rh",
-      "brake_front_shoe_secondary__rh",
-      "brake_front_wheel_cylinder__rh",
-      "brake_front_hose__rh",
-      "battery",
-      "tail_l",
-      "tail_r"
-    ]
-  },
-  "brake": {
-    "label": "Front brake",
-    "url": "/models/front-brake-standin.glb",
-    "note": "Stand-in model built from simple shapes. Not to scale.",
-    "nodes": [
-      "brake_front_backing_plate",
       "brake_front_drum",
+      "brake_front_hub__rh",
+      "brake_front_hub",
+      "brake_front_wheel_bearings__rh",
+      "brake_front_wheel_bearings",
+      "brake_front_backing_plate__rh",
+      "brake_front_backing_plate",
+      "brake_front_baffle_gasket__rh",
+      "brake_front_baffle_gasket",
+      "brake_front_adjusting_hole_cover__rh",
+      "brake_front_adjusting_hole_cover",
+      "brake_front_anchor_pin__rh",
+      "brake_front_anchor_pin",
+      "brake_front_shoe_primary__rh",
       "brake_front_shoe_primary",
+      "brake_front_shoe_secondary__rh",
       "brake_front_shoe_secondary",
+      "brake_front_retracting_spring__rh",
+      "brake_front_retracting_spring",
+      "brake_front_adjusting_screw__rh",
+      "brake_front_adjusting_screw",
+      "brake_front_adjusting_screw_spring__rh",
+      "brake_front_adjusting_screw_spring",
+      "brake_front_hold_down_kit__rh",
+      "brake_front_hold_down_kit",
+      "brake_front_wheel_cylinder__rh",
       "brake_front_wheel_cylinder",
-      "brake_front_hose"
-    ]
+      "brake_front_wheel_cylinder_kit__rh",
+      "brake_front_wheel_cylinder_kit",
+      "brake_front_wheel_cylinder_hardware__rh",
+      "brake_front_wheel_cylinder_hardware",
+      "brake_front_hose__rh",
+      "brake_front_hose",
+      "brake_front_hose_bolt__rh",
+      "brake_front_hose_bolt",
+      "brake_front_hose_gasket__rh",
+      "brake_front_hose_gasket",
+      "brake_front_hose_clip__rh",
+      "brake_front_hose_clip",
+      "brake_rear_drum__rh",
+      "brake_rear_drum",
+      "standin_rear_shoes__rh",
+      "standin_rear_shoes",
+      "standin_rear_backing_plate__rh",
+      "standin_rear_backing_plate",
+      "brake_parking_lever_clip__rh",
+      "brake_parking_lever_clip",
+      "brake_master_cylinder",
+      "brake_line_kit",
+      "standin_front_coil_spring__rh",
+      "standin_front_coil_spring",
+      "susp_coil_spring_insulator__rh",
+      "susp_coil_spring_insulator",
+      "standin_upper_arm__rh",
+      "standin_upper_arm",
+      "standin_lower_arm__rh",
+      "standin_lower_arm",
+      "susp_upper_ball_joint__rh",
+      "susp_upper_ball_joint",
+      "susp_lower_ball_joint__rh",
+      "susp_lower_ball_joint",
+      "susp_ball_joint_washer_kit__rh",
+      "susp_ball_joint_washer_kit",
+      "standin_spindle__rh",
+      "standin_spindle",
+      "susp_upper_arm_shaft_kit__rh",
+      "susp_upper_arm_shaft_kit",
+      "susp_upper_arm_bushing_front__rh",
+      "susp_upper_arm_bushing_front",
+      "susp_upper_arm_bushing_rear__rh",
+      "susp_upper_arm_bushing_rear",
+      "susp_lower_arm_inner_bushing__rh",
+      "susp_lower_arm_inner_bushing",
+      "susp_upper_arm_bumper__rh",
+      "susp_upper_arm_bumper",
+      "susp_lower_arm_bumper__rh",
+      "susp_lower_arm_bumper",
+      "susp_front_shock__rh",
+      "susp_front_shock",
+      "standin_stabilizer_bar",
+      "susp_stabilizer_frame_bushing__rh",
+      "susp_stabilizer_frame_bushing",
+      "susp_stabilizer_end_link_kit__rh",
+      "susp_stabilizer_end_link_kit",
+      "standin_frame",
+      "standin_rear_leaf_spring__rh",
+      "standin_rear_leaf_spring",
+      "standin_rear_shackle__rh",
+      "standin_rear_shackle",
+      "standin_rear_u_bolts__rh",
+      "standin_rear_u_bolts",
+      "standin_rear_shock__rh",
+      "standin_rear_shock",
+      "standin_tire_front__rh",
+      "standin_tire_front",
+      "standin_wheel_front__rh",
+      "standin_wheel_front",
+      "standin_wheel_cover_front__rh",
+      "standin_wheel_cover_front",
+      "standin_tire_rear__rh",
+      "standin_tire_rear",
+      "standin_wheel_rear__rh",
+      "standin_wheel_rear",
+      "standin_wheel_cover_rear__rh",
+      "standin_wheel_cover_rear",
+      "steering_worm_shaft",
+      "steering_worm_gear",
+      "steering_worm_bearing",
+      "steering_worm_bearing_race",
+      "standin_steering_sector",
+      "standin_steering_box",
+      "standin_steering_column",
+      "steering_upper_tube_bearing_kit",
+      "standin_steering_wheel",
+      "standin_horn_ring",
+      "steering_horn_ring_insulator",
+      "steering_horn_ring_spring",
+      "standin_pitman_arm",
+      "standin_drag_link",
+      "steering_drag_link_seals",
+      "steering_idler_arm_kit",
+      "steering_tie_rod_end__rh",
+      "steering_tie_rod_end",
+      "steering_tie_rod_sleeve__rh",
+      "steering_tie_rod_sleeve",
+      "standin_tie_rod_inner__rh",
+      "standin_tie_rod_inner",
+      "battery",
+      "standin_battery_tray",
+      "standin_heater_blower",
+      "starter_relay",
+      "regulator",
+      "generator",
+      "standin_generator_bracket",
+      "starter",
+      "distributor",
+      "coil",
+      "ign_switch",
+      "light_switch",
+      "standin_headlamp__rh",
+      "standin_headlamp",
+      "standin_headlamp_ring__rh",
+      "standin_headlamp_ring",
+      "tail_r",
+      "tail_l",
+      "standin_body_front_fender__rh",
+      "standin_body_front_fender",
+      "standin_body_door__rh",
+      "standin_body_door",
+      "standin_body_quarter_panel__rh",
+      "standin_body_quarter_panel",
+      "standin_body_hood",
+      "standin_body_front_panel",
+      "standin_body_grille_opening",
+      "standin_body_cowl",
+      "standin_body_roof",
+      "standin_body_trunk_lid",
+      "standin_body_rear_panel",
+      "standin_body_windshield",
+      "standin_body_rear_window",
+      "standin_body_vent_glass__rh",
+      "standin_body_vent_glass",
+      "standin_body_door_glass__rh",
+      "standin_body_door_glass",
+      "standin_body_quarter_glass__rh",
+      "standin_body_quarter_glass",
+      "standin_body_floor",
+      "standin_body_firewall",
+      "standin_body_inner_fender__rh",
+      "standin_body_inner_fender",
+      "standin_body_radiator_support",
+      "standin_body_rear_wheelhouse__rh",
+      "standin_body_rear_wheelhouse",
+      "standin_body_side_trim__rh",
+      "standin_body_side_trim",
+      "standin_body_window_trim__rh",
+      "standin_body_window_trim",
+      "standin_body_glass_trim",
+      "standin_body_grille",
+      "standin_body_front_bumper",
+      "standin_body_rear_bumper",
+      "standin_body_plate",
+      "standin_body_hood_ornament",
+      "standin_body_door_handle__rh",
+      "standin_body_door_handle",
+      "body_crestline_script",
+      "body_crestline_script__rh",
+      "body_crest_emblem",
+      "body_hood_emblem_bezel",
+      "body_fender_emblem_v8__rh",
+      "body_fender_emblem_v8",
+      "body_trunk_emblem",
+      "body_windshield_seal_hardtop",
+      "body_cowl_lace",
+      "body_roof_rail_seal_hardtop__rh",
+      "body_roof_rail_seal_hardtop",
+      "body_door_seals_hardtop__rh",
+      "body_door_seals_hardtop",
+      "body_vent_window_seals_hardtop__rh",
+      "body_vent_window_seals_hardtop",
+      "body_vent_window_back_edge_seals__rh",
+      "body_vent_window_back_edge_seals",
+      "body_door_glass_channel_lh",
+      "body_quarter_window_front_seals__rh",
+      "body_quarter_window_front_seals",
+      "body_quarter_window_lower_pad__rh",
+      "body_quarter_window_lower_pad",
+      "body_quarter_window_anti_rattlers__rh",
+      "body_quarter_window_anti_rattlers",
+      "standin_body_hood_hinge__rh",
+      "standin_body_hood_hinge",
+      "body_hood_hinge_spring__rh",
+      "body_hood_hinge_spring",
+      "body_hood_hinge_pads__rh",
+      "body_hood_hinge_pads",
+      "body_hood_bumper_kit",
+      "body_trunk_lid_seal",
+      "body_fender_skirt_seal__rh",
+      "body_fender_skirt_seal",
+      "standin_cabin_front_seat",
+      "standin_cabin_rear_seat",
+      "standin_cabin_package_shelf",
+      "standin_cabin_instrument_panel",
+      "standin_cabin_panel_trim",
+      "standin_cabin_speedometer",
+      "standin_cabin_speedometer_lens",
+      "standin_cabin_gauges",
+      "standin_cabin_radio",
+      "standin_cabin_clock",
+      "standin_cabin_glove_box",
+      "standin_cabin_heater_control",
+      "standin_cabin_speaker_grille",
+      "standin_cabin_parking_brake",
+      "standin_cabin_pedals",
+      "standin_cabin_dimmer_switch",
+      "standin_cabin_carpet",
+      "standin_cabin_door_trim__rh",
+      "standin_cabin_door_trim",
+      "standin_cabin_door_hardware__rh",
+      "standin_cabin_door_hardware",
+      "standin_cabin_quarter_trim__rh",
+      "standin_cabin_quarter_trim",
+      "standin_cabin_headliner",
+      "standin_cabin_garnish",
+      "standin_cabin_sun_visors",
+      "standin_cabin_mirror",
+      "standin_cabin_dome_lamp"
+    ],
+    "parts": {
+      "engine_block_239": {
+        "sourced": "3.50 in bores, 4.38 in bore spacing, 90 degree V and five 2.498 in main bearings follow published figures.",
+        "need": "Block length front to rear, deck height (crank center to head surface) and photos of both sides with the accessories off.",
+        "value": 2
+      },
+      "engine_crankshaft_239": {
+        "sourced": "Stroke 3.10 in, 2.498 in main journals and 2.188 in crankpins, five main bearings.",
+        "need": "Photo of the crank end on and from the side, only if the engine is ever apart.",
+        "value": 3
+      },
+      "engine_main_bearings_239": {
+        "sourced": "2.498 in inside, 0.877 in wide (0.841 in the center one, which takes the end thrust)."
+      },
+      "engine_connecting_rods_239": {
+        "sourced": "6.322 in between centers."
+      },
+      "engine_rod_bearings_239": {
+        "sourced": "Inside diameter fits the 2.188 in crankpin.",
+        "need": "Width of one old insert.",
+        "value": 3
+      },
+      "engine_piston_pins_239": {
+        "sourced": "0.912 in diameter, 2.982 in long."
+      },
+      "engine_pistons_239": {
+        "sourced": "3.50 in bore, flat top, three rings above the pin.",
+        "need": "Height of a piston and pin center to top, only if the engine is ever apart.",
+        "value": 3
+      },
+      "engine_piston_rings_239": {
+        "sourced": "Two compression rings 0.093 in wide and one oil ring 0.186 in wide, 3.50 in across."
+      },
+      "engine_heads_239": {
+        "sourced": "Port order, four stacked intake ports and valve sizes follow published descriptions.",
+        "need": "Length and height of a head, and a photo of the exhaust side.",
+        "value": 2
+      },
+      "spark_plugs": {
+        "sourced": "Champion H-10, 14 mm thread. Low on the head below the exhaust ports, as in the shop manual supplement, p. 5.",
+        "need": "Photo of the side of the engine showing the angle of the plugs.",
+        "value": 3
+      },
+      "engine_valves_intake_239": {
+        "sourced": "Head 1.647 in, stem 0.3415 in, length 5.02 in, 45 degree seat."
+      },
+      "engine_valves_exhaust_239": {
+        "sourced": "Head 1.51 in, stem 0.341 in, length 5.02 in, 45 degree seat."
+      },
+      "engine_valve_springs_239": {
+        "sourced": "1.821 in tall with the valve closed.",
+        "need": "Outside diameter and wire thickness of one spring.",
+        "value": 3
+      },
+      "engine_rocker_arms_239": {
+        "sourced": "Arms on shafts with a 1.43 to 1 ratio.",
+        "need": "Photo with a rocker cover off.",
+        "value": 2
+      },
+      "engine_rocker_cover_gaskets": {
+        "need": "Trace of an old gasket on paper.",
+        "value": 2
+      },
+      "engine_rocker_covers_239": {
+        "sourced": "Two studs, and a row of eight pressed windows along the lower edge, as in the shop manual supplement, p. 5. The size is estimated.",
+        "need": "Length, width and height of a rocker cover.",
+        "value": 1
+      },
+      "standin_exhaust_manifold": {
+        "sourced": "The left manifold empties at the front, the right one at the rear, right under the rocker covers: shop manual supplement, p. 5."
+      },
+      "engine_cam_239": {
+        "sourced": "0.331 in valve lift and the valve timing set the lobes. Its height follows from the 56-link chain."
+      },
+      "engine_tappets_239": {
+        "need": "Length and foot diameter of one tappet.",
+        "value": 3
+      },
+      "engine_intake_manifold_239": {
+        "sourced": "One two-barrel carburetor and intake ports stacked one above the other, as published.",
+        "need": "Photo from above with the air cleaner off.",
+        "value": 1
+      },
+      "engine_breather_screen": {
+        "need": "Where it sits on this engine, and its diameter.",
+        "value": 2
+      },
+      "standin_oil_filler_cap": {
+        "sourced": "At the front of the valley beside the water outlet: shop manual supplement, p. 5."
+      },
+      "engine_cam_sprocket": {
+        "sourced": "Cast iron, cut for the 1.00 in wide, 0.375 in pitch chain. The tooth count is estimated.",
+        "need": "Tooth count.",
+        "value": 3
+      },
+      "engine_timing_chain": {
+        "sourced": "56 links, 0.375 in pitch, 1.00 in wide."
+      },
+      "engine_crank_pulley_239": {
+        "sourced": "Six timing marks on this pulley: a wide one at top dead center, then 2, 4, 6, 8 and 10 degrees before it. Sized so the fan turns at 0.97 of crank speed.",
+        "need": "Outside diameter of the crank, fan and generator pulleys.",
+        "value": 1
+      },
+      "cooling_fan_belt_v8": {
+        "sourced": "44.0 in around the outside, 0.38 in wide, 38 degree V."
+      },
+      "engine_oil_pump_239": {
+        "sourced": "Outside the block at the left rear, drawing oil through a tube into the side of the front sump: shop manual supplement, p. 5.",
+        "need": "Photo of the lower left side of the engine with the pump and filter in view.",
+        "value": 1
+      },
+      "engine_oil_filter_adapter": {
+        "need": "Whether this car has the canister or a spin-on adapter, and its diameter.",
+        "value": 2
+      },
+      "engine_oil_filter_239": {
+        "sourced": "On the left side near the rear: shop manual supplement, p. 5.",
+        "need": "Diameter and length of the oil filter can.",
+        "value": 2
+      },
+      "standin_road_draft_tube": {
+        "sourced": "Crankcase ventilation outlet low on the left side, with the tube straight down: shop manual supplement, p. 5."
+      },
+      "engine_oil_pressure_sender": {
+        "need": "Photo showing where it screws in.",
+        "value": 2
+      },
+      "engine_mount_front_v8": {
+        "sourced": "Two mounts in front, one at the transmission. The arms reach forward from the timing cover: shop manual supplement, p. 5.",
+        "need": "Distance from the front crossmember to the crank pulley, and the size of the rubber.",
+        "value": 1
+      },
+      "carburetor": {
+        "sourced": "Two barrels, Holley-Ford AA-1 with a manual choke, 1 1/4 in throttle bores. Outline read off a photo of the same type.",
+        "need": "Photos from the front, left and above, the height from base to air horn, and how many studs hold it.",
+        "value": 1
+      },
+      "fuel_air_cleaner": {
+        "sourced": "Dry type, as standard. Tall can with a smaller lid, read off the engine picture in the shop manual supplement, p. 5.",
+        "need": "Diameter and height, and whether the car has the dry or the oil bath type.",
+        "value": 1
+      },
+      "fuel_pump_v8": {
+        "sourced": "Mechanical, at the front left of the engine. The 1954 pump sits upside down, with its glass bowl on top and a straight arm.",
+        "need": "Photo of the pump from the left side, and whether it has the second (vacuum) chamber.",
+        "value": 1
+      },
+      "fuel_filter": {
+        "sourced": "Laminated paper, in the sediment bowl of the pump.",
+        "need": "Diameter and height of one element.",
+        "value": 3
+      },
+      "fuel_tank": {
+        "sourced": "28.5 x 23 in over the flange, 26.5 x 21 in without it, 7.5 in deep, measured by two sellers on the reproduction tank.",
+        "need": "Where the filler neck leaves the tank, and how far the tank sits behind the axle.",
+        "value": 1
+      },
+      "fuel_tank_straps": {
+        "sourced": "One pair, with pads and bolts.",
+        "need": "Width and spacing of the two straps.",
+        "value": 2
+      },
+      "fuel_sending_unit": {
+        "sourced": "Round, on top of the tank, 6 volt.",
+        "need": "Flange diameter and bolt circle.",
+        "value": 2
+      },
+      "fuel_sending_unit_float": {
+        "need": "Diameter and length of the float.",
+        "value": 3
+      },
+      "fuel_filler_neck_grommet": {
+        "need": "Hole size in the rear panel.",
+        "value": 3
+      },
+      "fuel_cap": {
+        "need": "Diameter of the cap.",
+        "value": 3
+      },
+      "cooling_radiator": {
+        "sourced": "Tube and fin, with a pressure cap. Rounded upper tank with pressed bands, read off a photo of a 1954 Victoria. The size is estimated.",
+        "need": "Height, width and thickness of the core, and the distance from core to fan.",
+        "value": 1
+      },
+      "cooling_upper_hose": {
+        "sourced": "1.50 in inside, 11.8 in long, molded L shape."
+      },
+      "cooling_lower_hose": {
+        "sourced": "1.50 in inside, 10.6 in long, molded S shape."
+      },
+      "cooling_thermostat_housing": {
+        "need": "Photo of the water outlet from the front and from the side.",
+        "value": 2
+      },
+      "cooling_thermostat": {
+        "need": "Flange diameter.",
+        "value": 3
+      },
+      "cooling_temp_sender": {
+        "sourced": "One prong.",
+        "need": "Photo showing where it screws in.",
+        "value": 2
+      },
+      "cooling_water_pump_v8": {
+        "sourced": "4 in impeller. One pump on the V8. The inlet runs down the left side, as in a photo of a 1954 Victoria.",
+        "need": "Photo of the front of the engine with the fan off, and the distance between pump shaft and crankshaft.",
+        "value": 1
+      },
+      "cooling_fan_v8": {
+        "sourced": "Three unequally spaced blades, 18.50 in across.",
+        "need": "Angles between the blades, and blade width.",
+        "value": 2
+      },
+      "engine_exhaust_crossover_v8": {
+        "sourced": "2 in pipe. It crosses over the front of the engine, and a single pipe leaves the right manifold at the rear: shop manual supplement, p. 5.",
+        "need": "Photo of the front of the engine with the pipe in view.",
+        "value": 2
+      },
+      "engine_muffler": {
+        "sourced": "2 in pipes and one reverse-flow muffler.",
+        "need": "Muffler length and diameter, and a photo of the tail pipe route over the axle.",
+        "value": 2
+      },
+      "standin_flywheel": {
+        "sourced": "146 teeth with a 3/8 in face."
+      },
+      "clutch_disc_v8": {
+        "sourced": "10 in outside, 6.75 in inside, two facings 0.125 in thick, 10 splines."
+      },
+      "standin_driveshaft": {
+        "sourced": "2.75 in tube, 53.06 in from joint to joint."
+      },
+      "driveshaft_rear_ujoint": {
+        "sourced": "Cross type with 1 in caps and wings 3.125 in across."
+      },
+      "standin_rear_axle": {
+        "sourced": "The lowest point clears the road by 8.1 in, as published."
+      },
+      "brake_front_drum": {
+        "sourced": "10 in inside, steel disc with a cast iron drum, wide enough for the 2.25 in lining.",
+        "need": "Depth and outside diameter of a drum.",
+        "value": 2
+      },
+      "brake_front_hub": {
+        "sourced": "Five 1/2 in studs on a 4.5 in circle.",
+        "need": "Overall length of the hub.",
+        "value": 3
+      },
+      "brake_front_wheel_bearings": {
+        "sourced": "Spindle fits: 1.2495 in inner bearing, 0.7495 in outer bearing.",
+        "need": "Numbers stamped on the bearings, which give their outside sizes.",
+        "value": 2
+      },
+      "brake_front_backing_plate": {
+        "need": "Outside diameter of the plate and a photo of its back.",
+        "value": 2
+      },
+      "brake_front_baffle_gasket": {
+        "need": "Trace of the old gasket on paper.",
+        "value": 3
+      },
+      "brake_front_adjusting_hole_cover": {
+        "need": "Size of the slot in the backing plate.",
+        "value": 3
+      },
+      "brake_front_anchor_pin": {
+        "sourced": "One per wheel, which is how a duo-servo brake works.",
+        "need": "Diameter of the pin.",
+        "value": 3
+      },
+      "brake_front_shoe_primary": {
+        "sourced": "Lining 10.85 x 2.25 x 0.187 in, riveted, for a 10 in drum.",
+        "need": "Photo of the assembled brake with the drum off.",
+        "value": 1
+      },
+      "brake_front_shoe_secondary": {
+        "sourced": "Lining 10.85 x 2.25 x 0.232 in, riveted, for a 10 in drum."
+      },
+      "brake_front_retracting_spring": {
+        "need": "Length of one spring, free.",
+        "value": 3
+      },
+      "brake_front_adjusting_screw": {
+        "need": "Overall length screwed in.",
+        "value": 3
+      },
+      "brake_front_adjusting_screw_spring": {
+        "need": "Length of the spring, free.",
+        "value": 3
+      },
+      "brake_front_hold_down_kit": {
+        "need": "Photo of the pins, springs and cups.",
+        "value": 3
+      },
+      "brake_front_wheel_cylinder": {
+        "sourced": "1.125 in bore.",
+        "need": "Length of the cylinder body.",
+        "value": 3
+      },
+      "brake_front_wheel_cylinder_kit": {
+        "sourced": "Boots, cups, pistons and spring for the 1.125 in bore."
+      },
+      "brake_front_wheel_cylinder_hardware": {
+        "need": "Bolt size.",
+        "value": 3
+      },
+      "brake_front_hose": {
+        "sourced": "14.25 in long."
+      },
+      "brake_front_hose_bolt": {
+        "need": "Thread size and length.",
+        "value": 3
+      },
+      "brake_front_hose_clip": {
+        "need": "Photo of the bracket on the frame.",
+        "value": 3
+      },
+      "brake_rear_drum": {
+        "sourced": "10 in inside, wide enough for the 1.75 in rear lining.",
+        "need": "Depth and outside diameter of a drum.",
+        "value": 2
+      },
+      "standin_rear_shoes": {
+        "sourced": "Lining 10.85 x 1.75 x 0.187 in."
+      },
+      "brake_parking_lever_clip": {
+        "need": "Photo of the parking brake lever on a rear shoe.",
+        "value": 3
+      },
+      "brake_master_cylinder": {
+        "sourced": "1.00 in bore, stop lamp switch on the cylinder.",
+        "need": "Photo of the cylinder on the firewall with a ruler beside it.",
+        "value": 1
+      },
+      "brake_line_kit": {
+        "sourced": "Six pieces.",
+        "need": "Photos from underneath showing where each brake line runs. The routes shown are a guess.",
+        "value": 1
+      },
+      "standin_front_coil_spring": {
+        "sourced": "0.678 in wire, 9.59 in tall at normal load: shop manual supplement, p. 153. 4.03 in inside."
+      },
+      "susp_coil_spring_insulator": {
+        "sourced": "Inside diameter follows the 4.03 in spring.",
+        "need": "Thickness of the pad.",
+        "value": 3
+      },
+      "standin_upper_arm": {
+        "sourced": "Pressed steel wishbone on a shaft bolted to the frame: shop manual supplement, p. 67. The size is estimated."
+      },
+      "standin_lower_arm": {
+        "sourced": "A beam to the second crossmember carries the spring, and a long leg runs forward to the front crossmember. The pivots are 20.7 in apart and 7.1 in from the center of the car: shop manual supplement, p. 66 and 67."
+      },
+      "susp_upper_ball_joint": {
+        "need": "Photo of the joint from below with a ruler, and the stud diameter.",
+        "value": 2
+      },
+      "susp_lower_ball_joint": {
+        "need": "Photo of the joint with a ruler, and the stud diameter.",
+        "value": 2
+      },
+      "susp_ball_joint_washer_kit": {
+        "need": "Outside and inside diameter of the washers.",
+        "value": 3
+      },
+      "standin_spindle": {
+        "sourced": "Spindle 1.25 in at the inner bearing and 0.75 in at the outer one, leaning 7 degrees 7 minutes. The steering arm is a separate part bolted on."
+      },
+      "susp_upper_arm_shaft_kit": {
+        "need": "Length of the shaft and the distance between its two bolts.",
+        "value": 2
+      },
+      "susp_upper_arm_bushing_front": {
+        "need": "Outside diameter and length.",
+        "value": 3
+      },
+      "susp_upper_arm_bushing_rear": {
+        "need": "Outside diameter and length.",
+        "value": 3
+      },
+      "susp_lower_arm_inner_bushing": {
+        "need": "Outside diameter and length.",
+        "value": 3
+      },
+      "susp_upper_arm_bumper": {
+        "sourced": "Hangs under the outer end of the upper arm: shop manual supplement, p. 67.",
+        "need": "Photo showing where it bolts on.",
+        "value": 3
+      },
+      "susp_lower_arm_bumper": {
+        "sourced": "Stands on the lower arm beside the spring: shop manual supplement, p. 67.",
+        "need": "Photo showing where it bolts on.",
+        "value": 3
+      },
+      "susp_front_shock": {
+        "sourced": "Direct acting tube shock. Ford gives a 1.0 to 1.18 in piston.",
+        "need": "Closed and open length, and tube diameter.",
+        "value": 2
+      },
+      "susp_stabilizer_frame_bushing": {
+        "need": "Diameter of the stabilizer bar.",
+        "value": 2
+      },
+      "susp_stabilizer_end_link_kit": {
+        "need": "Length of the link bolt and its spacer.",
+        "value": 3
+      },
+      "standin_frame": {
+        "sourced": "Victoria and Skyliner frame, 178.8 in long with five crossmembers and K bracing, drawn to the widths and distances in the shop manual supplement, p. 66.",
+        "need": "Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground.",
+        "value": 1
+      },
+      "standin_rear_leaf_spring": {
+        "sourced": "53 x 2 in, five leaves."
+      },
+      "standin_tire_front": {
+        "sourced": "6.70-15 tire at the radius that gives 753 turns per mile."
+      },
+      "standin_wheel_front": {
+        "sourced": "15 x 5 in rim, five studs on a 4.5 in circle."
+      },
+      "standin_tire_rear": {
+        "sourced": "6.70-15 tire at the radius that gives 753 turns per mile."
+      },
+      "standin_wheel_rear": {
+        "sourced": "15 x 5 in rim, five studs on a 4.5 in circle."
+      },
+      "steering_worm_shaft": {
+        "sourced": "Runs to the center of the wheel, 15.0 in from the center of the car.",
+        "need": "Overall length of the shaft, and the angle of the column.",
+        "value": 2
+      },
+      "steering_worm_gear": {
+        "sourced": "Made for a two-tooth roller, 20.1 to 1.",
+        "need": "Number stamped on the gear.",
+        "value": 3
+      },
+      "steering_worm_bearing": {
+        "need": "Outside diameter.",
+        "value": 3
+      },
+      "steering_worm_bearing_race": {
+        "need": "Outside diameter.",
+        "value": 3
+      },
+      "standin_steering_sector": {
+        "sourced": "Two-tooth roller."
+      },
+      "standin_steering_box": {
+        "sourced": "Worm and two-tooth roller, 20.1 to 1.",
+        "need": "Photo of the box on the frame from above.",
+        "value": 1
+      },
+      "standin_steering_column": {
+        "sourced": "Column shift.",
+        "need": "Photo of the column from the driver's door.",
+        "value": 2
+      },
+      "steering_upper_tube_bearing_kit": {
+        "need": "Outside and inside diameter.",
+        "value": 3
+      },
+      "standin_steering_wheel": {
+        "sourced": "18 in across, centered 15.0 in from the center of the car.",
+        "need": "Photo straight on, and the thickness of the rim.",
+        "value": 2
+      },
+      "standin_horn_ring": {
+        "need": "Photo straight on.",
+        "value": 2
+      },
+      "steering_horn_ring_insulator": {
+        "need": "Diameter and thickness.",
+        "value": 3
+      },
+      "steering_horn_ring_spring": {
+        "need": "Diameter and free length.",
+        "value": 3
+      },
+      "standin_drag_link": {
+        "sourced": "Cross link behind the wheels."
+      },
+      "steering_drag_link_seals": {
+        "need": "Outside diameter of one seal.",
+        "value": 3
+      },
+      "steering_idler_arm_kit": {
+        "need": "Length of the arm between centers.",
+        "value": 2
+      },
+      "steering_tie_rod_end": {
+        "need": "Length from the center of the stud to the end of the thread.",
+        "value": 2
+      },
+      "steering_tie_rod_sleeve": {
+        "need": "Length of the sleeve.",
+        "value": 2
+      },
+      "battery": {
+        "sourced": "Group 2 case, 10 3/8 x 7 1/8 x 9 3/8 in, at the right front of the engine bay.",
+        "need": "Distance from the battery to the radiator and to the fender.",
+        "value": 3
+      },
+      "standin_heater_blower": {
+        "sourced": "Behind the battery on the right, read off a photo of a 1954 Victoria. The size is estimated."
+      },
+      "starter_relay": {
+        "sourced": "6 volt solenoid switch.",
+        "need": "Photo of the right inner fender showing the relay and the regulator.",
+        "value": 1
+      },
+      "regulator": {
+        "sourced": "Three coils.",
+        "need": "Length, width and height of the cover.",
+        "value": 2
+      },
+      "generator": {
+        "sourced": "The 44.0 in belt and the pulley ratio set where it sits: it turns at twice crank speed.",
+        "need": "Length and diameter of the body, and a photo of its bracket.",
+        "value": 1
+      },
+      "starter": {
+        "sourced": "Nine-tooth pinion in mesh with the 146-tooth flywheel: shop manual supplement, p. 158. At the right rear, as pictured on p. 5.",
+        "need": "Length and diameter of the body.",
+        "value": 2
+      },
+      "distributor": {
+        "sourced": "Ford Loadomatic, vacuum advance only, with a fourteen-tooth gear and points for a V8. Outline follows the shop manual supplement, p. 5 and 41.",
+        "need": "Photo from the passenger side with the air cleaner off.",
+        "value": 1
+      },
+      "coil": {
+        "sourced": "Lies across the rear of the intake manifold: shop manual supplement, p. 5.",
+        "need": "Photo showing where the coil is bolted.",
+        "value": 2
+      },
+      "ign_switch": {
+        "sourced": "At the lower left of the instrument panel. Four positions.",
+        "need": "Distance from the steering column to the key.",
+        "value": 2
+      },
+      "light_switch": {
+        "sourced": "Pull switch with two stops; turning the knob dims the instruments.",
+        "need": "Photo of the instrument panel straight on.",
+        "value": 1
+      },
+      "standin_headlamp": {
+        "sourced": "Two 4030 sealed beam lamps."
+      },
+      "tail_r": {
+        "sourced": "One 1154 bulb for tail, stop and turn.",
+        "need": "Outside diameter of the chrome ring and how far the lens stands out.",
+        "value": 2
+      },
+      "tail_l": {
+        "sourced": "One 1154 bulb for tail, stop and turn.",
+        "need": "Outside diameter of the chrome ring and how far the lens stands out.",
+        "value": 2
+      },
+      "standin_body_front_fender": {
+        "sourced": "The front and the width of the car match the published overhang and width. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Photo straight from the side, taken from far away.",
+        "value": 1
+      },
+      "standin_body_door": {
+        "need": "Length of the door at the belt and at the sill.",
+        "value": 2
+      },
+      "standin_body_quarter_panel": {
+        "sourced": "The tail matches the published rear overhang. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Length from the door to the tail lamp.",
+        "value": 2
+      },
+      "standin_body_hood": {
+        "need": "Length of the hood and its width at the back.",
+        "value": 2
+      },
+      "standin_body_roof": {
+        "sourced": "Highest point 62.3 in above the road. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Photo straight from the side, taken from far away.",
+        "value": 1
+      },
+      "standin_body_trunk_lid": {
+        "sourced": "Opening 50.1 in wide at the top and 44.0 in at the bottom. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Length of the lid over the curve.",
+        "value": 3
+      },
+      "standin_body_windshield": {
+        "sourced": "56.0 in wide and 44 degrees from upright, one piece. Ford gives this for the Customline sedan, so a Crestline may differ."
+      },
+      "standin_body_rear_window": {
+        "sourced": "43 degrees from upright, as published. Ford gives this for the Customline sedan, so a Crestline may differ."
+      },
+      "standin_body_side_trim": {
+        "sourced": "Follows the published width over the moldings. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Photo of the trim behind the door.",
+        "value": 2
+      },
+      "standin_body_grille": {
+        "need": "Photo straight from the front.",
+        "value": 1
+      },
+      "standin_body_front_bumper": {
+        "sourced": "Lower edge 14.3 in above the road, guards 13.4 in, 35.1 in ahead of the front axle. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Height of the bumper face.",
+        "value": 3
+      },
+      "standin_body_rear_bumper": {
+        "sourced": "Lower edge 12.8 in above the road, guards 12.0 in, 47.6 in behind the rear axle. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Height of the bumper face.",
+        "value": 3
+      },
+      "body_crestline_script": {
+        "sourced": "Two, one on each rear quarter.",
+        "need": "Length of the script and its distance from the door.",
+        "value": 2
+      },
+      "body_crest_emblem": {
+        "sourced": "Used on the doors, the quarters and the rear seat.",
+        "need": "Which of those places carry one on your car, and its height.",
+        "value": 2
+      },
+      "body_hood_emblem_bezel": {
+        "need": "Height and width of the bezel.",
+        "value": 3
+      },
+      "body_fender_emblem_v8": {
+        "need": "Height of the emblem and its distance from the headlamp.",
+        "value": 3
+      },
+      "body_trunk_emblem": {
+        "need": "Width across the emblem and its height above the plate.",
+        "value": 3
+      },
+      "body_windshield_seal_hardtop": {
+        "sourced": "Fits the 56.0 in wide glass. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Length around the windshield opening.",
+        "value": 2
+      },
+      "body_cowl_lace": {
+        "need": "Width of the lace.",
+        "value": 3
+      },
+      "body_roof_rail_seal_hardtop": {
+        "need": "Length from the windshield post to the end of the quarter window.",
+        "value": 2
+      },
+      "body_door_seals_hardtop": {
+        "need": "Length around the door opening.",
+        "value": 3
+      },
+      "body_vent_window_seals_hardtop": {
+        "need": "Height and length of the vent window.",
+        "value": 3
+      },
+      "body_vent_window_back_edge_seals": {
+        "need": "Height of the vent window post.",
+        "value": 3
+      },
+      "body_door_glass_channel_lh": {
+        "need": "Length of the channel.",
+        "value": 3
+      },
+      "body_quarter_window_front_seals": {
+        "need": "Height of the front edge of the quarter window.",
+        "value": 3
+      },
+      "body_quarter_window_lower_pad": {
+        "need": "Photo of the lower front corner of the quarter window.",
+        "value": 3
+      },
+      "body_quarter_window_anti_rattlers": {
+        "need": "Photo showing where the pads sit.",
+        "value": 3
+      },
+      "body_hood_hinge_spring": {
+        "need": "Length of the spring with the hood open.",
+        "value": 3
+      },
+      "body_hood_hinge_pads": {
+        "need": "Photo of the hinge with the hood open.",
+        "value": 3
+      },
+      "body_hood_bumper_kit": {
+        "need": "How many there are, and where.",
+        "value": 3
+      },
+      "body_trunk_lid_seal": {
+        "sourced": "Follows the trunk opening, 50.1 in wide at the top and 44.0 in at the bottom. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Length around the lid.",
+        "value": 3
+      },
+      "body_fender_skirt_seal": {
+        "need": "Whether your car has fender skirts. The seal sits where one would close the opening.",
+        "value": 3
+      },
+      "standin_cabin_front_seat": {
+        "sourced": "Cushion edge 13.0 in above the floor, cushion 18.2 in deep, seat back 13.8 in behind the wheel. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Photo of the seat with its pattern, and the height of the seat back.",
+        "value": 2
+      },
+      "standin_cabin_rear_seat": {
+        "sourced": "Cushion edge 13.5 in above the floor, cushion 19.0 in deep. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Photo of the rear seat.",
+        "value": 3
+      },
+      "standin_cabin_instrument_panel": {
+        "need": "Photo of the instrument panel straight on.",
+        "value": 1
+      },
+      "standin_cabin_speedometer": {
+        "need": "Diameter of the dial.",
+        "value": 2
+      },
+      "standin_cabin_gauges": {
+        "sourced": "Electric fuel and temperature gauges, and lamps for charge and oil. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Photo of the instrument panel straight on.",
+        "value": 1
+      },
+      "standin_cabin_radio": {
+        "need": "Photo of the radio.",
+        "value": 3
+      },
+      "standin_cabin_clock": {
+        "need": "Photo of the clock.",
+        "value": 3
+      },
+      "standin_cabin_glove_box": {
+        "need": "Width and height of the glove box door.",
+        "value": 3
+      },
+      "standin_cabin_heater_control": {
+        "need": "Photo of the controls below the radio.",
+        "value": 3
+      },
+      "standin_cabin_parking_brake": {
+        "sourced": "Pull handle under the panel at the left. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Distance from the steering column.",
+        "value": 3
+      },
+      "standin_cabin_pedals": {
+        "sourced": "6.5 in of pedal travel. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Distance between the pedals.",
+        "value": 3
+      },
+      "standin_cabin_dimmer_switch": {
+        "sourced": "On the toe board. Ford gives this for the Customline sedan, so a Crestline may differ."
+      },
+      "standin_cabin_door_trim": {
+        "sourced": "Follows the published shoulder and hip room. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Photo of a door panel.",
+        "value": 2
+      }
+    },
+    "notModeled": {
+      "fuel_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump.",
+      "cooling_water_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump.",
+      "clutch_disc_six": "Fits the 223 six. The model shows the V8, which has a 10 in disc.",
+      "brake_overhaul_kit_1954": "A kit. The parts in it are shown one by one under their own names.",
+      "susp_control_arm_bushing_kit": "A kit. Its upper and lower bushings are shown one by one.",
+      "steering_idler_arm_power": "Only for power steering. The model shows manual steering.",
+      "steering_box_rebuild_kit": "A kit. The bearings and races in the box are shown one by one.",
+      "body_door_quarter_anti_rattler_kit": "A kit of small pads with no published contents.",
+      "body_interior_trim_screw_kit_victoria": "A kit of screws."
+    }
   }
 }

@@ -32,6 +32,11 @@ describe("explodeBySystem", () => {
     const c = { a: [1, 0, 0] as Vec3, b: [-1, 0, 0] as Vec3 };
     expect(explodeBySystem(c, { a: "other", b: "other" }, 2)).toEqual(explodeOffsets(c, 2));
   });
+  it("uses a part's own offset, at half length when several systems are in view", () => {
+    const c: Record<string, Vec3> = { a: [1, 0, 0], b: [-1, 0, 0] };
+    expect(explodeBySystem(c, { a: "x", b: "x" }, 2, { a: [0, 4, 0] }).a).toEqual([0, 4, 0]);
+    expect(explodeBySystem(c, { a: "x", b: "y" }, 2, { a: [0, 4, 0] }).a).toEqual([2, 2, 0]);
+  });
 });
 
 describe("partForNode", () => {

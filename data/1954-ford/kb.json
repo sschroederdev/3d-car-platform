@@ -3,7 +3,7 @@
     "id": "kb-problem-rocker-oil",
     "title": "Common problem: Y-block rocker arms starve for oil",
     "body": "On the 239 Y-block, oil reaches the rocker shafts through passages fed from the center cam bearing. Those passages clog, and the rocker gear runs short of oil.\n\nFixes owners use:\n- an external oil line to the rockers\n- a direct oil feed to the rocker shafts\n\nFord's 1954 specification sheet already lists a full flow oil filter, so make sure it is in place.\n\nThe fixes come from a forum thread, not the shop manual.",
-    "related_ids": ["engine_block_239", "engine_cam_239"],
+    "related_ids": ["engine_block_239", "engine_cam_239", "engine_rocker_arms_239"],
     "source_type": "web",
     "source_ref": "https://fordbarn.com/forum/showthread.php?p=2063744 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=6",
     "status": "published"

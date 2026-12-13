@@ -35,12 +35,12 @@ a:hover { text-decoration-color: var(--needle); }
 
 /* Controls: one radius, one height, ink fill when pressed or primary. */
 .btn { display: inline-flex; align-items: center; text-decoration: none; }
-.btn, .toolbar button, .toolbar select, .report button, .demand button, .v3d-panel button {
+.btn, .toolbar button, .toolbar select, .report button, .demand button, .v3d-panel button, .v3d-panel select {
   min-height: 44px; padding: 8px 16px; border: 1px solid var(--rule-strong); border-radius: 8px;
   background: var(--sheet); color: var(--ink); font-weight: 500; font-size: 15px; cursor: pointer;
   transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease);
 }
-.btn:hover, .toolbar button:hover, .toolbar select:hover, .demand button:hover, .v3d-panel button:hover { background: var(--raised); }
+.btn:hover, .toolbar button:hover, .toolbar select:hover, .demand button:hover, .v3d-panel button:hover, .v3d-panel select:hover { background: var(--raised); }
 .report button, .v3d-panel button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
 .report button:hover, .v3d-panel button[aria-pressed="true"]:hover { background: #3a342c; }
 .v3d-panel button:disabled, .report button:disabled { opacity: 0.45; cursor: default; }

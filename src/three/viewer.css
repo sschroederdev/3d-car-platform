@@ -9,6 +9,8 @@
 .v3d-panel p { margin: 0 0 16px; color: var(--ink-2); }
 .v3d-buttons, .v3d-nodes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
 .v3d-buttons[aria-label="Model"] { padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+.v3d-system { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font-weight: 500; }
+.v3d-system select { flex: 1; }
 .v3d-nodes button { font-weight: 400; }
 .v3d-panel summary { font-size: 18px; }
 .v3d-term { white-space: nowrap; }
