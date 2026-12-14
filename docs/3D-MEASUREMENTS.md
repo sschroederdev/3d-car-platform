@@ -141,6 +141,7 @@ Five sets of photos settle the most:
 | Battery | Distance from the battery to the radiator and to the fender. |
 | Trunk lid (not in the parts list) | Length of the lid over the curve, and its width at the widest point. |
 | Rear panel (not in the parts list) | Height of the lower edge of the trunk lid above the ground. |
+| Floor (not in the parts list) | Height of the floor above the ground at the front seat, and width and height of the tunnel there. |
 | Front bumper (not in the parts list) | Height of the bumper face. |
 | Rear bumper (not in the parts list) | Height of the bumper face. |
 | Front hood emblem bezel | Height and width of the bezel. |
