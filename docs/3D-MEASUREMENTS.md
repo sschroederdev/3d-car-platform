@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 139 parts in the list, 130 have a shape in the 3D model and 9 do not. 48 of the shapes are built to at least one published size. 26 follow a published description, with an estimated size. 56 are estimated from the parts around them. No shape is exact in every detail.
+Of 139 parts in the list, 130 have a shape in the 3D model and 9 do not. 49 of the shapes are built to at least one published size. 32 follow a published description, with an estimated size. 49 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -27,11 +27,15 @@ Five sets of photos settle the most:
 | Gas tank | Where the filler neck leaves the tank, and how far the tank sits behind the axle. |
 | Radiator | Height, width and thickness of the core, and the distance from core to fan. |
 | Water pump, 239 V8 | Photo of the front of the engine with the fan off, and the distance between pump shaft and crankshaft. |
+| Transmission (not in the parts list) | Which transmission is in the car, and a photo of it from the left and from below. |
+| Rear axle (not in the parts list) | Photo of the axle from behind: does it have a round cover with bolts at the back? |
 | Front brake shoe, primary | Photo of the assembled brake with the drum off. |
+| Rear brake hardware (not in the parts list) | Photo of a rear brake with the drum off. |
 | Brake master cylinder | Photo of the cylinder on the firewall with a ruler beside it. |
 | Brake line kit, 6 pieces | Photos from underneath showing where each brake line runs. The routes shown are a guess. |
 | Frame (not in the parts list) | Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground. |
 | Steering box (not in the parts list) | Photo of the box on the frame from above. |
+| Drag link (not in the parts list) | Photo of the steering linkage from below. |
 | Starter relay | Photo of the right inner fender showing the relay and the regulator. |
 | Generator | Length and diameter of the body, and a photo of its bracket. |
 | Distributor | Photo from the passenger side with the air cleaner off. |
@@ -64,18 +68,24 @@ Five sets of photos settle the most:
 | Front wheel bearings and cups | Numbers stamped on the bearings, which give their outside sizes. |
 | Front brake backing plate | Outside diameter of the plate and a photo of its back. |
 | Rear brake drum, 10 in | Depth and outside diameter of a drum. |
+| Parking brake cable (not in the parts list) | Photo from below of the route of the parking brake cables. The route shown is a guess. |
 | Upper ball joint | Photo of the joint from below with a ruler, and the stud diameter. |
 | Lower ball joint | Photo of the joint with a ruler, and the stud diameter. |
 | Upper control arm shaft kit | Length of the shaft and the distance between its two bolts. |
 | Front shock absorber, tube type | Closed and open length, and tube diameter. |
 | Stabilizer bar frame bushing | Diameter of the stabilizer bar. |
+| Rear leaf spring (not in the parts list) | Distance from the front eye to the axle, and the thickness of one leaf. |
+| Rear shock (not in the parts list) | Closed and open length, and tube diameter. |
 | Steering box worm and shaft | Overall length of the shaft, and the angle of the column. |
 | Steering column (not in the parts list) | Photo of the column from the driver's door. |
 | Steering wheel (not in the parts list) | Photo straight on, and the thickness of the rim. |
 | Horn ring (not in the parts list) | Photo straight on. |
+| Pitman arm (not in the parts list) | Length of the arm between centers. |
 | Idler arm kit, manual steering | Length of the arm between centers. |
 | Outer tie rod end | Length from the center of the stud to the end of the thread. |
 | Tie rod adjusting sleeve | Length of the sleeve. |
+| Wheel front (not in the parts list) | Photo of a wheel with its cover off, from the front and from the back. |
+| Wheel rear (not in the parts list) | Photo of a wheel with its cover off, from the front and from the back. |
 | Voltage regulator | Length, width and height of the cover. |
 | Starter motor | Length and diameter of the body. |
 | Ignition coil | Photo showing where the coil is bolted. |
@@ -109,6 +119,7 @@ Five sets of photos settle the most:
 | Gas filler neck grommet | Hole size in the rear panel. |
 | Gas cap | Diameter of the cap. |
 | Thermostat | Flange diameter. |
+| Bell housing (not in the parts list) | Photo of the clutch housing from below and from the left. |
 | Front hub | Overall length of the hub. |
 | Front brake baffle gasket | Trace of the old gasket on paper. |
 | Adjusting hole cover | Size of the slot in the backing plate. |
@@ -122,6 +133,7 @@ Five sets of photos settle the most:
 | Brake hose connector bolt | Thread size and length. |
 | Brake hose clip to frame | Photo of the bracket on the frame. |
 | Parking brake lever retainer clip | Photo of the parking brake lever on a rear shoe. |
+| Brake hose rear (not in the parts list) | Length of the hose between the frame and the axle. |
 | Front coil spring insulator | Thickness of the pad. |
 | Ball joint washer kit, upper and lower | Outside and inside diameter of the washers. |
 | Upper control arm inner bushing, front | Outside diameter and length. |
@@ -130,13 +142,20 @@ Five sets of photos settle the most:
 | Upper control arm bumper | Photo showing where it bolts on. |
 | Lower control arm bumper | Photo showing where it bolts on. |
 | Stabilizer bar end link kit | Length of the link bolt and its spacer. |
+| Rear shackle (not in the parts list) | Photo of the shackle from the side, and its length between bolts. |
+| Rear u bolts (not in the parts list) | Thickness of the spring plate. |
+| Rear axle bumper (not in the parts list) | Photo of the rubber above the axle. |
 | Steering box worm gear | Number stamped on the gear. |
-| Steering box worm bearing | Outside diameter. |
+| Steering box worm bearing | Number stamped on the bearing. |
 | Steering box worm bearing race | Outside diameter. |
 | Upper steering tube bearing kit | Outside and inside diameter. |
 | Horn ring insulator | Diameter and thickness. |
 | Horn button / horn ring spring | Diameter and free length. |
 | Drag link seals, set of 4 | Outside diameter of one seal. |
+| Tire front (not in the parts list) | Brand and tread of the tires on the car, and the width of the whitewall. |
+| Wheel cover front (not in the parts list) | Diameter of a cover, and how far its center stands out. |
+| Tire rear (not in the parts list) | Brand and tread of the tires on the car, and the width of the whitewall. |
+| Wheel cover rear (not in the parts list) | Diameter of a cover, and how far its center stands out. |
 | Battery | Distance from the battery to the radiator and to the fender. |
 | Trunk lid (not in the parts list) | Length of the lid over the curve. |
 | Front bumper (not in the parts list) | Height of the bumper face. |

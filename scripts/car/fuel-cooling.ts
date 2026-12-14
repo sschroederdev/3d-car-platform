@@ -1,7 +1,9 @@
 // Fuel, cooling and exhaust. Tank outline, hose sizes, fan diameter and pipe diameter are sourced; see each part.
 import { C, arc, box, circle, crisp, cyl, deg, hex, hose, ink, inFrame, lathe, notModeled, part, pipe, plain, ring, rod, skin, slab, solid, spring, turn, v3, type P2, type P3 } from "./kit";
+import * as THREE from "three";
 import { BELT_X, FAN_Y } from "./engine";
 import { ENGINE, XR } from "./layout";
+import { MUFFLER } from "./solidcraft/running-gear-parts";
 
 const onEngine = (p: P3): P3 => [p[0] + ENGINE[0], p[1] + ENGINE[1], p[2] + ENGINE[2]];
 
@@ -104,17 +106,22 @@ function cooling() {
 
 function exhaust() {
   // Out of the front of the left manifold, up and across ahead of the engine, into the front of the right one. One pipe leaves the right rear.
-  const left: P3[] = [[8.87, 6.72, -13.43], [10.1, 7.4, -13.1], [11.4, 10.2, -11.4], [12.2, 12.3, -8.2], [12.45, 12.9, -4]], R: P3 = [38.28, 22.27, 13.43], tail: P3[] = [R, [38.2, 19, 13.1], [37.2, 13, 11], [34.5, 8.8, 9.8], [30, 7.5, 9.7]];
+  const left: P3[] = [[8.87, 6.72, -13.43], [10.1, 7.4, -13.1], [11.4, 10.2, -11.4], [12.2, 12.3, -8.2], [12.45, 12.9, -4]], R: P3 = [38.28, 22.27, 13.43], down: P3[] = [R, [38.2, 19, 13.1], [37.2, 13, 11], [34.5, 8.8, 9.8], [30, 7.3, 9.7], [20, 7.1, 10], [10, 7.2, 10.5], [0, 8.8, 10.6], [-5, 9.8, 10.6], [-7.3, 9.8, 10.6]];
   const across: P3[] = [...left, ...[...left].reverse().map(([x, y, z], i): P3 => [i === 4 ? 9.77 : x, y, -z])];
-  const flange = (p: P3, d: P3) => ring(p, d, 0.95, 1.5, 0.3);
+  const RUST = 0x8a7f74, flange = (p: P3, d: P3) => solid("exhaustFlange").applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), v3(d).normalize())).translate(...p);
   part("engine", "engine_exhaust_crossover_v8", "iron", [18, 10, 0], [
-    ink(0x8a7f74, pipe(across.map(onEngine), 1.0, 72, 16), pipe(tail, 1.0, 30, 16), flange(onEngine([9.0, 6.72, -13.43]), [1, 0, 0]), flange(onEngine([9.9, 6.72, 13.43]), [1, 0, 0]), flange(R, [0, 1, 0])),
-    ink(C.steel, ...[-13.43, 13.43].flatMap((z) => [-1, 1].map((k) => hex(onEngine([z < 0 ? 9.1 : 10.0, 6.72 + k * 0.85, z + k * 0.85]), "x", 0.5, 0.3)))),
+    ink(RUST, pipe(across.map(onEngine), 1.0, 90, 24), pipe(down, 1.0, 70, 24)),
+    flange(onEngine([8.87, 6.72, -13.43]), [-1, 0, 0]), flange(onEngine([9.77, 6.72, 13.43]), [-1, 0, 0]), flange([R[0], R[1], R[2]], [0, 1, 0]),
   ], { sourced: "2 in pipe. It crosses over the front of the engine, and a single pipe leaves the right manifold at the rear: shop manual supplement, p. 5.", need: "Photo of the front of the engine with the pipe in view.", value: 2 });
-  const body = [-7, -27];
+  // Muffler inside the right rail, and the tail pipe over the axle, between shock and rail, then out under the bumper.
+  const M: P3 = [-17, 9.8, 12.2], rear = M[0] - MUFFLER.half, zi = M[2] + MUFFLER.inlet, zo = M[2] + MUFFLER.outlet;
+  const tail: P3[] = [[rear + 0.3, M[1], zo], [rear - 3, M[1], zo], [-36, 10.0, 14.3], [-43, 12, 15.6], [-49, 14.2, 16.2], [-53.5, 16.6, 16.3], [XR, 18.2, 16.3], [-62, 17.6, 16.3], [-69, 13.6, 16.3], [-76, 11, 16.3], [-90, 10.6, 16.3], [-104, 10.4, 16.3]];
+  const clamp = (x: number, z: number) => solid("pipeClamp").translate(x, M[1], z);
   part("engine", "engine_muffler", "iron", [-30, -30, 0], [
-    ink(0x9a958c, lathe([[1.0, 0], [2.6, 0.5], [3.1, 1.2], [3.1, 18.8], [2.6, 19.5], [1.0, 20]], [body[1], 10.4, 12.5], "x", 30), ...[2, 18].map((d) => ring([body[1] + d, 10.4, 12.5], "x", 3.05, 3.2, 0.35, 30))),
-    ink(0x8a7f74, pipe([[30, 7.5, 9.7], [20, 7.2, 10], [10, 7.5, 10.8], [0, 9.4, 12.2], [-7.5, 10.4, 12.5]], 1.0, 30, 14), pipe([[-26.5, 10.4, 12.5], [-38, 10.8, 13.5], [-47, 15.2, 15], [XR, 20.2, 16], [-67, 17.5, 18], [-76, 13.4, 19.5], [-90, 12.4, 20], [-103, 11.4, 20]], 1.0, 60, 14, false), pipe([[-26.5, 10.4, 12.5], [-30, 10.4, 12.6]], 1.1, 2, 14, false)),
+    solid("exhaustMuffler").translate(...M), clamp(M[0] + MUFFLER.half + 1.3, zi), clamp(rear - 1.3, zo),
+    ink(RUST, pipe(tail, 1.0, 130, 24, false), pipe(tail, 0.93, 130, 24, false), ring(tail[tail.length - 1], "x", 0.93, 1.0, 0.04, 24)),
+    solid("pipeHanger").translate(-33.5, 9.9, 14.05), solid("pipeHanger").translate(-84, 10.75, 16.3),
+    ink(C.steel, box([-84, 13.91, 18.0], [1, 0.12, 1.9], 0.03), box([-84, 14.75, 18.83], [1, 1.8, 0.12], 0.03), hex([-84, 15.1, 18.77], [0, 0, -1], 0.56, 0.28)), // to the side of the rail
   ], { sourced: "2 in pipes and one reverse-flow muffler.", need: "Muffler length and diameter, and a photo of the tail pipe route over the axle.", value: 2 });
 }
 
