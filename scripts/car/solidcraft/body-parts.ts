@@ -186,8 +186,10 @@ function brace(d: Body, name: string, f: (v: number, t: number) => P3, path: P2[
   d.folded(name, PAINT, path.map(([v, t], i) => {
     const e = 0.004, n = unit(cross(sub(f(Math.min(1, v + e), t), f(Math.max(0, v - e), t)), sub(f(v, Math.min(1, t + e)), f(v, Math.max(-1, t - e))))), inside: P3 = n[1] > 0 ? [-n[0], -n[1], -n[2]] : n;
     const along = unit(sub(at[Math.min(at.length - 1, i + 1)], at[Math.max(0, i - 1)])), u = unit(cross(inside, along)), v2 = unit(cross(along, u));
-    const o: P3 = [0, 1, 2].map((k) => at[i][k] + v2[k] * 0.12) as unknown as P3, w = wide / 2;
-    return [{ o, u, v: v2 }, [[-w - 0.5, 0], [-w, 0], [-w + 0.25, deep], [w - 0.25, deep], [w, 0], [w + 0.5, 0]]];
+    // Where the skin is, a distance to either side of the path.
+    const dv = sub(f(Math.min(1, v + e), t), f(Math.max(0, v - e), t)), dt = sub(f(v, Math.min(1, t + e)), f(v, Math.max(-1, t - e))), [a, b, c, p, q] = [dot(dv, dv), dot(dv, dt), dot(dt, dt), dot(dv, u), dot(dt, u)], k = a * c - b * b;
+    const skin = (s: number, lift: number): P2 => { const g = sub(f(Math.min(1, Math.max(0, v + ((p * c - q * b) / k) * s * 2 * e)), Math.min(1, Math.max(-1, t + ((q * a - p * b) / k) * s * 2 * e))), at[i]); return [dot(g, u), dot(g, v2) + lift]; }, w = wide / 2;
+    return [{ o: at[i], u, v: v2 }, [skin(-w - 0.5, 0.09), skin(-w, 0.09), skin(-w + 0.25, deep), skin(w - 0.25, deep), skin(w, 0.09), skin(w + 0.5, 0.09)]];
   }), SHEET);
 }
 
@@ -206,8 +208,8 @@ function hood() {
 function frontPanel() {
   const d = new Body(), half = [...range(0, 22, 10), 23.2, 23.7, 24.3, 25, 26, 27.3, 29.3, 31, 32.2, 33, 33.5, 33.9, 34.2], zs = [...half.slice(1).reverse().map((z) => -z), ...half];
   // Up to the hood, then around the headlamp housing to the side of the fender.
-  const [, ly, lz] = HEADLAMP, lamp = (a: number) => Math.min(33.2, ly + 0.06 - Math.sqrt(Math.max(0, NOSE_R ** 2 - (a - lz) ** 2)));
-  const top = (z: number): P2 => { const a = Math.abs(z), p = hoodAt(1, Math.min(1, a / 23.2)), e = hoodAt(1, 1)[1] - 0.16; return a <= 23.2 ? [p[0] + 0.05, p[1] - 0.16] : [mix(p[0] + 0.05, Math.min(82.7, noseX(a)), Math.min(1, (a - 23.2) / 2)), a < 25 ? mix(e, lamp(25), (a - 23.2) / 1.8) : lamp(a)]; };
+  const [, ly, lz] = HEADLAMP, lamp = (a: number) => Math.min(33.9, ly + 0.06 - Math.sqrt(Math.max(0, NOSE_R ** 2 - (a - lz) ** 2)));
+  const top = (z: number): P2 => { const a = Math.abs(z), p = hoodAt(1, Math.min(1, a / 23.2)), e = hoodAt(1, 1)[1] - 0.16; return a <= 23.2 ? [p[0] + 0.05, p[1] - 0.16] : [mix(p[0] + 0.05, Math.min(82.7, noseX(a)), Math.min(1, (a - 23.2) / 2)), a < 25 ? mix(e, lamp(25), (a - 23.2) / 1.8) + 0.35 * Math.sin((Math.PI * (a - 23.2)) / 1.8) : lamp(a)]; };
   const face = (z: number): P2[] => { const a = top(z), x = noseX(Math.abs(z)), y = grilleTop(Math.abs(z)); return [a, [mix(a[0], x, 0.45), mix(a[1], y, 0.25)], [mix(a[0], x, 0.85), mix(a[1], y, 0.65)], [x, y]]; };
   d.sheet("Panel", PAINT, zs.map((z) => [Z(z), face(z)]), -SHEET);
   d.strip("Edge", PAINT, zs.map((z): P3 => [noseX(Math.abs(z)), grilleTop(Math.abs(z)), z]), () => [-1, 0, 0], 1.2);
@@ -293,8 +295,10 @@ function rearPanel() {
     return [Y(y), [...half, [0, xc(y)], ...[...half].reverse().map(([z, x]): P2 => [-z, x])]];
   }), -SHEET);
   // Beside the tail lamp housings: between the lid and the housing, and the small corner out to the side.
-  d.sheet("PanTop", PAINT, [30.3, 30.7, 31.2, 32, 32.8, 33.6, 34.4, 35.2, 35.8].map((y) => { const e = lz - ring(Math.min(y, ly)), half: P2[] = [[e, mix(ridge(y), edge(y), (e - 25.6) / 4)], [25.6, edge(y)], ...[22, 18, 13, 7].map((z): P2 => [z, across(y, z)])]; half[0] = [Math.max(e, 25.9), half[0][1]]; const all = [...half, [0, xc(y)] as P2].map(([z, x]): P2 => [z, x + 0.06]); return [Y(y), [...all, ...all.slice(0, -1).reverse().map(([z, x]): P2 => [-z, x])]]; }), -SHEET);
-  for (const k of [-1, 1]) d.sheet(`Corner${k}`, PAINT, [30.3, 30.7, 31.2, 31.9, 32.5, 33.2].map((y) => { const zs = sideZ(END, y), e = Math.min(zs - 0.15, lz + ring(y)), x = mix(ridge(30.8) + 0.06, END - 0.6, (y - 30.3) / 2.9); return [Y(y), [0, 30, 60, 90].map((a): P2 => { const t = (a * Math.PI) / 180; return [k * (zs - (zs - e) * (1 - Math.cos(t))), mix(END, x, Math.sin(t))]; })]; }), k * -SHEET);
+  d.sheet("PanTop", PAINT, [30.3, 30.7, 31.2, 32, 32.8, 33.6, 34.3].map((y) => { const e = lz - ring(Math.min(y, ly)), half: P2[] = [[e, mix(edge(y), ridge(y), (e - 25.6) / 3.4)], [25.6, edge(y)], ...[22, 18, 13, 7].map((z): P2 => [z, across(y, z)])]; half[0] = [Math.max(e, 25.9), half[0][1]]; const all = [...half, [0, xc(y)] as P2].map(([z, x]): P2 => [z, x + 0.012]); return [Y(y), [...all, ...all.slice(0, -1).reverse().map(([z, x]): P2 => [-z, x])]]; }), -SHEET);
+  const tail = section(END, lower(END)), top = tail.slice(tail.findIndex((p) => p[1] > 37)).sort((a, b) => a[0] - b[0]), edgeY = (z: number) => { const i = Math.max(1, top.findIndex((p) => p[0] >= z)); return mix(top[i - 1][1], top[i][1], (z - top[i - 1][0]) / (top[i][0] - top[i - 1][0])); };
+  for (const k of [-1, 1]) d.sheet(`Web${k}`, PAINT, [25.14, 25.5, 25.9, 26.4, 26.9, 27.4, 27.9].map((z) => { const y = edgeY(z) - 0.02, x = mix(edge(34.2), ridge(34.2), Math.max(0, z - 25.6) / 3.4) + 0.012, low = Math.min(34.2, y - 0.4); return [Z(k * z), [[END + 0.06, y], [mix(END, x, 0.5), y - 0.04 - (y - low) * 0.12], [mix(END, x, 0.9), mix(y, low, 0.5)], [x, low]]]; }), SHEET);
+  for (const k of [-1, 1]) d.sheet(`Corner${k}`, PAINT, [30.3, 30.7, 31.2, 31.9, 32.5, 33.2].map((y) => { const zs = sideZ(END, y), e = Math.min(zs - 0.15, lz + ring(y)), x = mix(ridge(30.8) + 0.012, END - 0.6, (y - 30.3) / 2.9); return [Y(y), [0, 30, 60, 90].map((a): P2 => { const t = (a * Math.PI) / 180; return [k * (zs - (zs - e) * (1 - Math.cos(t))), mix(END, x, Math.sin(t))]; })]; }), k * -SHEET);
   for (const b of ["Pan", "PanTop"]) d.cut(b, plane, hole, -14, 28);
   // Room for the end of the frame, hidden by the bumper.
   d.cut("Pan", X(0), join([-22.6, 5], [22.6, 5], [22.6, 16.7], [-22.6, 16.7], [-22.6, 5]), 85, 25);

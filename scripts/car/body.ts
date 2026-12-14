@@ -89,7 +89,7 @@ export function section(x: number, from = YS[0]): P2[] {
   if (!w) return pts;
   const n = pts.length, start = pts.findIndex((p) => p[1] > lamp[1] - 0.8), across = n - 2 - start;
   // The circle stops short of the inner edge, wherever that is.
-  const turn = (Math.atan2(yi - lamp[1], zi - lamp[2]) * 180) / Math.PI, end = Math.min(178, (turn < 0 ? turn + 360 : turn) - 12);
+  const turn = (Math.atan2(yi - lamp[1], zi - lamp[2]) * 180) / Math.PI, end = Math.min(178, (turn < 0 ? turn + 360 : turn) - 30);
   return pts.map(([z, y], i): P2 => {
     if (i < start - 2 || i === n - 1) return [z, y];
     const k = w * ease((i - start + 3) / 4), a = mix(-10, end, (i - start) / across) * (Math.PI / 180), t: P2 = [lamp[2] + r * Math.cos(a), lamp[1] + r * Math.sin(a)];
