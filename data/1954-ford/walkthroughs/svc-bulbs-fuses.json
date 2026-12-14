@@ -1,0 +1,297 @@
+{
+  "id": "svc-bulbs-fuses",
+  "title": "Bulbs, fuses and circuit breakers",
+  "system_id": "electrical",
+  "summary": "Find the right 6 volt bulb or fuse for each circuit, and replace the parking, tail and stop, dome and instrument lights.",
+  "applies_to": "1954 Ford passenger cars still on 6 volts. Bulb and fuse numbers come from Ford's Customline sheet, which has no Crestline column.",
+  "interval": "Check the lights before driving. Replace bulbs as they fail.",
+  "difficulty": "easy",
+  "tools": [
+    "Screwdrivers",
+    "6 V test light or voltmeter",
+    "Flashlight",
+    "Gloves or a clean rag"
+  ],
+  "supplies": [
+    "6 volt bulbs, by the numbers in the specs",
+    "Fuses, by the numbers in the specs",
+    "Electrical contact cleaner"
+  ],
+  "specs": [
+    {
+      "label": "Headlamp bulb",
+      "value": "4030",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "confidence": "factory",
+      "notes": "Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "High beam indicator bulb",
+      "value": "51",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "confidence": "factory",
+      "notes": "Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Parking, tail, stop and turn signal bulb",
+      "value": "1154",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "confidence": "factory",
+      "notes": "Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "License plate bulb",
+      "value": "63",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "confidence": "factory",
+      "notes": "Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Instrument, ignition lock, clock and dash control bulb",
+      "value": "55",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "confidence": "factory",
+      "notes": "Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Dome light bulb",
+      "value": "209",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "confidence": "factory",
+      "notes": "Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Turn signal indicator bulb",
+      "value": "51",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "confidence": "factory",
+      "notes": "Accessory. Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Map and courtesy light bulb",
+      "value": "63",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "confidence": "factory",
+      "notes": "Accessory. Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Glove box and heater control bulb",
+      "value": "55",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "confidence": "factory",
+      "notes": "Accessory. Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Radio dial bulb",
+      "value": "55, also 44",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "confidence": "factory",
+      "notes": "Accessory. Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Trunk light bulb",
+      "value": "81",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "confidence": "factory",
+      "notes": "Accessory. Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Circuit breaker: headlamps and high beam indicator",
+      "value": "30 amp",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "confidence": "factory",
+      "notes": "Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Circuit breaker: parking, tail, stop, license, instrument, ignition, clock and trunk lights",
+      "value": "15 amp, shared",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "confidence": "factory",
+      "notes": "Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Fuse: dome, map, glove box and courtesy lights",
+      "value": "SFE-14, shared",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "confidence": "factory",
+      "notes": "Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Fuse: turn signals",
+      "value": "SFE-14",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "confidence": "factory",
+      "notes": "Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Fuse: radio",
+      "value": "SFE-14",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "confidence": "factory",
+      "notes": "Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Fuse: clock",
+      "value": "SFE-2 or SFE-3",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "confidence": "factory",
+      "notes": "Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Fuse: heater",
+      "value": "SFE-20",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "confidence": "factory",
+      "notes": "Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Fuse: overdrive",
+      "value": "AGC-30",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "confidence": "factory",
+      "notes": "Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Cigar lighter",
+      "value": "30 amp thermal fuse",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "confidence": "factory",
+      "notes": "Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Battery voltage",
+      "value": "6 V",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)",
+      "confidence": "unverified"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Make sure the car is still 6 volt",
+      "text": "The bulb numbers here are for the original 6 volt system. Many old cars have been converted. Check the battery label or measure across the battery before buying bulbs.",
+      "part_ids": [
+        "battery"
+      ],
+      "spec_refs": [
+        20
+      ],
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)",
+      "caution": "A car converted to 12 volts needs different bulbs. A 6 volt bulb burns out at once on 12 volts."
+    },
+    {
+      "title": "Make it safe",
+      "text": "Turn the lights and ignition off and let hot bulbs cool. Disconnect the battery before working behind the instrument panel.",
+      "part_ids": [
+        "battery",
+        "light_switch",
+        "ign_switch"
+      ]
+    },
+    {
+      "title": "Work out what failed",
+      "text": "One dead light is usually its bulb, socket or ground. Several dead lights that share a fuse or breaker in the specs point to that fuse or breaker, or a fault on the circuit. Look at the bulb filament and for corrosion in the socket.",
+      "part_ids": [
+        "light_switch"
+      ]
+    },
+    {
+      "title": "Parking light",
+      "text": "- Remove the retaining screws, the ring and the lens.\n- Take out the old bulb. It has a bayonet base and two filaments, because it also works with the turn signal.\n- Fit the new bulb in the socket.\n- Refit the lens, ring and screws.",
+      "spec_refs": [
+        2
+      ],
+      "source_ref": "Ford 7098-54 p.107 (scan PDF p.38)"
+    },
+    {
+      "title": "Tail and stop light",
+      "text": "- Remove the mounting screws, the retaining ring and the lens.\n- Take out the old bulb. It is also a bayonet type with two filaments.\n- Fit the new bulb.\n- Refit the lens and ring. Make sure the lens sits evenly on its gasket, or water will get in.",
+      "part_ids": [
+        "tail_l",
+        "tail_r"
+      ],
+      "spec_refs": [
+        2
+      ],
+      "source_ref": "Ford 7098-54 p.107 (scan PDF p.38)"
+    },
+    {
+      "title": "Dome light",
+      "text": "Squeeze the plastic lens across its narrow side until the locking tabs let go, then lift it out of the housing. The bulb and the switch built into the lamp are behind it. Change the bulb and press the lens back until the tabs catch.\nThe manual shows one dome light and does not say which bodies use it. If the lamp in your hardtop looks different, do not force the lens.",
+      "spec_refs": [
+        5
+      ],
+      "source_ref": "Ford 7098-54 p.107 (scan PDF p.38)"
+    },
+    {
+      "title": "Instrument panel lights",
+      "text": "Reach behind the panel and pull the socket you need out of the back of it. Change the bulb and push the socket back in. Figure 9 on page 108 shows where each light is.",
+      "part_ids": [
+        "ign_switch"
+      ],
+      "spec_refs": [
+        1,
+        4,
+        6
+      ],
+      "source_ref": "Ford 7098-54 p.108 (scan PDF p.39)",
+      "caution": "Disconnect the battery first. Live terminals are close together behind the panel."
+    },
+    {
+      "title": "Headlamps and the other lights: what Ford says",
+      "text": "Page 107 says the remaining lights are replaced as on the 1953 car. Page 108 sends you to the 1953 Ford Passenger Car Shop Manual Supplement for headlamp aiming. We do not have the 1953 book, so use the bulb numbers in the specs and treat the next step as general advice.",
+      "spec_refs": [
+        0,
+        3,
+        7,
+        8,
+        9,
+        10
+      ],
+      "source_ref": "Ford 7098-54 p.107 (scan PDF p.38) Ford 7098-54 p.108 (scan PDF p.39)"
+    },
+    {
+      "title": "Headlamps and the other lights: general method",
+      "text": "For a headlamp, remove the trim ring, then the ring that holds the sealed unit. Leave the aiming screws alone. Support the lamp, pull the plug off the back and fit the new one the same way up. For small lamps, remove the lens or cover, then the bulb. Have the headlamp aim checked afterward.",
+      "caution": "Do not turn the aiming screws by mistake. They change where the beam points."
+    },
+    {
+      "title": "Replace a fuse",
+      "text": "Find the fuse for the dead circuit and match its number to the specs. Replace it with the same type and rating. If the new fuse blows too, stop and find the fault before fitting another. The pages we have checked do not show where each fuse sits.",
+      "spec_refs": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "caution": "Never fit a larger fuse than the one listed, and never bridge a fuse with wire or foil. The wiring can overheat and burn."
+    },
+    {
+      "title": "Circuit breakers",
+      "text": "The headlamps and most exterior lights are on circuit breakers, not fuses. If a breaker keeps opening, the circuit has a fault: look for it instead of changing the breaker for a bigger one.",
+      "part_ids": [
+        "light_switch"
+      ],
+      "spec_refs": [
+        11,
+        12
+      ],
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+      "caution": "Never bypass a circuit breaker or fit one with a higher rating."
+    },
+    {
+      "title": "Test everything",
+      "text": "Reconnect the battery. Check parking lights, low and high beam, tail, license plate, stop, turn signals, instruments and dome light. Ask someone to watch the rear while you press the brake pedal.",
+      "part_ids": [
+        "light_switch",
+        "tail_l",
+        "tail_r"
+      ]
+    }
+  ],
+  "source_ref": "Ford 7098-54 p.107 (scan PDF p.38) Ford 7098-54 p.108 (scan PDF p.39) Ford 7098-54 p.158 (scan PDF p.52) https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=11",
+  "status": "draft"
+}
