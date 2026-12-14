@@ -33,8 +33,8 @@ for (const [n, i] of Object.entries(info)) if (/^(body|standin_(body|cabin))_(?!
 
 const IN = 0.0254, FILE = "public/models/car-standin.glb";
 const car = new THREE.Scene(), groups: Record<string, THREE.Group> = {};
-// One material per finish, so the file stays small. Colors sit on the vertices.
-const materials = Object.fromEntries(Object.entries(FINISH).map(([k, f]) => [k, new THREE.MeshStandardMaterial({ ...f, color: 0xffffff, vertexColors: true, side: THREE.DoubleSide })]));
+// One material per finish, named after it, so the file stays small and the viewer knows which surface detail to add. Colors sit on the vertices.
+const materials = Object.fromEntries(Object.entries(FINISH).map(([k, f]) => [k, new THREE.MeshPhysicalMaterial({ ...f, name: k, color: 0xffffff, vertexColors: true, side: THREE.DoubleSide })]));
 for (const e of entries) {
   if (!groups[e.system]) { groups[e.system] = new THREE.Group(); groups[e.system].name = `sys_${e.system}`; car.add(groups[e.system]); }
   const m = new THREE.Mesh(e.geometry.scale(IN, IN, IN), materials[e.finish]);

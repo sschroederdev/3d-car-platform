@@ -188,7 +188,7 @@ const floorAt = (x: number, z: number) => { const f = flat(x); return f + (Math.
 function floor() {
   // It runs out under the sill plates and to the inner body panels.
   const out = (x: number) => (x > 30.2 ? 29.9 : x > -17.1 ? 29.6 : 30.35), X = [34.6, 34, 33.3, 32.6, 31.8, 31, 30, 29, 28, 27, 25, 20, 14, 7, 0, -10, -17, -17.3, -20, -29, -33, -36];
-  part(s, "standin_cabin_carpet", "cloth", [0, -8, 0], ink(MAT, skin(X.map((x) => [...range(-out(x), -10.3, 3), ...range(-9.4, 9.4, 14), ...range(10.3, out(x), 3)].map((z): P3 => [x, floorAt(x, z), z])))), { need: "Photo of the carpet or mats, for their color.", value: 3 });
+  part(s, "standin_cabin_carpet", "carpet", [0, -8, 0], ink(MAT, skin(X.map((x) => [...range(-out(x), -10.3, 3), ...range(-9.4, 9.4, 14), ...range(10.3, out(x), 3)].map((z): P3 => [x, floorAt(x, z), z])))), { need: "Photo of the carpet or mats, for their color.", value: 3 });
   // Dark pad over the firewall, from the toe board up behind the panel.
   part(s, "standin_cabin_firewall_pad", "rubber", [6, 2, 0], ink(0x26282a, skin([20.2, 21.5, 23, 24.5, 26, 27.2, 28.4, 31, 34, 37, 40].map((y) => merge(range(-29.9, 29.9, 14), range(-11, 11, 44)).map((z): P3 => [firewallX(y, z) - 0.6 - (y < 28.5 && Math.abs(z) < 10 ? 0.6 : 0), Math.max(y, floorAt(34, z) - 0.1), z])))), { need: "Photo of the firewall under the panel, to see what covers it.", value: 3 });
   // Ribbed rubber mats over the carpet in front.

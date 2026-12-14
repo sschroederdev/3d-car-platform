@@ -14,16 +14,19 @@ export const v3 = (p: P3) => new THREE.Vector3(...p);
 const AXES: Record<Axis, P3> = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] };
 const UP = new THREE.Vector3(0, 1, 0);
 
-// ---- finishes: one material per mesh, the color comes from the vertices ----
+// ---- finishes: one material per finish, named after it; the color comes from the vertices ----
+// The car is shown freshly restored: new paint under a clear coat, new chrome, clean rubber and cloth.
+// The viewer adds fine surface detail (casting grain, weave, pile) by material name, from src/three/detail.ts.
 export const FINISH = {
   iron: { metalness: 0.3, roughness: 0.55 },
   steel: { metalness: 0.75, roughness: 0.32 },
-  rubber: { metalness: 0, roughness: 0.85 },
-  paint: { metalness: 0.15, roughness: 0.28 },
-  chrome: { metalness: 1, roughness: 0.12 },
-  cloth: { metalness: 0, roughness: 0.8 },
-  glass: { metalness: 0.1, roughness: 0.06, transparent: true, opacity: 0.38 },
-} satisfies Record<string, THREE.MeshStandardMaterialParameters>;
+  rubber: { metalness: 0, roughness: 0.88, specularIntensity: 0.5 },
+  paint: { metalness: 0, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.03 },
+  chrome: { metalness: 1, roughness: 0.05 },
+  cloth: { metalness: 0, roughness: 0.85, sheen: 1, sheenRoughness: 0.6, sheenColor: 0x3a3a3a },
+  carpet: { metalness: 0, roughness: 0.95, sheen: 1, sheenRoughness: 0.8, sheenColor: 0x4a4a4a },
+  glass: { metalness: 0, roughness: 0.02, ior: 1.52, transparent: true, opacity: 0.32 },
+} satisfies Record<string, THREE.MeshPhysicalMaterialParameters>;
 export type Finish = keyof typeof FINISH;
 
 export const C = {
