@@ -1,8 +1,8 @@
 # Car Restoration Platform
 
-Source-cited parts database, wiring diagram, knowledge base and 3D viewer for classic cars. First car: 1954 Ford passenger car. The app ships as **1954 Ford Restoration Notes** (short name "54 Restoration").
+Open source-cited parts database, wiring diagram, knowledge base and 3D viewer for my 1954 ford crestline victoria.
 
-Every record has a source. Specifications marked `factory` come from the specification sheet Ford filled in for 1954 (`research/factory-spec-sheet-1954.md`); vendor and forum facts are marked `unverified`. There is no wiring data yet: it waits for a scan of the original 1954 factory diagram, and the build refuses placeholders.
+specs marked `factory` come from the specification sheet Ford filled in for 1954 (`research/factory-spec-sheet-1954.md`) vendor and forum facts are marked `unverified`. There is no wiring data yet: it waits for a scan of the original 1954 factory diagram, and the build refuses placeholders.
 
 ## Run
 ```
