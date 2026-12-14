@@ -152,6 +152,8 @@ function grille() {
 }
 
 // ---- lettering ----
+/** Chrome in its own shadow. */
+const CAST = 0x4c4f52;
 /** Strokes of the Crestline script in inches from the start of the C and up from its foot, read off a photo. */
 const CRESTLINE: P2[][] = [
   [[3.02, 0.89], [3.17, 1.17], [2.83, 1.26], [2.05, 1.2], [1.28, 1.01], [0.65, 0.73], [0.19, 0.39], [0, 0.11], [0.16, 0], [1.2, 0], [3.06, 0], [3.33, 0.45], [3.5, 0.4], [3.61, 0.34], [3.45, 0.03], [3.8, 0], [4.23, 0], [4.15, 0.11], [4.31, 0.34], [4.62, 0.42], [4.73, 0.3], [4.46, 0.16], [4.26, 0.11], [4.39, 0], [5.16, 0], [5.68, 0.5], [5.82, 0.19], [5.71, 0], [5.44, 0]],
@@ -166,8 +168,9 @@ const strokes = (list: P2[][], at: (u: number, v: number) => P3, r: number): Geo
 function emblems() {
   // The script reads forward on both sides of the car, so the right one is not a mirror image.
   const script = (side: 1 | -1) => {
-    const at = (u: number, v: number): P3 => { const x = side === 1 ? -40.2 + u : -28.8 - u, y = 24.65 + v, h = on("standin_body_quarter_panel__rh", [x, y, 80], [0, 0, -1]); return [x, y, side * (h.p.z + 0.1)]; }, d = at(...DOT);
-    return ink(C.chrome, ...strokes(CRESTLINE, at, 0.068), lathe([[0, 0.09], [0.05, 0.08], [0.085, 0], [0.085, -0.14], [0, -0.14]], d, [0, 0, side], 16));
+    const at = (lift: number) => (u: number, v: number): P3 => { const x = side === 1 ? -40.2 + u : -28.8 - u, y = 24.65 + v, h = on("standin_body_quarter_panel__rh", [x, y, 80], [0, 0, -1]); return [x, y, side * (h.p.z + lift)]; }, dot = (r: number, lift: number) => lathe([[0, 0.09], [r * 0.6, 0.08], [r, 0], [r, -0.14], [0, -0.14]], at(lift)(...DOT), [0, 0, side], 16);
+    // Bright face over the shaded foot of the casting, which keeps the thin strokes readable on light paint.
+    return [ink(CAST, ...strokes(CRESTLINE, at(0.04), 0.1), dot(0.12, 0.0)), ink(C.chrome, ...strokes(CRESTLINE, at(0.14), 0.066), dot(0.085, 0.1))];
   };
   part(s, "body_crestline_script", "chrome", [-6, 0, -56], script(-1), { sourced: "Two, one on each rear quarter.", need: "Length of the script and its distance from the door.", value: 2 });
   part(s, "body_crestline_script__rh", "chrome", [-6, 0, 56], script(1));

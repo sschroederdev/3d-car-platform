@@ -3,7 +3,7 @@
 // two 1954 Crestline Victorias (credits in public/models/README.md) by matching the camera to the wheels.
 import { arc, at, both as mirrored, Design, mm, rect, type P2, type P3 } from "./sc";
 
-const CHROME = 0xe4e6e8, GROOVE = 0xb4b7ba, BLACK = 0x17171a, RED = 0xa81414, BLUE = 0x1c3f8c, WHITE = 0xe9e6da, STEEL = 0xa9adb1, RUBBER = 0x232325, CLEAR = 0xdfe6e6, PAINT = 0x2f7f86, MIRROR = 0xc4d2d8;
+const CHROME = 0xe4e6e8, GROOVE = 0xb4b7ba, BLACK = 0x17171a, RED = 0xa81414, BLUE = 0x1c3f8c, WHITE = 0xe9e6da, STEEL = 0xa9adb1, RUBBER = 0x232325, CLEAR = 0xdfe6e6, MIRROR = 0xc4d2d8;
 const dir = ([x, y, z]: P3) => [x, -z, y], range = (n: number) => Array.from({ length: n }, (_, i) => i);
 /** Outline from its right half, without doubling points on the center line. */
 const both = (half: P2[]) => { const p = mirrored(half); return p.filter((q, i) => { const b = p[(i + 1) % p.length]; return Math.hypot(q[0] - b[0], q[1] - b[1]) > 1e-6; }); };
@@ -167,10 +167,10 @@ function plate() {
 }
 
 // ---- lamps ----
-/** Headlamp door, painted like the body. Axis x, 0 at the front edge of the fender. */
+/** Headlamp door. electrical.ts paints it in the color of the body. Axis x, 0 at the front edge of the fender. */
 function headlampDoor() {
   const m = new Trim(0.2);
-  m.lathe([[3.76, 0.8], [3.8, 1.0], [3.94, 1.1], [4.12, 1.02], [4.28, 0.7], [4.37, 0.2], [4.41, -0.6], [4.41, -1.2], [4.25, -1.2], [4.2, 0.2], [3.95, 0.75]], [0, 0, 0], [1, 0, 0], { new: "Door", color: PAINT });
+  m.lathe([[3.76, 0.8], [3.8, 1.0], [3.94, 1.1], [4.12, 1.02], [4.28, 0.7], [4.37, 0.2], [4.41, -0.6], [4.41, -1.2], [4.25, -1.2], [4.2, 0.2], [3.95, 0.75]], [0, 0, 0], [1, 0, 0], { new: "Door", color: STEEL });
   return m;
 }
 /** Bright cone and retaining ring inside the door. */

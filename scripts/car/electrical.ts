@@ -2,6 +2,7 @@
 // plug thread, bulb numbers. Locations of the regulator, relay and coil are estimated. No wires: none of their routes are sourced.
 import { C, ball, bothSides, box, crisp, cyl, deg, gear, hex, ink, inFrame, lathe, mirror, move, part, pipe, ring, slab, solid, spring, turn } from "./kit";
 import { HEADLAMP, TAILLAMP } from "./body";
+import { EXTERIOR } from "./colors";
 import { BELT_X, GEN_PULLEY, GEN_Y, GEN_Z } from "./engine";
 import { DASH_X, ENGINE } from "./layout";
 
@@ -87,7 +88,7 @@ function lamps() {
   const ahead = (name: string) => move(solid(name), HEADLAMP);
   bothSides(s, "standin_headlamp", "steel", [16, 0, 4], [ahead("headlampBeam"), ahead("headlampRim")], { sourced: "Two 4030 sealed beam lamps. Height and distance from the center line are Ford's, shop manual page 159.", need: "How far the front of the lamp sits behind the edge of the headlamp door.", value: 3 });
   bothSides(s, "standin_headlamp_lens", "glass", [20, 0, 4], ahead("headlampLens"));
-  bothSides(s, "standin_headlamp_ring", "paint", [26, 0, 4], ahead("headlampDoor"), { need: "Outside diameter and depth of the painted headlamp door.", value: 2 });
+  bothSides(s, "standin_headlamp_ring", "paint", [26, 0, 4], ink(EXTERIOR, ahead("headlampDoor")), { need: "Outside diameter and depth of the painted headlamp door.", value: 2 });
 
   // Tail lamp: round red lens in a slotted chrome band at the end of the fender, one 1154 bulb for tail, stop and turn.
   const behind = (name: string) => move(turn(solid(name), "y", Math.PI), [TAILLAMP[0] - 0.2, TAILLAMP[1], TAILLAMP[2]]);
