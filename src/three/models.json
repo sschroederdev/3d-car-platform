@@ -1046,7 +1046,7 @@
       },
       "standin_cabin_front_seat": {
         "sourced": "Cushion edge 13.0 in above the floor, cushion 18.2 in deep, seat back 13.8 in behind the wheel. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Width of the cushion, height of the seat back above it, and a photo of your seat pattern.",
+        "need": "Width of the cushion, height of the seat back above it, and a photo of the seat covers: their greens are only matched to the Skyhaze Green paint.",
         "value": 1
       },
       "standin_cabin_seat_frame": {
@@ -1055,7 +1055,7 @@
       },
       "standin_cabin_rear_seat": {
         "sourced": "Cushion edge 13.5 in above the floor, cushion 19.0 in deep. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Width of the cushion and height of the seat back.",
+        "need": "Width of the cushion, height of the seat back, and a photo of the covers for their color.",
         "value": 2
       },
       "standin_cabin_instrument_panel": {
@@ -1117,6 +1117,10 @@
       "standin_cabin_dimmer_switch": {
         "sourced": "On the toe board. Ford gives this for the Customline sedan, so a Crestline may differ."
       },
+      "standin_cabin_carpet": {
+        "need": "Photo of the carpet or mats, for their color.",
+        "value": 3
+      },
       "standin_cabin_firewall_pad": {
         "need": "Photo of the firewall under the panel, to see what covers it.",
         "value": 3
@@ -1131,7 +1135,7 @@
       },
       "standin_cabin_door_trim": {
         "sourced": "Follows the published shoulder and hip room. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Height of the chrome strip and of the arm rest above the sill.",
+        "need": "Height of the chrome strip and of the arm rest above the sill, and a photo of the door panel for its cloth and colors.",
         "value": 2
       },
       "standin_cabin_door_hardware": {
@@ -1139,11 +1143,11 @@
         "value": 3
       },
       "standin_cabin_quarter_trim": {
-        "need": "Photo of the panel beside the rear seat.",
+        "need": "Photo of the panel beside the rear seat, for its cloth and colors.",
         "value": 3
       },
       "standin_cabin_headliner": {
-        "need": "Number of seams across the headliner, and its color.",
+        "need": "Photo of the headliner, for its color and the number of seams.",
         "value": 3
       },
       "standin_cabin_garnish": {

@@ -2,9 +2,13 @@
 // Shapes were read off photos of two 1954 Crestline Victorias (credits in public/models/README.md). Every size here is an estimate.
 // Panel parts: x = 0 is the face of the instrument panel, the driver is at -x, and the origin is the middle of the part.
 // Door parts: drawn for the right-hand door, z = 0 is the door panel and the cabin is at -z.
+import { COLUMN, INTERIOR } from "../colors";
 import { arc, Design, mm, type P2, type P3 } from "./sc";
 
-const CREAM = 0xeadfc6, BLACK = 0x141416, DIAL = 0x10151a, CHROME = 0xe4e6e8, STEEL = 0xa9adb1, RUBBER = 0x1b1b1d, TRIM = 0x2d6f78, RED = 0xb01818, WHITE = 0xf2efe6, SILVER = 0xc4c9cc;
+/** A darker tone of the cabin color, for cloth, vinyl and carpet: k = 1 is the paint itself. */
+export const tone = (k: number) => [16, 8, 0].reduce((c, s) => c | (Math.round(((INTERIOR >> s) & 255) * k) << s), 0);
+
+const BLACK = 0x141416, DIAL = 0x10151a, CHROME = 0xe4e6e8, STEEL = 0xa9adb1, RUBBER = 0x1b1b1d, TRIM = tone(0.68), RED = 0xb01818, WHITE = 0xf2efe6, SILVER = 0xc4c9cc;
 type Op = Parameters<Design["cyl"]>[4];
 const IN: P3 = [-1, 0, 0]; // out of the panel, toward the driver
 
@@ -31,24 +35,24 @@ function window(m: Design, plateName: string, [y, z]: P2, [w, h]: P2, depth: num
 /** Half-round hood over the speedometer with the clear window behind its rim, and the ledge below with its two round ends. Origin in the middle of the dial's lower edge. */
 function speedometerHood() {
   const m = new Design(0.18);
-  arch(m, "rim", [[4.5, 0.7], [4.5, -0.75], [4.58, -0.95], [4.75, -1.05], [4.92, -1.0], [5.08, -0.8], [5.15, -0.4], [5.12, 0.9], [4.8, 0.9], [4.8, 0.7]], { new: "Rim", color: CREAM });
-  arch(m, "rear", [[4.55, 2.5], [5.1, 2.5], [5.0, 4.2], [4.72, 6.2], [4.3, 8.2], [3.9, 9.4], [3.6, 9.4]], { new: "Rear", color: CREAM });
+  arch(m, "rim", [[4.5, 0.7], [4.5, -0.75], [4.58, -0.95], [4.75, -1.05], [4.92, -1.0], [5.08, -0.8], [5.15, -0.4], [5.12, 0.9], [4.8, 0.9], [4.8, 0.7]], { new: "Rim", color: INTERIOR });
+  arch(m, "rear", [[4.55, 2.5], [5.1, 2.5], [5.0, 4.2], [4.72, 6.2], [4.3, 8.2], [3.9, 9.4], [3.6, 9.4]], { new: "Rear", color: INTERIOR });
   for (const k of [-1, 1]) {
     const name = `Cheek${k}`;
-    arch(m, `cheek${k + 1}`, [[4.6, 0.8], [5.12, 0.8], [5.1, 2.6], [4.6, 2.6]], { new: name, color: CREAM });
+    arch(m, `cheek${k + 1}`, [[4.6, 0.8], [5.12, 0.8], [5.1, 2.6], [4.6, 2.6]], { new: name, color: INTERIOR });
     m.box([1.7, 2, -k * 3], [2.4, 8, 6], { cut: name }); // one body per side
     m.box([1.7, 4.2, 0], [2.4, 3.0, 12], { cut: name }); // the clear part starts above this line
   }
   arch(m, "dial", [[0, 0.5], [4.6, 0.5], [4.6, 0.62], [0, 0.62]], { new: "Dial", color: DIAL });
   // Ledge, with a round socket at each end and the beam indicator in the middle.
-  m.cyl([-0.35, -0.45, -5.6], [0, 0, 1], 0.6, 11.2, { new: "Ledge", color: CREAM });
+  m.cyl([-0.35, -0.45, -5.6], [0, 0, 1], 0.6, 11.2, { new: "Ledge", color: INTERIOR });
   m.box([0.35, -0.42, 0], [1.5, 0.84, 11.0], { join: "Ledge" });
   const socket: P2[] = [[0.46, -0.2], [0.62, -0.15], [0.74, 0.1], [0.82, 0.8], [0.86, 2.4], [0, 2.4], [0, 0.7], [0.46, 0.7]];
   for (const k of [-1, 1]) {
-    m.lathe(socket, [-1.75, -0.4, k * 5.6], [1, 0, 0], { new: `Socket${k}`, color: CREAM });
+    m.lathe(socket, [-1.75, -0.4, k * 5.6], [1, 0, 0], { new: `Socket${k}`, color: INTERIOR });
     m.lathe([[0, 0.35], [0.46, 0.35], [0.46, 0.75], [0, 0.75]], [-1.75, -0.4, k * 5.6], [1, 0, 0], { new: `Hole${k}`, color: BLACK });
   }
-  m.lathe([[0.2, 0], [0.32, 0.05], [0.4, 0.3], [0.42, 0.9], [0, 0.9], [0, 0.25], [0.2, 0.25]], [-1.3, -0.42, 0], [1, 0, 0], { new: "Beam", color: CREAM });
+  m.lathe([[0.2, 0], [0.32, 0.05], [0.4, 0.3], [0.42, 0.9], [0, 0.9], [0, 0.25], [0.2, 0.25]], [-1.3, -0.42, 0], [1, 0, 0], { new: "Beam", color: INTERIOR });
   m.cyl([-1.12, -0.42, 0], [1, 0, 0], 0.2, 0.15, { new: "BeamLens", color: 0x7a1414 });
   // Cover of the odometer, standing out of the dial.
   m.box([0.2, 0.85, 0], [0.75, 0.72, 2.3], { new: "Odometer", color: 0x1d2328 });
@@ -134,7 +138,7 @@ function heaterControl() {
 function ashTrayDoor() {
   const m = new Design(0.15);
   const out: P2[] = [[-0.14, 1.05], [-0.16, 0.3], [-0.02, -0.4], [0.35, -0.95], [0.95, -1.25]], inner: P2[] = [[1.05, -1.1], [0.5, -0.8], [0.18, -0.3], [0.1, 0.3], [0.1, 1.05]];
-  m.extrude("z", [...out, ...inner], -3.05, 6.1, { new: "Door", color: CREAM });
+  m.extrude("z", [...out, ...inner], -3.05, 6.1, { new: "Door", color: INTERIOR });
   for (const k of [-1, 1]) m.extrude("x", [[k * 3.06, 1.1], [k * 3.3, 1.1], [k * 3.3, -1.4], [k * 2.72, -1.4]], -1, 3, { cut: "Door" });
   return m;
 }
@@ -161,11 +165,11 @@ function ignitionBezel() {
 /** Speaker grille pressed into the top of the panel: a frame with a row of slots. y = 0 is the panel. */
 function speakerGrille() {
   const m = new Design(0.18), plan: P2[] = [[-1.9, -6.55], [-1.75, -6.75], [1.4, -5.9], [1.85, -5.5], [1.85, 5.5], [1.4, 5.9], [-1.75, 6.75], [-1.9, 6.55]], inner = plan.map(([x, z]): P2 => [x * 0.88, z * 0.965]);
-  m.extrude("y", plan, -0.1, 0.2, { new: "Frame", color: CREAM });
+  m.extrude("y", plan, -0.1, 0.2, { new: "Frame", color: INTERIOR });
   m.extrude("y", inner, -0.2, 0.6, { cut: "Frame" });
   m.extrude("y", inner, -0.14, 0.08, { new: "Dark", color: 0x3a3833 });
   const n = 46;
-  for (let i = 0; i < n; i++) { const z = -5.95 + (11.9 * (i + 0.5)) / n, front = 1.62 - Math.max(0, Math.abs(z) - 5.3) * 2.2; m.box([(front - 1.66) / 2, 0.01, z], [front + 1.66, 0.12, 0.15], { new: `Bar${i}`, color: CREAM }); }
+  for (let i = 0; i < n; i++) { const z = -5.95 + (11.9 * (i + 0.5)) / n, front = 1.62 - Math.max(0, Math.abs(z) - 5.3) * 2.2; m.box([(front - 1.66) / 2, 0.01, z], [front + 1.66, 0.12, 0.15], { new: `Bar${i}`, color: INTERIOR }); }
   return m;
 }
 
@@ -186,20 +190,20 @@ function steeringWheel() {
 /** Steering column jacket with its bowl under the wheel, the clamp to the panel, the shift lever on the right and the turn signal lever on the left.
  * Same frame as the wheel: y runs up the column and the hub is at 0. It ends at the steering box, 37 in down. */
 function steeringColumn() {
-  const m = new Design(0.15), INK = 0x151517, low = -37.0;
-  m.lathe([[0.86, low], [0.95, low], [0.95, -5.6], [1.2, -5.2], [1.75, -4.6], [2.35, -3.5], [2.55, -2.75], [2.55, -2.6], [2.4, -2.6], [2.2, -3.3], [1.6, -4.4], [1.1, -5.1], [0.86, -5.6]], [0, 0, 0], [0, 1, 0], { new: "Jacket", color: INK });
-  m.lathe([[0.95, -35.6], [1.25, -35.5], [1.25, -34.4], [0.95, -34.3]], [0, 0, 0], [0, 1, 0], { new: "LowerCollar", color: INK });
-  m.lathe([[0.95, -7.6], [1.15, -7.5], [1.15, -6.2], [0.95, -6.1]], [0, 0, 0], [0, 1, 0], { new: "ShiftCollar", color: INK });
+  const m = new Design(0.15), low = -37.0;
+  m.lathe([[0.86, low], [0.95, low], [0.95, -5.6], [1.2, -5.2], [1.75, -4.6], [2.35, -3.5], [2.55, -2.75], [2.55, -2.6], [2.4, -2.6], [2.2, -3.3], [1.6, -4.4], [1.1, -5.1], [0.86, -5.6]], [0, 0, 0], [0, 1, 0], { new: "Jacket", color: COLUMN });
+  m.lathe([[0.95, -35.6], [1.25, -35.5], [1.25, -34.4], [0.95, -34.3]], [0, 0, 0], [0, 1, 0], { new: "LowerCollar", color: COLUMN });
+  m.lathe([[0.95, -7.6], [1.15, -7.5], [1.15, -6.2], [0.95, -6.1]], [0, 0, 0], [0, 1, 0], { new: "ShiftCollar", color: COLUMN });
   // Clamp where the jacket passes under the instrument panel.
   m.lathe([[0.95, -14.3], [1.3, -14.3], [1.3, -12.9], [0.95, -12.9]], [0, 0, 0], [0, 1, 0], { new: "Clamp", color: 0x232427 });
   for (const k of [-1, 1]) m.box([0.3, -13.6, k * 1.55], [1.0, 1.2, 0.9], { join: "Clamp" });
   // Shift lever: boss on the bowl, thin rod, long tapered grip.
-  m.cyl([0.25, -4.5, 1.2], [0.08, 0.05, 1], 0.42, 1.5, { new: "ShiftBoss", color: INK });
+  m.cyl([0.25, -4.5, 1.2], [0.08, 0.05, 1], 0.42, 1.5, { new: "ShiftBoss", color: COLUMN });
   const A: P3 = [0.37, -4.42, 2.7], D: P3 = [0.09, 0.13, 1];
-  m.lathe([[0, 0], [0.19, 0], [0.16, 5.2], [0.27, 5.5], [0.36, 6.6], [0.34, 8.0], [0.2, 8.5], [0, 8.6]], A, D, { new: "ShiftLever", color: INK });
+  m.lathe([[0, 0], [0.19, 0], [0.16, 5.2], [0.27, 5.5], [0.36, 6.6], [0.34, 8.0], [0.2, 8.5], [0, 8.6]], A, D, { new: "ShiftLever", color: COLUMN });
   // Turn signal lever, shorter, with a small knob.
-  m.cyl([0.1, -3.9, -1.5], [0, 0.04, -1], 0.3, 1.1, { new: "SignalBoss", color: INK });
-  m.lathe([[0, 0], [0.12, 0], [0.11, 2.2], [0.2, 2.35], [0.28, 2.9], [0.22, 3.3], [0, 3.42]], [0.1, -3.86, -2.6], [0.02, 0.1, -1], { new: "SignalLever", color: INK });
+  m.cyl([0.1, -3.9, -1.5], [0, 0.04, -1], 0.3, 1.1, { new: "SignalBoss", color: COLUMN });
+  m.lathe([[0, 0], [0.12, 0], [0.11, 2.2], [0.2, 2.35], [0.28, 2.9], [0.22, 3.3], [0, 3.42]], [0.1, -3.86, -2.6], [0.02, 0.1, -1], { new: "SignalLever", color: COLUMN });
   return m;
 }
 
@@ -231,7 +235,7 @@ function seatBase() {
   const m = new Design(0.3), side: P2[] = [[-9.6, 1.2], [8.2, 1.2], [9.3, 2.0], [9.7, 4.6], [9.3, 6.3], [-10.2, 6.3], [-10.4, 3.0]];
   for (const k of [-1, 1]) { // one half each side of the hump over the transmission
     const name = `Skirt${k}`, from = (a: number, b: number): [number, number] => [Math.min(a * k, b * k), b - a];
-    m.extrude("z", side, ...from(7.2, 28), { new: name, color: TRIM });
+    m.extrude("z", side, ...from(7.2, 28), { new: name, color: INTERIOR });
     m.extrude("z", side.map(([x, y]): P2 => [x * 0.93, y - (y < 3 ? 0.6 : -0.4)]), ...from(7, 26.8), { cut: name }); // open underneath, to the seat tracks
     m.extrude("x", [[k * 7, -0.5], [k * 10.6, -0.5], [k * 7.4, 6.8], [k * 7, 6.8]], -12, 24, { cut: name });
     for (const [i, y] of [2.2, 3.0, 3.8].entries()) m.box([-0.2 + i * 0.25, y, k * 28], [15.4 - i * 0.5, 0.26, 0.3], { cut: name });

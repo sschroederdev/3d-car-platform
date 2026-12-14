@@ -39,7 +39,7 @@ Five sets of photos settle the most:
 | Front fender (not in the parts list) | Photo straight from the side, taken from far away. |
 | Roof (not in the parts list) | Photo straight from the side, taken from far away. |
 | Grille (not in the parts list) | Photo straight from the front. |
-| Front seat (not in the parts list) | Width of the cushion, height of the seat back above it, and a photo of your seat pattern. |
+| Front seat (not in the parts list) | Width of the cushion, height of the seat back above it, and a photo of the seat covers: their greens are only matched to the Skyhaze Green paint. |
 | Instrument panel (not in the parts list) | Width between the doors at the strip, and the height of the strip above the floor. |
 | Panel trim (not in the parts list) | Length and height of the bright strip. |
 
@@ -91,10 +91,10 @@ Five sets of photos settle the most:
 | Crest emblem, door, quarter and back seat | Which of those places carry one on your car, and its height. |
 | Windshield seal, hardtop and convertible | Length around the windshield opening. |
 | Roof rail seal, hardtop | Length from the windshield post to the end of the quarter window. |
-| Rear seat (not in the parts list) | Width of the cushion and height of the seat back. |
+| Rear seat (not in the parts list) | Width of the cushion, height of the seat back, and a photo of the covers for their color. |
 | Speedometer (not in the parts list) | Width of the dial, and how far the hood stands above the panel. |
 | Gauges (not in the parts list) | Width of the chrome frame around both gauges. |
-| Door trim (not in the parts list) | Height of the chrome strip and of the arm rest above the sill. |
+| Door trim (not in the parts list) | Height of the chrome strip and of the arm rest above the sill, and a photo of the door panel for its cloth and colors. |
 
 ## Small things, when a part is off the car anyway
 | Part | What would make it exact |
@@ -169,12 +169,13 @@ Five sets of photos settle the most:
 | Speaker grille (not in the parts list) | Width of the speaker grille. |
 | Parking brake (not in the parts list) | Distance from the steering column. |
 | Pedals (not in the parts list) | Distance between the pedals, and the size of each pad. |
+| Carpet (not in the parts list) | Photo of the carpet or mats, for their color. |
 | Firewall pad (not in the parts list) | Photo of the firewall under the panel, to see what covers it. |
 | Floor mats (not in the parts list) | Photo of the front floor. |
 | Sill plate (not in the parts list) | Length and width of the sill plate. |
 | Door hardware (not in the parts list) | Distance from the front edge of the door to the window crank and to the door handle. |
-| Quarter trim (not in the parts list) | Photo of the panel beside the rear seat. |
-| Headliner (not in the parts list) | Number of seams across the headliner, and its color. |
+| Quarter trim (not in the parts list) | Photo of the panel beside the rear seat, for its cloth and colors. |
+| Headliner (not in the parts list) | Photo of the headliner, for its color and the number of seams. |
 | Garnish (not in the parts list) | Photo of the trim around the windshield from inside. |
 | Rear post trim (not in the parts list) | Photo of the rear roof post from inside. |
 | Dome lamp (not in the parts list) | Diameter of the lamp on the rear roof post. |

@@ -1,15 +1,18 @@
 // Cabin of the Victoria: instrument panel, controls, seats, door and quarter trim, headliner and floor.
 // Sourced (Ford's 1954 sheet): cushion edge heights and depths, wheel to seat back and cushion, gauge and lamp types, where the switches sit.
-// Shapes, layout and colors were read off photos of two 1954 Crestline Victorias (credits in public/models/README.md) and are estimated.
+// Painted metal is the owner's Skyhaze Green (colors.ts). The greens of cloth, vinyl and carpet are tones of it, not known colors.
+// Shapes and layout were read off photos of two 1954 Crestline Victorias (credits in public/models/README.md) and are estimated.
 // Switches, frames and hardware are SolidCraft solids (solidcraft/interior-parts.ts). Stretched cloth, pleats, the panel skin and everything
 // that has to follow the body shell are surfaces built here, because they take their shape from the functions in body.ts.
 import * as THREE from "three";
 import { C, ball, bothSides, box, crisp, cyl, deg, ink, lathe, mirror, part, pipe, skin, slab, solid, turn, type Geo, type P2, type P3 } from "./kit";
 import { GOLD, curve, glassEdge, glassZ, header, rearBase, rearTop, railY, railZ, roofAt, sideZ, windowRear, windshieldBase } from "./body";
+import { INTERIOR } from "./colors";
 import { DASH_X } from "./layout";
+import { tone } from "./solidcraft/interior-parts";
 import { WHEEL } from "./suspension-steering";
 
-const s = "body", FLOOR = 13.1, TRIM = 0x2d6f78, RIBBED = 0x2c7a80, LINER = 0x3b6f74, VINYL = 0xece5d3, PANEL = 0xeadfc6, MAT = 0x1f4549, BAND = 0x17181a, GLYPH = 0xdfe3c8, SILVER = 0xc9ced1;
+const s = "body", FLOOR = 13.1, TRIM = tone(0.68), RIBBED = tone(0.74), LINER = tone(0.8), VINYL = 0xece5d3, MAT = tone(0.4), BAND = 0x17181a, GLYPH = 0xdfe3c8, SILVER = 0xc9ced1;
 const range = (a: number, b: number, n: number) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
 const ease = (v: number) => { const t = Math.max(0, Math.min(1, v)); return t * t * (3 - 2 * t); };
 const merge = (...l: number[][]) => [...new Set(l.flat().map((v) => +v.toFixed(3)))].sort((a, b) => a - b);
@@ -76,7 +79,7 @@ function seats() {
   };
   part(s, "standin_cabin_front_seat", "cloth", [0, 14, 0], [
     ink(VINYL, ...stuffing(cushion, W), tufted(ct, [0, roll * 0.52, roll], cz, { buttons: cb }), above(tufted(ct, [roll, ct.len], [cz[0], cz[2], cz[4], cz[6], cz[8]], { puff: 0.5 })), piping(ct, () => roll, range(cz[0], cz[8], 10)), ...cb.map((b) => button(ct, b))), ...half(1), ...half(-1),
-  ], { sourced: "Cushion edge 13.0 in above the floor, cushion 18.2 in deep, seat back 13.8 in behind the wheel.", need: "Width of the cushion, height of the seat back above it, and a photo of your seat pattern.", value: 1 });
+  ], { sourced: "Cushion edge 13.0 in above the floor, cushion 18.2 in deep, seat back 13.8 in behind the wheel.", need: "Width of the cushion, height of the seat back above it, and a photo of the seat covers: their greens are only matched to the Skyhaze Green paint.", value: 1 });
   part(s, "standin_cabin_seat_frame", "paint", [0, 8, 0], [solid("seatBase").translate(back + 8.1, FLOOR + 0.3, 0), ink(C.chrome, ...[-1, 1].flatMap((k) => [box([back - 3.2, top - 2.3, k * 27.75], [4.0, 1.5, 0.3], 0.1), cyl([back - 4.2, top - 2.3, k * 27.7], [back - 4.2, top - 2.3, k * 28.1], 0.55, 0.5, 14)]))], { need: "Height of the painted skirt under the front seat, and its length.", value: 3 });
 
   const rTop = FLOOR + 13.5, f = -18.6, b = f - 19, R = 26.8;
@@ -89,8 +92,8 @@ function seats() {
   const seam = round(rs, 60).filter(([x, y]) => y > rTop + 8.6 && x > b - 7.4).map(([x, y]): P3 => [x + 0.02, y + 0.02, 0]).sort((p, q) => q[0] - p[0]);
   part(s, "standin_cabin_rear_seat", "cloth", [-10, 14, 0], [
     ink(VINYL, ...stuffing(rc, R), tufted(rt, [0, rr * 0.5, rr], rz, { buttons: rb }), above(tufted(rt, [rr, rt.len], [rz[0], rz[2], rz[4], rz[6], rz[8]], { puff: 0.5 })), piping(rt, () => rr, range(rz[0], rz[8], 10)), ...rb.map((q) => button(rt, q))),
-    ink(TRIM, padded(rs, -R, R, 1.6)), ink(VINYL, tufted(st, [0, st.len * 0.55, st.len], rz, { buttons: sb }), piping(st, () => st.len, range(rz[0], rz[8], 10)), ...sb.map((q) => button(st, q))), ink(0x245b63, pipe(seam, 0.1, 24, 6)),
-  ], { sourced: "Cushion edge 13.5 in above the floor, cushion 19.0 in deep.", need: "Width of the cushion and height of the seat back.", value: 2 });
+    ink(TRIM, padded(rs, -R, R, 1.6)), ink(VINYL, tufted(st, [0, st.len * 0.55, st.len], rz, { buttons: sb }), piping(st, () => st.len, range(rz[0], rz[8], 10)), ...sb.map((q) => button(st, q))), ink(tone(0.55), pipe(seam, 0.1, 24, 6)),
+  ], { sourced: "Cushion edge 13.5 in above the floor, cushion 19.0 in deep.", need: "Width of the cushion, height of the seat back, and a photo of the covers for their color.", value: 2 });
   // Shelf from the top of the seat back to the rear window.
   part(s, "standin_cabin_package_shelf", "cloth", [-14, 18, 0], ink(TRIM, skin(range(0, 1, 4).map((v) => range(-0.96, 0.96, 16).map((t): P3 => { const g = rearBase(t), x = Math.max(b - 5.2, g[0] + 0.9); return [x + (g[0] + 0.7 - x) * v, g[1] - 0.9 - 0.3 * Math.sin(Math.PI * v), g[2] * 0.985]; })))));
 }
@@ -112,7 +115,7 @@ function dash() {
   const upper = skin(roll.map(([dx, y]) => Zs.map((z): P3 => [Math.min(dashX(z) + (hood(z) && y > 40 ? Math.max(dx, 1.6) : dx), windshieldBase(Math.abs(z) / 30.3)[0] - 1.1), Math.min(y, windshieldBase(Math.abs(z) / 30.3)[1] - 0.25), z])));
   const sheet = (z0: number | ((y: number) => number), z1: number, ys: number[], n: number) => skin(ys.map((y) => range(typeof z0 === "number" ? z0 : z0(y), z1, n).map((z): P3 => [dashX(z) + under(y), y, z])));
   const shell = [upper, sheet(-END, STRIP.z0, [STRIP.top, STRIP.bottom], 2), sheet((y) => (y > STRIP.plate ? STRIP.z1 : STRIP.z1 - 0.6), END, [STRIP.top, STRIP.bottom], 8), sheet(-END, END, [STRIP.bottom, 34.3, 33.8, 33.3, 32.9, 32.65, 32.45], 18)];
-  part(s, "standin_cabin_instrument_panel", "paint", [10, 0, 0], ink(PANEL, ...shell), { need: "Width between the doors at the strip, and the height of the strip above the floor.", value: 1 });
+  part(s, "standin_cabin_instrument_panel", "paint", [10, 0, 0], ink(INTERIOR, ...shell), { need: "Width between the doors at the strip, and the height of the strip above the floor.", value: 1 });
 
   // Bright strip: polished lip leaning in at the top and the right end, engine-turned plate, rounded lip at the bottom.
   const zs = range(STRIP.z0, STRIP.z1, 16), lip = skin([[STRIP.top, 0], [STRIP.plate, STRIP.deep]].map(([y, d], i) => zs.map((z, k): P3 => [dashX(z) + d, y, k === 16 && i ? z - 0.9 : z])));
@@ -149,7 +152,7 @@ function dash() {
 
   // Glove box: the lid follows the panel, with a dark gap around it.
   const lid = (z0: number, z1: number, y0: number, y1: number, lift: number) => { const Y = [y0, y0 + 0.07, 33.5, 34.2, 35.2, y1 - 0.07, y1], Z = [z0, z0 + 0.07, ...range(z0, z1, 6).slice(1, -1), z1 - 0.07, z1]; return skin(Y.map((y, i) => Z.map((z, j): P3 => [dashX(z) + under(y) - (i && j && i < Y.length - 1 && j < Z.length - 1 ? lift : 0.01), y, z]))); };
-  part(s, "standin_cabin_glove_box", "paint", [-8, 0, 0], [ink(BAND, lid(10.65, 24.35, 32.78, 39.05, 0.03)), ink(PANEL, lid(10.75, 24.25, 32.88, 38.95, 0.12)), on(solid("gloveLock"), 36.9, 17.4, -0.12),
+  part(s, "standin_cabin_glove_box", "paint", [-8, 0, 0], [ink(BAND, lid(10.65, 24.35, 32.78, 39.05, 0.03)), ink(INTERIOR, lid(10.75, 24.25, 32.88, 38.95, 0.12)), on(solid("gloveLock"), 36.9, 17.4, -0.12),
     on(ink(GOLD, slab([[-0.55, 0.45], [-0.18, 0.2], [0, 0.42], [0.18, 0.2], [0.55, 0.45], [0.2, -0.28], [0, -0.5], [-0.2, -0.28]], "x", -0.1, 0.1)), 41.0, 17.9, 0.42)], { need: "Width and height of the glove box door.", value: 3 });
   part(s, "standin_cabin_ash_tray", "paint", [-7, -2, 0], [on(solid("ashTrayDoor"), 33.95, 0)], { need: "Width of the ash tray door.", value: 3 });
   part(s, "standin_cabin_heater_control", "paint", [-5, -4, 0], [solid("heaterControl"), ink(GLYPH, ...say("LOW", 0.2, -1.35, 0.5, -0.29), ...say("TEMP", 0.2, -0.35, 0.5, -0.29), ...say("HIGH", 0.2, 1.3, 0.5, -0.29), ...say("AIR", 0.17, -1.35, 0.08, -0.29), ...say("HEAT", 0.17, -0.35, 0.08, -0.29), ...say("DEFROST", 0.17, 1.22, 0.08, -0.29)), ink(BAND, ...say("FORD", 0.2, -1.6, -0.72, -0.37), ...say("MAGICAIRE", 0.19, 0.25, -0.72, -0.37), ...say("SYSTEM", 0.15, 1.55, -0.72, -0.37))].map((g) => on(g, 33.87, -8.4)), { need: "Width of the heater control.", value: 3 });
@@ -187,7 +190,7 @@ const floorAt = (x: number, z: number) => { const e = ease((10.3 - Math.abs(z)) 
 function floor() {
   // It runs out to the side trim ahead of and behind the sill plates.
   const out = (x: number) => (x > 28.1 || x < -14.1 ? wall(x, 14) : 30.5), X = [34.6, 34, 33.3, 32.6, 31.8, 31, 30, 29, 28, 27, 25, 20, 14, 7, 0, -10, -14, -14.3, -20, -29, -33, -36];
-  part(s, "standin_cabin_carpet", "cloth", [0, -8, 0], ink(MAT, skin(X.map((x) => [...range(-out(x), -10.3, 3), ...range(-9.4, 9.4, 14), ...range(10.3, out(x), 3)].map((z): P3 => [x, floorAt(x, z), z])))));
+  part(s, "standin_cabin_carpet", "cloth", [0, -8, 0], ink(MAT, skin(X.map((x) => [...range(-out(x), -10.3, 3), ...range(-9.4, 9.4, 14), ...range(10.3, out(x), 3)].map((z): P3 => [x, floorAt(x, z), z])))), { need: "Photo of the carpet or mats, for their color.", value: 3 });
   // Dark pad over the firewall, from the toe board up behind the panel.
   part(s, "standin_cabin_firewall_pad", "rubber", [6, 2, 0], ink(0x26282a, skin([20.2, 23, 26, 28.4, 31, 34, 37, 40].map((y) => range(-29.4, 29.4, 14).map((z): P3 => [firewall(y) - 0.45 - (y < 28.5 && Math.abs(z) < 10 ? 0.6 : 0) - Math.max(0, Math.abs(z) - 20) * 0.35, y, z])))), { need: "Photo of the firewall under the panel, to see what covers it.", value: 3 });
   // Ribbed rubber mats over the carpet in front.
@@ -217,24 +220,24 @@ function sides() {
   const F = 30.5, B = -16.2, at = (t: number) => F + (B - F) * t, xs = range(F, B, 8);
   const front = curve([Y.band, at(0.075)], [32, at(0.1)], [34, at(0.135)], [36, at(0.165)], [Y.rib, at(0.23)]);
   bothSides(s, "standin_cabin_door_trim", "cloth", [0, 0, 14], [
-    ink(PANEL, capOn(xs)), ink(RIBBED, ribbedOn(front, B)), ink(BAND, sheetOn(xs, [Y.strip, Y.band], 0.05), sheetOn(xs, [Y.foot, Y.kick], 0.05)), ink(VINYL, squaresOn(range(F, B, 6), [Y.kick, (Y.kick + Y.strip) / 2, Y.strip])), hang("armRest", at(0.475), 28.2),
-  ], { sourced: "Follows the published shoulder and hip room.", need: "Height of the chrome strip and of the arm rest above the sill.", value: 2 });
+    ink(INTERIOR, capOn(xs)), ink(RIBBED, ribbedOn(front, B)), ink(BAND, sheetOn(xs, [Y.strip, Y.band], 0.05), sheetOn(xs, [Y.foot, Y.kick], 0.05)), ink(VINYL, squaresOn(range(F, B, 6), [Y.kick, (Y.kick + Y.strip) / 2, Y.strip])), hang("armRest", at(0.475), 28.2),
+  ], { sourced: "Follows the published shoulder and hip room.", need: "Height of the chrome strip and of the arm rest above the sill, and a photo of the door panel for its cloth and colors.", value: 2 });
   bothSides(s, "standin_cabin_door_hardware", "chrome", [0, 0, 8], [ink(C.chrome, lineOn(F, B, Y.molding, 0.13), lineOn(F, B, Y.strip, 0.14)), hang("cabinDoorHandle", at(0.4), 34.7), hang("windowCrank", at(0.16), 28.6), ink(C.chrome, lathe([[0, 0], [0.2, 0.02], [0.17, 0.7], [0.3, 1.1], [0.26, 1.3], [0, 1.35]], [B + 2.2, Y.top + 0.2, wall(B, 41) + 0.1], "y", 12))], { need: "Distance from the front edge of the door to the window crank and to the door handle.", value: 3 });
   const Q0 = -17.0, Q1 = -41, qs = range(Q0, Q1, 6), rest = slab([[0, 0], [-0.2, 3.1], [-1.2, 3.6], [-2.6, 3.4], [-2.9, 2.6], [-2.7, 0.2]].map(([z, y]): P2 => [z + wall(-27, 28), y + Y.strip + 0.1]), "x", -37.5, 15.5, { bevel: 0.4 });
-  bothSides(s, "standin_cabin_quarter_trim", "cloth", [-6, 0, 14], [ink(PANEL, capOn(qs)), ink(RIBBED, ribbedOn(() => Q0, Q1)), ink(BAND, sheetOn(qs, [Y.strip, Y.band], 0.05), above(sheetOn(qs, [Y.foot, Y.kick], 0.05)), rest), ink(VINYL, above(squaresOn(range(Q0, Q1, 3), [Y.kick, (Y.kick + Y.strip) / 2, Y.strip]))), ink(C.chrome, lineOn(Q0, Q1, Y.molding, 0.13), lineOn(Q0, Q1, Y.strip, 0.14)), hang("windowCrank", -19.2, 31.6)], { need: "Photo of the panel beside the rear seat.", value: 3 });
+  bothSides(s, "standin_cabin_quarter_trim", "cloth", [-6, 0, 14], [ink(INTERIOR, capOn(qs)), ink(RIBBED, ribbedOn(() => Q0, Q1)), ink(BAND, sheetOn(qs, [Y.strip, Y.band], 0.05), above(sheetOn(qs, [Y.foot, Y.kick], 0.05)), rest), ink(VINYL, above(squaresOn(range(Q0, Q1, 3), [Y.kick, (Y.kick + Y.strip) / 2, Y.strip]))), ink(C.chrome, lineOn(Q0, Q1, Y.molding, 0.13), lineOn(Q0, Q1, Y.strip, 0.14)), hang("windowCrank", -19.2, 31.6)], { need: "Photo of the panel beside the rear seat, for its cloth and colors.", value: 3 });
 }
 
 function roof() {
   // Cloth stretched over bows: each bow is a sewn seam, and the cloth sags a little between them.
   const bows = [0.03, 0.18, 0.34, 0.5, 0.62, 0.73, 0.83, 0.91, 0.97], U = stations(bows, 0.004, 0.03), V = range(-0.97, 0.97, 18);
   const liner = (u: number, t: number, extra = 0): P3 => { const p = roofAt(u, t), i = Math.max(1, bows.findIndex((b) => b >= u - 1e-6)), a = bows[i - 1], b = bows[i], sag = 0.28 * Math.sin((Math.PI * (u - a)) / (b - a)); return [p[0], p[1] - 0.95 - (0.35 + sag * 0.6) * (1 - Math.abs(t) ** 3) + extra, p[2] * 0.985]; };
-  part(s, "standin_cabin_headliner", "cloth", [0, 24, 0], [ink(LINER, skin(U.map((u) => V.map((t) => liner(u, t))))), ink(0x2a5358, ...bows.slice(1, -1).map((u) => pipe(V.filter((_, i) => i % 2 === 0).map((t) => liner(u, t, -0.03)), 0.07, 18, 4)))], { need: "Number of seams across the headliner, and its color.", value: 3 });
+  part(s, "standin_cabin_headliner", "cloth", [0, 24, 0], [ink(LINER, skin(U.map((u) => V.map((t) => liner(u, t))))), ink(tone(0.55), ...bows.slice(1, -1).map((u) => pipe(V.filter((_, i) => i % 2 === 0).map((t) => liner(u, t, -0.03)), 0.07, 18, 4)))], { need: "Photo of the headliner, for its color and the number of seams.", value: 3 });
   // Trim around the windshield, along the roof rails, over the rear posts and around the rear window.
   const post = range(0.02, 0.96, 6).map((v) => { const a = windshieldBase(1), b = header(1); return [a[0] + (b[0] - a[0]) * v - 1.3, a[1] + (b[1] - a[1]) * v - 0.2, a[2] + (b[2] - a[2]) * v - 1.1] as P3; });
   const section = (p: P3, i: number): P3[] => { const w = 1.5 - i * 0.1; return [[p[0] + 0.5, p[1], p[2] + 0.5], [p[0] + 0.3, p[1], p[2] - 0.5], [p[0] - 0.4, p[1], p[2] - 0.75], [p[0] - w, p[1], p[2] - 0.35], [p[0] - w - 0.1, p[1], p[2] + 0.5]]; };
   const a = skin(post.map(section)), over = (line: (t: number) => P3, dx: number, dy: number, k: number, r: number, t1 = 0.96) => pipe(range(-t1, t1, 14).map((t): P3 => { const p = line(t); return [p[0] + dx, p[1] + dy, p[2] * k]; }), r, 28, 6);
   const rail = pipe(range(16.5, -47, 12).map((x): P3 => [x, railY(x) - 1.0, railZ(x) - 1.35]), 0.5, 24, 6), edge = pipe(range(0.04, 0.96, 8).map((v): P3 => { const p = glassEdge(v); return [p[0] + 0.9, p[1] - 0.1, p[2] - 1.0]; }), 0.45, 16, 6);
-  part(s, "standin_cabin_garnish", "paint", [0, 14, 0], [ink(PANEL, a, mirror(a)), ink(TRIM, over(header, -1.3, -0.75, 0.96, 0.6), rail, mirror(rail), over(rearTop, 1.1, -0.9, 0.95, 0.5), edge, mirror(edge)), ink(PANEL, over(rearBase, 1.2, -0.35, 0.95, 0.4, 0.9))], { need: "Photo of the trim around the windshield from inside.", value: 3 });
+  part(s, "standin_cabin_garnish", "paint", [0, 14, 0], [ink(INTERIOR, a, mirror(a)), ink(INTERIOR, over(header, -1.3, -0.75, 0.96, 0.6), rail, mirror(rail), over(rearTop, 1.1, -0.9, 0.95, 0.5), edge, mirror(edge)), ink(INTERIOR, over(rearBase, 1.2, -0.35, 0.95, 0.4, 0.9))], { need: "Photo of the trim around the windshield from inside.", value: 3 });
   const sail = [0.03, 0.2, 0.4, 0.6, 0.8, 0.98].map((v) => range(0, 1, 5).map((w): P3 => { const p = windowRear(v), q = glassEdge(v); return [p[0] + (q[0] - p[0]) * w, p[1] + (q[1] - p[1]) * w, p[2] + (q[2] - p[2]) * w - 0.95]; }));
   sail.push(sail[sail.length - 1].map(([x, y, z]): P3 => [x, y - 2.6, z + 1.2])); // down behind the seat, over the bare metal
   bothSides(s, "standin_cabin_rear_post_trim", "cloth", [-8, 10, 12], ink(TRIM, skin(sail)), { need: "Photo of the rear roof post from inside.", value: 3 });
