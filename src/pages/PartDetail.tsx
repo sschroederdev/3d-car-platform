@@ -13,7 +13,7 @@ function ConnItem({ c, partId }: { c: Connection; partId: string }) {
   const p = vehicle.parts.find((x) => x.id === partOf(other));
   const pin = other.includes(":") ? ` (${other.split(":")[1]})` : "";
   const kind = c.base_color ? `${wireLabel(c.base_color, c.tracer_color)} wire` : c.kind.replace("_", " ");
-  return <li>{p ? <a href={href.part(p.id)}>{p.name}</a> : other}{pin} by {kind}{c.notes && ` (${c.notes})`}</li>;
+  return <li>{p ? <a href={href.part(p.id)}>{p.name}</a> : other}{pin} by {kind}{c.notes && <p className="note">{c.notes}</p>}</li>;
 }
 
 export function PartDetail({ id }: { id: string }) {
@@ -22,7 +22,7 @@ export function PartDetail({ id }: { id: string }) {
     return (
       <main className="page part-detail">
         <h1>Part not found</h1>
-        <p>No part with id "{id}". <a href={href.parts}>Browse all parts</a></p>
+        <p>The parts list has no "{id}". <a href={href.parts}>Browse all parts</a></p>
       </main>
     );
   }

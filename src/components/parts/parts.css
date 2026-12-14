@@ -25,13 +25,17 @@ main.page .sys h2 { margin: 8px 0 0; font-family: var(--sans); font-size: 14px; 
 /* Links meant for a thumb: full-height rows, and spaced site names for sources */
 .links { list-style: none; margin: 0; padding: 0; }
 .links a { display: inline-block; padding: 10px 0; }
+.links .note { margin: 0 0 8px; font-size: 14px; color: var(--ink-3); }
 .src { line-height: 44px; }
-.src a { display: inline-block; margin-right: 8px; }
-.part-detail .src { padding: 0; }
+.src .ref { display: inline-block; margin-right: 12px; }
+.part-detail .src { padding-block: 0; }
+@media (pointer: fine) {
+  .src { line-height: 28px; }
+  .part-detail .src { padding-block: 6px; }
+}
 .kb-entry .src { margin: 0 0 16px; font-size: 14px; color: var(--ink-3); }
-.kb-entry div > ul { padding-left: 20px; }
+.kb-entry div > ul { max-width: 68ch; padding-left: 20px; }
 
 .serial { margin-top: 40px; }
 .serial input { font-family: var(--mono); }
 .serial dl div { display: contents; }
-.serial dt { text-transform: capitalize; }

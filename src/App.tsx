@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { href, useRoute, type Route } from "./lib/router";
 import { Wiring } from "./pages/Wiring";
 import { Parts } from "./pages/Parts";
@@ -42,6 +42,11 @@ function Page({ route }: { route: Route }) {
 export function App() {
   const current = useRoute();
   const route = current.page === "wiring" && !HAS_WIRES ? NOT_FOUND : current;
+  // A new page starts at its top. Runs before the Knowledge page scrolls to a linked entry.
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0); // phones scroll the window, wider screens scroll <main>
+    document.querySelector("main")?.scrollTo(0, 0);
+  }, [current]);
   useEffect(() => {
     const page =
       route.page === "part" ? vehicle.parts.find((p) => p.id === route.id)?.name ?? TITLES.part

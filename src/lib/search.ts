@@ -29,7 +29,7 @@ export function search(v: Vehicle, query: string): Hit[] {
     const [base, tracer] = colors;
     for (const w of v.connections) {
       if (w.kind === "wire" && w.base_color === base && (!tracer || w.tracer_color === tracer)) {
-        hits.push({ kind: "connection", id: w.id, label: `${wireLabel(w.base_color, w.tracer_color)} (${w.from} → ${w.to})` });
+        hits.push({ kind: "connection", id: w.id, label: `${wireLabel(w.base_color, w.tracer_color)} (${w.from} to ${w.to})` });
       }
     }
   }

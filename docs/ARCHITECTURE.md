@@ -44,7 +44,7 @@ Add a system by dropping files into `parts/` and `connections/`; `src/data.ts` (
 | Offline | Service worker caches app shell and data (`public/sw.js`) | Same |
 | Hosting | Cloudflare Pages, scans on R2 | Same |
 | Desktop | None | Tauri wrapper around the same build if asked for (see ADR 0001) |
-| 3D | Whole-car GLB with one shape per part (`scripts/gen-standin.ts`, shapes in `scripts/car/`, what to measure in `docs/3D-MEASUREMENTS.md`), react-three-fiber (`src/three`), see-through body, interior view, one system at a time, zoom to part, explode by system then part | Real scans per assembly |
+| 3D | Whole-car GLB with one shape per part (`scripts/gen-standin.ts`, shapes in `scripts/car/`, what to measure in `docs/3D-MEASUREMENTS.md`), react-three-fiber (`src/three`), restored-look materials with surface detail and UVs made on loading, studio lighting (see `public/models/README.md`), see-through body, interior view, one system at a time, zoom to part, explode by system then part | Real scans per assembly |
 
 ## Highlight rules
 - Tap a **part**: every connection on it, continuing through splices and connectors, stopping at the next real part.

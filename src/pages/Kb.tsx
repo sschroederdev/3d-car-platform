@@ -27,7 +27,7 @@ export function Kb() {
     <main className="page">
       <h1>Knowledge</h1>
       <input type="search" aria-label="Search knowledge" placeholder="Search, e.g. firing order" value={q} onChange={(e) => setQ(e.target.value)} />
-      {entries.length === 0 && <p>No entries match.</p>}
+      {entries.length === 0 && <p>No entries match "{q.trim()}".</p>}
       {problems.length > 0 && <h2>Common problems</h2>}
       {problems.map(view)}
       {reference.length > 0 && <h2>Reference</h2>}

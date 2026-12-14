@@ -3,10 +3,12 @@ import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { Box3, DirectionalLight, Group, MathUtils, Mesh, MeshStandardMaterial, Object3D, PerspectiveCamera, PMREMGenerator, Sphere, Vector3 } from "three";
+import { Box3, DirectionalLight, Group, MathUtils, Mesh, MeshStandardMaterial, NeutralToneMapping, Object3D, PerspectiveCamera, PMREMGenerator, Sphere, Vector3 } from "three";
 import { vehicle } from "../data";
 import { href } from "../lib/router";
+import { addDetail, hasDetail } from "./detail";
+import { disposeStudio, studioScene } from "./studio";
+import { boxUv } from "./uv";
 import { baseNode, explodeBySystem, groupBySystem, isBody, modelForNode, partForNode, type Vec3 } from "./logic";
 import MODEL_DATA from "./models.json";
 import "./viewer.css";
@@ -123,15 +125,16 @@ function Controls({ frame, offsets, exploded, inside, pad }: { frame: Mesh[]; of
   return null;
 }
 
-/** Studio reflections, one key light and a soft shadow on the floor. The reflection map is generated on the device, so nothing is fetched. */
+/** A car photo studio's reflections (studio.ts), one key light and a soft shadow on the floor. The reflection map is generated on the device, so nothing is fetched. */
 function Studio({ scene, floor }: { scene: Object3D; floor: boolean }) {
   const get = useThree((s) => s.get);
   useEffect(() => {
     const { gl, scene: root } = get();
     const pmrem = new PMREMGenerator(gl);
-    const env = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    const studio = studioScene(), env = pmrem.fromScene(studio, 0.03);
+    disposeStudio(studio);
     root.environment = env.texture;
-    root.environmentIntensity = 0.75;
+    root.environmentIntensity = 1;
     return () => { root.environment = null; env.dispose(); pmrem.dispose(); };
   }, [get]);
   const { center, radius, bottom } = useMemo(() => {
@@ -187,7 +190,14 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
       }
       for (const m of found) {
         // Optimized files share materials between meshes; highlighting and fading need one per mesh.
-        if (!m.userData.ownMaterial) m.material = (m.material as MeshStandardMaterial).clone();
+        // Surface detail (detail.ts) sits on UVs in meters, made here from the positions (uv.ts).
+        if (!m.userData.ownMaterial) {
+          const mat = m.material = (m.material as MeshStandardMaterial).clone();
+          if (hasDetail(mat.name)) {
+            if (!m.geometry.getAttribute("uv")) { const g = boxUv(m.geometry, m.scale); m.geometry.dispose(); m.geometry = g; }
+            addDetail(mat);
+          }
+        }
         m.userData.ownMaterial = true;
         kept.set(m.name, m);
       }
@@ -236,7 +246,7 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
       <h1 className="sr-only">3D viewer</h1>
       <div className="v3d-stage">
         <div className="v3d-canvas">
-          <Canvas shadows camera={{ position: HOME, fov: FOV }} dpr={[1, 2]} onPointerMissed={() => setSelected(null)}>
+          <Canvas shadows camera={{ position: HOME, fov: FOV }} dpr={[1, 2]} gl={{ toneMapping: NeutralToneMapping }} onPointerMissed={() => setSelected(null)}>
             <Studio scene={scene} floor={!exploded && !system} />
             <Model scene={scene} meshes={meshes} shown={shown} offsets={offsets} selected={selected} exploded={exploded} seeThrough={seeThrough} bodyOnly={system === "body"} onSelect={inside ? () => {} : setSelected} />
             <Controls frame={frame} offsets={offsets} exploded={exploded} inside={inside} pad={selected ? 3 : 1} />
@@ -245,7 +255,7 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
         {credit && (
           <p className="v3d-credit">
             Based on <a href={credit.source}>{credit.title}</a> by {credit.authorUrl ? <a href={credit.authorUrl}>{credit.author}</a> : credit.author},
-            licensed under <a href={credit.licenseUrl}>{credit.license}</a>. Modified: decimated and compressed.
+            licensed under <a href={credit.licenseUrl}>{credit.license}</a>. Changed here: fewer polygons and a compressed file.
           </p>
         )}
         {__LOCAL_CAR__ && stated && (
@@ -281,14 +291,14 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
               {basis?.need && <p>To make it exact: {basis.need}</p>}
             </>
             : inside ? <p>Drag to look around.</p>
-            : <p>Drag to turn, pinch or scroll to zoom. {hasBody && !system && !seeThrough && !exploded ? "Use See-through to tap the parts inside." : "Tap a part to see its name."}</p>}
+            : <p>Drag to turn, pinch or scroll to zoom. {hasBody && !system && !seeThrough && !exploded ? <>Turn on <span className="v3d-term">See-through</span> to tap the parts inside.</> : "Tap a part to see its name."}</p>}
         </div>
         <div className="v3d-buttons">
           {hasCabin && <button type="button" aria-pressed={inside} onClick={goInside}>Interior</button>}
           {hasBody && <button type="button" aria-pressed={seeThrough} onClick={() => { setInside(false); setSeeThrough(!seeThrough); }}>See-through</button>}
           <button type="button" aria-pressed={exploded} onClick={() => { setInside(false); setExploded(!exploded); }}>Exploded</button>
         </div>
-        <details>
+        <details className="sys">
           <summary>Parts in this model</summary>
           <ul className="v3d-nodes">
             {shown.filter((m) => inData(m.name) && baseNode(m.name) === m.name).map((m) => (

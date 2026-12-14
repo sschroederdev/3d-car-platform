@@ -1,5 +1,7 @@
+import { Document, NodeIO } from "@gltf-transform/core";
+import { ALL_EXTENSIONS, type Clearcoat } from "@gltf-transform/extensions";
 import { describe, expect, it } from "vitest";
-import { place, toApp } from "./local-car";
+import { material, place, toApp } from "./local-car";
 
 describe("toApp", () => {
   it("puts the front at +X, the car's left at -Z and height at +Y, without mirroring", () => {
@@ -24,5 +26,16 @@ describe("place", () => {
   it("leaves out the other company's plates and stops on an unknown material", () => {
     expect(place({ material: "LicPlate_blue", min: [0, 0, 0], max: [0, 0, 0] })).toBeNull();
     expect(() => at("mystery", [0, 0, 0], [1, 1, 1])).toThrow(/mystery/);
+  });
+});
+
+describe("material", () => {
+  it("puts a clear coat on the paint only, and keeps it through a write", async () => {
+    const doc = new Document();
+    for (const f of ["shell", "trim", "glass"]) material(doc, f);
+    const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
+    const back = await io.readBinary(await io.writeBinary(doc));
+    const coat = Object.fromEntries(back.getRoot().listMaterials().map((m) => [m.getName(), m.getExtension<Clearcoat>("KHR_materials_clearcoat")?.getClearcoatFactor()]));
+    expect(coat).toEqual({ shell: 1, trim: undefined, glass: undefined });
   });
 });
