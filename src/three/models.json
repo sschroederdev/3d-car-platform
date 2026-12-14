@@ -1071,6 +1071,10 @@
         "need": "Height of the floor above the ground at the front seat, and width and height of the tunnel there.",
         "value": 3
       },
+      "standin_body_inner_fender": {
+        "need": "Photo into the front wheel opening with the wheel off, to see the shape of the inner fender.",
+        "value": 3
+      },
       "standin_body_side_trim": {
         "need": "Height of the molding on the door and at the tail lamp, and a straight-on photo of the wedge behind the door and of the stone shield.",
         "value": 2

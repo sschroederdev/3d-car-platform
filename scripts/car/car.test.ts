@@ -2,7 +2,7 @@ import { Box3, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from "t
 import { expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import models from "../../src/three/models.json";
-import { body } from "./body";
+import { body, range } from "./body";
 import { trim } from "./body-trim";
 import { cabin } from "./cabin";
 import { drivetrainAndBrakes } from "./drivetrain-brakes";
@@ -57,3 +57,17 @@ it("keeps the hood hinges, their springs and pads under the hood", () => {
     expect(over, name).toBeLessThan(0);
   }
 });
+
+it("hides the engine behind the inner fender when looking in over a front tire", () => {
+  const engineBay = entries.filter((e) => ["engine", "cooling", "fuel", "electrical"].includes(e.system)).map((e) => e.name);
+  for (const [k, rh] of [[1, "__rh"], [-1, ""]] as const) {
+    const all = [`standin_body_front_fender${rh}`, `standin_tire_front${rh}`, `standin_wheel_front${rh}`, `standin_wheel_cover_front${rh}`, `standin_body_inner_fender${rh}`, ...engineBay];
+    for (const eye of [[57.9, 28.3, 53], [68.9, 33.9, 79], [45, 33.9, 79]] as const) for (const x of range(44, 71, 12)) for (const y of range(21, 26.5, 5)) {
+      const first = hits(all, [eye[0], eye[1], k * eye[2]], [x - eye[0], y - eye[1], k * (34 - eye[2])])[0]?.object.name ?? "";
+      expect(engineBay, `${first} from ${eye} at ${x}, ${y}`).not.toContain(first);
+    }
+    // The arch stays off the tire.
+    const tire = corners(`standin_tire_front${rh}`).filter(([, y, z], i) => i % 7 === 0 && y > 16 && Math.abs(z) < 29);
+    for (const p of tire) for (const h of hits([`standin_body_inner_fender${rh}`], p, [0, 1, 0]).slice(0, 1)) expect(h.distance).toBeGreaterThan(0.3);
+  }
+}, 60_000);

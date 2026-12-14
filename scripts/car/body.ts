@@ -197,7 +197,7 @@ function inner() {
   part(s, "standin_body_floor", "iron", [0, -20, 0], solid("bodyFloor"), { need: "Height of the floor above the ground at the front seat, and width and height of the tunnel there.", value: 3 });
   part(s, "standin_body_firewall", "paint", [4, 6, 0], painted("bodyFirewall", (x) => x < 0));
   bothSides(s, "standin_body_door_opening", "paint", [0, -6, 22], painted("bodyDoorOpening"));
-  bothSides(s, "standin_body_inner_fender", "iron", [0, 10, 12], solid("bodyInnerFender"));
+  bothSides(s, "standin_body_inner_fender", "iron", [0, 10, 12], solid("bodyInnerFender"), { need: "Photo into the front wheel opening with the wheel off, to see the shape of the inner fender.", value: 3 });
   part(s, "standin_body_radiator_support", "iron", [26, 0, 0], solid("bodyRadiatorSupport"));
   bothSides(s, "standin_body_rear_wheelhouse", "iron", [0, 10, -6], solid("bodyWheelhouse"));
 }

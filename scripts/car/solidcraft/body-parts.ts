@@ -333,12 +333,17 @@ function firewall() {
   d.cut("Firewall", X(0), rounded(-13.1, 32.4, 5.2, 2.6, 0.5), -50, 25); // brake master cylinder
   return d;
 }
-/** Apron between the engine and the front wheel: a flange under the fender edge, a pressed rib, and an arch over the tire. */
+/** Apron between the engine and the front wheel: a flange under the fender edge, a pressed rib, and an arch over the tire that reaches in to a wall beside it.
+    No source shows its shape. The arch is drawn plain, clear of the tire, under the battery tray and above the upper arm. */
 function innerFender() {
   const d = new Body(0.4), low = (x: number) => 16 + 11.8 * Math.max(0, 1 - Math.abs((x - XF) / 16) ** 2.2);
   d.folded("Apron", DARK, [36.4, 39, 41, 42, 43, 44.5, 46.5, 49, 52, 55, 57.75, 60.5, 63.5, 66.5, 69, 71, 72.5, 73.5, 74.5].map((x) => {
     const t = innerY(x) - 0.95, z = innerZ(x), w = Math.max(26.7, z - 0.6), b = low(x), m = (k: number) => mix(b, t, k);
     return [X(x), [[z + 0.12, t + 0.7], [z + 0.12, t], [w, t - 0.8], [26.75, m(0.78)], [26.75, m(0.64)], [26.45, m(0.6)], [26.45, m(0.5)], [26.75, m(0.46)], [26.75, b], [27.5, b - 0.02]]];
+  }), -SHEET);
+  d.folded("Arch", DARK, range(XF - 15.9, XF + 15.9, 26).map((x) => {
+    const b = low(x), under = Math.min(b - 0.15, 26.1), foot = 15.2 + 6.8 * Math.max(0, 1 - Math.abs((x - XF) / 14) ** 3);
+    return [X(x), [[26.77, b], [25.55, under], [21.2, under - 0.05], [21, under - 0.3], [21, foot], [20.5, foot - 0.02]]];
   }), -SHEET);
   return d;
 }
