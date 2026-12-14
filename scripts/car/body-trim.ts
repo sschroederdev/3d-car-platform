@@ -85,7 +85,9 @@ function brightwork() {
 
   // Belt cap, drip rail, window frames, and the molding and panel where the roof post meets the body.
   const cap: P2[] = [[0.2, -1.2], [0.75, -1.15], [0.84, -0.98], [0.78, -0.75], [0.62, -0.45], [0.52, -0.2], [0.36, 0.1], [0.16, 0.27], [-0.1, 0.32], [-0.3, 0.2]];
-  const belt = (a: number, b: number, n: number) => molding(range(a, b, n).map((x) => cap.map(([dz, dy]): P3 => [x, innerY(x) + dy, innerZ(x) + dz])), [0, 0.4, 1]);
+  // Past the side windows it rises to the lower corner of the rear window.
+  const corner = rearBase(1), rise = (x: number) => Math.max(0, Math.min(1, (x + 37) / (corner[0] + 37))) ** 1.6;
+  const belt = (a: number, b: number, n: number) => molding(range(a, b, n).map((x) => cap.map(([dz, dy]): P3 => [x, mix(innerY(x), corner[1] + 0.3, rise(x)) + dy, mix(innerZ(x), corner[2] + 0.3, rise(x)) + dz])), [0, 0.4, 1]);
   const windows = range(0.02, 1, 18).map((v): P3 => { const p = windowRear(v); return [p[0], p[1], p[2] + 0.15]; });
   const drip = [...range(18.3, -15.6, 26).map((x): P3 => [x, railY(x) - 0.1, railZ(x) + 0.2]), ...windows], gutter: P2[] = [[-0.42, -0.1], [-0.42, 0.2], [-0.34, 0.42], [-0.18, 0.5], [-0.02, 0.44], [0.04, 0.3], [0.02, 0.16], [0.14, 0.1], [0.34, 0.12], [0.42, -0.1]];
   const post = range(0, 1, 10).map((v): P3 => { const p = between([31.2, 43.8, 30.3], [18.3, 57.5, 24.6], v); return [p[0] - 0.4, p[1], p[2] + 0.15]; });
@@ -97,7 +99,7 @@ function brightwork() {
   const panel = molding(W.map((w) => range(0, 1, 8).map((t) => sail(mix(foot(w), 0.985, t), w, 0.09 + 0.06 * Math.sin(Math.PI * t)))), [0, 0.3, 1]);
   // Small "Victoria" on the door belt.
   const tiny = (side: 1 | -1) => strokes(VICTORIA, (u, v) => { const x = side === 1 ? -2.4 + u : 0.2 - u; return [x, innerY(x) - 0.95 + v * 0.9, side * (innerZ(x) + 0.8 - v * 0.28)]; }, 0.035);
-  const frames = [belt(30.5, -16.25, 30), belt(-16.65, -38, 16), sweep(drip, (i) => [0, i > 26 ? 0.5 : 0.1, 1], gutter), sweep(post, () => [0.35, 0.3, 1], ribs([[-0.55, 0.05, 0.26], [0.05, 0.6, 0.32]])), upright(11, 57, 0.62), upright(-16.6, 57.1, 0.55), sweep(vent, () => [0, 0.36, 1], bead(0.5, 0.3)), climb, cross, panel];
+  const frames = [belt(30.5, -16.25, 30), belt(-16.65, corner[0], 24), sweep(drip, (i) => [0, i > 26 ? 0.5 : 0.1, 1], gutter), sweep(post, () => [0.35, 0.3, 1], ribs([[-0.55, 0.05, 0.26], [0.05, 0.6, 0.32]])), upright(11, 57, 0.62), upright(-16.6, 57.1, 0.55), sweep(vent, () => [0, 0.36, 1], bead(0.5, 0.3)), climb, cross, panel];
   bothSides(s, "standin_body_window_trim", "chrome", [0, 14, 30], ink(C.chrome, ...frames), { need: "Photo of the molding at the foot of the rear roof post, and the height of the belt molding.", value: 2 });
   part(s, "standin_body_belt_script", "chrome", [0, 14, -34], ink(C.chrome, ...tiny(-1)), { need: "Length of the small Victoria script on the door belt and its distance from the door edge.", value: 3 });
   part(s, "standin_body_belt_script__rh", "chrome", [0, 14, 34], ink(C.chrome, ...tiny(1)));
@@ -202,7 +204,7 @@ function seals() {
   part(s, "body_hood_bumper_kit", "rubber", [4, 24, 0], [[82, 37.6, 20], [66, 39.6, 24], [50, 40.2, 25.8]].flatMap(([x, y, z]) => [...bump([x, y, z]), ...bump([x, y, -z])]), { need: "How many there are, and where.", value: 3 });
 
   // Trunk and wheel opening.
-  const edge = [...range(-1, 1, 20).map((u) => lidAt(0, u)), ...range(0.05, 1, 18).map((v) => lidAt(v, 1)), ...range(1, -1, 20).slice(1).map((u) => lidAt(1, u)), ...range(0.95, 0, 18).map((v) => lidAt(v, -1))].map(([x, y, z]): P3 => [x + 0.5, y - 0.6, z * 0.97]);
+  const edge = [...range(-1, 1, 20).map((u) => lidAt(0, u)), ...range(0.05, 1, 18).map((v) => lidAt(v, 1)), ...range(1, -1, 20).slice(1).map((u) => lidAt(1, u)), ...range(0.95, 0, 18).map((v) => lidAt(v, -1))].map(([x, y, z]): P3 => [x + 0.8, y - 0.9, z * 0.96]);
   part(s, "body_trunk_lid_seal", "rubber", [-8, 18, 0], rope(edge, 0.4, 260), { sourced: "Follows the trunk opening, 50.1 in wide at the top and 44.0 in at the bottom.", need: "Length around the lid.", value: 3 });
   bothSides(s, "body_fender_skirt_seal", "rubber", [0, -10, 30], rope(arch(XR, 14.8, 26).map((x): P3 => [x, bottom(x) + 0.25, sideZ(x, bottom(x)) - 0.55]), 0.24, 60), { need: "Whether your car has fender skirts. The seal sits where one would close the opening.", value: 3 });
   notModeled.body_door_quarter_anti_rattler_kit = "A kit of small pads with no published contents.";
