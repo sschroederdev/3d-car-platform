@@ -1,0 +1,209 @@
+{
+  "id": "svc-distributor-v8",
+  "title": "Distributor removal, check and installation",
+  "system_id": "electrical",
+  "summary": "Take the 239 V8 distributor out with its position marked, check the vacuum advance, and put it back in time.",
+  "applies_to": "239 V8 (EBU), Loadomatic distributor FAE-12127-A (vacuum advance only). The six's distributor is different.",
+  "interval": "Only when needed: advance problems, a worn shaft or bushing, or after engine work that disturbed it.",
+  "difficulty": "moderate",
+  "tools": [
+    "Wrench for the hold down bolt",
+    "Scribe or paint marker",
+    "Hand vacuum pump with gauge",
+    "Feeler gauges",
+    "Dwell meter (6 V capable)",
+    "Timing light",
+    "Long screwdriver",
+    "Distributor tester and adjusting wrench 12150-D or N, for the advance check (shop equipment)"
+  ],
+  "supplies": [
+    "Distributor cam grease (high temperature, non-fibre)",
+    "Points and condenser, if replacing",
+    "Vacuum diaphragm or advance springs, if they fail the checks"
+  ],
+  "specs": [
+    {
+      "label": "Distributor (V8)",
+      "value": "Ford FAE-12127-A",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Where it mounts",
+      "value": "Rear of the cylinder block, held by a clamp and cap screw",
+      "source_ref": "Ford 7098-54 p.45 (scan PDF p.7)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Vacuum diaphragm leak test",
+      "value": "Apply 7 in Hg; the gauge must hold a steady 7 in",
+      "source_ref": "Ford 7098-54 p.43 (scan PDF p.6)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Vacuum advance, FAE-12127-A (distributor rpm, vacuum, distributor degrees)",
+      "value": "200 rpm, 0 in Hg: 0 to 1/2; 500 rpm, 0.72 in: 3 3/4 to 4 3/4; 1000 rpm, 2.2 in: 10 to 11; 1500 rpm, 3.46 in: 12 1/2 to 13 1/2; 2000 rpm, 4.4 in: 14 to 15 1/4",
+      "source_ref": "Ford 7098-54 p.44 (scan PDF p.7)",
+      "confidence": "unverified",
+      "notes": "Ford's Table 1, read on a distributor tester. Fix Your Ford p.114 gives single figures at the same points (4 1/4, 10 1/2, 13 and 14 5/8), the middle of Ford's ranges."
+    },
+    {
+      "label": "Advance spring adjustment, FAE-12127-A",
+      "value": "Primary spring (nearest the points): at 500 rpm and 0.72 in Hg, turn its post until advance is 4 1/4 degrees. Secondary spring: at 1000 rpm and 2.2 in Hg, until 10 1/2 degrees",
+      "source_ref": "Ford 7098-54 p.44 (scan PDF p.7)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Breaker point gap (V8)",
+      "value": "0.014 to 0.016 in",
+      "source_ref": "Ford 7098-54 p.43 (scan PDF p.6) Ford 7098-54 p.158 (scan PDF p.52)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Dwell (V8)",
+      "value": "26 to 28 degrees (58 to 63 percent)",
+      "source_ref": "Ford 7098-54 p.43 (scan PDF p.6) Ford 7098-54 p.158 (scan PDF p.52)",
+      "confidence": "unverified",
+      "notes": "p.43 gives degrees, p.158 gives percent."
+    },
+    {
+      "label": "Breaker arm spring tension",
+      "value": "17 to 20 oz",
+      "source_ref": "Ford 7098-54 p.42 (scan PDF p.6) Ford 7098-54 p.158 (scan PDF p.52)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Distributor cam lubricant",
+      "value": "A light film of high temperature non-fibre grease. Never engine oil.",
+      "source_ref": "Ford 7098-54 p.42 (scan PDF p.6)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Initial timing (V8)",
+      "value": "3 degrees BTDC with standard or overdrive transmission; 6 degrees BTDC with Fordomatic",
+      "source_ref": "Ford 7098-54 p.40 (scan PDF p.5) Ford 7098-54 p.158 (scan PDF p.52)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Firing order and cap (V8)",
+      "value": "1-5-4-8-6-3-7-2; No. 1 socket is marked \"1\" on the cap",
+      "source_ref": "Ford 7098-54 p.39 (scan PDF p.4)",
+      "confidence": "unverified"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Know why it is coming out",
+      "text": "Ford takes the distributor out when the vacuum advance needs checking or adjusting, which is done on a distributor tester. Points and condenser can be changed with it in the car.",
+      "part_ids": [
+        "distributor"
+      ],
+      "source_ref": "Ford 7098-54 p.43 (scan PDF p.6)"
+    },
+    {
+      "title": "Mark the rotor and housing",
+      "text": "With the engine timed correctly, take off the cap and scribe a mark on the distributor housing where the rotor points. Scribe a second mark across the housing and the block. With these two marks it goes back in at the same timing.",
+      "part_ids": [
+        "distributor"
+      ],
+      "caution": "Do not turn the engine while the distributor is out, or the marks no longer hold.",
+      "source_ref": "Ford 7098-54 p.43 (scan PDF p.6) Toboldt, Fix Your Ford (1962) p.19"
+    },
+    {
+      "title": "Remove the distributor",
+      "text": "Disconnect the primary wire at the distributor and the vacuum advance line. Remove the hold down bolt and clamp, then lift the distributor out of the back of the block.",
+      "part_ids": [
+        "distributor",
+        "coil"
+      ],
+      "spec_refs": [
+        1
+      ],
+      "source_ref": "Ford 7098-54 p.45 (scan PDF p.7) Toboldt, Fix Your Ford (1962) p.19"
+    },
+    {
+      "title": "Test the vacuum diaphragm",
+      "text": "Connect a hand vacuum pump to the diaphragm and pump it to the value in the specs. If the gauge does not hold steady, the diaphragm leaks; replace it before any other tests.",
+      "part_ids": [
+        "distributor"
+      ],
+      "spec_refs": [
+        2
+      ],
+      "source_ref": "Ford 7098-54 p.43 (scan PDF p.6)"
+    },
+    {
+      "title": "Check the advance curve on a tester",
+      "text": "This needs a distributor tester, so most owners hand it to a shop with this page. At 200 rpm, hold the breaker plate against its stops at full retard and turn the housing until the spark lines up with zero. Then run through the speeds and vacuums in the specs. If advance is off at low vacuum, the primary spring is at fault; at high vacuum, the secondary spring.",
+      "part_ids": [
+        "distributor"
+      ],
+      "spec_refs": [
+        3
+      ],
+      "source_ref": "Ford 7098-54 p.44 (scan PDF p.7)"
+    },
+    {
+      "title": "Adjust the advance springs",
+      "text": "Release both retard springs by turning both adjusting posts clockwise. With adjusting wrench 12150-D or N, set the primary spring first, then the secondary, to the figures in the specs, and recheck the whole curve. If both cannot be brought in, replace one or both springs.",
+      "part_ids": [
+        "distributor"
+      ],
+      "spec_refs": [
+        3,
+        4
+      ],
+      "source_ref": "Ford 7098-54 p.44 (scan PDF p.7)"
+    },
+    {
+      "title": "Service the points while it is out",
+      "text": "Check the points for pitting and alignment, set the gap with the rubbing block on a cam lobe, and check the breaker arm spring tension. Put only a light film of the right grease on the cam.",
+      "part_ids": [
+        "distributor"
+      ],
+      "spec_refs": [
+        5,
+        7,
+        8
+      ],
+      "source_ref": "Ford 7098-54 p.42 (scan PDF p.6) Ford 7098-54 p.43 (scan PDF p.6)"
+    },
+    {
+      "title": "Install the distributor",
+      "text": "Turn the rotor to the mark on the housing. Lower the distributor into the block with the housing and block marks lined up. Make sure the tang on the distributor shaft drops into the slot in the oil pump intermediate shaft; if it does not, turn the intermediate shaft with a long screwdriver until it lines up. Then fit the clamp and bolt.",
+      "part_ids": [
+        "distributor",
+        "engine_oil_pump_239"
+      ],
+      "caution": "If the tang is not engaged, the distributor will not seat against the block, and tightening the clamp bolt can break its flange.",
+      "source_ref": "Ford 7098-54 p.40 (scan PDF p.5) Ford 7098-54 p.44 (scan PDF p.7)"
+    },
+    {
+      "title": "If the engine was turned",
+      "text": "If the marks were lost, bring No. 1 piston to top center on its compression stroke with the timing mark on the pulley at the pointer, and install the distributor with the rotor pointing at the cap socket marked \"1\". Then set timing with a light.",
+      "part_ids": [
+        "distributor"
+      ],
+      "spec_refs": [
+        10
+      ],
+      "source_ref": "Ford 7098-54 p.39 (scan PDF p.4)"
+    },
+    {
+      "title": "Reconnect and set timing",
+      "text": "Reconnect the primary wire, fit the cap and plug wires, and leave the vacuum line off and plugged for now. Check dwell, then set initial timing with a timing light, tighten the clamp, and reconnect the vacuum line.",
+      "part_ids": [
+        "distributor",
+        "coil",
+        "spark_plugs"
+      ],
+      "spec_refs": [
+        6,
+        9
+      ],
+      "source_ref": "Ford 7098-54 p.40 (scan PDF p.5) Ford 7098-54 p.43 (scan PDF p.6) Ford 7098-54 p.158 (scan PDF p.52)"
+    }
+  ],
+  "source_ref": "Ford 7098-54 p.39 (scan PDF p.4) Ford 7098-54 p.40 (scan PDF p.5) Ford 7098-54 p.42 (scan PDF p.6) Ford 7098-54 p.43 (scan PDF p.6) Ford 7098-54 p.44 (scan PDF p.7) Ford 7098-54 p.45 (scan PDF p.7) Ford 7098-54 p.158 (scan PDF p.52) Toboldt, Fix Your Ford (1962) p.19",
+  "status": "draft"
+}
