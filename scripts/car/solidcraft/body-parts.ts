@@ -100,20 +100,32 @@ const IN = (): P3 => [0, 0, -1], DOWN = (): P3 => [0, -1, 0];
 
 /** Side panel between two places along the car. */
 const side = (d: Body, name: string, xs: number[]) => d.sheet(name, PAINT, xs.map((x) => [X(x), section(x, lower(x))]), SHEET);
-const door = { front: range(8, 43, 14).map((y): P2 => [doorFront(y), y]), rear: range(8, 43, 14).map((y): P2 => [doorRear(y), y]) };
+const door = { front: range(8, 43, 35).map((y): P2 => [doorFront(y), y]), rear: range(8, 43, 35).map((y): P2 => [doorRear(y), y]) };
 const shift = (l: P2[], dx: number) => l.map(([x, y]): P2 => [x + dx, y]);
 /** Rolled edge along a gap, following the skin. */
 const rolled = (d: Body, name: string, l: P2[], y0: number, y1: number, width: number | ((p: P3) => number) = 0.7) => d.strip(name, PAINT, l.filter(([, y]) => y >= y0 && y <= y1).map(([x, y]): P3 => [x, y, sideZ(x, y) - 0.02]), IN, width);
+/** Where the skin is at a place on the side, up to its inner edge, and the direction to the inside there. */
+const skinAt = (x: number, y: number): { p: P3; inside: P3 } => {
+  const s = section(x, lower(x)), i = Math.max(1, s.findIndex((q) => q[1] >= y)), [a, b] = [s[i - 1], s[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  return { p: [x, y, mix(a[0], b[0], (y - a[1]) / (b[1] - a[1]))], inside: [0, (b[0] - a[0]) / l, -(b[1] - a[1]) / l] };
+};
+/** The same edge carried on over the crown of the side to the belt, so the gap has a bottom all the way up. `reach` is the plane it ends on, if it has to meet an inner panel. */
+const overCrown = (d: Body, name: string, gap: (y: number) => number, dx: number, y0: number, reach?: number) => {
+  const up = range(y0, 40.75, 8).map((y) => skinAt(gap(y) + dx, y).p), over = [40.55, 40.75, 40.95, 41.15, 41.4, 41.6].map((y) => skinAt(gap(y) + dx, y));
+  d.strip(name, PAINT, up.map(([x, y, z]): P3 => [x, y, z - 0.02]), IN, ([, , z]) => (reach ? z - reach : 0.7));
+  d.strip(`${name}Over`, PAINT, over.map(({ p, inside: n }): P3 => [p[0], p[1] + n[1] * 0.02, p[2] + n[2] * 0.02]), (_, i) => over[i].inside, 0.6);
+};
 
 function fender() {
   const d = new Body();
   side(d, "Fender", [...range(25.4, 40, 6), ...range(41.4, 73.8, 26), ...range(75, NOSE_X, 7)]);
   d.cut("Fender", Z(0), [[[41.5, 8.4], ...FRONT_OPENING, [73.4, 14.4]], ...join([73.4, 14.4], [73.4, 2], [41.5, 2], [41.5, 8.4])], 10, 35);
-  d.cut("Fender", Z(0), [shift(door.front, GAP), ...join([door.front[14][0] + GAP, 43], [19, 43], [19, 8], [door.front[0][0] + GAP, 8])], 10, 35);
+  d.cut("Fender", Z(0), [shift(door.front, GAP), ...join([door.front[35][0] + GAP, 43], [19, 43], [19, 8], [door.front[0][0] + GAP, 8])], 10, 35);
   d.strip("ArchLip", PAINT, FRONT_OPENING.map(([x, y]): P3 => [x, y, sideZ(x, y) - 0.02]), IN, 0.9);
   rolled(d, "DoorEdge", shift(door.front, GAP), 10, 36);
+  overCrown(d, "DoorEdgeTop", doorFront, GAP, 35.4);
   d.strip("FrontEdge", PAINT, range(16.7, 30, 8).map((y): P3 => [NOSE_X + 0.05, y, sideZ(NOSE_X, y) - 0.02]), () => [-0.35, 0, -1], 1.6);
-  d.strip("HoodEdge", PAINT, range(36, 80, 16).map((x): P3 => [x, innerY(x), innerZ(x)]), DOWN, 0.9);
+  d.strip("HoodEdge", PAINT, range(35.3, 80, 16).map((x): P3 => [x, innerY(x), innerZ(x)]), DOWN, 0.9);
   // Round nose behind the headlamp door, closed but for the lamp bucket.
   d.lathe([[NOSE_R - SHEET, 0], [NOSE_R, 0], [NOSE_R, 1.45], [NOSE_R - 0.05, 1.5], [3.65, 1.5], [3.65, 1.45], [NOSE_R - SHEET, 1.45]], [NOSE_X + 0.04, HEADLAMP[1], HEADLAMP[2]], [1, 0, 0], { new: "Nose", color: PAINT });
   return d;
@@ -122,13 +134,14 @@ function fender() {
 function doorPanel() {
   const d = new Body();
   side(d, "Door", range(-17, 30.8, 14));
-  d.cut("Door", Z(0), [shift(door.front, -GAP), ...join([door.front[14][0] - GAP, 43], [36, 43], [36, 8], [door.front[0][0] - GAP, 8])], 10, 35);
-  d.cut("Door", Z(0), [shift(door.rear, GAP), ...join([door.rear[14][0] + GAP, 43], [-22, 43], [-22, 8], [door.rear[0][0] + GAP, 8])], 10, 35);
+  d.cut("Door", Z(0), [shift(door.front, -GAP), ...join([door.front[35][0] - GAP, 43], [36, 43], [36, 8], [door.front[0][0] - GAP, 8])], 10, 35);
+  d.cut("Door", Z(0), [shift(door.rear, GAP), ...join([door.rear[35][0] + GAP, 43], [-22, 43], [-22, 8], [door.rear[0][0] + GAP, 8])], 10, 35);
   d.cut("Door", Z(0), join([-22, 5], [36, 5], [36, DOOR_BOTTOM], [-22, DOOR_BOTTOM + 0.35], [-22, 5]), 10, 35);
   // The edges reach in to the inner panel, which carries the trim and has holes for the window works.
   const deep = ([x, y]: P3) => sideZ(x, y) - DOOR_IN - 0.02, front = shift(door.front, -GAP), rear = shift(door.rear, GAP);
   rolled(d, "FrontEdge", front, 12.5, 38, deep);
   rolled(d, "RearEdge", rear, 12.8, 40, deep);
+  overCrown(d, "FrontEdgeTop", doorFront, -GAP, 37.8, DOOR_IN); overCrown(d, "RearEdgeTop", doorRear, GAP, 37.8, DOOR_IN);
   d.strip("LowerEdge", PAINT, range(doorRear(12.5) + GAP, doorFront(12.3) - GAP, 8).map((x): P3 => [x, mix(DOOR_BOTTOM + 0.3, DOOR_BOTTOM, (x + 16) / 45), sideZ(x, DOOR_BOTTOM) - 0.02]), IN, deep);
   const ys = range(12.8, 41, 10), f = ys.map((y): P2 => [doorFront(y) - GAP - 0.02, y]), b = ys.map((y): P2 => [doorRear(y) + GAP + 0.02, y]);
   d.outline(Z(DOOR_IN), [f, [f[10], b[10]], [...b].reverse(), [b[0], f[0]]]);
@@ -143,11 +156,11 @@ function doorOpening() {
   const d = new Body();
   d.folded("Sill", PAINT, range(doorRear(11) - 0.2, doorFront(11) + 0.2, 8).map((x) => { const o = sideZ(x, 11.2), l = sideZ(x, 9.6); return [X(x), [[28.6, 9.4], [l - 1.4, 9.2], [l - 0.1, 9.6], [sideZ(x, 10.4), 10.4], [o, 11.5], [o - 0.35, 11.95], [31.4, 12.1], [31.1, 13.2], [30.4, 13.3], [29.6, 13.1]]]; }), SHEET);
   const post = (name: string, l: P2[], dx: number, y1: number) => {
-    const at = l.filter(([, y]) => y >= 11.5 && y <= y1).map(([x, y]): P3 => [x + dx, y, sideZ(x, y) - 0.6]);
+    const line = dx > 0 ? doorFront : doorRear, at = [...l.filter(([, y]) => y >= 11.5 && y <= y1).map(([, y]) => y), 39, 39.8, 40.5].map((y): P3 => [line(y) + dx, y, skinAt(line(y), y).p[2] - 0.6]);
     d.folded(name, PAINT, at.map(([x, y, z]) => [{ o: [x, y, 0], u: [0, 0, 1], v: [1, 0, 0] }, [[z, 0], [32.4, 0], [32.4, dx * 4], [30.5, dx * 4], [30.5, dx * 18]]]), dx > 0 ? SHEET : -SHEET);
     return at;
   };
-  post("HingePost", door.front, GAP + 0.06, 38); post("LockPost", door.rear, -GAP - 0.06, 40);
+  post("HingePost", door.front, GAP + 0.06, 38); post("LockPost", door.rear, -GAP - 0.06, 38);
   // Two hinges and the striker. Their places are estimates.
   for (const y of [18.5, 33.5]) d.box([doorFront(y) + 0.02, y, sideZ(28, y) - 2.2], [0.36, 2.6, 1.7], { new: `Hinge${y}`, color: STEEL });
   d.box([doorRear(30) - 0.02, 30, sideZ(-16, 30) - 1.9], [0.3, 2.4, 1.3], { new: "Striker", color: STEEL });
@@ -163,9 +176,10 @@ function quarter() {
   const leaning = (x0: number): [Plane, P2[]] => { const k = x0 > -50 ? Math.max(0, lean(x0)) : 0, l = Math.hypot(1, k); return [{ o: [x0, Y0, 0], u: [0, 0, 1], v: [k / l, 1 / l, 0] }, section(x0, lower(x0)).map(([, y], i): P2 => { const p = section(x0 + k * (y - Y0), lower(x0))[i]; return [p[0], (p[1] - Y0) * l]; })]; };
   d.sheet("Quarter", PAINT, [-6, -8.5, -11, -13.5, -16, -18.5, -20.5, -22, -23.2, -23.8, -24.2, -24.6, -25, -25.4, -25.9, -26.8, -28.6, -31, -34, -38, ...range(-43, -84, 11), ...range(-86, END, 5)].map(leaning), SHEET);
   d.cut("Quarter", Z(0), [[[-74.4, 9.4], ...REAR_OPENING, [-38.6, 9.3]], ...join([-38.6, 9.3], [-38.6, 2], [-74.4, 2], [-74.4, 9.4])], 10, 35);
-  d.cut("Quarter", Z(0), [shift(door.rear, -GAP), ...join([door.rear[14][0] - GAP, 43], [-2, 43], [-2, 8], [door.rear[0][0] - GAP, 8])], 10, 35);
+  d.cut("Quarter", Z(0), [shift(door.rear, -GAP), ...join([door.rear[35][0] - GAP, 43], [-2, 43], [-2, 8], [door.rear[0][0] - GAP, 8])], 10, 35);
   d.strip("ArchLip", PAINT, REAR_OPENING.map(([x, y]): P3 => [x, y, sideZ(x, y) - 0.02]), IN, 0.9);
   rolled(d, "DoorEdge", shift(door.rear, -GAP), 10, 40);
+  overCrown(d, "DoorEdgeTop", doorRear, -GAP, 37.8);
   d.lathe([[TAIL_R - SHEET, 0], [TAIL_R, 0], [TAIL_R, 2.35], [TAIL_R - 0.05, 2.4], [TAILLAMP_R, 2.4], [TAILLAMP_R, 2.35], [TAIL_R - SHEET, 2.35]], [TAILLAMP[0] + 2.4, TAILLAMP[1], TAILLAMP[2]], [-1, 0, 0], { new: "Tail", color: PAINT });
   return d;
 }
@@ -226,6 +240,11 @@ function grilleOpening() {
 function cowl() {
   const d = new Body(), back = (t: number) => { const p = windshieldBase(t); return [p[0] + 0.2, p[1] - 0.45, p[2]] as P3; }, front = (t: number) => { const p = hoodAt(0, t); return [p[0] - 0.12, p[1] - 0.12, p[2]] as P3; };
   d.sheet("Cowl", PAINT, range(0, 1, 4).map((v) => row((t) => between(front(t), back(t), v), WIDE, [0.35, 0.94, 0])), SHEET);
+  // Each end turns down to the inner edge of the fender, and runs on past the windshield post to the door gap, under the belt molding.
+  for (const k of [-1, 1]) d.sheet(`End${k}`, PAINT, [35.42, 34.3, 33.2, 32.1, 31.1, 30, 28.8, doorFront(41.6) + GAP].map((x) => {
+    const [a, b] = [front(0.998), back(0.998)].map(([p, q, r]): P3 => [p, q - 0.005, r]), e = x > b[0] ? between(a, b, (a[0] - x) / (a[0] - b[0])) : [x, curve([26.9, 42.1], [28.8, 42.15], [b[0], b[1]])(x), curve([26.9, 30.75], [28.8, 30.7], [b[0], b[2]])(x)] as P3, o: P2 = [innerZ(x) + 0.25, innerY(x) - 0.2];
+    return [X(x), range(0, 1, 4).map((v): P2 => [k * mix(e[2], o[0], v), mix(e[1], o[1], v)])];
+  }), -k * SHEET);
   for (const [i, z] of range(-11, 11, 22).entries()) { const t = z / 30, a = between(front(t), back(t), 0.45); d.box([a[0], a[1] + 0.01, z], [1.5, 0.06, 0.5], { new: `Vent${i}`, color: DARK }); }
   return d;
 }

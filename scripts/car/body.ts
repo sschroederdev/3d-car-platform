@@ -52,7 +52,7 @@ const shoulder = curve([88, 33.3], [82.6, 33.65], [76, 34], [70, 34.2], [45, 34.
 const sill = curve([88, 32.4], [60, 34.1], [30, 34.5], [-20, 34.5], [-60, 34.2], [-80, 33.1], [-95, 31.6]); // at y 11
 const round = curve([88, 5], [60, 4.2], [45, 3.2], [31, 2.2], [-30, 2.2], [-45, 2.6], [-70, 4], [-95, 4]);
 /** Inner edge of the sheet metal on top of the side: hood gap, belt, then the trunk lid gap. */
-export const innerZ = curve([84, 23.3], [82, 23.3], [80, 23.4], [77.5, 23.8], [74, 24.1], [68, 25], [57.5, 26.1], [47, 27.3], [38, 29.3], [33, 31], [31, 31.2], [0, 31.2], [-38, 31.2], [-46, 30.9], [-56, 30], [-64, 28.8], [-70.5, 27.2], [-74.6, 27.2], [-79.3, 27.9], [-84, 27.4], [-88, 26.5], [-91, 25.6], [-93.4, 25], [-95.3, 24.6]);
+export const innerZ = curve([84, 23.3], [82, 23.3], [80, 23.4], [77.5, 23.8], [74, 24.1], [68, 25], [57.5, 26.1], [47, 27.3], [38, 29.3], [35.5, 29.9], [33, 30.8], [31, 31.2], [0, 31.2], [-38, 31.2], [-46, 30.9], [-56, 30], [-64, 28.8], [-70.5, 27.2], [-74.6, 27.2], [-79.3, 27.9], [-84, 27.4], [-88, 26.5], [-91, 25.6], [-93.4, 25], [-95.3, 24.6]);
 export const innerY = curve([84, 30.3], [82, 30.8], [81.6, 33.4], [80, 35.6], [77.5, 37], [74, 38.4], [68, 39.7], [57.5, 40.4], [47, 40.9], [38, 41.5], [31, 41.8], [0, 41.8], [-38, 41.3], [-46, 41.1], [-56, 40.9], [-64, 40.6], [-70.5, 40.1], [-74.6, 39.7], [-79.3, 39.4], [-84, 38.7], [-88, 37.8], [-91, 36.4], [-93.4, 34.3], [-94.5, 31.4], [-95.3, 30.6]);
 
 /** Outlines of the wheel openings, from the rear lower corner forward (x, y). */
@@ -164,7 +164,7 @@ function panels() {
   part(s, "standin_body_hood", "paint", [10, 34, 0], painted("bodyHood"), { need: "Length of the hood along the center, and its width at the back and at the nose.", value: 2 });
   part(s, "standin_body_front_panel", "paint", [20, 0, 0], painted("bodyFrontPanel"), { need: "Height of the grille opening at the center and at the ends.", value: 2 });
   part(s, "standin_body_grille_opening", "iron", [18, 0, 0], solid("bodyGrilleOpening"));
-  part(s, "standin_body_cowl", "paint", [0, 20, 0], painted("bodyCowl", (_, y) => y < 0));
+  part(s, "standin_body_cowl", "paint", [0, 20, 0], painted("bodyCowl", (_, y) => y < 0.4));
   part(s, "standin_body_roof", "paint", [0, 40, 0], painted("bodyRoof"), { sourced: `Highest point ${HEIGHT} in above the road.`, need: "Photo straight from the side, taken from far away.", value: 1 });
   bothSides(s, "standin_body_roof_post", "paint", [-6, 30, 16], painted("bodyRoofPost"));
   part(s, "standin_body_trunk_lid", "paint", [-14, 30, 0], painted("bodyTrunkLid"), { sourced: "The opening under it is 50.1 in wide at the top and 44.0 in at the bottom.", need: "Length of the lid over the curve, and its width at the widest point.", value: 3 });

@@ -2,7 +2,7 @@ import { Box3, Color, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } 
 import { expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import models from "../../src/three/models.json";
-import { body, range } from "./body";
+import { body, doorFront, doorRear, range } from "./body";
 import { trim } from "./body-trim";
 import { cabin } from "./cabin";
 import { EXTERIOR } from "./colors";
@@ -73,9 +73,23 @@ it("hides the engine behind the inner fender when looking in over a front tire",
   }
 }, 60_000);
 
+it("gives the gap around the door a floor and the same width from the sill to the belt", () => {
+  for (const [k, rh] of [[1, "__rh"], [-1, ""]] as const) for (const [line, ahead, behind] of [[doorFront, "standin_body_front_fender", "standin_body_door"], [doorRear, "standin_body_door", "standin_body_quarter_panel"]] as const) {
+    for (const y of [16, 20, 26, 32, 36, 38, 39, 40, 40.5]) {
+      const cabin = entries.filter((e) => e.name.startsWith("standin_cabin_")).map((e) => e.name), x = line(y);
+      const z = hits([`${ahead}${rh}`], [x + 0.5, y, 60 * k], [0, 0, -k])[0].point.z;
+      const through = hits([`${ahead}${rh}`, `${behind}${rh}`, `standin_body_door_opening${rh}`, `body_door_seals_hardtop${rh}`, ...cabin], [x, y, 60 * k], [0, 0, -k])[0];
+      expect(through?.object.name ?? "nothing", `behind the gap at ${x}, ${y}`).not.toMatch(/^(nothing|standin_cabin_)/);
+      const at = z - 0.03 * k, width = hits([`${ahead}${rh}`], [x, y, at], [1, 0, 0])[0].distance + hits([`${behind}${rh}`], [x, y, at], [-1, 0, 0])[0].distance;
+      expect(Math.abs(width - 0.18), `gap at ${x}, ${y}`).toBeLessThan(0.07);
+    }
+  }
+}, 60_000);
+
 it("shows no daylight and no outside paint beside the seats, from the sill up to the glass", () => {
   const walls = entries.filter((e) => /^(standin_cabin_|body_door|body_quarter|body_vent|standin_body_(door|quarter_panel|front_fender|window_trim|floor))/.test(e.name) && !e.name.includes("glass")).map((e) => e.name);
   for (const k of [1, -1]) for (const eye of [[-7.9, 48, 0], [-17.7, 47.2, 7.9]] as const) for (const x of range(-50, 33, 30)) for (const y of [15, 20, 27, 34, 39, 41.6]) {
+    if (x > 27 && y > 41) continue; // through the vent window, down onto the cowl
     const h = hits(walls, [eye[0], eye[1], k * eye[2]], [x - eye[0], y - eye[1], k * (32 - eye[2])])[0], at = `from ${eye} toward ${x}, ${y}, side ${k}`;
     expect(h, at).toBeDefined();
     const c = shape(h.object.name).getAttribute("color"), i = h.face!.a, paint = new Color(EXTERIOR);

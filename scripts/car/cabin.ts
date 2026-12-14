@@ -195,17 +195,17 @@ function floor() {
   const out = (x: number) => (x > 30.2 ? 30.2 : x > 27.05 ? 31.05 : x > -17.1 ? 29.6 : 30.35), X = [34.6, 34, 33.3, 32.6, 31.8, 31, 30.3, 30.1, 29.5, 28.9, 28, 27.1, 27, 25, 20, 14, 7, 0, -10, -17, -17.3, -20, -29, -33, -36];
   part(s, "standin_cabin_carpet", "carpet", [0, -8, 0], ink(MAT, skin(X.map((x) => [...range(-out(x), -10.3, 3), ...range(-9.4, 9.4, 14), ...range(10.3, out(x), 3)].map((z): P3 => [x, floorAt(x, z), z])))), { need: "Photo of the carpet or mats, for their color.", value: 3 });
   // Dark pad over the firewall, from the toe board up behind the panel.
-  part(s, "standin_cabin_firewall_pad", "rubber", [6, 2, 0], ink(0x26282a, skin([20.2, 21.5, 23, 24.5, 26, 27.2, 28.4, 31, 34, 37, 40].map((y) => merge(range(-29.9, 29.9, 14), range(-11, 11, 44)).map((z): P3 => [firewallX(y, z) - 0.6 - (y < 28.5 && Math.abs(z) < 10 ? 0.6 : 0), Math.max(y, floorAt(34, z) - 0.1), z])))), { need: "Photo of the firewall under the panel, to see what covers it.", value: 3 });
+  part(s, "standin_cabin_firewall_pad", "rubber", [6, 2, 0], ink(0x26282a, skin([19.2, 20.2, 21.5, 23, 24.5, 26, 27.2, 28.4, 31, 34, 37, 40].map((y) => merge(range(-29.9, 29.9, 14), range(-11, 11, 44)).map((z): P3 => [firewallX(y, z) - 0.6 - (y < 28.5 && Math.abs(z) < 10 ? 0.6 : 0), Math.max(y, floorAt(34, z) - 0.1), z])))), { need: "Photo of the firewall under the panel, to see what covers it.", value: 3 });
   // Ribbed rubber mats over the carpet in front.
   const mat = skin([31, 30, 29, 28, 27, 25, 20, 17].map((x, i, l) => range(11.2, 27.6, 54).map((z, j): P3 => [x, floorAt(x, z) + (i === 0 || i === l.length - 1 || j < 2 || j > 52 ? 0.12 : 0.22 + (j % 3 ? 0 : 0.13)), z])));
   part(s, "standin_cabin_floor_mats", "rubber", [0, -4, 0], ink(C.rubber, mat, mirror(mat)), { need: "Photo of the front floor.", value: 3 });
   bothSides(s, "standin_cabin_sill_plate", "steel", [0, -4, 14], [solid("sillPlate").translate(7, FLOOR + 0.55, 27.9), ink(C.rubber, pipe(range(-15.6, 28.9, 8).map((x): P3 => [x, Y.foot - 0.35, 31.1]), 0.24, 24, 8))], { need: "Length and width of the sill plate.", value: 3 });
   // Trim ahead of the doors: from the door gap, where it turns out to the seal, forward to the firewall, and down to the carpet on the floor and the toe board.
-  const toe = range(29, 34.9, 60), reach = (y: number) => (y > 20.2 ? firewallX(y, 30) - 0.15 : Math.max(doorFront(y) + 0.3, ...toe.filter((x) => floorAt(x, 29) < y + 0.4)));
-  // Above the instrument panel's lower edge it is painted like the panel, and turns out to the foot of the windshield post at the top.
-  const lip = curve([40.8, 0], [41.2, 0.1], [41.6, 0.4], [42, 0.65], [42.4, 0.7]), sideOn = (x: number, y: number): number => 30.3 - Math.max(0, x - 30.4) * 0.05 + lip(y);
+  const toe = range(29, 34.9, 60), reach = (y: number) => (y > 40.9 ? 33 : y > 20.2 ? firewallX(y, 30) - 0.15 : Math.max(doorFront(y) + 0.3, ...toe.filter((x) => floorAt(x, 29) < y + 0.4)));
+  // Above the instrument panel's lower edge it is painted like the panel, and turns out under the end of the cowl at the top.
+  const lip = curve([40.8, 0], [41.2, 0.1], [41.7, 0.4]), sideOn = (x: number, y: number): number => 30.3 - Math.max(0, x - 30.4) * 0.05 + lip(y);
   const side = (ys: number[]) => skin(ys.map((y) => { const x0 = doorFront(y) + REVEAL, x1 = reach(y); return [[x0, y, 31.1] as P3, ...range(x0, x1, 5).map((x): P3 => [x, y, sideOn(x, y)])]; }));
-  bothSides(s, "standin_cabin_kick_panel", "cloth", [6, 0, 10], [ink(MAT, side([13.7, 14.1, 14.4, 14.9, 15.6, 16.5, 17.5, 18.6, 19.6, 20.2, 20.3, 23, 26, 30, 32.5])), ink(INTERIOR, side([32.5, 34, 36, 38, 39.5, 40.8, 41.2, 41.6, 42, 42.4]))]);
+  bothSides(s, "standin_cabin_kick_panel", "cloth", [6, 0, 10], [ink(MAT, side([13.7, 14.1, 14.4, 14.9, 15.6, 16.5, 17.5, 18.6, 19.6, 20.2, 20.3, 23, 26, 30, 32.5])), ink(INTERIOR, side([32.5, 34, 36, 38, 39.5, 40.8, 41.2, 41.5, 41.7]))]);
 }
 
 // ---- doors, quarters, roof ----
@@ -223,7 +223,7 @@ const lineOn = (d: Side, y: number, r: number, lift = 0.1) => pipe(range(d.front
 /** Painted metal from the trim up and over to the glass, with a lip that stands against it and covers the slot the glass drops into. */
 const capOn = (d: Side) => skin(d.at.map((t) => [[Y.band - 0.2, 0], [34, 0], [36, 0], [37.6, 0], [39, 0], [40, 0], [Y.top - 0.6, 0], [Y.top - 0.15, 0.12], [Y.top + 0.2, 0.45], [Y.top + 0.3, 0.7], [42.2, 0.72]].map(([y, out]): P3 => { const x = along(d, t, y); return [x, y, wall(x, Math.min(y, Y.top)) + out]; })));
 /** Edge of a trim panel along the door gap, turned out to the door seal. */
-const turnedEdge = (edge: (y: number) => number, ys: number[], out: number) => skin(ys.map((y) => [0, 0.5, 1].map((k): P3 => { const x = edge(y), z = wall(x, Math.min(y, Y.top)) + Math.max(0, (y - Y.top) * 0.9); return [x, y, Math.max(z, z + (out - z) * k)]; })));
+const turnedEdge = (edge: (y: number) => number, ys: number[], out: number) => skin(ys.map((y) => [0, 0.5, 1].map((k): P3 => { const x = edge(y), z = wall(x, Math.min(y, Y.top)) + Math.max(0, Math.min(0.72, (y - 41.2) * 0.9)), to = y > 41.55 ? z + 0.1 : out; return [x, y, z + (to - z) * k]; })));
 /** Cloth with fine ribs running along the car; `front` gives its leading edge at a height. */
 const ribbedOn = (front: (y: number) => number, rear: (y: number) => number) => { const n = 17, rows = n * 2; return skin(range(Y.band, Y.rib, rows).map((y, i) => range(0, 1, 7).map((t): P3 => { const x = front(y) + (rear(y) - front(y)) * t; return [x, y, wall(x, y) - (i === 0 || i === rows || t === 0 ? 0.06 : i % 2 ? 0.2 : 0.07)]; }))); };
 /** Sewn squares on the lower panel, `n` along its length. */
@@ -231,7 +231,7 @@ const squaresOn = (d: Side, n: number, ys: number[]) => { const l0 = d.front(ys[
 const hang = (name: string, x: number, y: number) => solid(name).translate(x, y, wall(x, y) - 0.1);
 
 function sides() {
-  const F = 29.4, B = -15.9, at = (t: number) => F + (B - F) * t, rows = [Y.foot, 18, 22, 26, 30, 33, 35.5, 37.5, 39, 40, 41, 41.6, 42.2];
+  const F = 29.4, B = -15.9, at = (t: number) => F + (B - F) * t, rows = [Y.foot, 18, 22, 26, 30, 33, 35.5, 37.5, 39, 40, 41, 41.5, 41.6, 42.2];
   // The panel follows the outline of the door, so the same narrow gap shows from the sill up to the glass.
   const door: Side = { front: (y) => doorFront(y) - REVEAL, rear: (y) => doorRear(y) + REVEAL, at: range(0, 1, 8) };
   const front = curve([Y.band, at(0.075)], [32, at(0.1)], [34, at(0.135)], [36, at(0.165)], [Y.rib, at(0.23)]);
