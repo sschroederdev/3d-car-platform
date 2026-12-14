@@ -12,7 +12,7 @@ export function DemandBar() {
     <div className="demand">
       {SIGNUP && (
         <a href={SIGNUP} target="_blank" rel="noreferrer" onClick={() => track("signup_click")}>
-          Want 1952-53 next? Get notified
+          Email me when 1952-53 cars are added
         </a>
       )}
       <button
@@ -23,7 +23,7 @@ export function DemandBar() {
           if (PREORDER) window.open(PREORDER, "_blank");
         }}
       >
-        {clicked && !PREORDER ? "Noted. Not available yet." : "$15 printable color diagram"}
+        {clicked && !PREORDER ? "Not for sale yet" : "$15 printable color diagram"}
       </button>
     </div>
   );

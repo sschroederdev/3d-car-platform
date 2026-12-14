@@ -14,8 +14,8 @@ export function ReportForm({ elementId }: { elementId: string }) {
   const [error, setError] = useState("");
 
   if (!ENDPOINT && !EMAIL) return null;
-  if (sent) return <p className="sent" role="status">{ENDPOINT ? "Thanks. Report received." : "Opening your email app."}</p>;
-  if (!open) return <button type="button" className="link" onClick={() => setOpen(true)}>Something wrong here?</button>;
+  if (sent) return <p className="sent" role="status">{ENDPOINT ? "Report received" : "Opening your email app"}</p>;
+  if (!open) return <button type="button" className="link" onClick={() => setOpen(true)}>Report a mistake</button>;
 
   const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(`Correction: ${elementId}`)}&body=${encodeURIComponent(msg)}`;
 
@@ -36,9 +36,9 @@ export function ReportForm({ elementId }: { elementId: string }) {
         body: JSON.stringify({ element_id: elementId, message: msg, contact }),
       });
       if (res.ok) setSent(true);
-      else setError(res.status === 429 ? "Too many reports from your network. Try again in an hour or send by email." : "Could not send the report. Try again or send it by email.");
+      else setError(res.status === 429 ? "Too many reports from your network. Try again in an hour." : "Could not send the report. Try again.");
     } catch {
-      setError("Network error. Try again or send it by email.");
+      setError("Could not reach the server. Check your connection and try again.");
     } finally {
       setSending(false);
     }
@@ -50,7 +50,7 @@ export function ReportForm({ elementId }: { elementId: string }) {
       {ENDPOINT && (
         <>
           <input type="email" aria-label="Email (optional)" aria-describedby="report-privacy" maxLength={200} placeholder="Email (optional)" value={contact} onChange={(e) => setContact(e.target.value)} />
-          <p id="report-privacy" className="hint">Optional. Used only to follow up on this report; reports are deleted after 180 days.</p>
+          <p id="report-privacy" className="hint">Used only to reply about this report. Reports are deleted after 180 days.</p>
         </>
       )}
       {error && (
@@ -58,7 +58,7 @@ export function ReportForm({ elementId }: { elementId: string }) {
           {error} {EMAIL && <a href={mailto}>Email it instead</a>}
         </p>
       )}
-      <button type="submit" disabled={sending}>{sending ? "Sending..." : "Send"}</button>
+      <button type="submit" disabled={sending}>{sending ? "Sending..." : "Send report"}</button>
     </form>
   );
 }

@@ -115,7 +115,8 @@ main { flex: 1; display: flex; min-height: 0; }
 .diagram g.on circle { fill: var(--needle); }
 
 .panel { width: 340px; max-width: 100%; overflow: auto; padding: 20px; background: var(--sheet); border-left: 1px solid var(--rule-strong); }
-.panel h2 { font-size: 24px; margin: 0 0 12px; text-transform: capitalize; }
+.panel h2 { font-size: 24px; margin: 0 0 12px; }
+.panel h2::first-letter { text-transform: uppercase; }
 .panel h3 { font-size: 20px; margin: 0 0 8px; }
 .panel section { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--rule-strong); }
 .panel section ul { padding-left: 20px; }
@@ -127,6 +128,7 @@ main { flex: 1; display: flex; min-height: 0; }
 .panel dt, .panel dd, .part-detail dt, .part-detail dd, .serial dt, .serial dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--rule); }
 .panel dt, .part-detail dt, .serial dt { padding-right: 16px; color: var(--ink-3); font-size: 14px; line-height: 24px; }
 .panel dd, .part-detail dd { overflow-wrap: anywhere; }
+.part-detail dd { padding-right: max(0px, calc(100% - 68ch)); }
 
 .report { margin-top: 20px; }
 .report textarea { min-height: 88px; resize: vertical; }
