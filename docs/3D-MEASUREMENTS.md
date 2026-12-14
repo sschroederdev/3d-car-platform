@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 139 parts in the list, 130 have a shape in the 3D model and 9 do not. 49 of the shapes are built to at least one published size. 29 follow a published description, with an estimated size. 52 are estimated from the parts around them. No shape is exact in every detail.
+Of 139 parts in the list, 130 have a shape in the 3D model and 9 do not. 49 of the shapes are built to at least one published size. 32 follow a published description, with an estimated size. 49 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -35,6 +35,7 @@ Five sets of photos settle the most:
 | Brake line kit, 6 pieces | Photos from underneath showing where each brake line runs. The routes shown are a guess. |
 | Frame (not in the parts list) | Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground. |
 | Steering box (not in the parts list) | Photo of the box on the frame from above. |
+| Drag link (not in the parts list) | Photo of the steering linkage from below. |
 | Starter relay | Photo of the right inner fender showing the relay and the regulator. |
 | Generator | Length and diameter of the body, and a photo of its bracket. |
 | Distributor | Photo from the passenger side with the air cleaner off. |
@@ -79,6 +80,7 @@ Five sets of photos settle the most:
 | Steering column (not in the parts list) | Photo of the column from the driver's door. |
 | Steering wheel (not in the parts list) | Photo straight on, and the thickness of the rim. |
 | Horn ring (not in the parts list) | Photo straight on. |
+| Pitman arm (not in the parts list) | Length of the arm between centers. |
 | Idler arm kit, manual steering | Length of the arm between centers. |
 | Outer tie rod end | Length from the center of the stud to the end of the thread. |
 | Tie rod adjusting sleeve | Length of the sleeve. |
@@ -144,7 +146,7 @@ Five sets of photos settle the most:
 | Rear u bolts (not in the parts list) | Thickness of the spring plate. |
 | Rear axle bumper (not in the parts list) | Photo of the rubber above the axle. |
 | Steering box worm gear | Number stamped on the gear. |
-| Steering box worm bearing | Outside diameter. |
+| Steering box worm bearing | Number stamped on the bearing. |
 | Steering box worm bearing race | Outside diameter. |
 | Upper steering tube bearing kit | Outside and inside diameter. |
 | Horn ring insulator | Diameter and thickness. |

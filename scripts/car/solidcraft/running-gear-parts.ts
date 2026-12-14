@@ -422,6 +422,130 @@ export function rearCylinder() {
   return m;
 }
 
+/**
+ * Steering box around the middle of the worm: +y up the column, -x along the sector shaft to the pitman arm, -z to the frame rail.
+ * The sector shaft passes the worm on the engine side. Its largest diameter, 1.1245 in, is printed on p. 152.
+ */
+export const STEER = { sector: 1.95, end: -6.9, arm: 3.4, ball: 0.9, shaft: 1.1245 / 2 } as const;
+export function steeringBox() {
+  const m = new Design(0.2), Y: P3 = [0, 1, 0], S = STEER.sector, n = (name: string, color = CASTDARK) => ({ new: name, color });
+  m.lathe(rounded([[0, -2.75], [1.55, -2.75], [1.55, -2.4], [1.42, -2.3], [1.42, 2.2], [1.3, 2.7], [1.0, 3.0], [1.0, 3.35], [0, 3.35]], 0.12, 3), [0, 0, 0], Y, n("Barrel"));
+  m.lathe(rounded([[0, -6.2], [0.95, -6.2], [0.95, -5.7], [0.86, -5.5], [0.9, -3.0], [1.15, -1.9], [1.75, -1.3], [1.75, 1.35], [0, 1.35]], 0.12, 3), [0, 0, S], [1, 0, 0], n("SectorHousing"));
+  m.box([-0.05, 0, 0.95], [2.6, 3.2, 2.0], n("Bridge"));
+  m.fillet("Bridge", 0.35, [1.25, 1.6, 0.95], [1.25, -1.6, 0.95], [-1.35, 1.6, 0.95], [-1.35, -1.6, 0.95]);
+  for (const b of ["Barrel", "Bridge", "SectorHousing"]) { m.cyl([0, -4, 0], Y, 1.1, 8, { cut: b }); m.cyl([-1.1, 0, S], [1, 0, 0], 1.45, 2.3, { cut: b }); }
+  m.cyl([-7, 0, S], [1, 0, 0], STEER.shaft + 0.01, 7, { cut: "SectorHousing" });
+  // Foot on the frame, with its upper, center and lower bolts.
+  const feet: P2[] = [[-1.9, 1.75], [-2.3, 0], [-0.9, -2.3]];
+  m.extrude("z", rounded([[-2.6, 2.35], [0.6, 2.5], [1.3, 1.6], [1.3, -2.0], [0.2, -2.9], [-1.6, -2.9], [-2.95, -0.2]], 0.5, 5), -2.0, 0.45, n("Foot"));
+  m.extrude("z", rounded([[-1.4, 1.7], [0.9, 1.7], [0.9, -1.9], [-1.0, -1.9]], 0.4, 4), -1.6, 1.0, n("FootWeb"));
+  m.cyl([0, -4, 0], Y, 1.1, 8, { cut: "FootWeb" });
+  for (const [i, [x, y]] of feet.entries()) { m.cyl([x, y, -2.1], [0, 0, 1], 0.45, 0.75, n(`Spot${i}`)); bolt(m, `FrameBolt${i}`, "z", [x, y, -1.35], 1, 0.75); }
+  // Cover at the lower end of the worm, with the shims that set its bearings.
+  m.lathe([[0, -2.83], [1.5, -2.83], [1.5, -2.75], [0, -2.75]], [0, 0, 0], Y, n("Shims", 0xb8963f));
+  m.lathe(rounded([[0, -3.2], [0.8, -3.2], [0.95, -3.05], [1.55, -3.05], [1.55, -2.83], [0, -2.83]], 0.05, 3), [0, 0, 0], Y, n("EndCover"));
+  for (const a of [45, 135, 225, 315]) { const [[x, z]] = arc(0, 0, 1.24, a, a, 1); bolt(m, `EndBolt${a}`, "y", [x, -3.05, z], -1, 0.44); }
+  // Cover over the sector, with the lash adjuster and its lock nut, and the filler plug.
+  m.extrude("x", rounded([[S - 1.85, -1.75], [S + 1.75, -1.75], [S + 1.75, 1.75], [S - 1.85, 1.75]], 0.55, 5).map(([z, y]): P2 => [z, y]), 1.35, 0.28, n("SideCover"));
+  for (const y of [-1.35, 1.35]) for (const z of [S - 1.4, S + 1.35]) bolt(m, `SideBolt${y}${z}`, "x", [1.63, y, z], 1, 0.5);
+  m.lathe(rounded([[0, 1.6], [0.75, 1.6], [0.65, 1.95], [0, 1.95]], 0.06, 3), [0, 0, S], [1, 0, 0], n("AdjusterBoss"));
+  m.extrude("x", hexagon(0.8, S, 0), 1.95, 0.28, n("LockNut", BARE));
+  m.cyl([1.95, 0, S], [1, 0, 0], 0.22, 0.6, n("Adjuster", BARE)); m.box([2.6, 0, S], [0.2, 0.06, 0.6], { cut: "Adjuster" });
+  bolt(m, "Filler", "z", [0.55, 1.0, 1.95], 1, 0.6);
+  // Clamp that holds the column jacket.
+  m.lathe(rounded([[0.98, 3.0], [1.2, 3.0], [1.2, 3.75], [0.98, 3.75]], 0.04, 2), [0, 0, 0], Y, n("Clamp", BARE));
+  for (const x of [-0.16, 0.16]) m.box([x, 3.37, 1.42], [0.12, 0.6, 0.6], n(`ClampEar${x}`, BARE));
+  m.cyl([-0.5, 3.37, 1.48], [1, 0, 0], 0.12, 1, n("ClampBolt", BARE));
+  return m;
+}
+/** Sector shaft with the two tooth roller in its fork. Same frame as the box. */
+export function steeringSector() {
+  const m = new Design(0.12), S = STEER.sector, r = STEER.shaft, AX: P3 = [1, 0, 0], roll: P3 = [0, 0, 1.36];
+  m.lathe(rounded([[0, STEER.end - 0.55], [0.36, STEER.end - 0.55], [0.36, STEER.end], [0.5, STEER.end + 0.05], [0.53, STEER.end + 1.0], [r, STEER.end + 1.1], [r, -0.55], [0, -0.55]], 0.03, 2), [0, 0, S], AX, { new: "Shaft", color: BARE });
+  for (let i = 0; i < 24; i++) { const a = (i / 24) * 360, [[y, z]] = arc(0, 0, 0.52, a, a, 1); m.cyl([STEER.end + 0.05, y, S + z], AX, 0.035, 0.95, { new: `Spline${i}`, color: BARE }); }
+  m.box([0, 0, S + 0.05], [1.2, 1.5, 0.95], { new: "Head", color: BARE });
+  m.fillet("Head", 0.25, [0.6, 0.75, S], [0.6, -0.75, S], [-0.6, 0.75, S], [-0.6, -0.75, S]);
+  for (const y of [-0.62, 0.62]) m.box([0, y, 1.45], [0.75, 0.22, 0.75], { new: `Fork${y}`, color: BARE });
+  m.cyl([0, -0.46, 1.36], [0, 1, 0], 0.66, 0.92, { cut: "Head" });
+  m.lathe(rounded([[0.2, -0.45], [0.38, -0.45], [0.42, -0.4], [0.58, -0.28], [0.58, -0.2], [0.42, -0.06], [0.42, 0.06], [0.58, 0.2], [0.58, 0.28], [0.42, 0.4], [0.38, 0.45], [0.2, 0.45]], 0.03, 2), roll, [0, 1, 0], { new: "Roller", color: 0xb9bcbe });
+  m.cyl([0, -0.78, 1.36], [0, 1, 0], 0.2, 1.56, { new: "RollerPin", color: BARE });
+  for (const [i, x] of [-1.6, -5.2].entries()) for (let k = 0; k < 18; k++) { const [[y, z]] = arc(0, 0, r + 0.06, k * 20, k * 20, 1); m.cyl([x, y, S + z], AX, 0.055, 0.75, { new: `Needle${i}-${k}`, color: 0xd2d5d8 }); }
+  return m;
+}
+/** Steering arm (pitman) or idler arm: hub at the origin with its shaft along y, the eye `STEER.arm` away along +x. */
+const linkArm = (idler: boolean) => () => {
+  const m = new Design(0.2), L = STEER.arm, n = (name: string) => ({ new: name, color: CAST });
+  m.lathe(rounded([[0, -0.5], [0.88, -0.5], [0.98, -0.3], [0.98, 0.35], [0.85, 0.5], [0, 0.5]], 0.1, 3), [0, 0, 0], [0, 1, 0], n("Hub"));
+  m.extrude("y", [...arc(0, 0, 0.8, 100, 260, 10), [1.4, -0.5], ...arc(L, 0, 0.6, -80, 80, 10), [1.4, 0.5]], -0.3, 0.6, n("Arm"));
+  m.extrude("z", rounded([[-2, -0.35], [1.1, -0.35], [L - 0.9, 0.05], [5, 0.05], [5, 1], [-2, 1]], 0.4, 4), -2, 4, { cut: "Arm" }); keepInside(m);
+  m.lathe(rounded([[0, -0.28], [0.62, -0.28], [0.66, 0], [0.62, 0.34], [0, 0.34]], 0.08, 3), [L, 0, 0], [0, 1, 0], n("Eye"));
+  bolt(m, "HubNut", "y", [0, -0.5, 0], -1, idler ? 0.95 : 1.25);
+  m.lathe(rounded([[0, -0.75], [0.2, -0.75], [0.22, -0.3], [0.32, 0.4], [0.3, 0.55], [0, 0.6]], 0.04, 2), [L, 0, 0], [0, 1, 0], { new: "Stud", color: BARE });
+  m.extrude("y", hexagon(0.7, L, 0), -0.62, 0.32, { new: "StudNut", color: BARE });
+  return m;
+};
+/** Bracket of the idler arm on the right rail: the arm's hub turns under it. Same tilt as the box, the rail at z = `RAIL_GAP`. */
+export const RAIL_GAP = 3.95;
+export function idlerBracket() {
+  const m = new Design(0.2), G = RAIL_GAP, n = (name: string, color = CAST) => ({ new: name, color }), Y: P3 = [0, 1, 0];
+  m.lathe(rounded([[0, 0.72], [0.82, 0.72], [0.78, 1.0], [0.78, 2.7], [0.6, 2.95], [0, 2.95]], 0.08, 3), [0, 0, 0], Y, n("Barrel"));
+  m.cyl([0, 0.4, 0], Y, 0.42, 0.4, n("Pivot", BARE));
+  for (const y of [0.5, 2.95]) m.lathe(rounded([[0.4, y], [0.86, y], [0.86, y + 0.2], [0.4, y + 0.2]], 0.06, 2), [0, 0, 0], Y, n(`Bush${y}`, BLACK));
+  m.extrude("z", rounded([[-1.4, 1.2], [1.0, 1.7], [2.1, 2.6], [2.1, 3.7], [-0.2, 4.6], [-1.3, 4.0]], 0.45, 5), G - 0.32, 0.32, n("Plate"));
+  m.extrude("y", [[-0.55, 0.3], [0.55, 0.3], [0.85, G - 0.2], [-0.85, G - 0.2]], 1.7, 1.0, n("Web"));
+  m.extrude("z", [[-0.14, 1.3], [0.14, 1.3], [0.14, 4.3], [-0.14, 4.3]], 0.6, G - 0.8, n("Rib"));
+  m.extrude("x", [[-1, 2.6], [0.9, 2.6], [G - 0.3, 4.4], [G + 1, 4.4], [G + 1, 0], [-1, 0]], -1, 2, { cut: "Rib" }); keepInside(m);
+  for (const [i, [x, y]] of ([[-1.0, 1.55], [1.5, 3.1], [-0.5, 3.85]] as P2[]).entries()) bolt(m, `Bolt${i}`, "z", [x, y, G - 0.32], -1, 0.75);
+  return m;
+}
+/** Rod from the steering arm to the idler arm, drawn level across the car around its middle, with `half` to each end stud and the ends bent up by `rise`. */
+export const ROD = { half: 12.8 - STEER.sector, rise: 0.8, joints: 4.0 } as const;
+export function crossRod() {
+  const m = new Design(0.2), { half: H, rise: R, joints: J } = ROD, DARK = 0x3a3c3f;
+  m.pipe([0, 0, 0], [0, 0, 1], [0, 1, 0], [[-H + 0.5, R], [-H + 1.3, R], [-H + 2.9, 0], [H - 2.9, 0], [H - 1.3, R], [H - 0.5, R]], 0.94, 1.2, { new: "Rod", color: DARK });
+  for (const k of [-1, 1]) {
+    m.lathe(rounded([[0, -0.42], [0.7, -0.42], [0.78, -0.2], [0.78, 0.3], [0.6, 0.52], [0, 0.55]], 0.08, 3), [0, R, k * H], [0, 1, 0], { new: `Socket${k}`, color: DARK });
+    m.extrude("y", rounded([[-0.62, k * (J - 0.75)], [0.62, k * (J - 0.75)], [0.62, k * (J + 0.75)], [-0.62, k * (J + 0.75)]], 0.2, 4), -0.46, 0.92, { new: `Boss${k}`, color: DARK });
+  }
+  return m;
+}
+/** Inner half of a tie rod, ball at the origin, the wheel toward +z, its stud through the cross rod toward -x. Bent ahead of the rod by `bend`. */
+export const TIE = { bend: 0.45, from: 3.4 } as const;
+export function tieRodInner() {
+  const m = new Design(0.2), X: P3 = [1, 0, 0], DARK = 0x3a3c3f;
+  m.lathe(rounded([[0, 0.62], [0.5, 0.6], [0.7, 0.4], [0.72, -0.3], [0.5, -0.52], [0, -0.52]], 0.08, 3), [0, 0, 0], X, { new: "Socket", color: DARK });
+  m.lathe(rounded([[0.2, -0.5], [0.6, -0.5], [0.62, -0.62], [0.34, -0.85], [0.2, -0.85]], 0.05, 3), [0, 0, 0], X, { new: "Seal", color: BLACK });
+  m.lathe([[0, -0.4], [0.3, -0.5], [0.24, -1.8], [0.19, -1.85], [0.19, -2.4], [0, -2.4]], [0, 0, 0], X, { new: "Stud", color: BARE });
+  m.extrude("x", hexagon(0.7, 0, 0), -2.2, 0.36, { new: "Nut", color: BARE });
+  m.pipe([0, 0, 0], [0, 0, 1], [1, 0, 0], [[0.5, 0], [1.7, 0], [TIE.from, TIE.bend], [10.6, TIE.bend * (1 - (10.6 - TIE.from) / 16.83)]], 0.72, 2.2, { new: "Rod", color: DARK });
+  return m;
+}
+/** Adjusting sleeve with its two clamps, along z around the origin. */
+export function tieSleeve() {
+  const m = new Design(0.2), Z: P3 = [0, 0, 1], L = 2.7;
+  m.lathe([[0.36, -L], [0.5, -L], [0.5, L], [0.36, L]], [0, 0, 0], Z, { new: "Sleeve", color: 0x6f7376 });
+  m.box([0, -0.45, 0], [0.12, 0.4, 2 * L + 1], { cut: "Sleeve" });
+  for (const k of [-1, 1]) {
+    const z = k * (L - 0.6);
+    m.extrude("z", [...arc(0, 0, 0.64, -60, 240, 24), [-0.32, -1.1], [-0.17, -1.1], [-0.17, -0.5], ...arc(0, 0, 0.5, 250, -70, 24), [0.17, -0.5], [0.17, -1.1], [0.32, -1.1]], z - 0.24, 0.48, { new: `Clamp${k}`, color: BARE });
+    m.cyl([-0.6, -0.85, z], [1, 0, 0], 0.14, 1.2, { new: `ClampBolt${k}`, color: BARE });
+    m.extrude("x", hexagon(0.48, z, -0.85), 0.32, 0.2, { new: `ClampNut${k}`, color: BARE });
+    m.extrude("x", hexagon(0.48, z, -0.85), -0.52, 0.2, { new: `ClampHead${k}`, color: BARE });
+  }
+  return m;
+}
+/** Outer end of a tie rod, ball at the origin, its stud up into the spindle arm, its thread toward -z. */
+export function tieRodEnd() {
+  const m = new Design(0.15), Y: P3 = [0, 1, 0], DARK = 0x3a3c3f;
+  m.lathe(rounded([[0, -0.68], [0.45, -0.66], [0.68, -0.45], [0.72, 0.25], [0.52, 0.5], [0, 0.5]], 0.08, 3), [0, 0, 0], Y, { new: "Socket", color: DARK });
+  m.lathe(rounded([[0.2, 0.48], [0.62, 0.48], [0.64, 0.6], [0.34, 0.86], [0.2, 0.86]], 0.05, 3), [0, 0, 0], Y, { new: "Seal", color: BLACK });
+  m.lathe([[0, 0.4], [0.31, 0.5], [0.24, 1.75], [0.19, 1.8], [0.19, 2.35], [0, 2.35]], [0, 0, 0], Y, { new: "Stud", color: BARE });
+  m.extrude("y", hexagon(0.7, 0, 0), 1.75, 0.42, { new: "Nut", color: BARE });
+  m.lathe([[0, 0.4], [0.5, 0.5], [0.4, 1.2], [0.345, 1.25], [0.345, 6.4], [0, 6.45]], [0, 0, 0], [0, 0, -1], { new: "Shank", color: BARE });
+  return m;
+}
+
 export const runningGear: Record<string, () => Design> = { carFrame, rearAxle, rearSpring, springClamp, rearShock, rearShackle, clutchHousing, transmission, driveShaft, uJointRear: joint(true), uJointFront: joint(false), slipYoke,
-  brakePlateFront: brakePlate(false), brakePlateRear: brakePlate(true), shoePrimary: brakeShoe(3 / 16, 2.25), shoeSecondary: brakeShoe(15 / 64, 2.25), shoeRear: brakeShoe(3 / 16, 1.75), shoeRearLever: brakeShoe(3 / 16, 1.75, true), brakeAdjuster, brakeHoldDown, frontHub, rearCylinder };
+  brakePlateFront: brakePlate(false), brakePlateRear: brakePlate(true), shoePrimary: brakeShoe(3 / 16, 2.25), shoeSecondary: brakeShoe(15 / 64, 2.25), shoeRear: brakeShoe(3 / 16, 1.75), shoeRearLever: brakeShoe(3 / 16, 1.75, true), brakeAdjuster, brakeHoldDown, frontHub, rearCylinder,
+  steeringBox, steeringSector, steeringArm: linkArm(false), idlerArm: linkArm(true), idlerBracket, crossRod, tieRodInner, tieSleeve, tieRodEnd };
 void hexagon; void around; void label;

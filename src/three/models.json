@@ -823,7 +823,8 @@
         "value": 3
       },
       "steering_worm_bearing": {
-        "need": "Outside diameter.",
+        "sourced": "Tapered roller bearings at both ends of the worm: shop manual supplement, p. 152.",
+        "need": "Number stamped on the bearing.",
         "value": 3
       },
       "steering_worm_bearing_race": {
@@ -831,10 +832,10 @@
         "value": 3
       },
       "standin_steering_sector": {
-        "sourced": "Two-tooth roller."
+        "sourced": "Two-tooth roller on needle bearings, on a shaft up to 1.1245 in thick that turns in needle bearings: shop manual supplement, p. 152."
       },
       "standin_steering_box": {
-        "sourced": "Worm and two-tooth roller, 20.1 to 1.",
+        "sourced": "Worm and two-tooth roller, 20.1 to 1. Upper, center and lower bolts to the frame: shop manual supplement.",
         "need": "Photo of the box on the frame from above.",
         "value": 1
       },
@@ -864,14 +865,22 @@
         "need": "Diameter and free length.",
         "value": 3
       },
+      "standin_pitman_arm": {
+        "sourced": "On splines at the lower end of the sector shaft, pointing forward: shop manual supplement, p. 74.",
+        "need": "Length of the arm between centers.",
+        "value": 2
+      },
       "standin_drag_link": {
-        "sourced": "Cross link behind the wheels."
+        "sourced": "Rod from the steering arm to the idler arm, its ends bent up, with the tie rods bolted to it near the middle: shop manual supplement, p. 74 and p. 97, where it carries power steering.",
+        "need": "Photo of the steering linkage from below.",
+        "value": 1
       },
       "steering_drag_link_seals": {
         "need": "Outside diameter of one seal.",
         "value": 3
       },
       "steering_idler_arm_kit": {
+        "sourced": "Arm on a bracket bolted to the right rail, with a bushing above and below: shop manual supplement, p. 74 and p. 97.",
         "need": "Length of the arm between centers.",
         "value": 2
       },
@@ -880,8 +889,12 @@
         "value": 2
       },
       "steering_tie_rod_sleeve": {
+        "sourced": "Turns on both threads, with a clamp at each end: shop manual supplement, p. 74.",
         "need": "Length of the sleeve.",
         "value": 2
+      },
+      "standin_tie_rod_inner": {
+        "sourced": "Bent near its inner joint, which sits ahead of the cross rod: shop manual supplement, p. 97."
       },
       "standin_tire_front": {
         "sourced": "6.70-15 tire at the radius that gives 753 turns per mile. Whitewall as wide as on a photo of a 1954 Victoria.",
