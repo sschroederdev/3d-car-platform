@@ -256,7 +256,7 @@
     },
     {
       "title": "Replace a fuse",
-      "text": "Find the fuse for the dead circuit and match its number to the specs. Replace it with the same type and rating. If the new fuse blows too, stop and find the fault before fitting another. The pages we have checked do not show where each fuse sits.",
+      "text": "Find the fuse for the dead circuit and match its number to the specs. Replace it with the same type and rating. If the new fuse blows too, stop and find the fault before fitting another. The pages used for this guide do not show where each fuse sits.",
       "spec_refs": [
         13,
         14,

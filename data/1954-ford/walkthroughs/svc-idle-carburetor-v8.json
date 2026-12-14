@@ -107,7 +107,7 @@
     },
     {
       "title": "Warm up the engine",
-      "text": "Run the engine at a fast idle until it reaches normal operating temperature. Connect the tachometer, and the vacuum gauge if you have one, with the engine off.",
+      "text": "With the engine off, connect the tachometer, and the vacuum gauge if you have one. Start the engine and run it at a fast idle until it reaches normal operating temperature.",
       "part_ids": [
         "carburetor"
       ],

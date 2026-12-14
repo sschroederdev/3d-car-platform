@@ -39,7 +39,8 @@
       "label": "Lining wear limit",
       "value": "1/32 in from lining surface to rivet heads",
       "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
-      "confidence": "unverified"
+      "confidence": "unverified",
+      "notes": "The fraction is blurred in the scan. Check it against the printed page before relying on it."
     },
     {
       "label": "Lining to drum clearance",
