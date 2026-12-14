@@ -182,6 +182,8 @@
       "standin_rear_u_bolts",
       "standin_rear_shock__rh",
       "standin_rear_shock",
+      "standin_rear_axle_bumper__rh",
+      "standin_rear_axle_bumper",
       "steering_worm_shaft",
       "steering_worm_gear",
       "steering_worm_bearing",
@@ -573,7 +575,9 @@
         "sourced": "Cross type with 1 in caps and wings 3.125 in across."
       },
       "standin_rear_axle": {
-        "sourced": "The lowest point clears the road by 8.1 in, as published."
+        "sourced": "The lowest point clears the road by 8.1 in, as published. Spring perches under the tubes: shop manual supplement, p. 73.",
+        "need": "Photo of the axle from behind: does it have a round cover with bolts at the back?",
+        "value": 1
       },
       "brake_front_drum": {
         "sourced": "10 in inside, steel disc with a cast iron drum, wide enough for the 2.25 in lining.",
@@ -745,12 +749,32 @@
         "value": 3
       },
       "standin_frame": {
-        "sourced": "Victoria and Skyliner frame, 178.8 in long with five crossmembers and K bracing, drawn to the widths and distances in the shop manual supplement, p. 66.",
+        "sourced": "Victoria and Skyliner frame, 178.8 in long: widths, hole positions, body brackets, spring eye and rail heights as printed in the shop manual supplement, p. 66. The curves between those points are scaled off the drawing.",
         "need": "Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground.",
         "value": 1
       },
       "standin_rear_leaf_spring": {
-        "sourced": "53 x 2 in, five leaves."
+        "sourced": "53 x 2 in, five leaves with waxed fabric between their ends, nearly flat under load, below the axle: shop manual supplement, p. 73 and 153. Front eye where the frame drawing on p. 66 puts it.",
+        "need": "Distance from the front eye to the axle, and the thickness of one leaf.",
+        "value": 2
+      },
+      "standin_rear_shackle": {
+        "need": "Photo of the shackle from the side, and its length between bolts.",
+        "value": 3
+      },
+      "standin_rear_u_bolts": {
+        "sourced": "Spring plate, pads in retainers, and two clips looped over the axle: shop manual supplement, p. 73.",
+        "need": "Thickness of the spring plate.",
+        "value": 3
+      },
+      "standin_rear_shock": {
+        "sourced": "Stands on the inner end of the spring plate and leans forward and inward to the rear crossmember: shop manual supplement, p. 66 and 73.",
+        "need": "Closed and open length, and tube diameter.",
+        "value": 2
+      },
+      "standin_rear_axle_bumper": {
+        "need": "Photo of the rubber above the axle.",
+        "value": 3
       },
       "steering_worm_shaft": {
         "sourced": "Runs to the center of the wheel, 15.0 in from the center of the car.",

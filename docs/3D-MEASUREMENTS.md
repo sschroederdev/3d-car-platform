@@ -27,6 +27,7 @@ Five sets of photos settle the most:
 | Gas tank | Where the filler neck leaves the tank, and how far the tank sits behind the axle. |
 | Radiator | Height, width and thickness of the core, and the distance from core to fan. |
 | Water pump, 239 V8 | Photo of the front of the engine with the fan off, and the distance between pump shaft and crankshaft. |
+| Rear axle (not in the parts list) | Photo of the axle from behind: does it have a round cover with bolts at the back? |
 | Front brake shoe, primary | Photo of the assembled brake with the drum off. |
 | Brake master cylinder | Photo of the cylinder on the firewall with a ruler beside it. |
 | Brake line kit, 6 pieces | Photos from underneath showing where each brake line runs. The routes shown are a guess. |
@@ -69,6 +70,8 @@ Five sets of photos settle the most:
 | Upper control arm shaft kit | Length of the shaft and the distance between its two bolts. |
 | Front shock absorber, tube type | Closed and open length, and tube diameter. |
 | Stabilizer bar frame bushing | Diameter of the stabilizer bar. |
+| Rear leaf spring (not in the parts list) | Distance from the front eye to the axle, and the thickness of one leaf. |
+| Rear shock (not in the parts list) | Closed and open length, and tube diameter. |
 | Steering box worm and shaft | Overall length of the shaft, and the angle of the column. |
 | Steering column (not in the parts list) | Photo of the column from the driver's door. |
 | Steering wheel (not in the parts list) | Photo straight on, and the thickness of the rim. |
@@ -132,6 +135,9 @@ Five sets of photos settle the most:
 | Upper control arm bumper | Photo showing where it bolts on. |
 | Lower control arm bumper | Photo showing where it bolts on. |
 | Stabilizer bar end link kit | Length of the link bolt and its spacer. |
+| Rear shackle (not in the parts list) | Photo of the shackle from the side, and its length between bolts. |
+| Rear u bolts (not in the parts list) | Thickness of the spring plate. |
+| Rear axle bumper (not in the parts list) | Photo of the rubber above the axle. |
 | Steering box worm gear | Number stamped on the gear. |
 | Steering box worm bearing | Outside diameter. |
 | Steering box worm bearing race | Outside diameter. |

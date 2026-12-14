@@ -30,6 +30,5 @@ export const mids = (p: readonly P2[], to: (q: P2) => P3): P3[] => p.map((a, i) 
 /** Twin of bodies across a plane: "XZ" is left to right, "YZ" front to back, "XY" top to bottom. */
 export const twin = (m: Design, bodies: string[], plane: "XZ" | "YZ" | "XY" | { origin: P3; normal: P3 }) =>
   m.run("solid.mirror", { bodies, plane: typeof plane === "string" ? plane : { origin: at(plane.origin), normal: turned(plane.normal) } });
-export const join = (m: Design, target: string, ...tools: string[]) => m.run("solid.combine", { target, tools, operation: "join", touching: "one_body" });
-export const cut = (m: Design, target: string, ...tools: string[]) => m.run("solid.combine", { target, tools, operation: "cut" });
-export const common = (m: Design, target: string, ...tools: string[]) => m.run("solid.combine", { target, tools, operation: "intersect" });
+/** Turns the cut made last into its opposite: only what lies inside the outline stays. */
+export const keepInside = (m: Design) => { const c = m.commands[m.commands.length - 1]; c.params = { ...c.params, operation: "intersect" }; };

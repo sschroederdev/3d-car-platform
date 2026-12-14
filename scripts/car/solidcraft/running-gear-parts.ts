@@ -1,4 +1,225 @@
-// SolidCraft designs for the drivetrain, rear axle, springs, steering and exhaust. See engine-parts.ts for the pattern.
-import type { Design } from "./sc";
+// SolidCraft designs for the running gear: frame, rear axle and springs, drive line, brakes, steering linkage and muffler.
+// Printed sizes come from Ford's shop manual supplement 7098-54, read by hand: frame p. 66 fig. 4, rear spring p. 73 fig. 19, brakes p. 99 fig. 1
+// and the tables on p. 151-153. Whatever the manual does not print is scaled off its drawings or estimated.
+import { arc, Design, hexagon, type P2, type P3 } from "./sc";
+import { around, keepInside, label, rounded, tip, twin } from "./tools";
 
-export const runningGear: Record<string, () => Design> = {};
+const FRAME = 0x2a2a2c;
+/** Front end of the frame, in front of the middle of the car. Ford's drawing counts distances back from here. */
+const X0 = 80.25;
+
+/**
+ * Victoria and Skyliner frame. x is the car's own, y is measured from the top of the rails amidships, like the drawing does.
+ * Each rail is its side view and its top view pushed through each other. Corners in those outlines are [inches behind the front end, height or width].
+ */
+export function carFrame() {
+  const m = new Design(0.35), at = (p: P2[]): P2[] => p.map(([d, v]) => [X0 - d, v]);
+  const TOP: P2[] = [[0, 5], [7, 5.2], [13, 6.4], [17, 7.9], [26, 7.9], [49, 0.3], [53, 0], [108, 0], [111.2, 0.5], [125.7, 7.5], [133.8, 9.9], [137.5, 10.5], [141, 10.5], [149.3, 8.4], [172, 4.375], [178.8, 4.375]];
+  const LOW: P2[] = [[0, 1.72], [5.7, 1.65], [10.6, 2.0], [15.2, 2.5], [18, 3.2], [25.7, 2.95], [43.9, -3.5], [48.3, -4.25], [108, -4.25], [112.2, -3.6], [114.9, -2.4], [125.7, 2.1], [128.7, 3.6], [135, 6.4], [138.5, 6.9], [149.3, 5.4], [170, 1.9], [178.8, 1.4]];
+  const OUTER: P2[] = [[0, 17.9], [8, 17.9], [15, 18.3], [24, 18.3], [33, 17.6], [40, 17.7], [46, 18.0], [62, 20.6], [70, 21.1], [105, 21.25], [131, 21.2], [143, 20.9], [159, 21.0], [164.5, 22.1], [178.8, 22.12]];
+  const INNER: P2[] = [[2.2, 15.9], [8, 15.9], [15, 15.0], [24, 14.6], [33, 14.8], [40, 14.9], [46, 14.8], [62, 16.85], [70, 17.35], [105, 17.5], [131, 17.5], [143, 18.9], [159, 18.8], [164.5, 20.2], [178.8, 20.25]];
+  const soft = (p: P2[], r: number) => rounded(p, r, 4, false), grow = (p: P2[], by: number): P2[] => p.map(([d, v]) => [d, v + by]);
+  const ring = (a: P2[], b: P2[]): P2[] => [...a, ...[...b].reverse()];
+  // Rail: a 4 in box with a capping strip above and below, a little narrower, so the edge of each strip shows.
+  const run = (name: string, top: P2[], low: P2[], outer: P2[], inner: P2[]) => {
+    m.extrude("z", at(ring(soft(top, 9), soft(low, 9))), 13, 11, { new: name, color: FRAME });
+    m.extrude("y", at(ring(soft(outer, 12), soft(inner, 12))), -6, 20, { cut: name });
+    keepInside(m);
+  };
+  run("Rail", grow(TOP, -0.125), grow(LOW, 0.125), OUTER, INNER);
+  const strip = (p: P2[], k: number): P2[] => p.filter(([d]) => d > 47 && d < 172).map(([d, v]) => [d, v + k] as P2);
+  run("CapTop", strip(TOP, 0), strip(TOP, -0.125), grow(OUTER, -0.2), grow(INNER, 0.2));
+  run("CapLow", strip(LOW, 0.125), strip(LOW, 0), grow(OUTER, -0.2), grow(INNER, 0.2));
+  // The bumper arms go into the open ends.
+  m.box([X0 - 1, 3.36, 16.95], [5, 2.75, 1.5], { cut: "Rail" });
+  m.box([X0 - 178, 2.9, 21.18], [5, 2.55, 1.5], { cut: "Rail" });
+  // Spring tower: a housing around the spring, closed at the top, with the bracket for the upper arm shaft on its roof.
+  const XF = 57.75, Z = 17, tower = (r: number, e: number): P2[] => [[XF + 5.1 - e, 14 + e], [XF + 3.5 - e, 19.6 - e], ...arc(XF, Z, r, 50, 130, 10), [XF - 3.7 + e, 19.6 - e], [XF - 5.4 + e, 14 + e]];
+  m.extrude("y", rounded(tower(3.42, 0), 0.5, 4), 2.6, 5.65, { new: "Tower", color: FRAME });
+  for (const b of ["Rail", "Tower"]) m.extrude("y", rounded(tower(3.2, 0.18), 0.4, 4), 1, b === "Rail" ? 9 : 7.05, { cut: b });
+  m.run("appearance.assign", { bodies: ["Rail (1)"], color: "#2a2a2c" }); // the tower splits the rail in two
+  m.cyl([XF, 7, Z], [0, 1, 0], 0.85, 3, { cut: "Tower" });
+  const sx = XF + 1.15;
+  m.box([sx, 9.3, 15.45], [7.4, 2.5, 1.7], { new: "ArmBracket", color: FRAME });
+  m.fillet("ArmBracket", 0.35, [sx + 3.7, 10.55, 15.45], [sx - 3.7, 10.55, 15.45], [sx, 10.55, 14.6], [sx, 10.55, 16.3]);
+  m.box([sx, 9.0, 15.75], [7.0, 2.7, 1.9], { cut: "ArmBracket" });
+  for (const k of [-1, 1]) m.extrude("x", [[14.7, 10.2], [16.2, 10.2], [19, 8.2], [14.7, 8.2]], sx + k * 3.45 - 0.09, 0.18, { new: `ArmRib${k}`, color: FRAME });
+  for (const k of [-1, 1]) m.cyl([sx + k * 2.65, 10.5, 14], [0, 0, 1], 0.3, 3, { cut: "ArmBracket" });
+  // Stop for the rebound bumper of the upper arm.
+  m.extrude("z", [[XF - 3.2, 2.9], [XF + 0.2, 2.9], [XF + 0.5, 5.75], [XF - 3.2, 5.75]], 18.2, 4.2, { new: "Stop", color: FRAME });
+  m.extrude("x", [[17, 5.57], [22.22, 5.57], [22.22, 4.6], [18, 1]], XF - 3.02, 3.04, { cut: "Stop" });
+  // Holes the manual prints, and the ones it only draws.
+  for (const [d, z] of [[39.53, 33.125 / 2], [51.7, 17.4], [69.8, 19.2], [88, 18.75], [99.53, 18.7], [111.72, 18.6], [125.72, 40.25 / 2], [152.22, 39.6875 / 2], [175.58, 42.75 / 2]]) for (const b of d > 47 && d < 172 ? [d > 24 ? "Rail (1)" : "Rail", "CapTop"] : [d > 24 ? "Rail (1)" : "Rail"]) m.cyl([X0 - d, d < 130 ? -1.5 : 1, z], [0, 1, 0], 0.28, 14, { cut: b });
+  for (const [d, h, r] of [[1.4, 3.7, 0.28], [28.1, 4.9, 1.15], [91, -2, 0.3], [139.5, 8.7, 0.32], [160.5, 4.9, 0.32], [173.8, 2.75, 0.28], [175.8, 2.75, 0.2], [177.8, 2.75, 0.28]]) m.cyl([X0 - d, h, 13], [0, 0, 1], r, 11, { cut: d > 24 ? "Rail (1)" : "Rail" });
+  // Brackets under the body: pressed, open below, on flanges riveted to the rail. Distance, half the width between the holes, drop: all printed.
+  for (const [i, [d, half, drop, rail]] of ([[51.6875, 49.8125 / 2, 0.8125, 18.75], [88, 25.5, 1.125, 21.15], [99.53, 25.5, 1.125, 21.2], [111.72, 53.375 / 2, 1.25, 21.22]] as const).entries()) {
+    const b = `Arm${i}`, x = X0 - d, z0 = rail - 0.25, z1 = half + 1.05;
+    m.extrude("x", rounded([[z0, -drop], [z1, -drop], [z1, -drop - 0.8], [z0 + 1.6, -4.05], [z0, -4.05]], 0.25, 3), x - 1.4, 2.8, { new: b, color: FRAME });
+    m.extrude("x", [[z0 - 1, -drop - 0.15], [z1 - 0.15, -drop - 0.15], [z1 - 0.15, -5], [z0 - 1, -5]], x - 1.25, 2.5, { cut: b });
+    m.cyl([x, -drop - 1, half], [0, 1, 0], 0.34, 2, { cut: b });
+    m.box([x, -2.45, rail + 0.06], [4.5, 2.7, 0.14], { new: `${b}Foot`, color: FRAME });
+    for (const sx of [-1.85, 1.85]) for (const y of [-1.5, -3.4]) m.lathe([[0, 0], [0.3, 0], [0.24, 0.12], [0, 0.18]], [x + sx, y, rail + 0.12], [0, 0, 1], { new: `${b}Rivet${sx}${y}`, color: FRAME });
+    if (i === 0) tip(m, [b, `${b}Foot`, ...[-1.85, 1.85].flatMap((s) => [-1.5, -3.4].map((y) => `${b}Rivet${s}${y}`))], [0, 1, 0], 9, [x, 0, half]);
+  }
+  // Hanger for the front eye of the rear spring, 3 1/8 in below the top of the frame.
+  const ex = X0 - 114.9, ey = -3.125, ez = 20.9;
+  for (const b of ["Rail (1)", "CapLow"]) m.cyl([ex, ey, ez - 1.15], [0, 0, 1], 0.95, 2.3, { cut: b });
+  for (const k of [-1, 1]) {
+    m.extrude("z", [...arc(ex, ey, 0.95, 180, 360, 12), [ex + 1.9, -1.2], [ex + 1.6, -0.4], [ex - 2.2, 0.6], [ex - 2.2, -0.6]], ez + k * 1.22 - 0.1, 0.2, { new: `Hanger${k}`, color: FRAME });
+    m.cyl([ex, ey, ez - 2], [0, 0, 1], 0.3, 4, { cut: `Hanger${k}` });
+  }
+  m.cyl([-85, 3.6, 19], [0, 0, 1], 0.62, 4, { cut: "Rail (1)" }); // upper pivot of the rear shackle
+  // Pad for the axle bumper, ears inside the rail ahead of the kick, and braces at both ends.
+  m.box([-57.75, 6.75, 19.95], [3.2, 0.3, 1.9], { new: "BumperPad", color: FRAME });
+  m.extrude("y", [[X0 - 119, 17.6], [X0 - 122, 17.6], [X0 - 120.6, 14.4], [X0 - 119.6, 14.4]], 1.6, 0.18, { new: "Ear", color: FRAME });
+  const brace = (name: string, a: P2, b: P2, w: number, y: number, h: number) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), n: P2 = [(-(b[1] - a[1]) / l) * w, ((b[0] - a[0]) / l) * w]; m.extrude("y", [[a[0] + n[0], a[1] + n[1]], [b[0] + n[0], b[1] + n[1]], [b[0] - n[0], b[1] - n[1]], [a[0] - n[0], a[1] - n[1]]], y, h, { new: name, color: FRAME }); };
+  brace("FrontBrace", [X0 - 6.3, 11.9], [X0 - 13, 15.8], 0.7, 1.75, 1.15);
+  brace("TailBrace", [X0 - 171.5, 20.4], [X0 - 177.8, 16.2], 0.6, 2.0, 2.0);
+  brace("Leg", [X0 - 40.8, 15.6], [X0 - 64, 7.3], 0.95, -3.55, 3.0); // one leg of the K
+  m.box([X0 - 40.5, -2.05, 15], [3, 4, 1.2], { cut: "Leg" });
+  const rightSide = [...new Set(m.commands.flatMap((c) => ("body_name" in c.params ? [String(c.params.body_name)] : []))), "Rail (1)"];
+  twin(m, rightSide, "XZ");
+
+  // Crossmembers. Front one: 20.86 in ahead of the second, between their faces, with four slots and a pocket for the front eye of each lower arm.
+  const across = (name: string, p: P2[], half: number, wall: number) => {
+    m.extrude("z", p, -half, 2 * half, { new: name, color: FRAME });
+    const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2, fx = 1 - (2 * wall) / (Math.max(...xs) - Math.min(...xs)), fy = 1 - (2 * wall) / (Math.max(...ys) - Math.min(...ys));
+    m.extrude("z", p.map(([x, y]): P2 => [cx + (x - cx) * fx, cy + (y - cy) * fy]), -half - 1, 2 * half + 2, { cut: name });
+  };
+  across("CrossFront", rounded([[78.35, 1.6], [78.35, -0.3], [77.2, -1.75], [75.2, -1.8], [73.85, -0.9], [73.85, 1.6]], 0.6, 5), 16.5, 0.16);
+  for (const z of [-15, -6.4, 6.4, 15]) m.extrude("y", rounded([[76.3, z - 1.2], [76.3, z + 1.2], [75.7, z + 1.2], [75.7, z - 1.2]], 0.28, 4), 1, 1, { cut: "CrossFront" });
+  for (const k of [-1, 1]) { m.box([74.5, -1, k * 7.1], [2.8, 3.1, 3.1], { cut: "CrossFront" }); m.box([76.0, -0.2, k * 7.1], [0.2, 3.2, 3.6], { new: `ArmPlate${k}`, color: FRAME }); }
+  // Second one, which dips under the oil pan. Its front face carries the rear eye of each lower arm.
+  const dip: P2[] = [[15.6, 4.4], [11.4, 2.0], [8.4, 0.5], [5.9, -2.2], [4.6, -2.45]], under: P2[] = [[15.6, 1.6], [11.4, -1.5], [8.8, -2.7], [6.6, -3.8], [4.8, -3.9]];
+  const bow = (a: P2[], b: P2[]): P2[] => { const t = rounded([...a, ...[...a].reverse().map(([z, y]): P2 => [-z, y])], 1.6, 5, false), u = rounded([...b, ...[...b].reverse().map(([z, y]): P2 => [-z, y])], 1.6, 5, false); return [...t, ...u.reverse()]; };
+  m.extrude("x", bow(dip, under), 50.25, 3.3, { new: "CrossSecond", color: FRAME });
+  for (const k of [-1, 1]) { m.box([53.6, -1, k * 7.1], [2.2, 3.1, 3.1], { cut: "CrossSecond" }); m.box([52.6, -1.2, k * 7.1], [0.2, 3.6, 3.5], { new: `EyePlate${k}`, color: FRAME }); }
+  for (const z of [-2.6, 0, 2.6]) m.cyl([51.9, -5, z], [0, 1, 0], 0.5, 4, { cut: "CrossSecond" });
+  // Tube between the legs of the K, under the transmission.
+  m.pipe([X0 - 58, 0, 0], [0, 0, 1], [0, 1, 0], [[-9.6, -2.0], [-5.5, -2.0], [-3.8, -2.6], [3.8, -2.6], [5.5, -2.0], [9.6, -2.0]], 2.6, 2.2, { new: "Tube", color: FRAME });
+  m.box([X0 - 58, -1.25, 0], [3.4, 0.25, 6.4], { new: "TubePad", color: FRAME });
+  const hat = (x0: number, x1: number, top: number, low: number): P2[] => { const t = 0.15, f = 0.55; return [[x0, top], [x1, top], [x1, low + t], [x1 + f, low + t], [x1 + f, low], [x1 - t, low], [x1 - t, top - t], [x0 + t, top - t], [x0 + t, low], [x0 - f, low], [x0 - f, low + t], [x0, low + t]]; };
+  m.extrude("z", hat(X0 - 65.6, X0 - 63.7, -0.75, -3.4), -17.1, 34.2, { new: "CrossThird", color: FRAME });
+  // Rear one, ahead of the axle, with an ear for the top of each shock.
+  m.extrude("x", bow([[18.2, 7.4], [13.5, 8.3], [9, 8.7]], [[18.2, 4.6], [13.5, 5.6], [9, 6.1]]), X0 - 131.5, 3.9, { new: "CrossRear", color: FRAME });
+  for (const k of [-1, 1]) {
+    m.extrude("x", rounded([[k * 8.6 - 1.2, 6.4], [k * 8.6 + 1.2, 6.4], [k * 8.6 + 0.8, 9.6], [k * 8.6 - 0.8, 9.6]], 0.5, 4), X0 - 131.7, 0.2, { new: `ShockEar${k}`, color: FRAME });
+    m.cyl([X0 - 132, 9.0, k * 8.6], [1, 0, 0], 0.27, 1, { cut: `ShockEar${k}` });
+  }
+  across("CrossTail", rounded([[X0 - 177.4, 4.25], [X0 - 178.75, 4.25], [X0 - 178.75, 1.45], [X0 - 177.4, 1.45]], 0.25, 4), 20.2, 0.14);
+  // Shelf for the front engine mounts.
+  m.extrude("x", [[-3.8, -2.4], [-3.8, -0.5], [3.8, -0.5], [3.8, -2.4], [3.62, -2.4], [3.62, -0.68], [-3.62, -0.68], [-3.62, -2.4]], 64.3, 9.6, { new: "Shelf", color: FRAME });
+  return m;
+}
+
+/** Rear axle, origin on the axle line in the middle of the car. A fixed carrier with a cover at the back is an inference: the manual lists carrier nuts for wagons only. */
+export function rearAxle() {
+  const m = new Design(0.3), IRON = 0x303234, STEEL = 0xa9adb1, N = 10;
+  m.lathe(rounded([[0, -1.9], [5.2, -1.9], [5.2, -1.45], [4.95, -1.4], [4.9, 0.5], [4.3, 2.2], [3.2, 3.5], [2.45, 4.3], [2.05, 5.6], [2.0, 7.2], [2.3, 7.3], [2.3, 7.95], [1.5, 8.1], [0, 8.1]], 0.35, 3), [0, 0.1, 0], [1, 0, 0], { new: "Carrier", color: IRON });
+  m.lathe(rounded([[0, -3.95], [2.2, -3.9], [3.6, -3.5], [4.25, -2.5], [4.35, -2.05], [5.15, -2.03], [5.15, -1.93], [0, -1.93]], 0.3, 3), [0, 0.1, 0], [1, 0, 0], { new: "Cover", color: IRON });
+  for (let i = 0; i < N; i++) { const a = ((i + 0.5) / N) * 2 * Math.PI; m.extrude("x", hexagon(0.5, 4.76 * Math.cos(a), 0.1 + 4.76 * Math.sin(a)), -2.3, 0.27, { new: `Bolt${i}`, color: STEEL }); }
+  m.extrude("x", hexagon(0.75, 1.6, -0.9), -4.2, 0.6, { new: "FillPlug", color: STEEL });
+  for (const [i, a] of [35, 145, 215, 325].entries()) { m.extrude("z", [[1.2, 4.4], [2.9, 3.9], [6.8, 2.05], [6.8, 1.4], [1.2, 1.4]], -0.16, 0.32, { new: `Web${i}`, color: IRON }); tip(m, [`Web${i}`], [1, 0, 0], a, [0, 0.1, 0]); }
+  // Tube, its socket in the carrier, the flange for the backing plate and the pad the spring bolts against.
+  m.lathe(rounded([[0, 2], [3.5, 2], [3.3, 4.6], [2.4, 5.9], [2.1, 7.6], [1.5, 7.7], [0, 7.7]], 0.3, 3), [0, 0, 0], [0, 0, 1], { new: "Socket", color: IRON });
+  m.cyl([0, 0, 7], [0, 0, 1], 1.5, 18.2, { new: "Tube", color: IRON });
+  m.lathe([[0, 24.5], [1.55, 24.5], [1.85, 25.1], [1.85, 25.2], [0, 25.2]], [0, 0, 0], [0, 0, 1], { new: "FlangeNeck", color: IRON });
+  const corner: P2[] = [[1.55, 1.55], [-1.55, 1.55], [-1.55, -1.55], [1.55, -1.55]];
+  m.extrude("z", rounded([[2.2, 2.2], [-2.2, 2.2], [-2.2, -2.2], [2.2, -2.2]], 0.7, 5), 25.2, 0.36, { new: "Flange", color: IRON });
+  for (const [i, [x, y]] of corner.entries()) m.extrude("z", hexagon(0.62, x, y), 24.88, 0.32, { new: `FlangeNut${i}`, color: STEEL });
+  m.extrude("z", [[2.1, -3.05], [1.75, -0.6], [-1.75, -0.6], [-2.1, -3.05]], 19.65, 2.5, { new: "Perch", color: IRON });
+  m.extrude("z", [[1.7, -2.85], [1.45, -1.2], [-1.45, -1.2], [-1.7, -2.85]], 19.85, 2.1, { cut: "Perch" });
+  m.cyl([0, 0, 19], [0, 0, 1], 1.49, 4, { cut: "Perch" });
+  twin(m, ["Socket", "Tube", "FlangeNeck", "Flange", "Perch", ...corner.map((_, i) => `FlangeNut${i}`)], "XZ");
+  // Companion flange on the pinion: the wings of the joint bolt to its two ears.
+  m.lathe([[0, 8.1], [1.15, 8.1], [1.15, 8.6], [1.45, 8.7], [1.45, 9.25], [0, 9.25]], [0, 0.4, 0], [1, 0, 0], { new: "Hub", color: STEEL });
+  for (const k of [-1, 1]) {
+    m.extrude("y", rounded([[8.75, k * 0.5], [8.75, k * 1.95], [10.45, k * 1.95], [10.45, k * 1.62], [9.4, k * 1.5], [9.25, k * 0.5]], 0.15, 3), -0.95, 2.7, { new: `Ear${k}`, color: STEEL });
+    m.cyl([11, 0.4, k * 1.0], [-1, 0, 0], 0.62, 1.6, { cut: `Ear${k}` });
+    for (const y of [-0.46, 1.26]) m.extrude("x", hexagon(0.5, k * 1.72, y), 8.5, 0.25, { new: `WingBolt${k}${y}`, color: STEEL });
+  }
+  // Vent, and the block where the brake hose divides.
+  m.cyl([0.4, 1.4, 12], [0, 1, 0], 0.2, 0.55, { new: "Vent", color: STEEL });
+  m.box([1.1, 3.4, 3.4], [0.9, 0.8, 1.3], { new: "BrakeTee", color: 0xb8963f });
+  return m;
+}
+
+/** Where the rear spring sits, measured from the axle line: eyes, the middle of the main leaf and the line of the spring across the car. */
+export const REAR_SPRING = { front: [23.1, -4.515], rear: [-29.55, -1.09], mid: -3.36, z: 20.9, leaf: 0.24, width: 2 } as const;
+/** Five leaves, 53 x 2 in, with fabric between their ends, drawn around z = 0. */
+export function rearSpring() {
+  const m = new Design(0.2), { front: F, rear: B, mid, leaf: T, width: W } = REAR_SPRING, DARK = 0x3b3d40, STEEL = 0x606468, CLOTH = 0x8a7a5c;
+  const e0 = F[1] - 0.39 - T / 2, e1 = B[1] - 0.39 - T / 2, y = (x: number) => { const line = x > 0 ? mid + (e0 - mid) * (x / F[0]) : mid + (e1 - mid) * (x / B[0]), u = x / (x > 0 ? F[0] : B[0]); return line - 0.25 * u * (1 - u); };
+  const strip = (x0: number, x1: number, top: number, t: number): P2[] => { const xs = Array.from({ length: 25 }, (_, i) => x0 + ((x1 - x0) * i) / 24); return [...xs.map((x): P2 => [x, y(x) + top]), ...xs.reverse().map((x): P2 => [x, y(x) + top - t])]; };
+  for (const [i, k] of [1, 0.87, 0.67, 0.47, 0.28].entries()) {
+    const x0 = B[0] * k, x1 = F[0] * k, name = `Leaf${i + 1}`, top = T / 2 - i * T;
+    m.extrude("z", strip(i ? x0 : x0 + 0.1, i ? x1 : x1 - 0.1, top - 0.01, T - 0.02), -W / 2, W, { new: name, color: DARK });
+    if (!i) continue;
+    for (const [x, s] of [[x0, -1], [x1, 1]] as const) {
+      for (const z of [-1, 1]) m.extrude("y", [[x + s * 0.1, z * 0.55], [x + s * 0.1, z * 1.1], [x - s * 0.9, z * 1.1]], -9, 9, { cut: name }); // clipped corners
+      m.extrude("z", strip(Math.min(x - s * 4, x + s * 0.12), Math.max(x - s * 4, x + s * 0.12), top + 0.03, 0.05), -0.8, 1.6, { new: `${name}Cloth${s}`, color: CLOTH });
+    }
+  }
+  for (const [i, [x, yy]] of [F, B].entries()) m.lathe([[0.5, -W / 2], [0.74, -W / 2], [0.74, W / 2], [0.5, W / 2]], [x, yy, 0], [0, 0, 1], { new: `Eye${i}`, color: DARK });
+  // Rebound clips: a strap around the leaves, closed by a bolt over the top one.
+  for (const [i, x, n] of [[0, 12.4, 3], [1, -15.4, 3], [2, 7.6, 4], [3, -10.2, 4]] as const) {
+    const top = y(x) + T / 2 + 0.4, low = y(x) + T / 2 - n * T - 0.14;
+    m.extrude("x", rounded([[-1.2, top], [-1.2, low], [1.2, low], [1.2, top], [1.05, top], [1.05, low + 0.13], [-1.05, low + 0.13], [-1.05, top]], 0.1, 3), x - 0.45, 0.9, { new: `Clip${i}`, color: STEEL });
+    m.cyl([x, top - 0.2, -1.4], [0, 0, 1], 0.13, 2.8, { new: `ClipBolt${i}`, color: STEEL });
+    m.extrude("z", hexagon(0.45, x, top - 0.2), 1.2, 0.2, { new: `ClipNut${i}`, color: STEEL });
+  }
+  return m;
+}
+/** The stack that clamps the spring under the axle, around the axle line at z = 0: pads in their retainers, the plate with the shock's stud, two U clips. */
+export function springClamp() {
+  const m = new Design(0.2), STEEL = 0xa9adb1, RUB = 0x232325, PLATE = 0x2f3133, { mid, leaf: T } = REAR_SPRING, top = mid + T / 2, low = top - 5 * T;
+  for (const [i, [a, s]] of ([[top, 1], [low, -1]] as const).entries()) {
+    m.box([0, a + s * 0.07, 0], [4.6, 0.14, 2.2], { new: `Pad${i}`, color: RUB });
+    m.extrude("x", s > 0 ? [[-1.28, a - 0.3], [-1.28, a + 0.19], [1.28, a + 0.19], [1.28, a - 0.3], [1.18, a - 0.3], [1.18, a + 0.14], [-1.18, a + 0.14], [-1.18, a - 0.3]] : [[-1.28, a + 0.3], [-1.28, a - 0.19], [1.28, a - 0.19], [1.28, a + 0.3], [1.18, a + 0.3], [1.18, a - 0.14], [-1.18, a - 0.14], [-1.18, a + 0.3]], -2.4, 4.8, { new: `Retainer${i}`, color: PLATE });
+  }
+  const p = low - 0.19, t = 0.28;
+  m.extrude("y", rounded([[-2.4, 1.9], [2.4, 1.9], [2.4, -1.9], [4.1, -2.4], [4.1, -3.4], [2.2, -3.4], [-0.2, -1.9], [-2.4, -1.9]], 0.4, 4), p - t, t, { new: "Plate", color: PLATE });
+  for (const z of [-1.55, 1.55]) {
+    m.pipe([0, 0, z], [1, 0, 0], [0, 1, 0], [[-1.78, p - t - 0.36], [-1.78, 1.79], [1.78, 1.79], [1.78, p - t - 0.36]], 0.5, 1.77, { new: `UClip${z}`, color: STEEL });
+    for (const x of [-1.78, 1.78]) m.extrude("y", hexagon(0.8, x, z), p - t - 0.36, 0.36, { new: `Nut${x}${z}`, color: STEEL });
+  }
+  return m;
+}
+
+/** Rear shock standing on its lower stem, `length` in to the upper eye, whose bolt runs along x. */
+export const REAR_SHOCK = 15.45;
+export function rearShock() {
+  const m = new Design(0.2), BODY = 0x4a5a66, STEEL = 0xa9adb1, RUB = 0x232325, L = REAR_SHOCK, UP: P3 = [0, 1, 0];
+  m.lathe(rounded([[0, 0.7], [0.85, 0.75], [0.95, 1.0], [0.95, 8.4], [0, 8.4]], 0.12, 3), [0, 0, 0], UP, { new: "Body", color: BODY });
+  m.lathe(rounded([[0.98, 5.4], [1.12, 5.4], [1.12, L - 1.35], [0.9, L - 1.1], [0, L - 1.05], [0, L - 1.2], [0.85, L - 1.25], [0.98, L - 1.45]], 0.08, 3), [0, 0, 0], UP, { new: "Dust", color: BODY });
+  m.cyl([0, 8, 0], UP, 0.31, L - 9, { new: "Rod", color: 0xd2d5d8 });
+  m.lathe([[0, -1.15], [0.17, -1.15], [0.19, -1.1], [0.19, 0.75], [0, 0.75]], [0, 0, 0], UP, { new: "Stem", color: STEEL });
+  for (const [i, y] of [0.22, -0.55].entries()) m.lathe(rounded([[0.2, y - 0.2], [0.62, y - 0.2], [0.7, y], [0.62, y + 0.2], [0.2, y + 0.2]], 0.08, 3), [0, 0, 0], UP, { new: `Grommet${i}`, color: RUB });
+  for (const [i, y] of [0.46, -0.79].entries()) m.lathe([[0.2, y - 0.04], [0.72, y - 0.04], [0.72, y + 0.04], [0.2, y + 0.04]], [0, 0, 0], UP, { new: `Washer${i}`, color: STEEL });
+  m.extrude("y", hexagon(0.56, 0, 0), -1.1, 0.27, { new: "Nut", color: STEEL });
+  m.lathe([[0.5, -0.55], [0.68, -0.55], [0.68, 0.55], [0.5, 0.55]], [0, L, 0], [1, 0, 0], { new: "Eye", color: BODY });
+  m.lathe(rounded([[0.27, -0.68], [0.6, -0.68], [0.49, -0.5], [0.49, 0.5], [0.6, 0.68], [0.27, 0.68]], 0.06, 3), [0, L, 0], [1, 0, 0], { new: "Bush", color: RUB });
+  m.cyl([-0.95, L, 0], [1, 0, 0], 0.25, 2.35, { new: "Bolt", color: STEEL });
+  m.extrude("x", hexagon(0.75, 0, L), -0.98, 0.3, { new: "BoltHead", color: STEEL });
+  return m;
+}
+/** Rear shackle around the spring's rear eye at the origin; its upper pivot runs through the rail. Includes the bolt of the front eye, drawn at `front`. */
+export function rearShackle() {
+  const m = new Design(0.2), STEEL = 0x55585a, RUB = 0x232325, NUT = 0xa9adb1, up: P2 = [2.3, 3.3], a = (Math.atan2(up[1], up[0]) * 180) / Math.PI, [fx, fy] = [REAR_SPRING.front[0] - REAR_SPRING.rear[0], REAR_SPRING.front[1] - REAR_SPRING.rear[1]];
+  const pin = (n: string, x: number, y: number, z0: number, z1: number) => {
+    m.cyl([x, y, z0], [0, 0, 1], 0.27, z1 - z0, { new: `${n}Pin`, color: NUT });
+    m.extrude("z", hexagon(0.8, x, y), z0 - 0.05, 0.3, { new: `${n}Head`, color: NUT });
+    m.extrude("z", hexagon(0.8, x, y), z1 - 0.42, 0.34, { new: `${n}Nut`, color: NUT });
+  };
+  for (const z of [-1.28, 1.28]) m.extrude("z", [...arc(up[0], up[1], 0.58, a - 90, a + 90, 10), ...arc(0, 0, 0.58, a + 90, a + 270, 10)], z - 0.1, 0.2, { new: `Plate${z}`, color: STEEL });
+  for (const [i, [x, y]] of ([[0, 0], up] as P2[]).entries()) {
+    pin(`P${i}`, x, y, -1.75, 1.9);
+    for (const k of [-1, 1]) m.lathe(rounded([[0.28, k * 0.05], [0.49, k * 0.05], [0.49, k * 1.02], [0.8, k * 1.02], [0.8, k * 1.17], [0.28, k * 1.17]], 0.05, 2), [x, y, 0], [0, 0, 1], { new: `Rubber${i}${k}`, color: RUB });
+  }
+  pin("F", fx, fy, -1.75, 1.9);
+  m.lathe([[0.28, -1.05], [0.49, -1.05], [0.49, 1.05], [0.28, 1.05]], [fx, fy, 0], [0, 0, 1], { new: "FrontBush", color: RUB });
+  return m;
+}
+
+export const runningGear: Record<string, () => Design> = { carFrame, rearAxle, rearSpring, springClamp, rearShock, rearShackle };
+void hexagon; void around; void label;

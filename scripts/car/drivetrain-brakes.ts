@@ -52,12 +52,7 @@ function drivetrain() {
   part("drivetrain", "driveshaft_rear_ujoint", "steel", [-9, -22, 0], tilt(fuse(cross(true))), { sourced: "Cross type with 1 in caps and wings 3.125 in across." });
   part("drivetrain", "standin_driveshaft_front_joint", "steel", [4, -22, 0], [move(fuse(cross(false)), FRONT_JOINT), ink(C.cast, move(yoke(0, 1, false), FRONT_JOINT), cyl([FRONT_JOINT[0] + 1.2, CY, 0], [FRONT_JOINT[0] + 4.5, CY, 0], 0.85, 0.85, 22))]);
 
-  const a = TRACK_R / 2 - 4.2;
-  part("drivetrain", "standin_rear_axle", "iron", [-16, 0, 0], [
-    ink(0x303234, cyl([XR, WHEEL_Y, -a], [XR, WHEEL_Y, a], 1.5, 1.5, 24), ball([XR, WHEEL_Y, 0], 5.3, [0.82, 1, 1.02], 30), lathe([[4.6, 0], [3.8, 2.2], [2.4, 4.0], [1.7, 6.5], [1.6, 8.0]], [XR + 1.2, WHEEL_Y, 0], "x", 28), ring([XR - 1.9, WHEEL_Y, 0], "x", 3.5, 5.0, 0.35, 36),
-      ...[-1, 1].flatMap((s) => [box([XR, WHEEL_Y + 1.6, s * 20], [5, 0.4, 2.4], 0.1), lathe([[1.5, 0], [2.2, 0.6], [2.2, 1.2]], [XR, WHEEL_Y, s * (a - 1.2)], [0, 0, s], 24)])),
-    ink(C.steel, ...circle(0, 0, 4.7, 10).map(([z, y]) => hex([XR - 2.05, WHEEL_Y + y, z], [-1, 0, 0], 0.5, 0.25)), cyl([XR + 8, WHEEL_Y, 0], [XR + 9.4, WHEEL_Y, 0], 0.9, 0.9, 18), ...[-1, 1].map((k) => box([REAR_JOINT[0] - 0.75, WHEEL_Y + 0.2, k * 1.36], [1.4, 1.1, 0.5], 0.12)), box([REAR_JOINT[0] - 1.6, WHEEL_Y + 0.1, 0], [0.7, 1.6, 3.1], 0.2)),
-  ], { sourced: "The lowest point clears the road by 8.1 in, as published." });
+  part("drivetrain", "standin_rear_axle", "iron", [-16, 0, 0], solid("rearAxle").translate(XR, WHEEL_Y, 0), { sourced: "The lowest point clears the road by 8.1 in, as published. Spring perches under the tubes: shop manual supplement, p. 73.", need: "Photo of the axle from behind: does it have a round cover with bolts at the back?", value: 1 });
   notModeled.clutch_disc_six = "Fits the 223 six. The model shows the V8, which has a 10 in disc.";
 }
 
