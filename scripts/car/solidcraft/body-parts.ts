@@ -238,11 +238,11 @@ function grilleOpening() {
 }
 
 function cowl() {
-  const d = new Body(), back = (t: number) => { const p = windshieldBase(t); return [p[0] + 0.2, p[1] - 0.45, p[2]] as P3; }, front = (t: number) => { const p = hoodAt(0, t); return [p[0] - 0.12, p[1] - 0.12, p[2]] as P3; };
+  const d = new Body(), back = (t: number) => { const p = windshieldBase(t); return [p[0] + 0.2, p[1] - 0.38, p[2]] as P3; }, front = (t: number) => { const p = hoodAt(0, t); return [p[0] - 0.12, p[1] - 0.12, p[2]] as P3; };
   d.sheet("Cowl", PAINT, range(0, 1, 4).map((v) => row((t) => between(front(t), back(t), v), WIDE, [0.35, 0.94, 0])), SHEET);
   // Each end turns down to the inner edge of the fender, and runs on past the windshield post to the door gap, under the belt molding.
   for (const k of [-1, 1]) d.sheet(`End${k}`, PAINT, [35.42, 34.3, 33.2, 32.1, 31.1, 30, 28.8, doorFront(41.6) + GAP].map((x) => {
-    const [a, b] = [front(0.998), back(0.998)].map(([p, q, r]): P3 => [p, q - 0.005, r]), e = x > b[0] ? between(a, b, (a[0] - x) / (a[0] - b[0])) : [x, curve([26.9, 42.1], [28.8, 42.15], [b[0], b[1]])(x), curve([26.9, 30.75], [28.8, 30.7], [b[0], b[2]])(x)] as P3, o: P2 = [innerZ(x) + 0.25, innerY(x) - 0.2];
+    const [a, b] = [front(0.998), back(0.998)].map(([p, q, r]): P3 => [p, q - 0.005, r]), e = x > b[0] ? between(a, b, (a[0] - x) / (a[0] - b[0])) : [x, curve([26.9, 42.1], [28, 42.3], [29, 42.42], [b[0], b[1]])(x), curve([26.9, 30.75], [28.8, 30.7], [b[0], b[2]])(x)] as P3, o: P2 = [innerZ(x) + 0.25, innerY(x) - 0.2];
     return [X(x), range(0, 1, 4).map((v): P2 => [k * mix(e[2], o[0], v), mix(e[1], o[1], v)])];
   }), -k * SHEET);
   for (const [i, z] of range(-11, 11, 22).entries()) { const t = z / 30, a = between(front(t), back(t), 0.45); d.box([a[0], a[1] + 0.01, z], [1.5, 0.06, 0.5], { new: `Vent${i}`, color: DARK }); }
@@ -270,6 +270,9 @@ function roof() {
   const along = (a: number, x0: number, x1: number, n: number): [Plane, P2[]] => { const r = (a * Math.PI) / 180, k = Math.abs(a); return [{ o: [0, AXIS, 0], u: [1, 0, 0], v: [0, Math.cos(r), Math.sin(r)] }, range(0, 1, n).map((t): P2 => { const x = mix(x0, x1, t < 0.5 ? t ** 1.15 * 2 ** 0.15 : t); return [x, reach(x, k)]; })]; };
   const A = [...range(0, 30, 6), ...range(34, 50, 5), 52, 54, 56, RAIL], all = [...A.slice(1).reverse().map((a) => -a), ...A];
   d.sheet("Roof", ROOF, all.map((a) => along(a, crossing(front, Math.abs(a)), crossing(back, Math.abs(a)), 26)), SHEET);
+  // The front edge turns down to the windshield opening.
+  const brow = range(-1, 1, 40).map((t) => { const h = header(t); return { h, y: roofOver(h[0], h[2] * 0.999) - 0.03 }; });
+  d.strip("Header", ROOF, brow.map(({ h, y }): P3 => [h[0] - 0.03, y, h[2]]), DOWN, ([x, y, z]) => { const h = brow.find((b) => b.h[2] === z && b.h[0] - 0.03 === x)!.h; return Math.max(0.2, y - h[1] + 0.1); });
   const P = range(RAIL, angle(roofEnd(1)[2], roofEnd(1)[1]) - 1.2, 12);
   for (const k of [-1, 1]) {
     d.sheet(`Post${k}`, ROOF, P.map((a) => along(k * a, crossing(post, a), crossing(back, a), 10)), SHEET);
@@ -302,10 +305,13 @@ const lidHole = (grow: number): [Plane, Edge[]] => {
 
 function rearPanel() {
   const d = new Body(), yc = curve([-44, 41.7], [-56, 42.4], [-65.5, 42.9], [-69.6, 42.5], [-74, 42.1], [-79, 41.3]), [plane, hole] = lidHole(0.13);
-  d.sheet("Deck", PAINT, range(-44.5, -78.5, 18).map((x) => [X(x), range(1, -1, 30).map((t): P2 => [innerZ(x) * t, mix(yc(x), innerY(x), Math.abs(t) ** 2.3)])]), SHEET);
+  d.sheet("Deck", PAINT, range(-44.5, -78.5, 18).map((x) => [X(x), range(1, -1, 30).map((t): P2 => [(innerZ(x) + 0.05) * t, mix(yc(x), innerY(x) - 0.02, Math.abs(t) ** 2.3)])]), SHEET);
   const sill = range(-1, 1, 26).map((t): P2 => { const p = rearBase(t * 0.998); return [p[2], p[0] - 0.15]; });
   d.cut("Deck", Y(0), [sill, ...join(sill[26], [34, -40], [-34, -40], sill[0])], 36, 12);
   d.cut("Deck", plane, hole, -12, 24);
+  // The front edge of the deck turns up to the rear window opening.
+  const foot = range(-0.97, 0.97, 30).map((t) => { const p = rearBase(t), x = p[0] - 0.16; return { top: p[1], p: [x, mix(yc(x), innerY(x), Math.min(1, Math.abs(p[2]) / innerZ(x)) ** 2.3) - 0.06, p[2]] as P3 }; });
+  d.strip("WindowSill", PAINT, foot.map((f) => f.p), () => [0, 1, 0], ([, y, z]) => Math.max(0.15, foot.find((f) => f.p[2] === z)!.top - y));
   // Between the fenders below the lid. It wraps around the rear corners to meet the quarter panels.
   const xc = curve([12.8, -96.3], [14, -96.8], [18, -97.2], [22, -96.7], [26.9, -95.9], [31.4, -95.6], [34.5, -94.4], [35.6, -93.5]), edge = curve([12.8, -95.6], [14, -96.1], [18, -96.5], [22, -95.9], [27, -94.8], [31.4, -94.5], [34.3, -93.4], [35.6, -92.4]), ridge = curve([12.8, -96.2], [15, -97.1], [19, -97.2], [22, -96.6], [26.5, -95.5], [30, -94.9], [35.6, -94.6]);
   const across = (y: number, z: number) => mix(xc(y), edge(y), (z / 25.6) ** 2.4), [, ly, lz] = TAILLAMP, ring = (y: number) => Math.sqrt(Math.max(0, (TAIL_R - 0.03) ** 2 - (ly - y) ** 2));
@@ -410,12 +416,12 @@ function pane(name: string, pts: P2[][]) {
   d.tint(C.glass, name);
   return d;
 }
-const under = (x: number): P2 => [x, railY(x) - 0.7], quarterEdge = range(0.06, 0.97, 10).map((v): P2 => { const p = windowRear(v); return [p[0] + 0.6, p[1] - 0.45]; });
+const under = (x: number): P2 => [x, railY(x) - 0.7], quarterEdge = range(0.06, 0.97, 10).map((v): P2 => { const p = windowRear(v); return [p[0] + 0.35, p[1] - 0.3]; });
 
 export const bodyParts: Record<string, () => Design> = {
   bodyFender: fender, bodyDoor: doorPanel, bodyQuarter: quarter, bodyHood: hood, bodyFrontPanel: frontPanel, bodyGrilleOpening: grilleOpening, bodyCowl: cowl, bodyRoof: roof, bodyRoofPost: roofPost, bodyDoorOpening: doorOpening, bodyFloor: floor, bodyFirewall: firewall, bodyInnerFender: innerFender, bodyRadiatorSupport: radiatorSupport, bodyWheelhouse: wheelhouse, bodyTrunkLid: trunkLid, bodyRearPanel: rearPanel,
   bodyWindshield: windshield, bodyRearWindow: rearWindow,
   bodyVentGlass: () => pane("Vent", join([11.6, 42.2], [28.6, 42.4], [17.6, 55.8], [11.6, under(11.6)[1]], [11.6, 42.2])),
-  bodyDoorGlass: () => pane("Door", join([-16, 42], [10.8, 42.1], under(10.8), under(-3), under(-14.8), [-16, 42])),
-  bodyQuarterGlass: () => pane("Quarter", [...join([-35.8, 42], [-16.6, 42], [-15.6, quarterEdge[0][1]], quarterEdge[0]), quarterEdge, [quarterEdge[10], [-35.8, 42]]]),
+  bodyDoorGlass: () => pane("Door", join([-16.2, 42], [10.8, 42.1], under(10.8), under(-3), under(-15.05), [-16.2, 42])),
+  bodyQuarterGlass: () => pane("Quarter", [...join([-36.7, 42], [-16.6, 42], [-15.6, quarterEdge[0][1]], quarterEdge[0]), quarterEdge, [quarterEdge[10], [-36.7, 42]]]),
 };

@@ -201,11 +201,11 @@ function floor() {
   part(s, "standin_cabin_floor_mats", "rubber", [0, -4, 0], ink(C.rubber, mat, mirror(mat)), { need: "Photo of the front floor.", value: 3 });
   bothSides(s, "standin_cabin_sill_plate", "steel", [0, -4, 14], [solid("sillPlate").translate(7, FLOOR + 0.55, 27.9), ink(C.rubber, pipe(range(-15.6, 28.9, 8).map((x): P3 => [x, Y.foot - 0.35, 31.1]), 0.24, 24, 8))], { need: "Length and width of the sill plate.", value: 3 });
   // Trim ahead of the doors: from the door gap, where it turns out to the seal, forward to the firewall, and down to the carpet on the floor and the toe board.
-  const toe = range(29, 34.9, 60), reach = (y: number) => (y > 40.9 ? 33 : y > 20.2 ? firewallX(y, 30) - 0.15 : Math.max(doorFront(y) + 0.3, ...toe.filter((x) => floorAt(x, 29) < y + 0.4)));
+  const toe = range(29, 34.9, 60), reach = (y: number) => (y > 41.9 ? 30.6 : y > 40.9 ? 33 : y > 20.2 ? firewallX(y, 30) - 0.15 : Math.max(doorFront(y) + 0.3, ...toe.filter((x) => floorAt(x, 29) < y + 0.4)));
   // Above the instrument panel's lower edge it is painted like the panel, and turns out under the end of the cowl at the top.
-  const lip = curve([40.8, 0], [41.2, 0.1], [41.7, 0.4]), sideOn = (x: number, y: number): number => 30.3 - Math.max(0, x - 30.4) * 0.05 + lip(y);
+  const lip = curve([40.8, 0], [41.2, 0.1], [41.7, 0.4], [42.02, 0.55]), sideOn = (x: number, y: number): number => 30.3 - Math.max(0, x - 30.4) * 0.05 + lip(y);
   const side = (ys: number[]) => skin(ys.map((y) => { const x0 = doorFront(y) + REVEAL, x1 = reach(y); return [[x0, y, 31.1] as P3, ...range(x0, x1, 5).map((x): P3 => [x, y, sideOn(x, y)])]; }));
-  bothSides(s, "standin_cabin_kick_panel", "cloth", [6, 0, 10], [ink(MAT, side([13.7, 14.1, 14.4, 14.9, 15.6, 16.5, 17.5, 18.6, 19.6, 20.2, 20.3, 23, 26, 30, 32.5])), ink(INTERIOR, side([32.5, 34, 36, 38, 39.5, 40.8, 41.2, 41.5, 41.7]))]);
+  bothSides(s, "standin_cabin_kick_panel", "cloth", [6, 0, 10], [ink(MAT, side([13.7, 14.1, 14.4, 14.9, 15.6, 16.5, 17.5, 18.6, 19.6, 20.2, 20.3, 23, 26, 30, 32.5])), ink(INTERIOR, side([32.5, 34, 36, 38, 39.5, 40.8, 41.2, 41.5, 41.7, 42.02]))]);
 }
 
 // ---- doors, quarters, roof ----
@@ -221,7 +221,7 @@ const Y = { foot: 13.9, kick: 15.0, strip: 26.3, band: 30.0, rib: 37.6, molding:
 const sheetOn = (d: Side, ys: number[], lift = 0) => skin(d.at.map((t) => ys.map((y): P3 => { const x = along(d, t, y); return [x, y, wall(x, y) - lift]; })));
 const lineOn = (d: Side, y: number, r: number, lift = 0.1) => pipe(range(d.front(y), d.rear(y), 5).map((x): P3 => [x, y, wall(x, y) - lift]), r, 10, 6);
 /** Painted metal from the trim up and over to the glass, with a lip that stands against it and covers the slot the glass drops into. */
-const capOn = (d: Side) => skin(d.at.map((t) => [[Y.band - 0.2, 0], [34, 0], [36, 0], [37.6, 0], [39, 0], [40, 0], [Y.top - 0.6, 0], [Y.top - 0.15, 0.12], [Y.top + 0.2, 0.45], [Y.top + 0.3, 0.7], [42.2, 0.72]].map(([y, out]): P3 => { const x = along(d, t, y); return [x, y, wall(x, Math.min(y, Y.top)) + out]; })));
+const capOn = (d: Side) => skin(d.at.map((t) => [[Y.band - 0.2, 0], [34, 0], [36, 0], [37.6, 0], [39, 0], [40, 0], [Y.top - 0.6, 0], [Y.top - 0.15, 0.12], [Y.top + 0.2, 0.45], [Y.top + 0.3, 0.68], [42.32, 0.66]].map(([y, out]): P3 => { const x = along(d, t, y); return [x, y, wall(x, Math.min(y, Y.top)) + out]; })));
 /** Edge of a trim panel along the door gap, turned out to the door seal. */
 const turnedEdge = (edge: (y: number) => number, ys: number[], out: number) => skin(ys.map((y) => [0, 0.5, 1].map((k): P3 => { const x = edge(y), z = wall(x, Math.min(y, Y.top)) + Math.max(0, Math.min(0.72, (y - 41.2) * 0.9)), to = y > 41.55 ? z + 0.1 : out; return [x, y, z + (to - z) * k]; })));
 /** Cloth with fine ribs running along the car; `front` gives its leading edge at a height. */
@@ -248,7 +248,7 @@ function sides() {
 
 function roof() {
   // Cloth stretched over bows: each bow is a sewn seam, and the cloth sags a little between them.
-  const bows = [0.006, 0.18, 0.34, 0.5, 0.62, 0.73, 0.83, 0.91, 0.97], U = stations(bows, 0.004, 0.03), V = [-1, ...range(-0.97, 0.97, 18), 1];
+  const bows = [0.006, 0.18, 0.34, 0.5, 0.62, 0.73, 0.83, 0.91, 0.995], U = stations(bows, 0.004, 0.03), V = [-1, ...range(-0.97, 0.97, 18), 1];
   const liner = (u: number, t: number, extra = 0): P3 => { const p = roofAt(u, t), i = Math.max(1, bows.findIndex((b) => b >= u - 1e-6)), a = bows[i - 1], b = bows[i], sag = 0.28 * Math.sin((Math.PI * (u - a)) / (b - a)); return [p[0], p[1] - 0.95 - (0.35 + sag * 0.6) * (1 - Math.abs(t) ** 3) + extra, p[2] * 0.985]; };
   part(s, "standin_cabin_headliner", "cloth", [0, 24, 0], [ink(LINER, skin(U.map((u) => V.map((t) => liner(u, t))))), ink(tone(0.55), ...bows.slice(1, -1).map((u) => pipe(V.filter((_, i) => i % 2 === 0).map((t) => liner(u, t, -0.03)), 0.07, 18, 4)))], { need: "Photo of the headliner, for its color and the number of seams.", value: 3 });
   // Trim around the windshield, along the roof rails, over the rear posts and around the rear window.
