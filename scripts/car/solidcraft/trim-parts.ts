@@ -341,7 +341,7 @@ function doorLock() {
 /** Wiper: pivot at the origin on the cowl, arm along +x, y off the glass. */
 function wiper() {
   const m = new Trim(0.2), p: [number, number, number, number][] = [[-0.3, 0.75, 0.24, 0.16], [1.5, 0.95, 0.22, 0.14], [5, 1.0, 0.16, 0.1], [9.3, 0.75, 0.11, 0.07]];
-  m.lathe([[0, -0.4], [0.5, -0.4], [0.5, 0], [0.42, 0.14], [0.3, 0.2], [0.3, 0.8], [0.22, 0.98], [0, 1.02]], [0, 0, 0], [0, 1, 0], { new: "Pivot", color: CHROME });
+  m.lathe([[0, -1.5], [0.4, -1.5], [0.42, -0.4], [0.5, -0.4], [0.5, 0], [0.42, 0.14], [0.3, 0.2], [0.3, 0.8], [0.22, 0.98], [0, 1.02]], [0, 0, 0], [0, 1, 0], { new: "Pivot", color: CHROME });
   m.loft("Arm", CHROME, p.map(([x, y, a, b]) => ({ o: [x, y, 0], h: [0, 0, 1], outer: oval(0, 0, a, b, 2.4, 8) })));
   m.box([9.2, 0.62, 0], [0.7, 0.3, 0.34], { new: "Clip", color: CHROME });
   m.extrude("z", [[3.9, 0.22], [14.3, 0.22], [14.3, 0.32], [11.6, 0.52], [9.2, 0.6], [6.8, 0.52], [3.9, 0.32]], -0.06, 0.12, { new: "Bridge", color: CHROME });

@@ -3,7 +3,7 @@
 // Widths, bumper heights and overhangs are from Ford's 1954 sheet. The rest is estimated from photos. None of it comes from another 3D model.
 import * as THREE from "three";
 import { C, bothSides, box, cyl, beam, deg, entries, flip, fuse, ink, lathe, mirror, move, notModeled, part, pipe, skin, soft, solid, spring, turn, v3, type Geo, type P2, type P3 } from "./kit";
-import { DARK, GRILLE, arch, between, bottom, curve, glassZ, header, innerY, innerZ, mix, onSide, railY, railZ, range, lidAt, rearBase, rearTop, sailAt, sideZ, windowRear, windshieldBase } from "./body";
+import { DARK, GRILLE, arch, between, bottom, curve, glassZ, header, innerY, innerZ, mix, onSide, railY, railZ, range, lidAt, rearBase, rearTop, roofAt, sailAt, sideZ, windowRear, windshieldBase } from "./body";
 import { XR } from "./layout";
 
 const s = "body";
@@ -66,6 +66,7 @@ const sail = (v: number, w: number, lift = 0): P3 => {
   const p = v3(sailAt(v, w)), n = v3(sailAt(v + 0.02, w)).sub(v3(sailAt(v - 0.02, w))).cross(v3(sailAt(v, w + 0.02)).sub(v3(sailAt(v, w - 0.02)))).normalize();
   return p.addScaledVector(n.z < 0 ? n.negate() : n, lift).toArray() as unknown as P3;
 };
+const lower = ([x, y, z]: P3, by: number): P3 => [x, y - by, z];
 const length = (a: P3, b: P3) => v3(a).distanceTo(v3(b));
 
 function brightwork() {
@@ -87,19 +88,25 @@ function brightwork() {
   const cap: P2[] = [[0.2, -1.2], [0.75, -1.15], [0.84, -0.98], [0.78, -0.75], [0.62, -0.45], [0.52, -0.2], [0.36, 0.1], [0.16, 0.27], [-0.1, 0.32], [-0.3, 0.2]];
   // Past the side windows it rises to the lower corner of the rear window.
   const corner = rearBase(1), rise = (x: number) => Math.max(0, Math.min(1, (x + 37) / (corner[0] + 37))) ** 1.6;
-  const belt = (a: number, b: number, n: number) => molding(range(a, b, n).map((x) => cap.map(([dz, dy]): P3 => [x, mix(innerY(x), corner[1] + 0.3, rise(x)) + dy, mix(innerZ(x), corner[2] + 0.3, rise(x)) + dz])), [0, 0.4, 1]);
+  const belt = (a: number, b: number, n: number) => molding(range(a, b, n).map((x) => cap.map(([dz, dy]): P3 => [x, mix(innerY(x), corner[1] + 0.5, rise(x)) + dy, mix(innerZ(x), corner[2], rise(x)) + dz])), [0, 0.4, 1]);
   const windows = range(0.02, 1, 18).map((v): P3 => { const p = windowRear(v); return [p[0], p[1], p[2] + 0.15]; });
   const drip = [...range(18.3, -15.6, 26).map((x): P3 => [x, railY(x) - 0.1, railZ(x) + 0.2]), ...windows], gutter: P2[] = [[-0.42, -0.1], [-0.42, 0.2], [-0.34, 0.42], [-0.18, 0.5], [-0.02, 0.44], [0.04, 0.3], [0.02, 0.16], [0.14, 0.1], [0.34, 0.12], [0.42, -0.1]];
   const post = range(0, 1, 10).map((v): P3 => { const p = between([31.2, 43.8, 30.3], [18.3, 57.5, 24.6], v); return [p[0] - 0.4, p[1], p[2] + 0.15]; });
   const upright = (x: number, top: number, w: number) => sweep(range(42.2, top, 6).map((y): P3 => [x, y, glassZ(y)]), () => [0, 0.36, 1], [[-w / 2, -0.15], [-w / 2, 0.16], [-w / 2 + 0.1, 0.26], [w / 2 - 0.1, 0.26], [w / 2, 0.16], [w / 2, -0.15]]);
   const vent = ([[29.7, 42.8], [27.4, 45.6], [24, 50.2], [20.4, 54.2], [17.8, 56.7]] as P2[]).map(([x, y]): P3 => [x, y, glassZ(y)]);
-  // Wide molding with three bands: up the edge of the rear window, and forward across the foot of the post.
-  const bands = ribs([[0, 0.62, 0.26], [0.62, 1.2, 0.2], [1.2, 1.85, 0.26]]), V = range(0.02, 0.66, 20), W = range(0, 1, 16);
-  const foot = (w: number) => mix(0.74, 0.62, w), climb = molding(V.map((v) => { const l = length(sail(v, 0.9), sail(v, 1)) * 10; return bands.map(([u, d]) => sail(v, 1 - u / l, d)); }), [0, 0.3, 1]), cross = molding(W.map((w) => { const v = foot(w), l = length(sail(v - 0.05, w), sail(v + 0.05, w)) * 10; return bands.map(([u, d]) => sail(v - u / l, w, d)); }), [0, 0.3, 1]);
-  const panel = molding(W.map((w) => range(0, 1, 8).map((t) => sail(mix(foot(w), 0.985, t), w, 0.09 + 0.06 * Math.sin(Math.PI * t)))), [0, 0.3, 1]);
+  // Wide molding with three bands: across the foot of the post, up the edge of the rear window and over its top to the middle of the car.
+  const bands = ribs([[0, 0.62, 0.26], [0.62, 1.2, 0.2], [1.2, 1.85, 0.26]]), foot = (w: number) => mix(0.74, 0.62, w), W = range(0, 1, 16);
+  const down = (w: number) => length(sail(foot(w) - 0.05, w), sail(foot(w) + 0.05, w)) * 10, acrossPost = (v: number) => length(sail(v, 0.9), sail(v, 1)) * 10, overTop = length(roofAt(0.95, 0.5), roofAt(1, 0.5)) * 20;
+  const roof = (u: number, t: number, lift: number): P3 => { const k = Math.min(t, 0.985), n = v3(roofAt(u - 0.02, k)).sub(v3(roofAt(u, k))).cross(v3(roofAt(u, k + 0.01)).sub(v3(roofAt(u, k - 0.01)))).normalize(); return v3(roofAt(u, t)).addScaledVector(n.y < 0 ? n.negate() : n, lift).toArray() as unknown as P3; };
+  const wide = molding([
+    ...range(0, 1, 16).map((q) => bands.map(([u, d]) => { const w = q * (1 - u / acrossPost(0.6)); return sail(foot(w) - u / down(w), w, d); })),
+    ...range(0, 1, 22).slice(1).map((q) => bands.map(([u, d]) => { const v = mix(foot(1) - u / down(1), 0, q), top = sail(0, 1 - u / acrossPost(0.02), d), p = sail(Math.max(v, 0.02), 1 - u / acrossPost(Math.max(v, 0.02)), d); return v < 0.06 ? between(top, p, v / 0.06) : p; })),
+    ...range(0, 1, 30).slice(1).map((q) => bands.map(([u, d]) => roof(1 - u / overTop, 1 - q * q, d))),
+  ], [-0.3, 0.6, 0.8]);
+  const panel = molding(W.map((w) => [...range(0, 1, 8).map((t) => sail(mix(foot(w), 1, t), w, 0.09 + 0.06 * Math.sin(Math.PI * t))), lower(sail(1, w), 1.1)]), [0, 0.3, 1]);
   // Small "Victoria" on the door belt.
   const tiny = (side: 1 | -1) => strokes(VICTORIA, (u, v) => { const x = side === 1 ? -2.4 + u : 0.2 - u; return [x, innerY(x) - 0.95 + v * 0.9, side * (innerZ(x) + 0.8 - v * 0.28)]; }, 0.035);
-  const frames = [belt(30.5, -16.25, 30), belt(-16.65, corner[0], 24), sweep(drip, (i) => [0, i > 26 ? 0.5 : 0.1, 1], gutter), sweep(post, () => [0.35, 0.3, 1], ribs([[-0.55, 0.05, 0.26], [0.05, 0.6, 0.32]])), upright(11, 57, 0.62), upright(-16.6, 57.1, 0.55), sweep(vent, () => [0, 0.36, 1], bead(0.5, 0.3)), climb, cross, panel];
+  const frames = [belt(30.5, -16.25, 30), belt(-16.65, corner[0] - 0.5, 24), sweep(drip, (i) => [0, i > 26 ? 0.5 : 0.1, 1], gutter), sweep(post, () => [0.35, 0.3, 1], ribs([[-0.55, 0.05, 0.26], [0.05, 0.6, 0.32]])), upright(11, 57, 0.62), upright(-16.6, 57.1, 0.55), sweep(vent, () => [0, 0.36, 1], bead(0.5, 0.3)), wide, panel];
   bothSides(s, "standin_body_window_trim", "chrome", [0, 14, 30], ink(C.chrome, ...frames), { need: "Photo of the molding at the foot of the rear roof post, and the height of the belt molding.", value: 2 });
   part(s, "standin_body_belt_script", "chrome", [0, 14, -34], ink(C.chrome, ...tiny(-1)), { need: "Length of the small Victoria script on the door belt and its distance from the door edge.", value: 3 });
   part(s, "standin_body_belt_script__rh", "chrome", [0, 14, 34], ink(C.chrome, ...tiny(1)));
@@ -109,7 +116,7 @@ function brightwork() {
     return (n.x * out < 0 ? n.negate() : n).toArray() as unknown as P3;
   }, profile);
   const step: P2[] = [[-0.45, -0.1], [-0.45, 0.12], [-0.36, 0.24], [-0.2, 0.32], [0, 0.34], [0.2, 0.3], [0.36, 0.2], [0.45, 0.06], [0.45, -0.1]], twin = ribs([[-0.75, -0.08, 0.3], [0.02, 0.6, 0.22]]);
-  part(s, "standin_body_glass_trim", "chrome", [0, 26, 0], ink(C.chrome, glass(windshieldBase, header, "low", step, 1), glass(windshieldBase, header, "high", step, 1), glass(rearBase, rearTop, "low", twin, -1), glass(rearBase, rearTop, "high", ribs([[-0.7, -0.1, 0.24], [-0.1, 0.45, 0.2], [0.45, 1.05, 0.24]]), -1)));
+  part(s, "standin_body_glass_trim", "chrome", [0, 26, 0], ink(C.chrome, glass(windshieldBase, header, "low", step, 1), glass(windshieldBase, header, "high", step, 1), glass(rearBase, rearTop, "low", twin, -1)));
 
   grille();
   // Bumpers, with their guards. The rear ones are drawn facing forward and turned around.
@@ -128,7 +135,7 @@ function brightwork() {
   // Wipers lie along the lower edge of the glass: x runs along it, y off it, z across it.
   const arc = range(0, 1, 200).reduce<number[]>((a, t) => [...a, a.length ? a[a.length - 1] + length(windshieldBase(t - 0.005), windshieldBase(t)) : 0], []), from = 0.65, tAt = (d: number) => { const want = arc[Math.round(from * 200)] - d, i = Math.max(1, arc.findIndex((l) => l >= want)); return (i - 1 + (want - arc[i - 1]) / (arc[i] - arc[i - 1])) / 200; };
   const onGlass = (x: number, y: number, z: number): P3 => {
-    const t = tAt(x), a = windshieldBase(t), b = header(t), l = length(a, b), rise = -0.6 + 2.2 * Math.min(1, Math.max(0, x) / 5) + 0.12 * x, v = (rise - z) / l, p = between(a, b, v), up = v3(b).sub(v3(a)), n = v3(windshieldBase(t + 0.01)).sub(v3(windshieldBase(t - 0.01))).cross(up).normalize();
+    const t = tAt(x), a = windshieldBase(t), b = header(t), l = length(a, b), rise = -1.1 + 2.7 * Math.min(1, Math.max(0, x) / 5) + 0.12 * x, v = (rise - z) / l, p = between(a, b, v), up = v3(b).sub(v3(a)), n = v3(windshieldBase(t + 0.01)).sub(v3(windshieldBase(t - 0.01))).cross(up).normalize();
     if (n.x < 0) n.negate();
     return [p[0] + 0.7 * Math.sin(Math.PI * Math.max(0, v)) + n.x * (y + 0.2), p[1] + n.y * (y + 0.2), p[2] + n.z * (y + 0.2)];
   };
