@@ -33,8 +33,12 @@ function speedometerHood() {
   const m = new Design(0.18);
   arch(m, "rim", [[4.5, 0.7], [4.5, -0.75], [4.58, -0.95], [4.75, -1.05], [4.92, -1.0], [5.08, -0.8], [5.15, -0.4], [5.12, 0.9], [4.8, 0.9], [4.8, 0.7]], { new: "Rim", color: CREAM });
   arch(m, "rear", [[4.55, 2.5], [5.1, 2.5], [5.0, 4.2], [4.72, 6.2], [4.3, 8.2], [3.9, 9.4], [3.6, 9.4]], { new: "Rear", color: CREAM });
-  arch(m, "cheek", [[4.6, 0.8], [5.12, 0.8], [5.1, 2.6], [4.6, 2.6]], { new: "Cheeks", color: CREAM });
-  m.box([1.7, 4.2, 0], [1.9, 3.0, 12], { cut: "Cheeks" }); // the clear part starts above this line
+  for (const k of [-1, 1]) {
+    const name = `Cheek${k}`;
+    arch(m, `cheek${k + 1}`, [[4.6, 0.8], [5.12, 0.8], [5.1, 2.6], [4.6, 2.6]], { new: name, color: CREAM });
+    m.box([1.7, 2, -k * 3], [2.4, 8, 6], { cut: name }); // one body per side
+    m.box([1.7, 4.2, 0], [2.4, 3.0, 12], { cut: name }); // the clear part starts above this line
+  }
   arch(m, "dial", [[0, 0.5], [4.6, 0.5], [4.6, 0.62], [0, 0.62]], { new: "Dial", color: DIAL });
   // Ledge, with a round socket at each end and the beam indicator in the middle.
   m.cyl([-0.35, -0.45, -5.6], [0, 0, 1], 0.6, 11.2, { new: "Ledge", color: CREAM });
