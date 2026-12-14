@@ -1,14 +1,14 @@
-# Duet brief: close the gaps, then finish the materials
+# Duet brief: finish the 3D car's materials
 
-Paste everything below the line into Claude Duet. Written 2026-12-13 and updated the same day, after pull request 20 added the first round of materials.
+Paste everything below the line into Claude Duet. Written 2026-12-13, updated 2026-12-14 after pull request 24 closed the gaps in the body.
 
 ---
 
 Work on my private GitHub repo `sschroederdev/3d-car-platform`. Do the work yourself in this task. Do not start a Claude Code or Cowork session for it.
 
-**Goal:** make the 3D model of my 1954 Ford Crestline Victoria look like a freshly restored car. First close the visible gaps, then finish its materials. This is two pull requests, in that order. Pull request 20 already added the first round of materials and the lighting, so start from the latest `main`.
+**Goal:** make the 3D model of my 1954 Ford Crestline Victoria look like a freshly restored car. The shapes are done for now. This job is the surfaces: each part should look like what it was made of. It is one pull request. Pull request 20 added the first round of materials and the lighting, and pull request 24 closed the gaps in the body, so start from the latest `main`.
 
-If you cannot open the repo or push a branch, stop and tell me which of the two failed.
+If you cannot open the repo or push a branch, stop and tell me which one failed.
 
 ## Start here
 
@@ -16,38 +16,11 @@ If you cannot open the repo or push a branch, stop and tell me which of the two 
 2. Run `npm ci`, `npm run build` and `npm test` before changing anything, and tell me if any of them fails.
 3. Run `npm run gen:standin` with no changes and confirm the car still looks the same.
 
-How it works: shapes live in `scripts/car/`, in inches (+X forward, +Y up, +Z to the car's right). `npm run gen:standin` writes `public/models/car-standin.glb`, `src/three/models.json` and `docs/3D-MEASUREMENTS.md`. Never edit those three by hand. Many parts are solids in `scripts/car/solidcraft/`, and their `.glb` files are committed. You only need the SolidCraft command line tool if you change one of those solids. Use version 0.62 from https://github.com/tangency-labs/solidcraft/releases, check it against `SHA256SUMS.txt`, and set `SOLIDCRAFT_CLI` to its path.
+How it works: shapes live in `scripts/car/`, in inches (+X forward, +Y up, +Z to the car's right). `npm run gen:standin` writes `public/models/car-standin.glb`, `src/three/models.json` and `docs/3D-MEASUREMENTS.md`. Never edit those three by hand. Many parts are solids in `scripts/car/solidcraft/`, and their `.glb` files are committed. This job should not need to change them, so you do not need the SolidCraft tool.
 
-## Pull request 1: close the gaps
+## The job
 
-Branch `duet/model-gaps` from `main`. Coordinates below are in meters in the finished model, right side. Every item is on both sides unless it says otherwise.
-
-| # | What you see | Meshes | Where |
-|---|---|---|---|
-| 1 | A dark sliver pokes up through the hood | `body_hood_hinge_pads` through `standin_body_hood` | 1.317, 1.044, 0.646 |
-| 2 | Looking in over the front tire, the rocker cover, head and intake manifold show | `standin_body_inner_fender` leaves an opening there | about 1.43, 0.75, 0.30 |
-| 3 | From inside, a line of daylight under the side glass, from the door's rear edge along the quarter window | `standin_body_quarter_glass`, `standin_cabin_quarter_trim` and the window trim | about -0.45, 1.05, 0.86 |
-| 4 | From inside, gold body paint shows between the door trim and the quarter trim | `standin_body_quarter_panel` | -0.45, 0.968, 0.865 |
-| 5 | Gold also shows at the outer ends of the rear seat back | `standin_body_quarter_panel` | -1.377, 0.970, 0.854 |
-| 6 | Gold shows at the bottom of the front door post, beside the kick panel | check `standin_body_door_opening` and `standin_cabin_kick_panel` | about 0.77, 0.49, 0.78 |
-| 7 | The gap at the top front corner of the door is wider than the rest, and the seal and bright trim show through it | `standin_body_door`, `standin_body_front_fender`, `body_door_seals_hardtop` | 0.72, 1.00, 0.80 |
-| 8 | A diagonal smear in the shading below the chrome wedge behind the door | `standin_body_quarter_panel` | about -0.70, 0.65, 0.91 |
-
-This list is a start. I found it in one pass, so look for more:
-
-- Render the car against a solid magenta background with the glass made opaque. Magenta inside the car's outline is a hole. Cover front, rear, both sides, above, below, each wheel opening, each panel seam, and the interior view in all directions.
-- Look for parts poking through other parts, and outside paint showing in the cabin.
-- A real car has gaps too: shut lines around doors, hood and trunk lid, the space behind the bumpers, and openings in the engine bay. Keep those, make them even, and do not seal them.
-
-Fix the shapes that are wrong. Do not hide a hole with a patch panel that the real car does not have. If you are not sure the real car has an opening, leave it and list it for me. For item 2, the real inner fender's shape is not documented, so extend it plainly and keep it marked as estimated.
-
-Add tests to `scripts/car/car.test.ts` for the items that can be measured, at least items 1 and 2. Keep every existing size: that test file checks Ford's published length, width and height.
-
-Open the pull request with before and after pictures from the same camera for each item. Do not merge.
-
-## Pull request 2: finish the materials
-
-Branch `duet/model-materials` from `duet/model-gaps`.
+Branch `duet/model-materials` from `main`.
 
 **Already on `main` (pull request 20). Build on it, do not redo it:**
 
@@ -56,7 +29,7 @@ Branch `duet/model-materials` from `duet/model-gaps`.
 - Fine surface texture, generated when the page loads (`src/three/detail.ts`), on UVs also made at load (`src/three/uv.ts`). They are not stored in the model file, which saves about 5 MB.
 - A generated photo studio for reflections (`src/three/studio.ts`), and neutral tone mapping that keeps the paint's hue.
 
-The car now has 373 meshes, about 1.8 million triangles, 9 finishes, no images, and is 9.58 MB. Keep the generated studio and textures. You do not need an HDRI, and you do not need to put UVs in the file.
+The car now has 373 meshes, about 1.8 million triangles, 9 finishes, no images, and is 9.65 MB. Keep the generated studio and textures. You do not need an HDRI, and you do not need to put UVs in the file.
 
 **What is left:**
 
@@ -92,16 +65,18 @@ If a generated texture cannot look right, you may use an image that is CC0, from
 
 This is for desktop. Do not spend time on phone layouts or phone performance.
 
-Open a second pull request with before and after pictures from the same six cameras: front three-quarter, rear three-quarter, side, engine, underside and interior. Include total download size and frame rate before and after. Do not merge.
+Do not change any shape, except to split one mesh into two finishes. If you see a gap or a wrong shape, list it for me.
 
-## Rules for both
+Open one pull request with before and after pictures from the same six cameras: front three-quarter, rear three-quarter, side, engine, underside and interior. Include total download size and frame rate before and after. Do not merge.
 
-- Leave `data/`, `src/pages/` and `src/components/` alone. Another task is changing them.
+## Rules
+
+- Leave `data/`, `src/pages/` and `src/components/` alone.
 - Sizes you estimate stay in `scripts/car/` and stay labeled as estimates. Never copy them into `data/`.
 - Do not use, trace or look for another 3D model of this car.
-- `npm run lint`, `npm test` and `npm run build` pass before each pull request.
+- `npm run lint`, `npm test` and `npm run build` pass before you open the pull request. On Windows, one test in `scripts/glb-uris.test.ts` fails because it cannot create a symlink. That is not yours to fix.
 - No em dashes in docs or on screen. No Claude or AI attribution in commits or pull requests.
 
 ## Hand back
 
-With each pull request, tell me what you fixed, what you left and why, any extra gaps you found, and which photos of my car would help most next.
+With the pull request, tell me what you changed, what you left and why, any gaps or wrong shapes you noticed, and which photos of my car would help most next.
