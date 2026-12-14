@@ -3,7 +3,7 @@
 // The profile between those numbers was read off freely licensed side photos (credits in public/models/README.md) and is estimated.
 // None of it comes from another 3D model.
 import { Color } from "three";
-import { EXTERIOR } from "./colors";
+import { EXTERIOR, INTERIOR } from "./colors";
 import { bothSides, part, solid, type P2, type P3 } from "./kit";
 import { HEIGHT } from "./layout";
 
@@ -12,10 +12,11 @@ const s = "body";
 export const BELT = 41.9;
 export const PAINT = EXTERIOR, ROOF = EXTERIOR, DARK = 0x151516, GOLD = 0xb9a15a;
 /** Stands for "painted" in the SolidCraft files. `painted` swaps it for the car's color, so a new shade needs no new solids. */
-export const PAINT_MARK = 0x2f7f86, ROOF_MARK = 0xefe6d2;
-const painted = (name: string) => {
-  const g = solid(name), c = g.getAttribute("color");
-  for (const [mark, color] of [[PAINT_MARK, PAINT], [ROOF_MARK, ROOF]]) { const m = new Color(mark), p = new Color(color); for (let i = 0; i < c.count; i++) if (Math.abs(c.getX(i) - m.r) + Math.abs(c.getY(i) - m.g) + Math.abs(c.getZ(i) - m.b) < 0.02) c.setXYZ(i, p.r, p.g, p.b); }
+export const PAINT_MARK = 0x2f7f86, ROOF_MARK = 0xefe6d2, INNER_MARK = 0x7fd0b0;
+/** `cabin` tells from its normal whether a painted face is seen from the seats. Those get the inside color. */
+const painted = (name: string, cabin?: (x: number, y: number) => boolean) => {
+  const g = solid(name), c = g.getAttribute("color"), n = g.getAttribute("normal"), inside = new Color(INTERIOR);
+  for (const [mark, color] of [[PAINT_MARK, PAINT], [ROOF_MARK, ROOF], [INNER_MARK, INTERIOR]]) { const m = new Color(mark), paint = new Color(color); for (let i = 0; i < c.count; i++) if (Math.abs(c.getX(i) - m.r) + Math.abs(c.getY(i) - m.g) + Math.abs(c.getZ(i) - m.b) < 0.02) { const p = cabin?.(n.getX(i), n.getY(i)) ? inside : paint; c.setXYZ(i, p.r, p.g, p.b); } }
   return g;
 };
 export const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -88,7 +89,7 @@ export function section(x: number, from = YS[0]): P2[] {
   if (!w) return pts;
   const n = pts.length, start = pts.findIndex((p) => p[1] > lamp[1] - 0.8), across = n - 2 - start;
   // The circle stops short of the inner edge, wherever that is.
-  const turn = (Math.atan2(yi - lamp[1], zi - lamp[2]) * 180) / Math.PI, end = Math.min(178, (turn < 0 ? turn + 360 : turn) - 12);
+  const turn = (Math.atan2(yi - lamp[1], zi - lamp[2]) * 180) / Math.PI, end = Math.min(178, (turn < 0 ? turn + 360 : turn) - 30);
   return pts.map(([z, y], i): P2 => {
     if (i < start - 2 || i === n - 1) return [z, y];
     const k = w * ease((i - start + 3) / 4), a = mix(-10, end, (i - start) / across) * (Math.PI / 180), t: P2 = [lamp[2] + r * Math.cos(a), lamp[1] + r * Math.sin(a)];
@@ -159,7 +160,7 @@ function panels() {
   part(s, "standin_body_hood", "paint", [10, 34, 0], painted("bodyHood"), { need: "Length of the hood along the center, and its width at the back and at the nose.", value: 2 });
   part(s, "standin_body_front_panel", "paint", [20, 0, 0], painted("bodyFrontPanel"), { need: "Height of the grille opening at the center and at the ends.", value: 2 });
   part(s, "standin_body_grille_opening", "cloth", [18, 0, 0], solid("bodyGrilleOpening"));
-  part(s, "standin_body_cowl", "paint", [0, 20, 0], painted("bodyCowl"));
+  part(s, "standin_body_cowl", "paint", [0, 20, 0], painted("bodyCowl", (_, y) => y < 0));
   part(s, "standin_body_roof", "paint", [0, 40, 0], painted("bodyRoof"), { sourced: `Highest point ${HEIGHT} in above the road.`, need: "Photo straight from the side, taken from far away.", value: 1 });
   bothSides(s, "standin_body_roof_post", "paint", [-6, 30, 16], painted("bodyRoofPost"));
   part(s, "standin_body_trunk_lid", "paint", [-14, 30, 0], painted("bodyTrunkLid"), { sourced: "The opening under it is 50.1 in wide at the top and 44.0 in at the bottom.", need: "Length of the lid over the curve, and its width at the widest point.", value: 3 });
@@ -173,11 +174,15 @@ function panels() {
 }
 
 /** Floor: a flat pan with the tunnel over the drive shaft, the kick up over the rear axle, and the trunk floor. Ribs are pressed down in the cabin and up in the trunk. */
-export const ridge = curve([35, 27.8], [28, 27.6], [20, 24.8], [10, 22.6], [3, 21.9], [-6, 20.9], [-14, 19.8], [-22, 19], [-36, 21]), flat = curve([35, 20], [31, 14.5], [27, 13.1], [-29, 13.1], [-33, 14.4], [-36, 15.4], [-40, 20.5], [-46, 24.5], [-62, 24.5], [-66, 22], [-88, 22], [-95, 21.8]);
+/** Top of the tunnel along the center line. It clears the drive shaft and the transmission by at least 3/4 in. */
+export const ridge = curve([35, 27.8], [28, 27.6], [20, 25.1], [17.5, 24.4], [10, 22.9], [4, 22], [0, 21.5], [-10, 20.4], [-20, 19.4], [-30, 19.6], [-36, 21]);
+/** Height of the floor pan beside the tunnel. */
+export const flat = curve([35, 20], [31, 14.5], [27, 13.1], [-29, 13.1], [-33, 14.4], [-36, 15.4], [-40, 20.5], [-46, 24.5], [-62, 24.5], [-66, 22], [-88, 22], [-95, 21.8]);
+export const tunnelY = ridge, panY = flat;
 const bead = (z: number, at: number, w: number) => ease((w - Math.abs(Math.abs(z) - at)) / (w * 0.6));
 export function floorAt(x: number, z: number) {
-  const f = flat(x), y = mix(f, x > -38 ? Math.max(f, ridge(x)) : f, ease((10 - Math.abs(z)) / 5));
-  if (x > -38) return y - 0.28 * ease((23.5 - x) / 3) * ease((x + 27.5) / 3) * Math.max(...[14, 17.6, 21.2, 24.8].map((a) => bead(z, a, 1.1)));
+  const f = panY(x), y = mix(f, x > -38 ? Math.max(f, tunnelY(x)) : f, ease((10 - Math.abs(z)) / 5));
+  if (x > -38) return y - 0.2 * ease((23.5 - x) / 3) * ease((x + 27.5) / 3) * Math.max(...[14, 17.6, 21.2, 24.8].map((a) => bead(z, a, 1.1)));
   return y + 0.3 * ease((-69 - x) / 2.5) * ease((x + 92) / 2.5) * Math.max(...[3.6, 10, 16.4].map((a) => bead(z, a, 1.3)));
 }
 /** Firewall, as the distance along the car at a height and a distance from the center. */
@@ -186,7 +191,7 @@ export const firewallX = (y: number, z: number) => curve([20, 35], [28, 35.2], [
 /** Sheet metal under and inside the body, and the openings the doors close against. Shapes and sizes are estimates that fit the frame, the engine and the wheels. */
 function inner() {
   part(s, "standin_body_floor", "iron", [0, -20, 0], solid("bodyFloor"), { need: "Height of the floor above the ground at the front seat, and width and height of the tunnel there.", value: 3 });
-  part(s, "standin_body_firewall", "paint", [4, 6, 0], painted("bodyFirewall"));
+  part(s, "standin_body_firewall", "paint", [4, 6, 0], painted("bodyFirewall", (x) => x < 0));
   bothSides(s, "standin_body_door_opening", "paint", [0, -6, 22], painted("bodyDoorOpening"));
   bothSides(s, "standin_body_inner_fender", "iron", [0, 10, 12], solid("bodyInnerFender"));
   part(s, "standin_body_radiator_support", "iron", [26, 0, 0], solid("bodyRadiatorSupport"));
