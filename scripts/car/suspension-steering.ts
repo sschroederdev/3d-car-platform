@@ -128,7 +128,7 @@ export const WHEEL: P3 = [15, 40, -15];
 function steering() {
   const s = "steering", box0: P3 = [48, 16.7, -12.8], dir = v3(WHEEL).sub(v3(box0)), len = dir.length();
   dir.normalize();
-  const D = tuple(dir), at = (t: number) => tuple(v3(box0).addScaledVector(dir, t)), from = (t: number, p: P3) => tuple(v3(at(t)).add(v3(p)));
+  const D = tuple(dir), at = (t: number) => tuple(v3(box0).addScaledVector(dir, t));
   const down = new THREE.Vector3(0, 0, 1).cross(dir).normalize(); // square to the shaft, toward the road
   if (down.y > 0) down.negate();
   const DN = tuple(down), off = (k: number) => tuple(v3(box0).addScaledVector(down, k));
@@ -147,19 +147,14 @@ function steering() {
   part(s, "standin_steering_box", "iron", [0, 0, 0], [ink(C.castDark, lathe(crisp([[0.5, -3.0], [1.45, -2.9], [1.5, -2.5], [1.5, 2.6], [1.1, 3.0], [0.95, 3.6], [0.5, 3.6]]), at(0), D, 26), cyl(off(0.8), off(6.4), 1.45, 1.1, 24), box([box0[0] - 0.3, box0[1] - 1.2, -14.4], [5.2, 3.6, 1.0], 0.25)),
     ink(C.steel, ...[-1.9, 1.9].map((d) => hex([box0[0] - 0.3 + d, box0[1] - 1.2, -13.8], "z", 0.8, 0.35)), ...circle(0, 0, 1.2, 4).map(([x, z]) => aimed(hex([x, -3.05, z], [0, -1, 0], 0.5, 0.25), at(0))))], { sourced: "Worm and two-tooth roller, 20.1 to 1.", need: "Photo of the box on the frame from above.", value: 1 });
 
-  // Column tube, its upper bearing, the wheel and the horn ring.
-  part(s, "standin_steering_column", "paint", [0, 4, 0], [
-    ink(C.cream, cyl(at(len - 24), at(len - 4.2), 0.95, 0.95, 22), lathe([[0.95, -5.2], [1.35, -4.9], [1.5, -3.4], [1.45, -2.5], [0.6, -2.4]], at(len), D, 26), ball(from(len - 3.6, [0, 1.25, 6.9]), 0.5, [1, 1, 1.2], 14)), ink(C.black, cyl(at(3.4), at(len - 24), 0.9, 0.9, 20)),
-    ink(C.chrome, pipe([at(len - 3.9), from(len - 3.9, [0, 0.6, 3.2]), from(len - 3.6, [0, 1.2, 6.6])], 0.16, 12, 8), pipe([at(len - 3.2), from(len - 3.2, [0, 0.3, -3.4])], 0.13, 4, 8)),
-  ], { sourced: "Column shift.", need: "Photo of the column from the driver's door.", value: 2 });
-  part(s, "steering_upper_tube_bearing_kit", "steel", [-6, 16, 0], [ink(C.steel, ring(at(len - 2.7), D, 0.4, 0.52, 0.45, 20), ring(at(len - 2.7), D, 0.82, 0.94, 0.5, 24)), ink(C.bright, ...balls(10, len - 2.7))], { need: "Outside and inside diameter.", value: 3 });
+  // Column tube, its upper bearing, the wheel and the horn ring. The solids are in solidcraft/interior-parts.ts.
   const flat = (g: Geo) => aimed(g, WHEEL); // drawn level around the hub: +x toward the top of the wheel, z across
+  part(s, "standin_steering_column", "paint", [0, 4, 0], flat(solid("steeringColumn")), { sourced: "Column shift.", need: "Photo of the column from the driver's door. Black to match your car. The levers and the bowl still follow photos of two other 1954 Victorias.", value: 2 });
+  part(s, "steering_upper_tube_bearing_kit", "steel", [-6, 16, 0], [ink(C.steel, ring(at(len - 2.7), D, 0.4, 0.52, 0.45, 20), ring(at(len - 2.7), D, 0.82, 0.94, 0.5, 24)), ink(C.bright, ...balls(10, len - 2.7))], { need: "Outside and inside diameter.", value: 3 });
   part(s, "standin_steering_wheel", "paint", [-12, 12, 0], [
     flat(solid("steeringWheel")),
   ], { sourced: "18 in across, centered 15.0 in from the center of the car.", need: "Photo straight on, and the thickness of the rim.", value: 2 });
-  part(s, "standin_horn_ring", "chrome", [-18, 18, 0], [
-    ink(C.chrome, flat(pipe(arc(0, 0, 5.6, deg(98), deg(262), 22).map(([x, z]): P3 => [x, 0.55, z]), 0.17, 44, 8)), ...[-1, 1].map((k) => flat(pipe([[0.4, 0.4, k * 1.2], [0.2, 0.55, k * 3.4], [-0.78, 0.55, k * 5.5]], 0.15, 10, 8))), flat(lathe([[1.5, 0.05], [1.55, 0.35], [1.2, 0.7], [0.6, 0.85], [0, 0.88]], [0, 0, 0], "y", 30))),
-    ink(0x1c3f8c, flat(slab([[0.5, -0.55], [-0.2, -0.55], [-0.72, 0], [-0.2, 0.55], [0.5, 0.55]], "y", 0.82, 0.1)))], { need: "Photo straight on.", value: 2 });
+  part(s, "standin_horn_ring", "chrome", [-18, 18, 0], flat(solid("hornRing")), { need: "Photo straight on. Taken from photos of two 1954 Victorias: check the bell and the half ring on your car.", value: 2 });
   part(s, "steering_horn_ring_insulator", "rubber", [-15, 22, 0], ink(C.bakelite, flat(lathe(crisp([[0.6, -0.05], [1.35, -0.05], [1.35, 0.18], [1.1, 0.18], [1.1, 0.08], [0.6, 0.08]]), [0, 0, 0], "y", 28))), { need: "Diameter and thickness.", value: 3 });
   part(s, "steering_horn_ring_spring", "steel", [-13, 27, 0], ink(C.steel, flat(spring([0, 0.1, 0], [0, 0.62, 0], 0.5, 0.05, 3.5, 16, 6))), { need: "Diameter and free length.", value: 3 });
 

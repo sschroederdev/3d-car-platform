@@ -790,7 +790,7 @@
       },
       "standin_steering_column": {
         "sourced": "Column shift.",
-        "need": "Photo of the column from the driver's door.",
+        "need": "Photo of the column from the driver's door. Black to match your car. The levers and the bowl still follow photos of two other 1954 Victorias.",
         "value": 2
       },
       "steering_upper_tube_bearing_kit": {
@@ -803,7 +803,7 @@
         "value": 2
       },
       "standin_horn_ring": {
-        "need": "Photo straight on.",
+        "need": "Photo straight on. Taken from photos of two 1954 Victorias: check the bell and the half ring on your car.",
         "value": 2
       },
       "steering_horn_ring_insulator": {
@@ -1076,7 +1076,7 @@
         "value": 2
       },
       "standin_cabin_panel_knobs": {
-        "need": "Photo of the knobs with their lettering, and the distance between them.",
+        "need": "Photo of the knobs with their lettering, and the distance between them. What each knob does was partly guessed.",
         "value": 3
       },
       "standin_cabin_radio": {

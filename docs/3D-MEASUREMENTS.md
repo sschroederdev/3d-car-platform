@@ -71,9 +71,9 @@ Five sets of photos settle the most:
 | Front shock absorber, tube type | Closed and open length, and tube diameter. |
 | Stabilizer bar frame bushing | Diameter of the stabilizer bar. |
 | Steering box worm and shaft | Overall length of the shaft, and the angle of the column. |
-| Steering column (not in the parts list) | Photo of the column from the driver's door. |
+| Steering column (not in the parts list) | Photo of the column from the driver's door. Black to match your car. The levers and the bowl still follow photos of two other 1954 Victorias. |
 | Steering wheel (not in the parts list) | Photo straight on, and the thickness of the rim. |
-| Horn ring (not in the parts list) | Photo straight on. |
+| Horn ring (not in the parts list) | Photo straight on. Taken from photos of two 1954 Victorias: check the bell and the half ring on your car. |
 | Idler arm kit, manual steering | Length of the arm between centers. |
 | Outer tie rod end | Length from the center of the stud to the end of the thread. |
 | Tie rod adjusting sleeve | Length of the sleeve. |
@@ -160,7 +160,7 @@ Five sets of photos settle the most:
 | Trunk lid seal | Length around the lid. |
 | Fender skirt rubber seal | Whether your car has fender skirts. The seal sits where one would close the opening. |
 | Seat frame (not in the parts list) | Height of the painted skirt under the front seat, and its length. |
-| Panel knobs (not in the parts list) | Photo of the knobs with their lettering, and the distance between them. |
+| Panel knobs (not in the parts list) | Photo of the knobs with their lettering, and the distance between them. What each knob does was partly guessed. |
 | Radio (not in the parts list) | Distance between the two radio knobs. |
 | Clock (not in the parts list) | Width and height of the clock. |
 | Glove box (not in the parts list) | Width and height of the glove box door. |

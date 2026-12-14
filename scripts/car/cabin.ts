@@ -4,7 +4,7 @@
 // Switches, frames and hardware are SolidCraft solids (solidcraft/interior-parts.ts). Stretched cloth, pleats, the panel skin and everything
 // that has to follow the body shell are surfaces built here, because they take their shape from the functions in body.ts.
 import * as THREE from "three";
-import { C, arc, bothSides, box, crisp, cyl, deg, ink, lathe, mirror, part, pipe, skin, slab, solid, turn, type Geo, type P2, type P3 } from "./kit";
+import { C, ball, bothSides, box, crisp, cyl, deg, ink, lathe, mirror, part, pipe, skin, slab, solid, turn, type Geo, type P2, type P3 } from "./kit";
 import { GOLD, curve, glassEdge, glassZ, header, rearBase, rearTop, railY, railZ, roofAt, sideZ, windowRear, windshieldBase } from "./body";
 import { DASH_X } from "./layout";
 import { WHEEL } from "./suspension-steering";
@@ -22,20 +22,20 @@ const STROKES: Record<string, P2[][]> = (() => {
 })();
 type Place = (u: number, v: number) => P3;
 /** Flat strokes of text, centered on (0, 0): u runs to the reader's right, v up. */
-function text(t: string, h: number, at: Place, w = 0.13): Geo[] {
+function text(t: string, h: number, at: Place, w = 0.13, narrow = 1): Geo[] {
   const step = 0.82, x0 = -((t.length - 1) * step + 0.56) / 2;
   return [...t].flatMap((ch, i) => (STROKES[ch] ?? []).flatMap((line) => line.slice(1).map((q, j) => {
     const p = line[j], l = Math.hypot(q[0] - p[0], q[1] - p[1]), n: P2 = [(-(q[1] - p[1]) / l) * (w / 2), ((q[0] - p[0]) / l) * (w / 2)], e: P2 = [((q[0] - p[0]) / l) * (w / 2), ((q[1] - p[1]) / l) * (w / 2)];
-    const put = (x: number, y: number) => at((x0 + i * step + x) * h, (y - 0.5) * h);
+    const put = (x: number, y: number) => at((x0 + i * step + x) * h * narrow, (y - 0.5) * h);
     return skin([[put(p[0] - e[0] - n[0], p[1] - e[1] - n[1]), put(p[0] - e[0] + n[0], p[1] - e[1] + n[1])], [put(q[0] + e[0] - n[0], q[1] + e[1] - n[1]), put(q[0] + e[0] + n[0], q[1] + e[1] + n[1])]]);
   })));
 }
 
 // ---- upholstery ----
-/** Curve through points, resampled; `at(s)` gives the point and the direction out of the cushion at a length along it. */
-function track(pts: P2[]) {
+/** Curve through points, resampled; `at(s)` gives the point and the direction out of the cushion at a length along it. side -1: the outside is to the right of the curve. */
+function track(pts: P2[], side = 1) {
   const c = new THREE.SplineCurve(pts.map(([x, y]) => new THREE.Vector2(x, y))), len = c.getLength();
-  return { len, at: (d: number) => { const t = Math.max(0, Math.min(1, d / len)), p = c.getPointAt(t), q = c.getTangentAt(t); return { p: [p.x, p.y] as P2, out: [-q.y, q.x] as P2 }; } };
+  return { len, at: (d: number) => { const t = Math.max(0, Math.min(1, d / len)), p = c.getPointAt(t), q = c.getTangentAt(t); return { p: [p.x, p.y] as P2, out: [-q.y * side, q.x * side] as P2 }; } };
 }
 /** Stations between seams, close together next to each seam so the stitching shows. */
 const stations = (seams: number[], near = 0.22, far = 1.1) => merge(...seams.slice(1).map((b, i) => { const a = seams[i], l = b - a; return l > far * 2.6 ? [a, a + near, a + far, (a + b) / 2, b - far, b - near, b] : [a, a + Math.min(near, l / 4), (a + b) / 2, b - Math.min(near, l / 4), b]; }));
@@ -56,6 +56,11 @@ const button = (t: ReturnType<typeof track>, [d, z]: P2) => { const { p, out } =
 const round = (pts: P2[], n = 30): P2[] => new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, 0)), true, "centripetal").getPoints(n).slice(0, -1).map((p): P2 => [p.x, p.y]);
 const padded = (outline: P2[], z0: number, z1: number, bevel = 1.3) => slab(round(outline), "z", z0, z1 - z0, { bevel, seg: 4 });
 
+/** Lift anything that would sink into the floor or its hump. */
+const above = (g: Geo) => { const p = g.getAttribute("position"); for (let i = 0; i < p.count; i++) p.setY(i, Math.max(p.getY(i), floorAt(p.getX(i), p.getZ(i)) + 0.15)); g.computeVertexNormals(); return g; };
+/** Seat cushion stuffing: two padded ends and a middle that clears the hump. */
+const stuffing = (outline: P2[], w: number) => { const ring = round(outline); return [padded(outline, 10.6, w), padded(outline, -w, -10.6), above(skin(range(-11.4, 11.4, 24).map((z) => [...ring, ring[0]].map(([x, y]): P3 => [x, y, z]))))]; };
+
 function seats() {
   // Front cushion edge 13.0 in above the floor and 18.2 in deep; the seat back starts 13.8 in behind the wheel.
   const top = FLOOR + 13.0, back = WHEEL[0] - 4.7 - 13.8, x1 = back + 18.2 - 1.5, W = 27.6;
@@ -63,14 +68,14 @@ function seats() {
   const cushion: P2[] = [[x1 - 1.2, top - 7.2], [x1 + 0.3, top - 5], [x1, top - 2], [x1 - 1.6, top - 0.5], [x1 - 4.5, top - 0.2], [back + 6, top - 1.3], [back - 1, top - 2.2], [back - 3.6, top - 3.5], [back - 3.6, top - 7.2], [back + 5, top - 7.6]];
   const ct = track([[back - 1, top - 2.2], [back + 3, top - 1.75], [back + 8, top - 1.0], [x1 - 4.5, top - 0.2], [x1 - 1.6, top - 0.5], [x1, top - 2.0], [x1 + 0.3, top - 5], [x1 - 0.2, top - 6.6]]);
   const roll = ct.len - 9.6, cz = tiles(-W + 0.4, W - 0.4, 8), cb = mids(cz).map((z): P2 => [roll * 0.52, z]);
-  const squab: P2[] = [[back + 0.2, top - 3], [back - 0.1, top + 1.5], [back - 1.2, top + 8], [back - 2.9, top + 13.5], [back - 4.4, top + 16.6], [back - 6.4, top + 17.6], [back - 8.3, top + 16.4], [back - 8.6, top + 13], [back - 7.6, top + 5], [back - 6.4, top - 3], [back - 3.4, top - 4]];
-  const bt = track([[back + 0.1, top - 1.6], [back - 0.1, top + 1.5], [back - 1.2, top + 8], [back - 2.0, top + 11]]), drop = (z: number) => 0.34 * ease((Math.abs(z) - 19.5) / 6);
+  const squab: P2[] = [[back - 0.4, top - 3], [back - 0.5, top + 1.5], [back - 1.5, top + 8], [back - 2.6, top + 13.5], [back - 4.4, top + 16.6], [back - 6.4, top + 17.6], [back - 8.3, top + 16.4], [back - 8.6, top + 13], [back - 7.6, top + 5], [back - 6.4, top - 3], [back - 3.4, top - 4]];
+  const bt = track([[back + 0.1, top - 4.0], [back - 0.1, top + 1.5], [back - 1.2, top + 8], [back - 2.0, top + 11]], -1), drop = (z: number) => 0.3 * ease((Math.abs(z) - 17.5) / 8.2);
   const half = (k: number): Geo[] => {
-    const z = tiles(1.1, W - 1.9, 4).map((v) => v * k).sort((a, b) => a - b), b = mids(z).map((v): P2 => [bt.len * 0.47, v]), Z = range(z[0], z[4], 14), lo = Math.min(k * 0.35, k * W), hi = Math.max(k * 0.35, k * W);
-    return [ink(TRIM, padded(squab, lo, hi)), ink(VINYL, tufted(bt, [0, bt.len * 0.47, bt.len], z, { buttons: b.map(([d, v]): P2 => [d * (1 - drop(v) * 0.22), v]), warp: drop }), ...b.map(([d, v]) => button(bt, [d * (1 - drop(v) * 0.22), v]))), ink(VINYL, piping(bt, (v) => bt.len * (1 - drop(v)), Z, 0.14, 0.1))];
+    const z = tiles(1.1, W - 1.9, 4).map((v) => v * k).sort((a, b) => a - b), b = mids(z).map((v): P2 => [bt.len * 0.54, v]), Z = range(z[0], z[4], 14), lo = Math.min(k * 0.35, k * W), hi = Math.max(k * 0.35, k * W);
+    return [ink(TRIM, padded(squab, lo, hi)), ink(VINYL, tufted(bt, [0, bt.len * 0.54, bt.len], z, { buttons: b.map(([d, v]): P2 => [d * (1 - drop(v) * 0.22), v]), warp: drop }), ...b.map(([d, v]) => button(bt, [d * (1 - drop(v) * 0.22), v]))), ink(VINYL, piping(bt, (v) => bt.len * (1 - drop(v)), Z, 0.14, 0.1))];
   };
   part(s, "standin_cabin_front_seat", "cloth", [0, 14, 0], [
-    ink(VINYL, padded(cushion, -W, W), tufted(ct, [0, roll * 0.52, roll], cz, { buttons: cb }), tufted(ct, [roll, ct.len], [cz[0], cz[2], cz[4], cz[6], cz[8]], { puff: 0.5 }), piping(ct, () => roll, range(cz[0], cz[8], 10)), ...cb.map((b) => button(ct, b))), ...half(1), ...half(-1),
+    ink(VINYL, ...stuffing(cushion, W), tufted(ct, [0, roll * 0.52, roll], cz, { buttons: cb }), above(tufted(ct, [roll, ct.len], [cz[0], cz[2], cz[4], cz[6], cz[8]], { puff: 0.5 })), piping(ct, () => roll, range(cz[0], cz[8], 10)), ...cb.map((b) => button(ct, b))), ...half(1), ...half(-1),
   ], { sourced: "Cushion edge 13.0 in above the floor, cushion 18.2 in deep, seat back 13.8 in behind the wheel.", need: "Width of the cushion, height of the seat back above it, and a photo of your seat pattern.", value: 1 });
   part(s, "standin_cabin_seat_frame", "paint", [0, 8, 0], [solid("seatBase").translate(back + 8.1, FLOOR + 0.3, 0), ink(C.chrome, ...[-1, 1].flatMap((k) => [box([back - 3.2, top - 2.3, k * 27.75], [4.0, 1.5, 0.3], 0.1), cyl([back - 4.2, top - 2.3, k * 27.7], [back - 4.2, top - 2.3, k * 28.1], 0.55, 0.5, 14)]))], { need: "Height of the painted skirt under the front seat, and its length.", value: 3 });
 
@@ -78,14 +83,16 @@ function seats() {
   const rc: P2[] = [[f - 0.8, rTop - 7], [f + 0.2, rTop - 4.5], [f, rTop - 2], [f - 1.6, rTop - 0.5], [f - 4.5, rTop - 0.2], [b + 4, rTop - 2.4], [b - 2, rTop - 3.2], [b - 2.4, rTop - 6], [b + 8, rTop - 7.4]];
   const rt = track([[b + 0.2, rTop - 2.9], [b + 5, rTop - 2.1], [f - 9, rTop - 0.9], [f - 4.5, rTop - 0.2], [f - 1.6, rTop - 0.5], [f, rTop - 2.0], [f + 0.2, rTop - 4.5], [f - 0.3, rTop - 6.2]]), rr = rt.len - 9.4;
   const rz = tiles(-R + 0.4, R - 0.4, 8), rb = mids(rz).map((z): P2 => [rr * 0.5, z]);
-  const rs: P2[] = [[b + 1.2, rTop - 3.4], [b + 0.5, rTop + 2], [b - 1.2, rTop + 8], [b - 3.4, rTop + 13.4], [b - 5.4, rTop + 15.4], [b - 7.6, rTop + 15.5], [b - 8.2, rTop + 14], [b - 6.8, rTop + 4], [b - 4, rTop - 3.4]];
-  const st = track([[b + 1.0, rTop - 2.2], [b + 0.5, rTop + 2], [b - 1.2, rTop + 8]]), sb = mids(rz).map((z): P2 => [st.len * 0.48, z]);
+  const rs: P2[] = [[b + 0.5, rTop - 3.4], [b + 0.05, rTop + 2], [b - 1.55, rTop + 8], [b - 3.3, rTop + 13.4], [b - 5.4, rTop + 15.4], [b - 7.6, rTop + 15.5], [b - 8.2, rTop + 14], [b - 6.8, rTop + 4], [b - 4, rTop - 3.4]];
+  const st = track([[b + 0.9, rTop - 4.6], [b + 0.5, rTop + 2], [b - 1.2, rTop + 8]], -1), sb = mids(rz).map((z): P2 => [st.len * 0.55, z]);
+  // Seam down the middle of the painted-color shell, just proud of it.
+  const seam = round(rs, 60).filter(([x, y]) => y > rTop + 8.6 && x > b - 7.4).map(([x, y]): P3 => [x + 0.02, y + 0.02, 0]).sort((p, q) => q[0] - p[0]);
   part(s, "standin_cabin_rear_seat", "cloth", [-10, 14, 0], [
-    ink(VINYL, padded(rc, -R, R), tufted(rt, [0, rr * 0.5, rr], rz, { buttons: rb }), tufted(rt, [rr, rt.len], [rz[0], rz[2], rz[4], rz[6], rz[8]], { puff: 0.5 }), piping(rt, () => rr, range(rz[0], rz[8], 10)), ...rb.map((q) => button(rt, q))),
-    ink(TRIM, padded(rs, -R, R, 1.6)), ink(VINYL, tufted(st, [0, st.len * 0.48, st.len], rz, { buttons: sb }), piping(st, () => st.len, range(rz[0], rz[8], 10)), ...sb.map((q) => button(st, q))), ink(0x245b63, pipe([[b - 2.2, rTop + 10.6], [b - 3.45, rTop + 13.4], [b - 5.45, rTop + 15.42], [b - 7.6, rTop + 15.52]].map(([x, y]): P3 => [x, y, 0]), 0.09, 10, 5)),
+    ink(VINYL, ...stuffing(rc, R), tufted(rt, [0, rr * 0.5, rr], rz, { buttons: rb }), above(tufted(rt, [rr, rt.len], [rz[0], rz[2], rz[4], rz[6], rz[8]], { puff: 0.5 })), piping(rt, () => rr, range(rz[0], rz[8], 10)), ...rb.map((q) => button(rt, q))),
+    ink(TRIM, padded(rs, -R, R, 1.6)), ink(VINYL, tufted(st, [0, st.len * 0.55, st.len], rz, { buttons: sb }), piping(st, () => st.len, range(rz[0], rz[8], 10)), ...sb.map((q) => button(st, q))), ink(0x245b63, pipe(seam, 0.1, 24, 6)),
   ], { sourced: "Cushion edge 13.5 in above the floor, cushion 19.0 in deep.", need: "Width of the cushion and height of the seat back.", value: 2 });
   // Shelf from the top of the seat back to the rear window.
-  part(s, "standin_cabin_package_shelf", "cloth", [-14, 18, 0], ink(TRIM, skin(range(0, 1, 4).map((v) => range(-0.96, 0.96, 16).map((t): P3 => { const g = rearBase(t), x = Math.max(b - 6.6, g[0] + 0.9); return [x + (g[0] + 0.7 - x) * v, g[1] - 0.9 - 0.3 * Math.sin(Math.PI * v), g[2] * 0.985]; })))));
+  part(s, "standin_cabin_package_shelf", "cloth", [-14, 18, 0], ink(TRIM, skin(range(0, 1, 4).map((v) => range(-0.96, 0.96, 16).map((t): P3 => { const g = rearBase(t), x = Math.max(b - 5.2, g[0] + 0.9); return [x + (g[0] + 0.7 - x) * v, g[1] - 0.9 - 0.3 * Math.sin(Math.PI * v), g[2] * 0.985]; })))));
 }
 
 // ---- instrument panel ----
@@ -103,33 +110,39 @@ function dash() {
   // The sheet rolls from the windshield down to the strip. Inside the hood it stays behind the dial.
   const roll: P2[] = [[13, 44.0], [9.5, 43.75], [6, 43.3], [3.2, 42.7], [1.5, 42.0], [0.5, 41.1], [0.1, 40.2], [0, STRIP.top]], Zs = merge(range(-END, END, 22), [-20.46, -20.44, -10.76, -10.74]);
   const upper = skin(roll.map(([dx, y]) => Zs.map((z): P3 => [Math.min(dashX(z) + (hood(z) && y > 40 ? Math.max(dx, 1.6) : dx), windshieldBase(Math.abs(z) / 30.3)[0] - 1.1), Math.min(y, windshieldBase(Math.abs(z) / 30.3)[1] - 0.25), z])));
-  const sheet = (z0: number, z1: number, ys: number[], n: number) => skin(ys.map((y) => range(z0, z1, n).map((z): P3 => [dashX(z) + under(y), y, z])));
-  const shell = [upper, sheet(-END, STRIP.z0, [STRIP.top, STRIP.bottom], 2), sheet(STRIP.z1 - 0.9, END, [STRIP.top, STRIP.bottom], 8), sheet(-END, END, [STRIP.bottom, 34.3, 33.8, 33.3, 32.9, 32.65, 32.45], 18)];
+  const sheet = (z0: number | ((y: number) => number), z1: number, ys: number[], n: number) => skin(ys.map((y) => range(typeof z0 === "number" ? z0 : z0(y), z1, n).map((z): P3 => [dashX(z) + under(y), y, z])));
+  const shell = [upper, sheet(-END, STRIP.z0, [STRIP.top, STRIP.bottom], 2), sheet((y) => (y > STRIP.plate ? STRIP.z1 : STRIP.z1 - 0.6), END, [STRIP.top, STRIP.bottom], 8), sheet(-END, END, [STRIP.bottom, 34.3, 33.8, 33.3, 32.9, 32.65, 32.45], 18)];
   part(s, "standin_cabin_instrument_panel", "paint", [10, 0, 0], ink(PANEL, ...shell), { need: "Width between the doors at the strip, and the height of the strip above the floor.", value: 1 });
 
   // Bright strip: polished lip leaning in at the top and the right end, engine-turned plate, rounded lip at the bottom.
   const zs = range(STRIP.z0, STRIP.z1, 16), lip = skin([[STRIP.top, 0], [STRIP.plate, STRIP.deep]].map(([y, d], i) => zs.map((z, k): P3 => [dashX(z) + d, y, k === 16 && i ? z - 0.9 : z])));
-  const side = (z: number, dz: number) => skin([[[dashX(z), STRIP.top, z], [dashX(z), STRIP.bottom, z + dz * 0.6]], [[dashX(z) + STRIP.deep, STRIP.plate, z + dz], [dashX(z) + STRIP.deep, STRIP.low, z + dz]]]);
-  const rim: P3[] = [[STRIP.top, STRIP.z0], ...range(STRIP.z0, STRIP.z1, 10).map((z): P2 => [STRIP.top, z]), [35.2, STRIP.z1 - 0.8], ...range(STRIP.z1 - 1.2, STRIP.z0, 10).map((z): P2 => [35.2, z]), [STRIP.top - 0.3, STRIP.z0]].map(([y, z]): P3 => [dashX(z) - 0.04, y, z]);
+  const side = (z: number, dBottom: number, dPlate: number) => skin([[[dashX(z), STRIP.top, z], [dashX(z), STRIP.bottom, z + dBottom]], [[dashX(z) + STRIP.deep + 0.01, STRIP.plate, z + dPlate], [dashX(z) + STRIP.deep + 0.01, STRIP.low - 0.05, z + dPlate]]]);
+  const sheetAt = (d: number) => skin([STRIP.plate, STRIP.low].map((y) => zs.map((z): P3 => [dashX(z) + d, y, Math.min(z, STRIP.z1 - 0.9)])));
+  // Chrome edge with square corners: top, slanted right end, bottom, left end.
+  const edgeAt = (y: number, z: number): P3 => [dashX(z) - 0.04, y, z], corners: P2[] = [[STRIP.top, STRIP.z0], [STRIP.top, STRIP.z1], [STRIP.bottom, STRIP.z1 - 0.6], [STRIP.bottom, STRIP.z0]];
+  const rim = corners.flatMap(([y, z], i) => { const [y1, z1] = corners[(i + 1) % 4], n = Math.abs(z1 - z) > 2 ? 12 : 2; return [pipe(range(0, 1, n).map((k) => edgeAt(y + (y1 - y) * k, z + (z1 - z) * k)), 0.085, n * 3, 8, false), ball(edgeAt(y, z), 0.085, [1, 1, 1], 8)]; });
   const molding = range(STRIP.z1 + 0.5, END - 0.1, 8).map((z): P3 => [dashX(z) - 0.06, STRIP.top + 0.05, z]);
   part(s, "standin_cabin_panel_trim", "steel", [4, 0, 0], [
-    ink(0xb6bbbe, lip), ink(0xd5d9db, side(STRIP.z0, 0.12), side(STRIP.z1, -0.9)), turned(),
-    ink(SILVER, skin([[STRIP.low, STRIP.deep], [STRIP.low - 0.04, 0.1], [STRIP.low - 0.16, -0.06], [STRIP.bottom + 0.1, -0.08], [STRIP.bottom, 0.02]].map(([y, d]) => zs.map((z): P3 => [dashX(z) + d, y, Math.min(z, STRIP.z1 - 0.85)])))),
-    ink(C.chrome, pipe(rim, 0.075, 70, 6, true, 0.1), pipe(molding, 0.13, 16, 6)), ink(BAND, pipe(molding.map(([x, y, z]): P3 => [x + 0.02, y - 0.16, z]), 0.1, 16, 6)),
+    ink(0xb6bbbe, lip), ink(0xd5d9db, side(STRIP.z0, 0, 0.02), side(STRIP.z1, -0.6, -0.9)), ink(0xb9bec1, sheetAt(STRIP.deep + 0.01)), turned(),
+    ink(SILVER, skin([[STRIP.low, STRIP.deep], [STRIP.low - 0.04, 0.1], [STRIP.low - 0.16, -0.06], [STRIP.bottom + 0.1, -0.08], [STRIP.bottom, 0.02]].map(([y, d]) => zs.map((z): P3 => [dashX(z) + d, y, Math.min(z, STRIP.z1 - (d > 0.3 ? 0.9 : 0.6))])))),
+    ink(C.chrome, ...rim, pipe(molding, 0.13, 16, 6)), ink(BAND, pipe(molding.map(([x, y, z]): P3 => [x + 0.02, y - 0.16, z]), 0.1, 16, 6)),
   ], { need: "Length and height of the bright strip.", value: 1 });
 
   // Speedometer: 0 at the left to 110 at the right, red pointer, odometer below the middle.
   const spot = (r: number, a: number, x = 0.44): P3 => [x, r * Math.sin(a), r * Math.cos(a)], mph = (v: number) => deg(170 - (v / 110) * 160), put = (g: Geo) => on(g, HOOD[1], HOOD[2]);
-  const numbers = range(0, 110, 11).flatMap((v) => { const a = mph(v), c = Math.cos(a), n = Math.sin(a); return text(String(v), 0.62, (u, w) => [0.44, (3.82 + w) * n - u * c, (3.82 + w) * c + u * n], 0.15); });
+  const numbers = range(0, 110, 11).flatMap((v) => { const a = mph(v), c = Math.cos(a), n = Math.sin(a); return text(String(v), 0.62, (u, w) => [0.44, (3.82 + w) * n - u * c, (3.82 + w) * c + u * n], 0.18, v > 99 ? 0.5 : 0.62); });
   const scale = skin([3.26, 3.33].map((r) => range(0, 110, 30).map((v) => spot(r, mph(v))))), ticks = range(0, 110, 44).map((v, i) => { const a = mph(v), l = i % 4 ? 3.2 : 3.12, w = 0.014; return skin([[spot(l, a - w), spot(l, a + w)], [spot(3.27, a - w), spot(3.27, a + w)]]); });
   const needle = skin([[spot(0.9, mph(0) - 0.05, 0.36), spot(0.9, mph(0) + 0.05, 0.36)], [spot(2.6, mph(0) - 0.05, 0.36), spot(2.6, mph(0) + 0.05, 0.36)], [spot(3.1, mph(0) - 0.002, 0.36), spot(3.1, mph(0) + 0.002, 0.36)]]);
   part(s, "standin_cabin_speedometer", "paint", [-2, 10, 0], [solid("speedometerHood"), ink(GLYPH, ...numbers, scale, ...ticks), ink(C.red, needle), ink(BAND, box([-0.18, 0.82, 0], [0.04, 0.42, 1.75], 0.01)), ink(C.white, ...text("54000", 0.3, (u, v) => [-0.21, 0.82 + v, u], 0.14))].map(put), { sourced: "Half-round dial under a hood with a clear top, as Ford pictured it for 1954.", need: "Width of the dial, and how far the hood stands above the panel.", value: 2 });
-  part(s, "standin_cabin_speedometer_lens", "glass", [-6, 14, 0], put(ink(C.glass, slab([...arc(0, 0, 4.5, 0, Math.PI, 24)], "x", -0.62, 0.05), skin([0.85, 1.7, 2.55].map((x) => range(deg(31), deg(149), 16).map((a) => spot(5.0, a, x)))))));
+  part(s, "standin_cabin_speedometer_lens", "glass", [-6, 14, 0], put(ink(C.glass, skin([0.85, 1.7, 2.55].map((x) => range(deg(31), deg(149), 16).map((a) => spot(5.0, a, x)))))));
 
   // Gauges, knobs, radio and clock on the plate.
   const face = (g: Geo, z: number, y = MID) => on(g, y, z, STRIP.deep), say = (t: string, h: number, u0: number, v0: number, x: number) => text(t, h, (u, v) => [x, v0 + v, u0 + u], 0.14);
   part(s, "standin_cabin_gauges", "paint", [-6, 0, 0], [solid("gaugeCluster"), ink(GLYPH, ...say("FUEL", 0.26, -2.3, -0.17, -0.12), ...say("TEMP", 0.26, 2.0, -0.17, -0.12), ...[-2.15, 2.15].flatMap((m) => range(-0.7, 0.7, 4).map((d) => skin([[[-0.12, 0.14, m + d - 0.03], [-0.12, 0.14, m + d + 0.03]], [[-0.12, 0.28, m + d - 0.03], [-0.12, 0.28, m + d + 0.03]]]))))].map((g) => face(g, -16.6)), { sourced: "Electric fuel and temperature gauges, and lamps for charge and oil.", need: "Width of the chrome frame around both gauges.", value: 2 });
-  part(s, "standin_cabin_panel_knobs", "paint", [-5, 1, 0], [...[-24.1, -11.4, -8.4].map((z) => face(solid("panelKnob"), z)), ...[-19.2, -12.2].map((z) => on(solid("panelKnob"), 34.15, z, 0.1))], { need: "Photo of the knobs with their lettering, and the distance between them.", value: 3 });
+  /** Word bent round the skirt of a knob, over its top. */
+  const badge = (word: string) => ink(GLYPH, ...[...word].flatMap((ch, k) => { const a = deg(90) - (k - (word.length - 1) / 2) * 0.36, c = Math.cos(a), n = Math.sin(a); return text(ch, 0.2, (u, v) => [-0.1 - (0.78 - 0.655 - v) * 0.43, (0.655 + v) * n - u * c, (0.655 + v) * c + u * n], 0.18, 0.85); }));
+  const knob = (word: string) => [solid("panelKnob"), badge(word)];
+  part(s, "standin_cabin_panel_knobs", "paint", [-5, 1, 0], [...knob("WIPER").map((g) => face(g, -24.1)), face(badge("LIGHT"), -21.25), ...knob("LIGHTER").map((g) => face(g, -11.4)), ...knob("FAN").map((g) => face(g, -8.4)), ...knob("LEFT AIR").map((g) => on(g, 34.15, -19.2, 0.1)), ...knob("OFF").map((g) => on(g, 34.15, -12.2, 0.1))], { need: "Photo of the knobs with their lettering, and the distance between them. What each knob does was partly guessed.", value: 3 });
   const marks = [["55", -2.0], ["7", -1.3], ["9", -0.6], ["11", 0.1], ["13", 0.9], ["15", 1.65], ["16", 2.15]] as const;
   part(s, "standin_cabin_radio", "paint", [-5, 2, 0], [solid("radio"), ink(GLYPH, ...marks.flatMap(([t, u]) => say(t, 0.26, u, 0.56, -0.15))), ...[-3.7, 3.7].map((z) => solid("radioKnob").translate(0, 0, z))].map((g) => face(g, 0)), { need: "Distance between the two radio knobs.", value: 3 });
   part(s, "standin_cabin_clock", "paint", [-5, 2, 0], [solid("clock"), ink(C.white, ...([["12", 0, 0.68], ["3", 1.0, 0], ["6", 0, -0.68], ["9", -1.0, 0]] as const).flatMap(([t, u, v]) => say(t, 0.24, u, v, -0.12)))].map((g) => face(g, 6.55)), { need: "Width and height of the clock.", value: 3 });
@@ -139,17 +152,19 @@ function dash() {
   part(s, "standin_cabin_glove_box", "paint", [-8, 0, 0], [ink(BAND, lid(10.65, 24.35, 32.78, 39.05, 0.03)), ink(PANEL, lid(10.75, 24.25, 32.88, 38.95, 0.12)), on(solid("gloveLock"), 36.9, 17.4, -0.12),
     on(ink(GOLD, slab([[-0.55, 0.45], [-0.18, 0.2], [0, 0.42], [0.18, 0.2], [0.55, 0.45], [0.2, -0.28], [0, -0.5], [-0.2, -0.28]], "x", -0.1, 0.1)), 41.0, 17.9, 0.42)], { need: "Width and height of the glove box door.", value: 3 });
   part(s, "standin_cabin_ash_tray", "paint", [-7, -2, 0], [on(solid("ashTrayDoor"), 33.95, 0)], { need: "Width of the ash tray door.", value: 3 });
-  part(s, "standin_cabin_heater_control", "paint", [-5, -4, 0], on(solid("heaterControl"), 33.87, -8.4), { need: "Width of the heater control.", value: 3 });
+  part(s, "standin_cabin_heater_control", "paint", [-5, -4, 0], [solid("heaterControl"), ink(GLYPH, ...say("LOW", 0.2, -1.35, 0.5, -0.29), ...say("TEMP", 0.2, -0.35, 0.5, -0.29), ...say("HIGH", 0.2, 1.3, 0.5, -0.29), ...say("AIR", 0.17, -1.35, 0.08, -0.29), ...say("HEAT", 0.17, -0.35, 0.08, -0.29), ...say("DEFROST", 0.17, 1.22, 0.08, -0.29)), ink(BAND, ...say("FORD", 0.2, -1.6, -0.72, -0.37), ...say("MAGICAIRE", 0.19, 0.25, -0.72, -0.37), ...say("SYSTEM", 0.15, 1.55, -0.72, -0.37))].map((g) => on(g, 33.87, -8.4)), { need: "Width of the heater control.", value: 3 });
   part(s, "standin_cabin_speaker_grille", "paint", [0, 10, 0], turn(solid("speakerGrille"), "z", deg(8.5)).translate(DASH_X + 6.6, 43.44, 0), { need: "Width of the speaker grille.", value: 3 });
   part(s, "standin_cabin_parking_brake", "paint", [-5, -6, -4], [solid("parkingBrake"), ink(C.white, ...text("BRAKE", 0.42, (u, v) => [-0.52, v, u], 0.14))].map((g) => g.translate(25.2, 31.5, -25.0)), { sourced: "Pull handle under the panel at the left.", need: "Distance from the steering column.", value: 3 });
 }
-/** Engine-turned plate: small overlapping swirls, drawn as cells that each catch the light from one edge to the other. */
+/** Engine-turned plate: rows of overlapping swirls. Each is a shallow dish, so the light turns around it as it does on the brushed metal. */
 function turned(): Geo {
-  const rows = 6, cols = 80, pos: number[] = [], nor: number[] = [], col: number[] = [], idx: number[] = [], h = (STRIP.plate - STRIP.low) / rows, w = (STRIP.z1 - 0.9 - STRIP.z0 - 0.12) / cols, [lo, hi] = [0xa3a9ad, 0xe6e9eb].map((c) => new THREE.Color(c));
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-    const n = pos.length / 3, z = STRIP.z0 + 0.12 + c * w, y = STRIP.low + r * h;
-    for (const [a, b] of [[0, 0], [1, 0], [1, 1], [0, 1]]) { const zz = z + a * w, k = a ? hi : lo, t = new THREE.Vector3(-1, (b - 0.5) * 0.35, (a - 0.5) * 0.7).normalize(); pos.push(dashX(zz) + STRIP.deep, y + b * h, zz); nor.push(t.x, t.y, t.z); col.push(k.r, k.g, k.b); }
-    idx.push(n, n + 1, n + 2, n, n + 2, n + 3);
+  const pitch = 0.34, R = 0.25, n = 10, pos: number[] = [], nor: number[] = [], col: number[] = [], idx: number[] = [], z0 = STRIP.z0 + 0.12, z1 = STRIP.z1 - 0.9, rows = Math.round((STRIP.plate - STRIP.low) / (pitch * 0.8)), cols = Math.round((z1 - z0) / pitch), shade = [0xaab0b4, 0xdfe3e5, 0xc3c8cb].map((c) => new THREE.Color(c));
+  const put = (z: number, y: number, lift: number, t: THREE.Vector3, k: THREE.Color) => { pos.push(dashX(z) + STRIP.deep - lift, y, z); nor.push(t.x, t.y, t.z); col.push(k.r, k.g, k.b); return pos.length / 3 - 1; };
+  for (let r = 0; r <= rows; r++) for (let c = 0; c <= cols; c++) {
+    const z = z0 + ((c + (r % 2) / 2) / cols) * (z1 - z0), y = STRIP.low + (r / rows) * (STRIP.plate - STRIP.low), up = 0.004 + ((c % 2) + (r % 2) * 2) * 0.002;
+    const mid = put(Math.min(z, z1), y, up, new THREE.Vector3(-1, 0, 0), shade[2]), first = mid + 1;
+    for (let i = 0; i <= n; i++) { const a = (i / n) * 2 * Math.PI, t = new THREE.Vector3(-1, 0.42 * Math.cos(a * 2 + 0.6) * Math.sin(a), 0.42 * Math.cos(a * 2 + 0.6) * Math.cos(a)).normalize(); put(Math.max(z0, Math.min(z1, z + R * Math.cos(a))), Math.max(STRIP.low, Math.min(STRIP.plate, y + R * Math.sin(a))), up, t, shade[i % 2]); }
+    for (let i = 0; i < n; i++) idx.push(mid, first + i, first + i + 1);
   }
   const g = new THREE.BufferGeometry();
   for (const [k, v] of [["position", pos], ["normal", nor], ["color", col]] as const) g.setAttribute(k, new THREE.Float32BufferAttribute(v, 3));
@@ -158,8 +173,8 @@ function turned(): Geo {
 }
 
 function controls() {
-  const gas = turn(solid("accelerator"), "z", deg(-42)).translate(25.7, 14.5, -9.5);
-  part(s, "standin_cabin_pedals", "iron", [-6, -6, 0], [...[-19.4, -12.2].map((z) => solid("pedal").translate(28, 18.1, z)), gas], { sourced: "6.5 in of pedal travel.", need: "Distance between the pedals, and the size of each pad.", value: 3 });
+  const gas = turn(solid("accelerator"), "z", deg(-42)).translate(25.7, 14.8, -10.2);
+  part(s, "standin_cabin_pedals", "iron", [-6, -6, 0], [...[-19.8, -12.9].map((z) => solid("pedal").translate(28, 18.1, z)), gas], { sourced: "6.5 in of pedal travel.", need: "Distance between the pedals, and the size of each pad.", value: 3 });
   part(s, "standin_cabin_dimmer_switch", "steel", [-4, -4, -4], [ink(C.steel, lathe(crisp([[0, 0], [0.8, 0], [0.8, 0.5], [0.4, 0.6], [0.4, 1.3], [0, 1.35]]), [31.6, 15.9, -24.6], [-0.75, 0.66, 0], 20))], { sourced: "On the toe board." });
 }
 
@@ -168,14 +183,15 @@ const ridge = curve([33, 27.9], [28, 27.9], [20, 24.9], [10, 22.3], [0, 19.9], [
 const low = (x: number) => FLOOR + 0.35 + 3.4 * Math.max(0, (x - 28.4) / 3.2) + 2.3 * Math.max(0, (-29 - x) / 7);
 const floorAt = (x: number, z: number) => { const e = ease((10.3 - Math.abs(z)) / 5); return low(x) + (Math.max(ridge(x) + 0.2, low(x)) - low(x)) * e; };
 function floor() {
-  const X = [31.8, 30.4, 29, 28, 25, 20, 14, 7, 0, -10, -20, -29, -33, -36];
-  part(s, "standin_cabin_carpet", "cloth", [0, -8, 0], ink(MAT, skin(X.map((x) => [...range(-30.5, -10, 3), ...range(-9, 9, 12), ...range(10, 30.5, 3)].map((z): P3 => [x, floorAt(x, z), z])))));
+  // It runs out to the side trim ahead of and behind the sill plates.
+  const out = (x: number) => (x > 28.1 || x < -14.1 ? wall(x, 14) : 30.5), X = [31.8, 31, 30, 29, 28.4, 28, 25, 20, 14, 7, 0, -10, -14, -14.3, -20, -29, -33, -36];
+  part(s, "standin_cabin_carpet", "cloth", [0, -8, 0], ink(MAT, skin(X.map((x) => [...range(-out(x), -10.3, 3), ...range(-9.4, 9.4, 14), ...range(10.3, out(x), 3)].map((z): P3 => [x, floorAt(x, z), z])))));
   // Ribbed rubber mats over the carpet in front.
-  const mat = skin([31, 30, 28.6, 27, 22, 17].map((x, i, l) => range(11.2, 27.6, 54).map((z, j): P3 => [x, floorAt(x, z) + (i === 0 || i === l.length - 1 || j < 2 || j > 52 ? 0.12 : 0.22 + (j % 3 ? 0 : 0.13)), z])));
+  const mat = skin([31, 30, 29, 28.4, 25, 20, 17].map((x, i, l) => range(11.2, 27.6, 54).map((z, j): P3 => [x, floorAt(x, z) + (i === 0 || i === l.length - 1 || j < 2 || j > 52 ? 0.12 : 0.22 + (j % 3 ? 0 : 0.13)), z])));
   part(s, "standin_cabin_floor_mats", "rubber", [0, -4, 0], ink(C.rubber, mat, mirror(mat)), { need: "Photo of the front floor.", value: 3 });
-  bothSides(s, "standin_cabin_sill_plate", "steel", [0, -4, 14], solid("sillPlate").translate(7, FLOOR + 0.55, 30.5), { need: "Length and width of the sill plate.", value: 3 });
+  bothSides(s, "standin_cabin_sill_plate", "steel", [0, -4, 14], [solid("sillPlate").translate(7, FLOOR + 0.55, 30.5), ink(C.rubber, pipe(range(-16.4, 31.6, 8).map((x): P3 => [x, Y.foot - 0.15, wall(x, Y.foot) + 0.1]), 0.34, 24, 8))], { need: "Length and width of the sill plate.", value: 3 });
   // Trim ahead of the doors, down to the floor.
-  bothSides(s, "standin_cabin_kick_panel", "cloth", [6, 0, 10], ink(MAT, skin([31.0, 32.6, 34.2].map((x) => [floorAt(Math.min(x, 31.8), 29) + 0.2, 22, 30, 38].map((y): P3 => [x, y, 29.9 + (x - 31) * 0.1])))));
+  bothSides(s, "standin_cabin_kick_panel", "cloth", [6, 0, 10], ink(MAT, skin([31.0, 31.6, 32.1].map((x) => [floorAt(x, 29) + 0.2, 22, 30, 38].map((y): P3 => [x, y, 29.9 + (x - 31) * 0.1])))));
 }
 
 // ---- doors, quarters, roof ----
@@ -188,7 +204,7 @@ const lineOn = (x0: number, x1: number, y: number, r: number, lift = 0.1) => pip
 /** Painted metal from the trim up and over to the glass. */
 const capOn = (xs: number[]) => skin(xs.map((x) => [[Y.band - 0.2, 0], [34, 0], [Y.top - 0.6, 0], [Y.top - 0.15, 0.12], [Y.top + 0.2, 0.45], [Y.top + 0.3, 0.75]].map(([y, out]): P3 => [x, y, wall(x, Math.min(y, Y.top)) + out])));
 /** Cloth with fine ribs running along the car; `front` gives its leading edge at a height. */
-const ribbedOn = (front: (y: number) => number, rear: number) => { const n = 17, rows = n * 2; return skin(range(Y.band, Y.rib, rows).map((y, i) => range(0, 1, 7).map((t): P3 => { const x = front(y) + (rear - front(y)) * t; return [x, y, wall(x, y) - (i === 0 || i === rows ? 0.02 : i % 2 ? 0.2 : 0.07)]; }))); };
+const ribbedOn = (front: (y: number) => number, rear: number) => { const n = 17, rows = n * 2; return skin(range(Y.band, Y.rib, rows).map((y, i) => range(0, 1, 7).map((t): P3 => { const x = front(y) + (rear - front(y)) * t; return [x, y, wall(x, y) - (i === 0 || i === rows || t === 0 ? 0.06 : i % 2 ? 0.2 : 0.07)]; }))); };
 /** Sewn squares on the lower panel. */
 const squaresOn = (xs: number[], ys: number[]) => { const X = stations(xs, 0.2, 1), V = stations(ys, 0.2, 1), near = (v: number, l: number[]) => Math.min(...l.map((q) => Math.abs(v - q))); return skin(X.map((x) => V.map((y): P3 => [x, y, wall(x, y) - 0.04 - 0.26 * Math.sqrt(Math.min(1, Math.min(near(x, xs), near(y, ys)) / 1.2))]))); };
 const hang = (name: string, x: number, y: number) => solid(name).translate(x, y, wall(x, y) - 0.1);
@@ -199,9 +215,9 @@ function sides() {
   bothSides(s, "standin_cabin_door_trim", "cloth", [0, 0, 14], [
     ink(PANEL, capOn(xs)), ink(RIBBED, ribbedOn(front, B)), ink(BAND, sheetOn(xs, [Y.strip, Y.band], 0.05), sheetOn(xs, [Y.foot, Y.kick], 0.05)), ink(VINYL, squaresOn(range(F, B, 6), [Y.kick, (Y.kick + Y.strip) / 2, Y.strip])), hang("armRest", at(0.475), 28.2),
   ], { sourced: "Follows the published shoulder and hip room.", need: "Height of the chrome strip and of the arm rest above the sill.", value: 2 });
-  bothSides(s, "standin_cabin_door_hardware", "chrome", [0, 0, 8], [ink(C.chrome, lineOn(F, B, Y.molding, 0.13), lineOn(F, B, Y.strip, 0.14)), hang("doorHandle", at(0.4), 34.7), hang("windowCrank", at(0.16), 28.6), ink(C.chrome, lathe([[0, 0], [0.2, 0.02], [0.17, 0.7], [0.3, 1.1], [0.26, 1.3], [0, 1.35]], [B + 2.2, Y.top + 0.2, wall(B, 41) + 0.35], "y", 12))], { need: "Distance from the front edge of the door to the window crank and to the door handle.", value: 3 });
-  const Q0 = -17.0, Q1 = -38, qs = range(Q0, Q1, 5), rest = slab([[0, 0], [-0.2, 3.1], [-1.2, 3.6], [-2.6, 3.4], [-2.9, 2.6], [-2.7, 0.2]].map(([z, y]): P2 => [z + wall(-27, 28), y + Y.strip + 0.1]), "x", -37.5, 15.5, { bevel: 0.4 });
-  bothSides(s, "standin_cabin_quarter_trim", "cloth", [-6, 0, 14], [ink(PANEL, capOn(qs)), ink(RIBBED, ribbedOn(() => Q0, Q1)), ink(BAND, sheetOn(qs, [Y.strip, Y.band], 0.05), sheetOn(qs, [Y.foot, Y.kick], 0.05), rest), ink(VINYL, squaresOn(range(Q0, Q1, 3), [Y.kick, (Y.kick + Y.strip) / 2, Y.strip])), ink(C.chrome, lineOn(Q0, Q1, Y.molding, 0.13), lineOn(Q0, Q1, Y.strip, 0.14)), hang("windowCrank", -19.2, 31.6)], { need: "Photo of the panel beside the rear seat.", value: 3 });
+  bothSides(s, "standin_cabin_door_hardware", "chrome", [0, 0, 8], [ink(C.chrome, lineOn(F, B, Y.molding, 0.13), lineOn(F, B, Y.strip, 0.14)), hang("cabinDoorHandle", at(0.4), 34.7), hang("windowCrank", at(0.16), 28.6), ink(C.chrome, lathe([[0, 0], [0.2, 0.02], [0.17, 0.7], [0.3, 1.1], [0.26, 1.3], [0, 1.35]], [B + 2.2, Y.top + 0.2, wall(B, 41) + 0.35], "y", 12))], { need: "Distance from the front edge of the door to the window crank and to the door handle.", value: 3 });
+  const Q0 = -17.0, Q1 = -41, qs = range(Q0, Q1, 6), rest = slab([[0, 0], [-0.2, 3.1], [-1.2, 3.6], [-2.6, 3.4], [-2.9, 2.6], [-2.7, 0.2]].map(([z, y]): P2 => [z + wall(-27, 28), y + Y.strip + 0.1]), "x", -37.5, 15.5, { bevel: 0.4 });
+  bothSides(s, "standin_cabin_quarter_trim", "cloth", [-6, 0, 14], [ink(PANEL, capOn(qs)), ink(RIBBED, ribbedOn(() => Q0, Q1)), ink(BAND, sheetOn(qs, [Y.strip, Y.band], 0.05), above(sheetOn(qs, [Y.foot, Y.kick], 0.05)), rest), ink(VINYL, above(squaresOn(range(Q0, Q1, 3), [Y.kick, (Y.kick + Y.strip) / 2, Y.strip]))), ink(C.chrome, lineOn(Q0, Q1, Y.molding, 0.13), lineOn(Q0, Q1, Y.strip, 0.14)), hang("windowCrank", -19.2, 31.6)], { need: "Photo of the panel beside the rear seat.", value: 3 });
 }
 
 function roof() {
@@ -216,15 +232,16 @@ function roof() {
   const rail = pipe(range(16.5, -47, 12).map((x): P3 => [x, railY(x) - 1.0, railZ(x) - 1.35]), 0.5, 24, 6), edge = pipe(range(0.04, 0.96, 8).map((v): P3 => { const p = glassEdge(v); return [p[0] + 0.9, p[1] - 0.1, p[2] - 1.0]; }), 0.45, 16, 6);
   part(s, "standin_cabin_garnish", "paint", [0, 14, 0], [ink(PANEL, a, mirror(a)), ink(TRIM, over(header, -1.3, -0.75, 0.96, 0.6), rail, mirror(rail), over(rearTop, 1.1, -0.9, 0.95, 0.5), edge, mirror(edge)), ink(PANEL, over(rearBase, 1.2, -0.35, 0.95, 0.4, 0.9))], { need: "Photo of the trim around the windshield from inside.", value: 3 });
   const sail = [0.03, 0.2, 0.4, 0.6, 0.8, 0.98].map((v) => range(0, 1, 5).map((w): P3 => { const p = windowRear(v), q = glassEdge(v); return [p[0] + (q[0] - p[0]) * w, p[1] + (q[1] - p[1]) * w, p[2] + (q[2] - p[2]) * w - 0.95]; }));
+  sail.push(sail[sail.length - 1].map(([x, y, z]): P3 => [x, y - 2.6, z + 1.2])); // down behind the seat, over the bare metal
   bothSides(s, "standin_cabin_rear_post_trim", "cloth", [-8, 10, 12], ink(TRIM, skin(sail)), { need: "Photo of the rear roof post from inside.", value: 3 });
   // One lamp on each rear post.
   const lampAt = (() => { const p = windowRear(0.42), q = glassEdge(0.42), u = windowRear(0.3), d = windowRear(0.55); return { at: [p[0] + (q[0] - p[0]) * 0.32, p[1] + (q[1] - p[1]) * 0.32, p[2] + (q[2] - p[2]) * 0.32 - 1.0] as P3, lean: Math.atan((d[2] - u[2]) / (u[1] - d[1])) }; })();
   const lamp = turn(solid("postLamp"), "x", -lampAt.lean).translate(...lampAt.at);
   part(s, "standin_cabin_dome_lamp", "paint", [0, 14, 0], [lamp, mirror(lamp)], { need: "Diameter of the lamp on the rear roof post.", value: 3 });
 
-  const v0 = header(0.5), visor = (k: number) => turn(solid("sunVisor"), "z", deg(-9)).translate(v0[0] - 2.9, v0[1] - 2.0, k * 11.6);
+  const v0 = header(0.5), v1 = header(0.88), yaw = Math.atan((v0[0] - v1[0]) / (v1[2] - v0[2])), visor = (k: number) => turn(turn(solid("sunVisor"), "z", deg(-9)), "y", -k * yaw).translate(v0[0] - 2.9, v0[1] - 2.0, k * 11.6);
   part(s, "standin_cabin_sun_visors", "cloth", [0, 18, 0], [visor(1), visor(-1)], { need: "Length and depth of a sun visor.", value: 3 });
-  part(s, "standin_cabin_mirror", "chrome", [-4, 10, 0], solid("mirror").translate(header(0)[0] - 3.3, header(0)[1] - 4.0, 0), { need: "Width of the mirror, and how far it hangs below the header.", value: 3 });
+  part(s, "standin_cabin_mirror", "chrome", [-4, 10, 0], solid("cabinMirror").translate(header(0)[0] - 3.3, header(0)[1] - 4.0, 0), { need: "Width of the mirror, and how far it hangs below the header.", value: 3 });
 }
 
 export function cabin() { seats(); dash(); controls(); floor(); sides(); roof(); }

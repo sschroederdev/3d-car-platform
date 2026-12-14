@@ -70,13 +70,13 @@ function engineBay() {
 
 function atTheDash() {
   // Ignition switch at the lower left of the panel, light switch on the panel. Drawn with +x toward the firewall.
-  inFrame([DASH_X, 35.4, -21.6], () => part(s, "ign_switch", "steel", [8, 6, 0], [
+  inFrame([DASH_X + 1.4, 34.1, -23.9], () => part(s, "ign_switch", "steel", [8, 6, 0], [
     ink(C.alu, lathe(crisp([[0, 0.1], [0.75, 0.1], [0.8, 0.3], [0.8, 1.4], [0, 1.4]]), [0, 0, 0], "x", 24)), ink(C.bakelite, lathe(crisp([[0, 1.4], [0.85, 1.4], [0.85, 1.9], [0, 1.9]]), [0, 0, 0], "x", 24)), ink(C.brass, ...[0, 120, 240].map((a) => turn(cyl([1.9, 0.5, 0], [2.3, 0.5, 0], 0.09, 0.09, 8), "x", deg(a)))),
-    ink(C.chrome, lathe(crisp([[0.55, -0.25], [0.8, -0.15], [0.85, 0.05], [0.55, 0.05]]), [0, 0, 0], "x", 26)), ink(C.steel, cyl([-0.2, 0, 0], [0.1, 0, 0], 0.52, 0.52, 20)), ink(C.black, box([-0.21, 0, 0], [0.03, 0.42, 0.1], 0.01)),
+    solid("ignitionBezel"),
   ], { sourced: "At the lower left of the instrument panel. Four positions.", need: "Distance from the steering column to the key.", value: 2 }));
-  inFrame([DASH_X, 39.4, -25.2], () => part(s, "light_switch", "steel", [9, 10, 0], [
-    ink(C.steel, box([1.3, 0, 0], [1.5, 1.5, 1.9], 0.15), cyl([-1.0, 0, 0], [0.6, 0, 0], 0.13, 0.13, 10)), ink(C.bakelite, box([2.2, 0, 0], [0.4, 1.4, 1.8], 0.06)), ink(0xb9965a, spring([1.9, 0.95, -0.7], [1.9, 0.95, 0.7], 0.22, 0.04, 8, 8, 4)),
-    ink(C.brass, ...[-0.6, 0, 0.6].map((z) => cyl([2.4, -0.3, z], [2.8, -0.3, z], 0.08, 0.08, 8))), ink(C.cream, lathe([[0, -1.75], [0.45, -1.7], [0.62, -1.45], [0.55, -1.1], [0.3, -0.95]], [0, 0, 0], "x", 22)),
+  inFrame([DASH_X + 1.63, 36.975, -21.25], () => part(s, "light_switch", "steel", [9, 10, 0], [
+    ink(C.steel, box([1.3, 0, 0], [1.5, 1.5, 1.9], 0.15), cyl([-0.4, 0, 0], [0.6, 0, 0], 0.13, 0.13, 10)), ink(C.bakelite, box([2.2, 0, 0], [0.4, 1.4, 1.8], 0.06)), ink(0xb9965a, spring([1.9, 0.95, -0.7], [1.9, 0.95, 0.7], 0.22, 0.04, 8, 8, 4)),
+    ink(C.brass, ...[-0.6, 0, 0.6].map((z) => cyl([2.4, -0.3, z], [2.8, -0.3, z], 0.08, 0.08, 8))), solid("panelKnob"),
   ], { sourced: "Pull switch with two stops; turning the knob dims the instruments.", need: "Photo of the instrument panel straight on.", value: 1 }));
 }
 
