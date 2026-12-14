@@ -112,15 +112,25 @@ type Line = (t: number) => P3;
 /** A bowed line that stays in one plane, so it can be one station of a loft. */
 const bow = (c: P3, e: P3, k: number): Line => (t) => { const a = Math.abs(t) ** k; return [mix(c[0], e[0], a), mix(c[1], e[1], a), e[2] * t]; };
 export const windshieldBase = bow([39.9, 44.7, 0], [30.9, 42.9, 30.4], 2.4), header = bow([26.7, 58.1, 0], [18.3, 56.9, 25.2], 2.4);
-export const rearTop = bow([-54, 56.2, 0], [-48.8, 56.2, 22.5], 2.6), rearBase = bow([-65.5, 43.6, 0], [-47.4, 41.9, 30.4], 3.8);
+const squareTop = bow([-54, 56.2, 0], [-48.8, 56.2, 22.5], 2.6);
+export const rearBase = bow([-65.5, 43.6, 0], [-47.4, 41.9, 30.4], 3.8);
 export const railY = curve([18.3, 56.8], [0, 56.6], [-15, 56.3], [-30, 56], [-42, 56], [-48.8, 56.2]), railZ = curve([18.3, 25.2], [0, 25.6], [-15, 25.5], [-30, 24.9], [-42, 23.8], [-48.8, 22.5]);
 const roofY = curve([26.7, 58.1], [25, 58.9], [22, 59.9], [18, 60.7], [12, 61.5], [4, 62], [-9, HEIGHT], [-21, 62.1], [-31, 61.5], [-38, 60.6], [-43, 59.6], [-48, 58.3], [-54, 56.2]);
 // Rear edge of the quarter window, and the line where roof paint and rear window end: the panel between them comes down to the belt.
 const along = (pts: P3[]): ((t: number) => P3) => { const f = [0, 1, 2].map((k) => curve(...pts.map((p, i): P2 => [i / (pts.length - 1), p[k]]))); return (t) => [f[0](t), f[1](t), f[2](t)]; };
 export const windowRear = along([[-15, 56.2, 25.6], [-20, 55.7, 25.8], [-25, 54.5, 26.5], [-29.3, 51.8, 27.7], [-33, 48, 29], [-35.7, 44.6, 30.2], [-37.6, 41.9, 31]]);
-export const glassEdge = along([[-48.8, 56.2, 22.5], [-46.6, 54.5, 24.2], [-44.2, 52.2, 26], [-41.9, 49.8, 27.6], [-41.2, 47.6, 28.7], [-43, 44.8, 29.7], [-47.4, 41.9, 30.4]]);
-/** The painted roof ends on this line, from the corner of the rear window (0) down to the quarter window (1). Below it sits the chrome panel with the medallion. */
-export const roofEnd = along([[-48.8, 56.2, 22.5], [-45.6, 53.7, 25], [-42.4, 51, 27.1], [-39.2, 48.4, 28.7], [-35.6, 45.2, 30]]);
+const squareEdge = along([[-48.8, 56.2, 22.5], [-46.6, 54.5, 24.2], [-44.2, 52.2, 26], [-41.9, 49.8, 27.6], [-41.2, 47.6, 28.7], [-43, 44.8, 29.7], [-47.4, 41.9, 30.4]]);
+const squareEnd = along([[-48.8, 56.2, 22.5], [-45.6, 53.7, 25], [-42.4, 51, 27.1], [-39.2, 48.4, 28.7], [-35.6, 45.2, 30]]);
+// The top corners of the rear window are round: the top edge leaves its level line at T0 and sweeps down into the side edge at V0,
+// on a curve that would have met the square corner. Radius by eye from photos, not measured.
+const T0 = 0.82, V0 = 0.2, CORNER = squareTop(1), A = squareTop(T0), B = squareEdge(V0);
+const sweepDown = (s: number): P3 => { const f = (k: number) => (1 - s) ** 2 * A[k] + 2 * s * (1 - s) * CORNER[k] + s * s * B[k]; return [f(0), f(1), f(2)]; };
+/** Top edge of the rear window, where the roof paint ends: t from the center (0) to the right side (1). */
+export const rearTop = (t: number): P3 => { const a = Math.abs(t); if (a <= T0) return squareTop(t); const p = sweepDown((a - T0) / (1 - T0)); return [p[0], p[1], Math.sign(t) * p[2]]; };
+/** Side edge of the rear window glass, from the end of the round corner (0) down to the belt (1). */
+export const glassEdge = (v: number) => squareEdge(mix(V0, 1, v));
+/** The painted roof ends on this line, from the end of the round corner (0) down to the quarter window (1). Below it sits the chrome panel with the medallion. */
+export const roofEnd = (s: number): P3 => { const p = squareEnd(s), k = (1 - s) ** 2; return [p[0] + (B[0] - CORNER[0]) * k, p[1] + (B[1] - CORNER[1]) * k, p[2] + (B[2] - CORNER[2]) * k]; };
 /** Side glass leans in toward the roof. */
 export const glassZ = (y: number) => 31 - ((y - 42) / 14.6) * 5.5;
 export const T = range(-1, 1, 24), between = (a: P3, b: P3, t: number): P3 => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
@@ -158,8 +168,9 @@ export const lidWidth = (v: number) => {
   const turn = (u: number) => (1 - Math.sqrt(1 - 0.97 * u * u)) / (1 - Math.sqrt(0.03));
   return v < 0.12 ? 1 - 0.26 * turn((0.12 - v) / 0.12) : v > 0.86 ? 1 - 0.3 * turn((v - 0.86) / 0.14) : 1;
 };
-/** Rear window glass: v from the top (0) to the base (1), t across. */
-export const rearGlassAt = (v: number, t: number): P3 => { const c = between(rearTop(0), rearBase(0), v), e = glassEdge(v), a = Math.abs(t) ** mix(2.6, 3.8, v); return [mix(c[0] - 0.9 * Math.sin(Math.PI * v), e[0], a), mix(c[1] + 0.5 * Math.sin(Math.PI * v), e[1], a), e[2] * t]; };
+const glassBlend = (v: number, t: number): P3 => { const c = between(rearTop(0), rearBase(0), v), e = glassEdge(v), a = Math.abs(t) ** mix(2.6, 3.8, v); return [mix(c[0] - 0.9 * Math.sin(Math.PI * v), e[0], a), mix(c[1] + 0.5 * Math.sin(Math.PI * v), e[1], a), e[2] * t]; };
+/** Rear window glass: v from the top (0) to the base (1), t across. The top row lies on rearTop, so the glass follows the round corners. */
+export const rearGlassAt = (v: number, t: number): P3 => { const p = glassBlend(v, t), top = rearTop(t), q = glassBlend(0, t), k = (1 - v) ** 3; return [p[0] + (top[0] - q[0]) * k, p[1] + (top[1] - q[1]) * k, p[2] + (top[2] - q[2]) * k]; };
 
 /** Outer panels, built in SolidCraft from the curves above (solidcraft/body-parts.ts). Painted parts take the car's color here. */
 function panels() {
