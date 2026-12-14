@@ -1,12 +1,41 @@
 // Hand-written service worker. Bump VERSION when the shell list or caching rules change; old caches are deleted on activate.
-const VERSION = "v3";
+const VERSION = "v4";
 const CACHE = `crp-${VERSION}`;
 const SHELL = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 const isHtml = (res) => (res.headers.get("Content-Type") || "").includes("text/html");
 
+// Clone before returning: once the page starts reading the response it can no longer be copied.
+const save = (e, key, res) => {
+  const copy = res.clone();
+  e.waitUntil(caches.open(CACHE).then((c) => c.put(key, copy)));
+};
+
+// The first visit loads its files before this worker runs, so install follows the hashed names from index.html itself.
+async function addAssets(cache, text) {
+  const names = new Set(text.match(/assets\/[\w.-]+\.(?:js|css|woff2)\b/g));
+  await Promise.all(
+    [...names].map(async (name) => {
+      const url = `/${name}`;
+      if (await cache.match(url)) return;
+      const res = await fetch(url);
+      if (!res.ok || isHtml(res)) return;
+      await cache.put(url, res.clone());
+      if (!name.endsWith(".woff2")) await addAssets(cache, await res.text());
+    }),
+  );
+}
+
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches
+      .open(CACHE)
+      .then(async (c) => {
+        await c.addAll(SHELL);
+        await addAssets(c, await (await c.match("/")).text());
+      })
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener("activate", (e) => {
@@ -31,7 +60,7 @@ self.addEventListener("fetch", (e) => {
           hit ||
           fetch(req).then((res) => {
             // A missing old chunk gets the SPA HTML fallback; never cache that as the asset.
-            if (res.ok && !isHtml(res)) caches.open(CACHE).then((c) => c.put(req, res.clone()));
+            if (res.ok && !isHtml(res)) save(e, req, res);
             return res;
           }),
       ),
@@ -43,10 +72,7 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     fetch(req)
       .then((res) => {
-        if (res.ok && (req.mode !== "navigate" || isHtml(res))) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req.mode === "navigate" ? "/" : req, copy));
-        }
+        if (res.ok && (req.mode !== "navigate" || isHtml(res))) save(e, req.mode === "navigate" ? "/" : req, res);
         return res;
       })
       .catch(() => caches.match(req.mode === "navigate" ? "/" : req).then((hit) => hit || Response.error())),

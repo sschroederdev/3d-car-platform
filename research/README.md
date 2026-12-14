@@ -7,6 +7,7 @@ Web research, 2026-12-04, 2026-12-05 and 2026-12-11. Every fact links to a page 
 | [free-factory-literature.md](free-factory-literature.md) | What factory docs are free online (few), and the 1954 service bulletins |
 | [free-literature-2.md](free-literature-2.md) | Second pass for free 1952-54 literature: AMA spec sheet leads, 1955 shop manual pages, archives checked |
 | [factory-spec-sheet-1954.md](factory-spec-sheet-1954.md) | Ford's own 1954 AMA specification sheet, read 2026-12-11: what it settles and where it disagrees with itself |
+| [shop-manual-supplement-1954.md](shop-manual-supplement-1954.md) | Specification tables from Stefan's scan of form 7098-54, read 2026-12-13: part numbers, what it changed, where it disagrees with the sheet |
 | [parts-numbers-sources.md](parts-numbers-sources.md) | Ford part number structure, basic number groups, vendor sources, 1954 front brake parts list |
 | [systems-parts.md](systems-parts.md) | Vendor and forum part numbers for suspension, steering, fuel, cooling, electrical and remaining brake items; wheel cylinder side and bearing questions |
 | [codes-electrical.md](codes-electrical.md) | Serial and data plate decoding (plants, body letters, paint, trim, date codes) and electrical facts |
@@ -18,18 +19,21 @@ Web research, 2026-12-04, 2026-12-05 and 2026-12-11. Every fact links to a page 
 | [3d-models-dimensions-scanning.md](3d-models-dimensions-scanning.md) | Usable 3D models and licenses, dimensions, blueprints, scanning apps |
 | [2026-12-11-crestline-deep-research.md](2026-12-11-crestline-deep-research.md) | Third pass: production by body, Ford form numbers, Midwest Early Ford part numbers, 1954 tune-up table, copyright evidence, full conflict status table |
 | [2026-12-11-crestline-notes/](2026-12-11-crestline-notes/) | Raw cited notes behind that report; each finding tagged NEW or REPO |
+| [sources/](sources/) | Primary source scans Stefan owns: 1954 shop manual supplement 7098-54 (page index in sources/README.md) |
 
 ## Resolved
 - Wheelbase, torque rpm, tune-up values, capacities, front drum size, carburetor models (Holley-Ford AA-1 and Holley 1904-F) and the 239 distributor: see factory-spec-sheet-1954.md
+- V8 timing by transmission, battery, radiator, rear spring, thermostat and clutch numbers: see shop-manual-supplement-1954.md
 - Serial body letter G: Mainline/Customline sedans and coupes (dealer plate readouts show 73B; see codes-electrical.md 1.4)
 
 ## Open conflicts
 Values and sources as of the third pass: [2026-12-11-crestline-deep-research.md](2026-12-11-crestline-deep-research.md#open-conflicts-status). That table predates the reading of Ford's sheet; this list is current.
-- 239 oil pump: gear (Ford's sheet) vs rotor (forum post for B5AE-6600-A)
+- 239 oil pump: gear (Ford's sheet, and the supplement lists a driven gear) vs rotor (forum post for B5AE-6600-A)
 - Standard axle, V8 with Fordomatic: 3.31 vs 3.54 inside Ford's own sheet
 - Front wheel cylinder AD-2061: RH (vendors, Midwest agrees) vs LH (econoline.org)
 - Front drum part number: B5A-1125 for 1954-56 (Midwest) vs 11 in, 1955-56 Ford only (C&G). Ford's sheet gives 10 in and no number
 - Master cylinder suffix: B5A-2140-A (Midwest) vs B5A-2140-B (Mac's). Ford's sheet gives the 1.00 in bore and no number
+- Camber, generator current limit and V8 rod bearing clearance: Ford's sheet vs the supplement, see [shop-manual-supplement-1954.md](shop-manual-supplement-1954.md#where-it-disagrees-with-the-specification-sheet)
 - Paint codes E and Glacier Blue; stabilizer end link 1954 fitment
 
 Low priority, out of scope (no effect on the diagram or parts data): Sunliner production 33,685 vs 36,685.
@@ -38,7 +42,7 @@ Low priority, out of scope (no effect on the diagram or parts data): Sunliner pr
 Decision 0003 stands: Stefan reviewed the 1952-54 documents and found them expired. For the record only, Detroit Iron and Forel sell their 1952-55 reprints "under a license from Ford Motor Company"; that does not show a renewal. Filling in 0003's evidence fields (titles, where searched, date) is optional housekeeping, not a blocker.
 
 ## Needs the factory manual or parts book
-Wiring diagram, battery group, front drum part number, full paint/trim/body type tables, serial plate location, brake line routing, wheel cylinder sides and bearing cone/cup numbers, rear springs and shocks, radiator, exhaust, full parts list.
+Wiring diagram, battery group, front drum part number, full paint/trim/body type tables, serial plate location, brake line routing, wheel cylinder sides and bearing cone/cup numbers, shocks, exhaust, full parts list.
 
 ## Access notes
 - OCMP (oldcarmanualproject.com) robots.txt disallows automated fetching of the bulletin pages and scans. That was respected; the scans need a human read.

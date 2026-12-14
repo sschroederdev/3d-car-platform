@@ -1,0 +1,101 @@
+// Electrical parts. Sourced: battery case (group 2), pinion teeth and gear mesh, belt length (which places the generator),
+// plug thread, bulb numbers. Locations of the regulator, relay and coil are estimated. No wires: none of their routes are sourced.
+import { C, ball, bothSides, box, crisp, cyl, deg, gear, hex, ink, inFrame, lathe, mirror, move, part, pipe, ring, slab, solid, spring, turn } from "./kit";
+import { HEADLAMP, TAILLAMP } from "./body";
+import { EXTERIOR } from "./colors";
+import { BELT_X, GEN_PULLEY, GEN_Y, GEN_Z } from "./engine";
+import { DASH_X, ENGINE } from "./layout";
+
+const s = "electrical";
+/** Inner fender face the relay and regulator hang on. */
+const APRON = 26.4;
+
+function engineBay() {
+  // Group 2 case: 10 3/8 x 7 1/8 x 9 3/8 in over everything.
+  inFrame([61.5, 26.6, 21.6], () => {
+    const cap = (x: number, z = 0.9) => lathe(crisp([[0, 0], [0.62, 0], [0.55, 0.35], [0, 0.35]]), [x, 8.6, z], "y", 16);
+    part(s, "battery", "rubber", [0, 18, 12], [
+      ink(0x1a1a1b, box([0, 4.15, 0], [10.1, 8.3, 6.9], 0.15), box([0, 8.15, 0], [10.375, 0.9, 7.125], 0.15), ...[-3.4, 0, 3.4].map((x) => box([x, 8.65, 0], [3.1, 0.12, 6.4], 0.05)), ...Array.from({ length: 9 }, (_, i) => box([-4.4 + i * 1.1, 3.8, 0], [0.18, 6.4, 7.0], 0.04))),
+      ink(0x3a3a3c, ...[-3.4, 0, 3.4].map((x) => cap(x))),
+      ink(0x9a9ea2, cyl([-4.3, 8.5, -2.3], [-4.3, 9.375, -2.3], 0.37, 0.33, 16), cyl([4.3, 8.5, -2.3], [4.3, 9.375, -2.3], 0.33, 0.29, 16), box([-1.7, 8.75, -1.8], [2.6, 0.25, 0.7], 0.08), box([1.7, 8.75, -1.8], [2.6, 0.25, 0.7], 0.08)),
+    ], { sourced: "Group 2 case, 10 3/8 x 7 1/8 x 9 3/8 in, at the right front of the engine bay.", need: "Distance from the battery to the radiator and to the fender.", value: 3 });
+    part(s, "standin_battery_tray", "iron", [0, -8, 12], ink(C.black, box([0, -0.12, 0], [11, 0.15, 7.7], 0.05), box([0, 0.3, 3.8], [11, 0.9, 0.12], 0.04), box([0, 0.3, -3.8], [11, 0.9, 0.12], 0.04), ...[-5.45, 5.45].map((x) => cyl([x, -0.2, 0], [x, 9.6, 0], 0.14, 0.14, 8)), box([0, 9.15, 0], [11.4, 0.14, 0.7], 0.04)));
+  });
+
+  // Heater blower: behind the battery, with a ribbed duct to the firewall.
+  part(s, "standin_heater_blower", "paint", [0, 14, 16], solid("heaterBlower").translate(39.2, 36.4, 18.6), { sourced: "Behind the battery on the right, read off a photo of a 1954 Victoria. The size is estimated." });
+
+  // Relay: round can on a bracket, two large studs and one small one.
+  inFrame([50.5, 33.5, APRON], () => part(s, "starter_relay", "steel", [0, 10, 14], [
+    ink(C.black, lathe(crisp([[0, -2.6], [1.05, -2.6], [1.15, -2.3], [1.15, -0.5], [0, -0.5]]), [0, 0, 0], "z", 26), box([0, 0, -0.25], [3.9, 1.3, 0.12], 0.05)), ink(C.bakelite, lathe(crisp([[0, -3.1], [0.95, -3.1], [1.05, -2.6], [0, -2.6]]), [0, 0, 0], "z", 24)),
+    ink(C.copper, ...[-1, 1].map((k) => cyl([k * 1.0, 0, -1.5], [k * 2.0, 0, -1.5], 0.2, 0.2, 12))), ink(C.brass, ...[-1, 1].flatMap((k) => [hex([k * 1.15, 0, -1.5], [k, 0, 0], 0.6, 0.25), hex([k * 1.6, 0, -1.5], [k, 0, 0], 0.6, 0.22)]), cyl([0, 0.2, -3.1], [0, 0.2, -3.5], 0.1, 0.1, 8)),
+    ink(C.steel, ...[-1.6, 1.6].map((x) => hex([x, 0, -0.32], [0, 0, -1], 0.5, 0.2))),
+  ], { sourced: "6 volt solenoid switch.", need: "Photo of the right inner fender showing the relay and the regulator.", value: 1 }));
+  // Regulator: three coils under one cover.
+  inFrame([44.2, 33.5, APRON], () => part(s, "regulator", "paint", [0, 22, 14], [
+    ink(C.black, box([0, 0.3, -1.5], [5.3, 3.6, 2.4], 0.35, 3), box([0, 0, -0.25], [6.6, 4.4, 0.16], 0.05)), ink(C.bakelite, box([0, -1.95, -0.7], [5.0, 0.7, 0.8], 0.1)),
+    ink(C.brass, ...[-1.8, 0, 1.8].flatMap((x) => [hex([x, -1.95, -1.1], [0, 0, -1], 0.45, 0.25), cyl([x, -1.95, -1.1], [x, -1.95, -1.6], 0.1, 0.1, 8)])),
+    ink(C.steel, ...[[-3.0, 1.8], [3.0, 1.8], [-3.0, -1.8], [3.0, -1.8]].map(([x, y]) => hex([x, y, -0.33], [0, 0, -1], 0.5, 0.2)), ...[-2.2, 2.2].map((x) => hex([x, 0.4, -2.7], [0, 0, -1], 0.35, 0.12))),
+  ], { sourced: "Three coils.", need: "Length, width and height of the cover.", value: 2 }));
+
+  inFrame(ENGINE, () => {
+    // Generator: the sourced 44.0 in belt fixes where its pulley is.
+    inFrame([0, GEN_Y, GEN_Z], () => {
+      const X = BELT_X, b = X - 1.3;
+      part(s, "generator", "steel", [10, -6, 18], [
+        solid("generator").translate(b, 0, 0),
+        ink(C.cast, ring([b - 0.45, -2.95, 0], "x", 0.19, 0.42, 0.62, 16), ring([b - 7.95, -2.95, 0], "x", 0.19, 0.42, 0.62, 16)),
+        ink(C.steel, lathe(crisp([[0.34, 0.45], [GEN_PULLEY + 0.02, 0.28], [GEN_PULLEY - 0.4, 0.04], [GEN_PULLEY - 0.4, -0.04], [GEN_PULLEY + 0.02, -0.28], [0.34, -0.4]]), [X, 0, 0], "x", 34), cyl([b, 0, 0], [X + 0.6, 0, 0], 0.33, 0.33, 14), hex([X + 0.45, 0, 0], "x", 0.95, 0.35),
+          ...Array.from({ length: 10 }, (_, i) => turn(box([X - 0.75, 1.15, 0], [0.5, 1.2, 0.06], 0.02), "x", (i / 10) * Math.PI * 2))),
+      ], { sourced: "The 44.0 in belt and the pulley ratio set where it sits: it turns at twice crank speed.", need: "Length and diameter of the body, and a photo of its bracket.", value: 1 });
+    });
+    part(s, "standin_generator_bracket", "iron", [4, -10, 8], ink(C.cast, ...[12.7, 5.3].map((x) => slab([[4.6, -3.4], [GEN_Z + 0.5, GEN_Y - 3.45], [GEN_Z + 0.5, GEN_Y - 2.5], [4.6, -0.8]], "x", x - 0.75, 0.3)), box([9.2, -2.1, 4.8], [8.2, 2.6, 0.4], 0.1), cyl([13.2, GEN_Y - 2.95, GEN_Z], [4.3, GEN_Y - 2.95, GEN_Z], 0.19, 0.19, 10)));
+
+    // Starter: nine teeth in mesh with the 146 on the flywheel, so its center line is 7.56 in from the crank.
+    const ringX = -10.75 - 0.42, cd = (7.12 * (146 + 9)) / 146, y = -2.7, z = Math.sqrt(cd * cd - y * y);
+    part(s, "starter", "steel", [0, -12, 20], [
+      solid("starter"), ink(C.alu, gear([0, 0, 0], "x", (7.12 * 9) / 146, 9, 0.7, 0.16)), ink(C.steel, cyl([-1.3, 0, 0], [0.8, 0, 0], 0.22, 0.22, 12)),
+    ].map((g) => g.translate(ringX, y, z)), { sourced: "Nine-tooth pinion in mesh with the 146-tooth flywheel: shop manual supplement, p. 158. At the right rear, as pictured on p. 5.", need: "Length and diameter of the body.", value: 2 });
+
+    // Distributor at the rear of the engine, leaning to the passenger side, driven by the gear at the back of the cam.
+    inFrame([-8.95, 9.0, 1.9], () => part(s, "distributor", "steel", [-6, 22, 8], [
+      solid("distributor"), ink(C.steel, gear([0, -4.6, 0], "y", 0.5, 14, 0.8, 0.14)), ink(C.steel, ...[-1, 1].map((k) => pipe([[k * 2.04, 1.8, 0.5], [k * 2.2, 2.5, 0.5], [k * 2.08, 3.0, 0.5], [k * 1.85, 3.2, 0.5]], 0.07, 10, 6))),
+    ], { sourced: "Ford Loadomatic, vacuum advance only, with a fourteen-tooth gear and points for a V8. Outline follows the shop manual supplement, p. 5 and 41.", need: "Photo from the passenger side with the air cleaner off.", value: 1 }), [deg(17), 0, 0]);
+
+    // Coil across the rear of the intake manifold, its tower toward the passenger side.
+    inFrame([-4.5, 13.45, 0.9], () => part(s, "coil", "steel", [0, 18, 14], [
+      ink(C.black, lathe(crisp([[0, -2.6], [1.05, -2.6], [1.1, -2.5], [1.1, 2.3], [0.95, 2.45]]), [0, 0, 0], "x", 28)), ink(C.bakelite, lathe(crisp([[1.0, 2.4], [0.9, 2.75], [0.5, 2.9], [0.4, 3.5], [0.24, 3.5], [0.24, 3.1], [0, 3.1]]), [0, 0, 0], "x", 24)), ink(C.brass, ...[-0.68, 0.68].flatMap((k) => [cyl([2.6, 0, k], [3.2, 0, k], 0.1, 0.1, 8), hex([2.8, 0, k], "x", 0.36, 0.16)])),
+      ink(C.steel, ring([0, 0, 0], "x", 1.1, 1.18, 1.1, 28), box([0, -1.3, -0.3], [1.1, 0.5, 1.6], 0.06)),
+    ], { sourced: "Lies across the rear of the intake manifold: shop manual supplement, p. 5.", need: "Photo showing where the coil is bolted.", value: 2 }), [0, deg(-90), 0]);
+  });
+}
+
+function atTheDash() {
+  // Ignition switch at the lower left of the panel, light switch on the panel. Drawn with +x toward the firewall.
+  inFrame([DASH_X + 1.4, 34.1, -23.9], () => part(s, "ign_switch", "steel", [8, 6, 0], [
+    ink(C.alu, lathe(crisp([[0, 0.1], [0.75, 0.1], [0.8, 0.3], [0.8, 1.4], [0, 1.4]]), [0, 0, 0], "x", 24)), ink(C.bakelite, lathe(crisp([[0, 1.4], [0.85, 1.4], [0.85, 1.9], [0, 1.9]]), [0, 0, 0], "x", 24)), ink(C.brass, ...[0, 120, 240].map((a) => turn(cyl([1.9, 0.5, 0], [2.3, 0.5, 0], 0.09, 0.09, 8), "x", deg(a)))),
+    solid("ignitionBezel"),
+  ], { sourced: "At the lower left of the instrument panel. Four positions.", need: "Distance from the steering column to the key.", value: 2 }));
+  inFrame([DASH_X + 1.63, 36.975, -21.25], () => part(s, "light_switch", "steel", [9, 10, 0], [
+    ink(C.steel, box([1.3, 0, 0], [1.5, 1.5, 1.9], 0.15), cyl([-0.4, 0, 0], [0.6, 0, 0], 0.13, 0.13, 10)), ink(C.bakelite, box([2.2, 0, 0], [0.4, 1.4, 1.8], 0.06)), ink(0xb9965a, spring([1.9, 0.95, -0.7], [1.9, 0.95, 0.7], 0.22, 0.04, 8, 8, 4)),
+    ink(C.brass, ...[-0.6, 0, 0.6].map((z) => cyl([2.4, -0.3, z], [2.8, -0.3, z], 0.08, 0.08, 8))), solid("panelKnob"),
+  ], { sourced: "Pull switch with two stops; turning the knob dims the instruments.", need: "Photo of the instrument panel straight on.", value: 1 }));
+}
+
+/** Headlamps and tail lamps, built in SolidCraft (solidcraft/trim-parts.ts) around the centers body.ts exports. */
+function lamps() {
+  // Headlamps: two 7 in sealed beams. Parking lamps are part of the grille.
+  const ahead = (name: string) => move(solid(name), HEADLAMP);
+  bothSides(s, "standin_headlamp", "steel", [16, 0, 4], [ahead("headlampBeam"), ahead("headlampRim")], { sourced: "Two 4030 sealed beam lamps. Height and distance from the center line are Ford's, shop manual page 159.", need: "How far the front of the lamp sits behind the edge of the headlamp door.", value: 3 });
+  bothSides(s, "standin_headlamp_lens", "glass", [20, 0, 4], ahead("headlampLens"));
+  bothSides(s, "standin_headlamp_ring", "paint", [26, 0, 4], ink(EXTERIOR, ahead("headlampDoor")), { need: "Outside diameter and depth of the painted headlamp door.", value: 2 });
+
+  // Tail lamp: round red lens in a slotted chrome band at the end of the fender, one 1154 bulb for tail, stop and turn.
+  const behind = (name: string) => move(turn(solid(name), "y", Math.PI), [TAILLAMP[0] - 0.2, TAILLAMP[1], TAILLAMP[2]]);
+  const lens = [behind("tailLampLens"), ink(C.glass, ball([TAILLAMP[0] + 0.4, TAILLAMP[1], TAILLAMP[2]], 0.55, [1.3, 1, 1], 14))], about = { sourced: "One 1154 bulb for tail, stop and turn.", need: "Outside diameter of the chrome band and how far the lens stands out.", value: 2 as const };
+  part(s, "tail_r", "paint", [-16, 0, 6], lens, about);
+  part(s, "tail_l", "paint", [-16, 0, -6], lens.map(mirror), about);
+  bothSides(s, "standin_tail_lamp_trim", "chrome", [-22, 0, 6], behind("tailLampTrim"));
+}
+
+export function electrical() { engineBay(); atTheDash(); lamps(); }

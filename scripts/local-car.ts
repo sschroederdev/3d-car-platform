@@ -4,7 +4,7 @@
 import { mkdirSync, readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { Document, NodeIO } from "@gltf-transform/core";
-import { ALL_EXTENSIONS } from "@gltf-transform/extensions";
+import { ALL_EXTENSIONS, KHRMaterialsClearcoat } from "@gltf-transform/extensions";
 import { transformMesh } from "@gltf-transform/functions";
 import { externalUris } from "./glb-uris";
 import { optimizeGlb } from "./optimize-glb";
@@ -17,8 +17,9 @@ type Piece = { material: string; min: Vec3; max: Vec3 };
 /** Source: centimeters, Z up, front toward -Y. App: meters, +X forward, +Y up, +Z to the car's right. */
 export const toApp = ([x, y, z]: Vec3): Vec3 => [-(y + 20.1) / 100, z / 100, -x / 100];
 
-const FINISH: Record<string, { metal: number; rough: number; alpha?: number }> = {
-  shell: { metal: 0, rough: 0.22 },
+/** `coat`: roughness of a clear coat over the finish, as on the stand-in's paint (scripts/car/kit.ts). */
+const FINISH: Record<string, { metal: number; rough: number; alpha?: number; coat?: number }> = {
+  shell: { metal: 0, rough: 0.35, coat: 0.03 },
   trim: { metal: 1, rough: 0.1 },
   soft_top: { metal: 0, rough: 0.95 },
   glass: { metal: 0, rough: 0.05, alpha: 0.3 },
@@ -53,6 +54,15 @@ export function place({ material, min, max }: Piece): { sys: string; node: strin
 
 // The file's colors are 8-bit sRGB values stored unconverted in fields that glTF defines as linear.
 const toLinear = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+
+/** The glTF material for a finish, named after it. Colors stay on the vertices. */
+export function material(doc: Document, finish: string) {
+  const { metal, rough, alpha = 1, coat } = FINISH[finish];
+  const m = doc.createMaterial(finish).setBaseColorFactor([1, 1, 1, alpha]).setAlphaMode(alpha < 1 ? "BLEND" : "OPAQUE")
+    .setMetallicFactor(metal).setRoughnessFactor(rough).setDoubleSided(true);
+  if (coat !== undefined) m.setExtension("KHR_materials_clearcoat", doc.createExtension(KHRMaterialsClearcoat).createClearcoat().setClearcoatFactor(1).setClearcoatRoughnessFactor(coat));
+  return m;
+}
 
 async function convert(input: string) {
   const src = await new NodeIO().registerExtensions(ALL_EXTENSIONS).read(input);
@@ -89,11 +99,9 @@ async function convert(input: string) {
   const groups = new Map<string, ReturnType<typeof doc.createNode>>();
   for (const [name, { sys, finish, pos, normal, color }] of merged) {
     if (!groups.has(sys)) { groups.set(sys, doc.createNode(`sys_${sys}`)); scene.addChild(groups.get(sys)!); }
-    const { metal, rough, alpha = 1 } = FINISH[finish];
     const attr = (a: number[]) => doc.createAccessor().setType("VEC3").setArray(new Float32Array(a)).setBuffer(buffer);
     const prim = doc.createPrimitive().setAttribute("POSITION", attr(pos)).setAttribute("NORMAL", attr(normal)).setAttribute("COLOR_0", attr(color))
-      .setMaterial(doc.createMaterial(finish).setBaseColorFactor([1, 1, 1, alpha]).setAlphaMode(alpha < 1 ? "BLEND" : "OPAQUE")
-        .setMetallicFactor(metal).setRoughnessFactor(rough).setDoubleSided(true));
+      .setMaterial(material(doc, finish));
     groups.get(sys)!.addChild(doc.createNode(name).setMesh(doc.createMesh(name).addPrimitive(prim)));
     console.log(name.padEnd(28), `${pos.length / 9} triangles`);
   }

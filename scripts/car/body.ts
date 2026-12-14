@@ -1,0 +1,205 @@
+// Crestline Victoria hardtop (60B): body panels, glass and inner sheet metal. The chrome, lamps and seals are in body-trim.ts.
+// Sourced: length, width, height, overhangs, bumper heights, windshield and rear window slope and width, trunk opening (Ford's 1954 sheet).
+// The profile between those numbers was read off freely licensed side photos (credits in public/models/README.md) and is estimated.
+// None of it comes from another 3D model.
+import { Color } from "three";
+import { EXTERIOR, INTERIOR } from "./colors";
+import { bothSides, part, solid, type P2, type P3 } from "./kit";
+import { HEIGHT } from "./layout";
+
+const s = "body";
+/** Lower edge of the side windows: top of the chrome belt. */
+export const BELT = 41.9;
+export const PAINT = EXTERIOR, ROOF = EXTERIOR, DARK = 0x151516, GOLD = 0xb9a15a;
+/** Stands for "painted" in the SolidCraft files. `painted` swaps it for the car's color, so a new shade needs no new solids. */
+export const PAINT_MARK = 0x2f7f86, ROOF_MARK = 0xefe6d2, INNER_MARK = 0x7fd0b0;
+/** `cabin` tells from its normal whether a painted face is seen from the seats. Those get the inside color. */
+const painted = (name: string, cabin?: (x: number, y: number) => boolean) => {
+  const g = solid(name), c = g.getAttribute("color"), n = g.getAttribute("normal"), inside = new Color(INTERIOR);
+  for (const [mark, color] of [[PAINT_MARK, PAINT], [ROOF_MARK, ROOF], [INNER_MARK, INTERIOR]]) { const m = new Color(mark), paint = new Color(color); for (let i = 0; i < c.count; i++) if (Math.abs(c.getX(i) - m.r) + Math.abs(c.getY(i) - m.g) + Math.abs(c.getZ(i) - m.b) < 0.02) { const p = cabin?.(n.getX(i), n.getY(i)) ? inside : paint; c.setXYZ(i, p.r, p.g, p.b); } }
+  return g;
+};
+export const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = (v: number) => { const t = clamp(v); return t * t * (3 - 2 * t); };
+export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+export const range = (a: number, b: number, n: number) => Array.from({ length: n + 1 }, (_, i) => mix(a, b, i / n));
+
+/** Smooth curve through points, flat beyond the ends. */
+export function curve(...pts: P2[]) {
+  const p = [...pts].sort((a, b) => a[0] - b[0]), n = p.length, m = p.map((_, i) => { const a = p[Math.max(0, i - 1)], b = p[Math.min(n - 1, i + 1)]; return (b[1] - a[1]) / (b[0] - a[0]); });
+  return (x: number) => {
+    if (x <= p[0][0]) return p[0][1];
+    if (x >= p[n - 1][0]) return p[n - 1][1];
+    const i = p.findIndex((q) => q[0] > x) - 1, h = p[i + 1][0] - p[i][0], t = (x - p[i][0]) / h;
+    return p[i][1] * (2 * t ** 3 - 3 * t ** 2 + 1) + h * m[i] * (t ** 3 - 2 * t ** 2 + t) + p[i + 1][1] * (3 * t ** 2 - 2 * t ** 3) + h * m[i + 1] * (t ** 3 - t ** 2);
+  };
+}
+
+// ---- the master surface ----
+// Eight public photos of three 1954 Victorias were solved together with Ford's wheelbase, track and headlamp position (34 common points,
+// all within a few pixels), and the outlines were read off in inches. Two cars agree to about 0.4 in. Those numbers are estimates.
+/** Center of the right headlamp. Height 34 9/16 in and 29 5/16 in from the center line: Ford manual 7098-54, page 159 (page 108 gives the same pair as 58 11/16 in apart). The distance along the car is estimated. */
+export const HEADLAMP: P3 = [85.5, 34.5625, 29.3125];
+/** Center of the right tail lamp, on the end of the rear fender. The radius of the hole is TAILLAMP_R. */
+export const TAILLAMP: P3 = [-95.3, 34.0, 29.4], TAILLAMP_R = 2.6;
+/** The front fender ends here, in a round nose of this radius about the headlamp; the rear one the same way about the tail lamp. */
+export const NOSE_X = 82.6, NOSE_R = 4.45, TAIL_R = 3.25;
+
+// Curves along the car: x to height or half width.
+export const crown = curve([86, 38.7], [82.5, 39.1], [77, 39.6], [70, 40.1], [61, 40.5], [48, 40.9], [36, 41.2], [10, 41.2], [-20, 41.1], [-38, 40.7], [-56, 39.9], [-71, 39.1], [-78, 38.8], [-85, 38.4], [-90, 38], [-95.5, 37.25]);
+const wide = curve([88, 33.8], [78, 34.5], [65, 35.3], [45, 35.8], [20, 35.95], [-20, 35.9], [-50, 35.6], [-70, 34.8], [-80, 33.9], [-88, 32.9], [-95.5, 32.4]); // at y 28
+const shoulder = curve([88, 33.3], [82.6, 33.65], [76, 34], [70, 34.2], [45, 34.2], [20, 34.0], [-20, 34.1], [-50, 34.0], [-70, 33.6], [-80, 33.2], [-88, 32.8], [-95.5, 32.4]); // 3 in below the crown
+const sill = curve([88, 32.4], [60, 34.1], [30, 34.5], [-20, 34.5], [-60, 34.2], [-80, 33.1], [-95, 31.6]); // at y 11
+const round = curve([88, 5], [60, 4.2], [45, 3.2], [31, 2.2], [-30, 2.2], [-45, 2.6], [-70, 4], [-95, 4]);
+/** Inner edge of the sheet metal on top of the side: hood gap, belt, then the trunk lid gap. */
+export const innerZ = curve([84, 23.3], [82, 23.3], [80, 23.4], [77.5, 23.8], [74, 24.1], [68, 25], [57.5, 26.1], [47, 27.3], [38, 29.3], [33, 31], [31, 31.2], [0, 31.2], [-38, 31.2], [-46, 30.9], [-56, 30], [-64, 28.8], [-70.5, 27.2], [-74.6, 27.2], [-79.3, 27.9], [-84, 27.4], [-88, 26.5], [-91, 25.6], [-93.4, 25], [-95.3, 24.6]);
+export const innerY = curve([84, 30.3], [82, 30.8], [81.6, 33.4], [80, 35.6], [77.5, 37], [74, 38.4], [68, 39.7], [57.5, 40.4], [47, 40.9], [38, 41.5], [31, 41.8], [0, 41.8], [-38, 41.3], [-46, 41.1], [-56, 40.9], [-64, 40.6], [-70.5, 40.1], [-74.6, 39.7], [-79.3, 39.4], [-84, 38.7], [-88, 37.8], [-91, 36.4], [-93.4, 34.3], [-94.5, 31.4], [-95.3, 30.6]);
+
+/** Outlines of the wheel openings, from the rear lower corner forward (x, y). */
+export const FRONT_OPENING: P2[] = [[41.9, 9.4], [42.6, 11.2], [43.2, 13.6], [43.8, 16.4], [44.6, 19], [45.8, 21.4], [47.6, 23.6], [50.1, 25.4], [53.2, 26.5], [57, 27], [61, 27], [64.4, 26.4], [67.2, 25.2], [69.4, 23.3], [71, 21], [72.2, 18.4], [73, 15.8]];
+export const REAR_OPENING: P2[] = [[-73.9, 11.4], [-73.4, 13.6], [-72.7, 15.4], [-71.6, 16.7], [-69.8, 17.4], [-66, 17.9], [-60, 18.2], [-53.4, 18.2], [-48, 17.9], [-45.2, 17.2], [-43.7, 16], [-42.9, 14.2], [-42.3, 12.2], [-41.4, 10.7], [-39.8, 9.9]];
+const openF = curve(...FRONT_OPENING), openR = curve(...REAR_OPENING), low = curve([88, 17], [80, 16.4], [73, 15.8], [72.9, 9.6], [41.9, 9.4], [30, 9.4], [0, 9.9], [-39.8, 9.9], [-74, 12.4], [-80, 12.8], [-88, 13.8], [-93, 14.8], [-98, 15.2]);
+/** Lower edge of the side: wheel openings, sill, and the run up to the bumpers. */
+export function bottom(x: number) { return x > FRONT_OPENING[0][0] && x < FRONT_OPENING[16][0] ? openF(x) : x > REAR_OPENING[0][0] && x < REAR_OPENING[14][0] ? openR(x) : low(x); }
+/** Distance from a point to a line of points. */
+const away = (x: number, y: number, l: P2[]) => Math.min(...l.slice(1).map(([bx, by], i) => { const [ax, ay] = l[i], k = clamp(((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)); return Math.hypot(x - ax - k * (bx - ax), y - ay - k * (by - ay)); }));
+/** Upper edge of the raised rear quarter, just under the side molding. */
+export const pocketTop = curve([-24.5, 28.6], [-27, 29.4], [-45, 29.3], [-61, 29], [-75, 28.5], [-90, 28]);
+/** Skin of the side at a height, with the lip over the front wheel and the raised rear quarter that starts in a slanted crease. */
+export function sideZ(x: number, y: number) {
+  const y2 = crown(x) - 3, [a, b, c] = [sill(x), wide(x), shoulder(x)];
+  let z = (a * (y - 28) * (y - y2)) / ((11 - 28) * (11 - y2)) + (b * (y - 11) * (y - y2)) / ((28 - 11) * (28 - y2)) + (c * (y - 11) * (y - 28)) / ((y2 - 11) * (y2 - 28));
+  z -= 0.35 * Math.max(0, 11.4 - y) ** 2; // rolls under at the sill
+  if (x > 37 && x < 78 && y < 31) z += 0.5 * ease((3.5 - (x > FRONT_OPENING[0][0] && x < FRONT_OPENING[16][0] && y < openF(x) ? 0 : away(x, y, FRONT_OPENING))) / 2.6) * mix(ease((y - 13) / 8), 1, ease((x - 45) / 9));
+  const slant = -24.1 - (26.8 - y) * 0.56 + 0.35 * Math.max(0, y - 27) ** 2;
+  return z + 0.85 * ease((slant - x) / 1.5) * ease((pocketTop(x) - y) / 1.3) * ease((x + 93) / 22);
+}
+export const onSide = (x: number, y: number, lift = 0): P3 => [x, y, sideZ(x, y) + lift];
+/** The front of the fender stands upright below the headlamp, so nothing leans back any more. Kept for parts that were placed through it. */
+export const leanBack = (p: P3): P3 => p;
+const YS = [8.6, 9.6, 10.8, 12.4, 14, 16, 18, 19.5, 21, 22.5, 24, 25.2, 26.2, 27, 27.7, 28.3, 28.9, 29.5, 30.2];
+/** Lower edge of the panels, with the wheel openings bridged: those are cut afterwards. */
+export const lower = (x: number) => (x > FRONT_OPENING[0][0] ? mix(9.4, 15.8 + 0.085 * Math.max(0, x - 73), ease((x - 46) / 25)) : x < REAR_OPENING[14][0] ? (x < REAR_OPENING[0][0] ? low(x) : mix(9.9, 11.3, ease((-45 - x) / 27))) : low(x));
+/** Cross section of the side at x, from the sill over the crown to the inner edge. Near the lamps it turns into a circle around them. */
+export function section(x: number, from = YS[0]): P2[] {
+  const top = crown(x), d = round(x), zs = sideZ(x, top - 3), zi = innerZ(x), yi = innerY(x);
+  const pts: P2[] = [...[...YS.map((y) => mix(from, 30.2, (y - YS[0]) / (30.2 - YS[0]))), ...range(30.2, top - 3, 4).slice(1)].map((y): P2 => [sideZ(x, y), y]), ...[18, 36, 54, 72, 90].map((a): P2 => [zs - d * (1 - Math.cos((a * Math.PI) / 180)), top - 3 + 3 * Math.sin((a * Math.PI) / 180)])];
+  for (const t of [0.35, 0.7, 1]) pts.push([mix(zs - d, zi, t), mix(top, yi, t ** 1.6)]);
+  const w = x > 0 ? ease((x - 72) / (NOSE_X - 72)) : ease((-84 - x) / 10), [lamp, r] = x > 0 ? [HEADLAMP, NOSE_R] : [TAILLAMP, TAIL_R];
+  if (!w) return pts;
+  const n = pts.length, start = pts.findIndex((p) => p[1] > lamp[1] - 0.8), across = n - 2 - start;
+  // The circle stops short of the inner edge, wherever that is.
+  const turn = (Math.atan2(yi - lamp[1], zi - lamp[2]) * 180) / Math.PI, end = Math.min(178, (turn < 0 ? turn + 360 : turn) - 30);
+  return pts.map(([z, y], i): P2 => {
+    if (i < start - 2 || i === n - 1) return [z, y];
+    const k = w * ease((i - start + 3) / 4), a = mix(-10, end, (i - start) / across) * (Math.PI / 180), t: P2 = [lamp[2] + r * Math.cos(a), lamp[1] + r * Math.sin(a)];
+    return i < start ? [mix(z, lamp[2] + r * 0.985, k), y] : [mix(z, t[0], k), mix(y, t[1], k)];
+  });
+}
+export const arch = (c: number, r: number, n = 24) => Array.from({ length: n + 1 }, (_, i) => c + r * 0.9999 * Math.cos((i / n) * Math.PI));
+/** Gaps in front of and behind the door, as x for a height. */
+export const doorFront = curve([9, 29.1], [12.3, 29.4], [16, 29.9], [20, 30.2], [25, 30.3], [31, 30.3], [35, 30], [38, 29], [40, 28], [41.5, 26.9], [43, 25.8]);
+export const doorRear = curve([9, -16.1], [12.5, -16.1], [24, -16.3], [31, -16.3], [36, -16.1], [39.6, -15.7], [41.3, -14.9], [43, -14]);
+export const DOOR_BOTTOM = 12.3;
+
+// ---- cabin glass lines, as functions of t from center (0) to the right side (1) ----
+type Line = (t: number) => P3;
+/** A bowed line that stays in one plane, so it can be one station of a loft. */
+const bow = (c: P3, e: P3, k: number): Line => (t) => { const a = Math.abs(t) ** k; return [mix(c[0], e[0], a), mix(c[1], e[1], a), e[2] * t]; };
+export const windshieldBase = bow([39.9, 44.7, 0], [30.9, 42.9, 30.4], 2.4), header = bow([26.7, 58.1, 0], [18.3, 56.9, 25.2], 2.4);
+export const rearTop = bow([-54, 56.2, 0], [-48.8, 56.2, 22.5], 2.6), rearBase = bow([-65.5, 43.6, 0], [-47.4, 41.9, 30.4], 3.8);
+export const railY = curve([18.3, 56.8], [0, 56.6], [-15, 56.3], [-30, 56], [-42, 56], [-48.8, 56.2]), railZ = curve([18.3, 25.2], [0, 25.6], [-15, 25.5], [-30, 24.9], [-42, 23.8], [-48.8, 22.5]);
+const roofY = curve([26.7, 58.1], [25, 58.9], [22, 59.9], [18, 60.7], [12, 61.5], [4, 62], [-9, HEIGHT], [-21, 62.1], [-31, 61.5], [-38, 60.6], [-43, 59.6], [-48, 58.3], [-54, 56.2]);
+// Rear edge of the quarter window, and the line where roof paint and rear window end: the panel between them comes down to the belt.
+const along = (pts: P3[]): ((t: number) => P3) => { const f = [0, 1, 2].map((k) => curve(...pts.map((p, i): P2 => [i / (pts.length - 1), p[k]]))); return (t) => [f[0](t), f[1](t), f[2](t)]; };
+export const windowRear = along([[-15, 56.2, 25.6], [-20, 55.7, 25.8], [-25, 54.5, 26.5], [-29.3, 51.8, 27.7], [-33, 48, 29], [-35.7, 44.6, 30.2], [-37.6, 41.9, 31]]);
+export const glassEdge = along([[-48.8, 56.2, 22.5], [-46.6, 54.5, 24.2], [-44.2, 52.2, 26], [-41.9, 49.8, 27.6], [-41.2, 47.6, 28.7], [-43, 44.8, 29.7], [-47.4, 41.9, 30.4]]);
+/** The painted roof ends on this line, from the corner of the rear window (0) down to the quarter window (1). Below it sits the chrome panel with the medallion. */
+export const roofEnd = along([[-48.8, 56.2, 22.5], [-45.6, 53.7, 25], [-42.4, 51, 27.1], [-39.2, 48.4, 28.7], [-35.6, 45.2, 30]]);
+/** Side glass leans in toward the roof. */
+export const glassZ = (y: number) => 31 - ((y - 42) / 14.6) * 5.5;
+export const T = range(-1, 1, 24), between = (a: P3, b: P3, t: number): P3 => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
+export const flipZ = ([x, y, z]: P3): P3 => [x, y, -z];
+export const reverse = (p: P3[]) => [...p].reverse();
+
+/** Roof height at a place, between the drip rails. */
+export const roofOver = (x: number, z: number) => railY(x) + (roofY(x) - railY(x)) * (1 - Math.min(1, Math.abs(z) / railZ(x)) ** 2.5) ** 0.72;
+/** Roof surface: u from the windshield (0) to the rear window (1), t across. */
+export const roofAt = (u: number, t: number): P3 => { const f = header(t), r = rearTop(t), x = mix(f[0], r[0], u), z = railZ(mix(18.3, -48.8, u)) * t; return [x, roofOver(x, z), z]; };
+
+/** Hood: center line and edge, from the cowl to the nose. The front edge is at the height the photos give, just above the grille. */
+const hoodC = along([[44, 44.9, 0], [52, 44.6, 0], [62, 44.2, 0], [72, 43.6, 0], [78, 43, 0], [82, 41.9, 0], [85, 40.1, 0], [86.9, 36.6, 0], [87.5, 31.6, 0]]), hoodE = along([[35.5, 41.75, 29.9], [47, 40.9, 27.3], [57.5, 40.4, 26.1], [68, 39.7, 25], [74, 38.4, 24.1], [77.5, 37, 23.8], [80, 35.6, 23.4], [81.6, 33.4, 23.3], [82, 30.8, 23.3]]);
+/** Hood surface: u from the cowl (0) to the nose (1), t across. */
+export const hoodAt = (u: number, t: number): P3 => { const a = Math.abs(t), c = hoodC(u), e = hoodE(u); return [mix(c[0], e[0], a ** 2.4), mix(c[1], e[1], a ** 2.4), (e[2] - 0.12) * t]; };
+/** Front panel between the fenders: how far forward it stands at a distance from the center line. */
+export const noseX = curve([0, 88.4], [12, 87.6], [20, 85.9], [26, 84.5], [30, 83.75], [32.4, 83.35], [33.4, 83.05], [33.95, 82.75], [34.3, 82.4]);
+/** Upper edge of the grille opening: it drops at both ends, behind the bumper wrap. */
+export const grilleTop = curve([0, 29.2], [12, 29], [20, 28.6], [26, 28], [30, 27.2], [32.6, 26.2], [34, 25.3]);
+/** Heights of the upper and lower edge of the grille opening at the center line. */
+export const GRILLE = { top: 29.2, bottom: 17.6 };
+/** Trunk lid: center line and edge, from the front edge over the bend to the lower edge. */
+const lidC = along([[-69.6, 42.5, 0], [-74, 42.1, 0], [-79, 41.3, 0], [-84, 40.2, 0], [-88.5, 38.8, 0], [-92, 36.9, 0], [-94.4, 34.5, 0], [-95.6, 31.4, 0], [-95.9, 26.9, 0]]), lidE = along([[-70.5, 40.1, 27], [-74.6, 39.7, 27], [-79.3, 39.4, 27.7], [-84, 38.7, 27.2], [-88, 37.8, 26.3], [-91, 36.4, 25.4], [-93.4, 34.3, 24.8], [-94.5, 31.4, 24], [-94.7, 27, 23]]);
+/** Trunk lid surface: v from the front edge (0) to the lower edge (1), t across. */
+export const lidAt = (v: number, t: number, lift = 0): P3 => { const a = Math.abs(t), c = lidC(v), e = lidE(v); return [mix(c[0], e[0], a ** 2.4) - (v > 0.6 ? lift : 0), mix(c[1], e[1], a ** 2.4) + (v > 0.6 ? 0 : lift), e[2] * t]; };
+/** Roof panel between the side window and the rear window: v from the roof (0) down to the belt (1), w from windowRear (0) to glassEdge (1). */
+export const sailAt = (v: number, w: number): P3 => {
+  const p = between(windowRear(v), glassEdge(v), w), top = between(windowRear(0), glassEdge(0), w), k = (1 - v) ** 4;
+  return [p[0], p[1] + (railY(top[0]) - top[1]) * k, p[2] + (railZ(top[0]) - top[2]) * k + 0.45 * Math.sin(Math.PI * w) * Math.sin(Math.PI * v)];
+};
+
+/** Half width of the trunk lid, as a share of its edge: the four corners are round. */
+export const lidWidth = (v: number) => {
+  // A touch less than a full quarter circle, so the edge never runs along the front or lower edge.
+  const turn = (u: number) => (1 - Math.sqrt(1 - 0.97 * u * u)) / (1 - Math.sqrt(0.03));
+  return v < 0.12 ? 1 - 0.26 * turn((0.12 - v) / 0.12) : v > 0.86 ? 1 - 0.3 * turn((v - 0.86) / 0.14) : 1;
+};
+/** Rear window glass: v from the top (0) to the base (1), t across. */
+export const rearGlassAt = (v: number, t: number): P3 => { const c = between(rearTop(0), rearBase(0), v), e = glassEdge(v), a = Math.abs(t) ** mix(2.6, 3.8, v); return [mix(c[0] - 0.9 * Math.sin(Math.PI * v), e[0], a), mix(c[1] + 0.5 * Math.sin(Math.PI * v), e[1], a), e[2] * t]; };
+
+/** Outer panels, built in SolidCraft from the curves above (solidcraft/body-parts.ts). Painted parts take the car's color here. */
+function panels() {
+  bothSides(s, "standin_body_front_fender", "paint", [14, 4, 26], painted("bodyFender"), { sourced: "Headlamp center 34 9/16 in above the ground and 29 5/16 in from the center line (Ford manual 7098-54, page 159). The front and the width of the car match the published overhang and width.", need: "Height of the wheel opening above the ground, and its width at hub height.", value: 1 });
+  bothSides(s, "standin_body_door", "paint", [0, 0, 34], painted("bodyDoor"), { need: "Length of the door at the belt and at the sill.", value: 2 });
+  bothSides(s, "standin_body_quarter_panel", "paint", [-14, 4, 26], painted("bodyQuarter"), { sourced: "The tail matches the published rear overhang.", need: "Length from the door gap to the tail lamp, and height of the wheel opening.", value: 2 });
+  part(s, "standin_body_hood", "paint", [10, 34, 0], painted("bodyHood"), { need: "Length of the hood along the center, and its width at the back and at the nose.", value: 2 });
+  part(s, "standin_body_front_panel", "paint", [20, 0, 0], painted("bodyFrontPanel"), { need: "Height of the grille opening at the center and at the ends.", value: 2 });
+  part(s, "standin_body_grille_opening", "iron", [18, 0, 0], solid("bodyGrilleOpening"));
+  part(s, "standin_body_cowl", "paint", [0, 20, 0], painted("bodyCowl", (_, y) => y < 0));
+  part(s, "standin_body_roof", "paint", [0, 40, 0], painted("bodyRoof"), { sourced: `Highest point ${HEIGHT} in above the road.`, need: "Photo straight from the side, taken from far away.", value: 1 });
+  bothSides(s, "standin_body_roof_post", "paint", [-6, 30, 16], painted("bodyRoofPost"));
+  part(s, "standin_body_trunk_lid", "paint", [-14, 30, 0], painted("bodyTrunkLid"), { sourced: "The opening under it is 50.1 in wide at the top and 44.0 in at the bottom.", need: "Length of the lid over the curve, and its width at the widest point.", value: 3 });
+  part(s, "standin_body_rear_panel", "paint", [-14, 6, 0], painted("bodyRearPanel"), { need: "Height of the lower edge of the trunk lid above the ground.", value: 3 });
+
+  part(s, "standin_body_windshield", "glass", [20, 18, 0], solid("bodyWindshield"), { sourced: "56.0 in wide and 44 degrees from upright, one piece." });
+  part(s, "standin_body_rear_window", "glass", [-20, 18, 0], solid("bodyRearWindow"), { sourced: "56.9 in wide and 43 degrees from upright, as published." });
+  bothSides(s, "standin_body_vent_glass", "glass", [8, 0, 40], solid("bodyVentGlass"));
+  bothSides(s, "standin_body_door_glass", "glass", [0, 6, 44], solid("bodyDoorGlass"));
+  bothSides(s, "standin_body_quarter_glass", "glass", [-8, 6, 40], solid("bodyQuarterGlass"));
+}
+
+/** Floor: a flat pan with the tunnel over the drive shaft, the kick up over the rear axle, and the trunk floor. Ribs are pressed down in the cabin and up in the trunk. */
+/** Top of the tunnel along the center line. It clears the drive shaft and the transmission by at least 3/4 in. */
+export const ridge = curve([35, 27.8], [28, 27.6], [20, 25.1], [17.5, 24.4], [10, 22.9], [4, 22], [0, 21.5], [-10, 20.4], [-20, 19.4], [-30, 19.6], [-36, 21]);
+/** Height of the floor pan beside the tunnel. */
+export const flat = curve([35, 20], [31, 14.5], [27, 13.1], [-29, 13.1], [-33, 14.4], [-36, 15.4], [-40, 20.5], [-46, 24.5], [-62, 24.5], [-66, 22], [-88, 22], [-95, 21.8]);
+export const tunnelY = ridge, panY = flat;
+const bead = (z: number, at: number, w: number) => ease((w - Math.abs(Math.abs(z) - at)) / (w * 0.6));
+export function floorAt(x: number, z: number) {
+  const f = panY(x), y = mix(f, x > -38 ? Math.max(f, tunnelY(x)) : f, ease((10 - Math.abs(z)) / 5));
+  if (x > -38) return y - 0.2 * ease((23.5 - x) / 3) * ease((x + 27.5) / 3) * Math.max(...[14, 17.6, 21.2, 24.8].map((a) => bead(z, a, 1.1)));
+  return y + 0.3 * ease((-69 - x) / 2.5) * ease((x + 92) / 2.5) * Math.max(...[3.6, 10, 16.4].map((a) => bead(z, a, 1.3)));
+}
+/** Firewall, as the distance along the car at a height and a distance from the center. */
+export const firewallX = (y: number, z: number) => curve([20, 35], [28, 35.2], [36, 36.2], [42, 39.5], [45, 41])(y) - Math.max(0, Math.abs(z) - 20) * 0.35;
+
+/** Sheet metal under and inside the body, and the openings the doors close against. Shapes and sizes are estimates that fit the frame, the engine and the wheels. */
+function inner() {
+  part(s, "standin_body_floor", "iron", [0, -20, 0], solid("bodyFloor"), { need: "Height of the floor above the ground at the front seat, and width and height of the tunnel there.", value: 3 });
+  part(s, "standin_body_firewall", "paint", [4, 6, 0], painted("bodyFirewall", (x) => x < 0));
+  bothSides(s, "standin_body_door_opening", "paint", [0, -6, 22], painted("bodyDoorOpening"));
+  bothSides(s, "standin_body_inner_fender", "iron", [0, 10, 12], solid("bodyInnerFender"));
+  part(s, "standin_body_radiator_support", "iron", [26, 0, 0], solid("bodyRadiatorSupport"));
+  bothSides(s, "standin_body_rear_wheelhouse", "iron", [0, 10, -6], solid("bodyWheelhouse"));
+}
+
+export function body() { panels(); inner(); }
