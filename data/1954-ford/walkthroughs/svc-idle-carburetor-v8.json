@@ -1,0 +1,197 @@
+{
+  "id": "svc-idle-carburetor-v8",
+  "title": "Idle speed and mixture",
+  "system_id": "fuel",
+  "summary": "Set the idle mixture and idle speed on the 239 V8, choose the accelerating pump position for the weather, and check that the pump works.",
+  "applies_to": "239 V8 with the standard two-barrel carburetor. Not for the Interceptor carburetor or the six. Fordomatic cars differ where marked.",
+  "interval": "Not yet sourced.",
+  "difficulty": "moderate",
+  "tools": [
+    "Screwdrivers",
+    "Tachometer that works on a 6 V positive ground system",
+    "Vacuum gauge, if you have one",
+    "Wheel chocks",
+    "Fire extinguisher rated for gasoline",
+    "Flashlight"
+  ],
+  "supplies": [
+    "Shop rags"
+  ],
+  "specs": [
+    {
+      "label": "First mixture setting",
+      "value": "In until the screws lightly touch, then out 1-1/2 turns",
+      "source_ref": "Ford 7098-54 p.48 (scan PDF p.9)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Mixture adjustment without a vacuum gauge",
+      "value": "1/8 turn at a time, both screws the same amount",
+      "source_ref": "Ford 7098-54 p.48 (scan PDF p.9)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Most the two mixture screws should differ",
+      "value": "1/2 turn",
+      "source_ref": "Ford 7098-54 p.48 (scan PDF p.9)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Idle speed, standard or overdrive",
+      "value": "475 to 500 rpm",
+      "source_ref": "Ford 7098-54 p.48 (scan PDF p.9)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Idle speed, Fordomatic, in neutral",
+      "value": "450 rpm",
+      "source_ref": "Ford 7098-54 p.48 (scan PDF p.9)",
+      "confidence": "unverified",
+      "notes": "The Fordomatic section gives this as a range; see the next line."
+    },
+    {
+      "label": "Idle speed range, Fordomatic, in neutral",
+      "value": "445 to 455 rpm",
+      "source_ref": "Ford 7098-54 p.60 (scan PDF p.13) Ford 7098-54 p.61 (scan PDF p.13)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Idle speed on Ford's specification sheet",
+      "value": "475 to 500 rpm in neutral",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=2",
+      "confidence": "factory",
+      "notes": "The sheet gives one figure for the V8 and does not name a transmission. For a Fordomatic car it disagrees with the shop manual's lower figure. Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Pump link position: hot weather",
+      "value": "Hole closest to the throttle plate, shortest stroke",
+      "source_ref": "Ford 7098-54 p.48 (scan PDF p.9)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Pump link position: average conditions",
+      "value": "Center hole",
+      "source_ref": "Ford 7098-54 p.48 (scan PDF p.9)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Pump link position: cold weather",
+      "value": "Longest stroke hole",
+      "source_ref": "Ford 7098-54 p.48 (scan PDF p.9) Ford 7098-54 p.49 (scan PDF p.9)",
+      "confidence": "unverified",
+      "notes": "This position gives the most fuel."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Set up safely",
+      "text": "Work outdoors or vent the exhaust outside. Park on level ground, set the parking brake and chock the wheels. Put the transmission in neutral. Check for fuel leaks before starting. Finish any plug, point or timing work first, because it changes the idle.",
+      "part_ids": [
+        "carburetor",
+        "cooling_fan_v8",
+        "cooling_fan_belt_v8"
+      ],
+      "caution": "Gasoline vapor can ignite: no smoking, flames or sparks. Exhaust gas can kill indoors. Keep hands, sleeves and tools clear of the fan and belt."
+    },
+    {
+      "title": "Make the first mixture setting",
+      "text": "With the engine off, find the two idle mixture screws low on the carburetor. Turning a screw in makes the mixture leaner, and turning it out makes it richer. Turn each one in gently until it just touches, then back it out to the first setting in the specs.\n\nOn a Fordomatic car: page 48 sends carburetor adjustments to the Fordomatic section, but that section changes only the idle speed and linkage. It gives no mixture steps, so using these ones is our assumption.",
+      "part_ids": [
+        "carburetor"
+      ],
+      "spec_refs": [
+        0
+      ],
+      "source_ref": "Ford 7098-54 p.48 (scan PDF p.9) Ford 7098-54 p.60 (scan PDF p.13)",
+      "caution": "Do not force the screws into their seats. That cuts a groove in the tip, and a damaged screw must be replaced before the mixture can be set."
+    },
+    {
+      "title": "Warm up the engine",
+      "text": "With the engine off, connect the tachometer, and the vacuum gauge if you have one. Start the engine and run it at a fast idle until it reaches normal operating temperature.",
+      "part_ids": [
+        "carburetor"
+      ],
+      "source_ref": "Ford 7098-54 p.48 (scan PDF p.9)",
+      "caution": "Check how your tachometer connects to a positive ground car before you clip it on."
+    },
+    {
+      "title": "Adjust the mixture",
+      "text": "With a vacuum gauge, adjust the two screws for the highest and steadiest reading. Without one, turn both screws in small equal steps toward the smoothest idle. Fine-tune each side at the end, but keep the difference between the screws within the limit.",
+      "part_ids": [
+        "carburetor"
+      ],
+      "spec_refs": [
+        1,
+        2
+      ],
+      "source_ref": "Ford 7098-54 p.48 (scan PDF p.9)"
+    },
+    {
+      "title": "Set idle speed: standard or overdrive",
+      "text": "Keep the transmission in neutral. Turn the idle speed stop screw in to raise the speed or out to lower it, until the tachometer reads the standard or overdrive figure. Setting the mixture can change the speed, so do this last.",
+      "part_ids": [
+        "carburetor"
+      ],
+      "spec_refs": [
+        3,
+        6
+      ],
+      "source_ref": "Ford 7098-54 p.48 (scan PDF p.9) https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=2"
+    },
+    {
+      "title": "Set idle speed: Fordomatic",
+      "text": "Put the selector in neutral (N) before starting. With the engine warm, turn the idle speed screw until the tachometer reads the Fordomatic figure.\n\nIf the anti-stall dashpot holds the throttle open and you cannot get down to speed, loosen its locknut and turn its adjusting screw clockwise until you can.\n\nFord's two sources disagree here. The shop manual gives the lower Fordomatic figure, and the specification sheet gives one higher figure without naming a transmission. Both are in the specs.",
+      "part_ids": [
+        "carburetor"
+      ],
+      "spec_refs": [
+        4,
+        5,
+        6
+      ],
+      "source_ref": "Ford 7098-54 p.48 (scan PDF p.9) Ford 7098-54 p.60 (scan PDF p.13) https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=2",
+      "caution": "Do not put the car in Drive to set this idle. The figure is for neutral."
+    },
+    {
+      "title": "Fordomatic only: dashpot and throttle linkage",
+      "text": "After setting the idle, Ford says to adjust the anti-stall dashpot, then check the throttle linkage to the transmission, which affects how it shifts. These pages do not give the dashpot setting. The linkage procedure is on page 61 and uses a special Ford tool, so follow it there.",
+      "part_ids": [
+        "carburetor"
+      ],
+      "source_ref": "Ford 7098-54 p.60 (scan PDF p.13) Ford 7098-54 p.61 (scan PDF p.13)"
+    },
+    {
+      "title": "Choose the accelerating pump position",
+      "text": "Turn the engine off. Find the link between the accelerating pump and the throttle lever. The lever has three holes, and the hole you use sets how much fuel the pump gives. Move the link to the hole in the specs that suits your weather.",
+      "part_ids": [
+        "carburetor"
+      ],
+      "spec_refs": [
+        7,
+        8,
+        9
+      ],
+      "source_ref": "Ford 7098-54 p.48 (scan PDF p.9) Ford 7098-54 p.49 (scan PDF p.9)"
+    },
+    {
+      "title": "Check the accelerating pump",
+      "text": "Leave the engine off and remove the air cleaner. Look down the carburetor with a flashlight and open the throttle by hand. A quick, steady stream of fuel should come from the discharge outlet the instant the throttle moves. If it is late, weak or missing, the pump or its passages need attention. Taking the carburetor apart is outside this guide.",
+      "part_ids": [
+        "carburetor",
+        "fuel_air_cleaner"
+      ],
+      "source_ref": "Ford 7098-54 p.49 (scan PDF p.9)",
+      "caution": "This sprays raw gasoline into the engine. Keep your face back, use no open flame, and do not repeat it more than you need to."
+    },
+    {
+      "title": "Refit and check",
+      "text": "Refit the air cleaner, start the engine and check the idle speed once more. Open the throttle a few times: the engine should pick up cleanly and settle back to the same idle. Look for fuel leaks, then shut it off and remove the gauges.",
+      "part_ids": [
+        "fuel_air_cleaner",
+        "carburetor"
+      ]
+    }
+  ],
+  "source_ref": "Ford 7098-54 p.48 (scan PDF p.9) Ford 7098-54 p.49 (scan PDF p.9) Ford 7098-54 p.60 (scan PDF p.13) Ford 7098-54 p.61 (scan PDF p.13) https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=2",
+  "status": "draft"
+}

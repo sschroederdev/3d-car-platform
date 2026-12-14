@@ -1,0 +1,143 @@
+{
+  "id": "svc-tires-wheels",
+  "title": "Tires and wheels: pressure, wear and wheel nuts",
+  "system_id": "suspension",
+  "summary": "Set cold tire pressure to Ford's figures for your body and transmission, look for uneven wear, and tighten the wheel nuts to spec.",
+  "applies_to": "Crestline Victoria on the original tire sizes. The pressures depend on the transmission. Station wagons and the Courier differ; see the same page.",
+  "interval": "Not yet sourced.",
+  "difficulty": "easy",
+  "tools": [
+    "Tire pressure gauge",
+    "Air pump or compressor",
+    "Tread depth gauge",
+    "Wheel chocks",
+    "Jack and jack stands",
+    "Lug wrench",
+    "Torque wrench (ft-lb)",
+    "Flashlight"
+  ],
+  "supplies": [
+    "Valve caps, if any are missing"
+  ],
+  "specs": [
+    {
+      "label": "Victoria with automatic transmission",
+      "value": "7.10 x 15, 4 ply: front 24 psi, rear 21 psi",
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
+      "confidence": "unverified",
+      "notes": "The same row covers the convertible with automatic transmission."
+    },
+    {
+      "label": "Victoria with standard or overdrive transmission",
+      "value": "6.70 x 15, 4 ply: front 26 psi, rear 23 psi",
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
+      "confidence": "unverified",
+      "notes": "The manual calls this row passenger cars except the Victoria and convertible with automatic transmission. Ford's specification sheet (page 15) gives the same size and pressures, and says they are cold. Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Standard or overdrive, with 6 ply tires",
+      "value": "6.70 x 15, 6 ply: front 30 psi, rear 27 psi",
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Wheel nut torque",
+      "value": "65 to 75 ft-lb",
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Wheel",
+      "value": "Ford 8A-1015-D, 15 x 5K, drop center",
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Wheel bolt pattern",
+      "value": "5 bolts on a 4-1/2 in circle",
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Wheel offset",
+      "value": "0.062 in",
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
+      "confidence": "unverified"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Read the tire size",
+      "text": "Find the size on the sidewall of each tire, including the spare. Compare it with the sizes in the specs, and use the line that matches your transmission.\n\nThese pressures are for the original tire sizes. If your tires are another size or type, such as radials, follow the tire maker instead.",
+      "part_ids": [
+        "wheel"
+      ],
+      "spec_refs": [
+        0,
+        1,
+        2
+      ],
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)"
+    },
+    {
+      "title": "Check the pressure cold",
+      "text": "Measure before driving, after the car has stood for a few hours. Remove the valve cap, press the gauge on squarely and read it. Add or release air until it matches the specs. Front and rear are different. Refit the caps.",
+      "part_ids": [
+        "wheel"
+      ],
+      "spec_refs": [
+        0,
+        1,
+        2
+      ],
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48) https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=15",
+      "caution": "Do not let air out of a warm tire to reach a cold figure. It will be too low once it cools."
+    },
+    {
+      "title": "Look over the tires",
+      "text": "Check both sidewalls and the whole tread for cracks, bulges, cuts and nails. Replace a tire with a bulge, exposed cord or deep cracks. Check the age too: old rubber can fail with plenty of tread left."
+    },
+    {
+      "title": "Look for uneven wear",
+      "text": "Measure the tread at the inner edge, center and outer edge, in several places around the tire.\n- Both edges worn: usually too little air.\n- Center worn: usually too much air.\n- One edge worn, or a feathered edge: have the wheel alignment checked.\n- Cupped or patchy wear: look at the shock absorbers, wheel balance and front end joints."
+    },
+    {
+      "title": "Remove the wheel, if you need to",
+      "text": "Park on level ground, set the parking brake and chock the wheels that stay down. Loosen the nuts slightly, raise the car, set it on jack stands, then take off the nuts and wheel.",
+      "part_ids": [
+        "wheel"
+      ],
+      "caution": "Never work under a car held only by a jack."
+    },
+    {
+      "title": "Inspect the wheel and studs",
+      "text": "Look for cracks around the bolt holes, bent rims, and studs with damaged threads. Brush rust and dirt off the faces where the wheel meets the drum. If you are fitting a replacement wheel, compare it with the specs.",
+      "part_ids": [
+        "wheel"
+      ],
+      "spec_refs": [
+        4,
+        5,
+        6
+      ],
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)"
+    },
+    {
+      "title": "Refit the wheel and tighten the nuts",
+      "text": "Fit the wheel and run all the nuts down by hand until it sits flat. Lower the car until the tire just holds the wheel still. Tighten the nuts in a star pattern, a little at a time, then finish with the torque wrench.",
+      "part_ids": [
+        "wheel"
+      ],
+      "spec_refs": [
+        3
+      ],
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)"
+    },
+    {
+      "title": "Check again after a short drive",
+      "text": "After the first few miles, let the wheels cool and check the nut torque again. Recheck the cold pressure the next morning; a tire that has dropped has a leak."
+    }
+  ],
+  "source_ref": "Ford 7098-54 p.151 (scan PDF p.48) https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=15",
+  "status": "draft"
+}

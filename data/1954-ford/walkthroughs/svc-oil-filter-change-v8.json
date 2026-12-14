@@ -1,0 +1,144 @@
+{
+  "id": "svc-oil-filter-change-v8",
+  "title": "Engine oil and filter change",
+  "system_id": "engine",
+  "summary": "Drain the engine oil hot, replace the full-flow filter element, and refill to Ford's capacity.",
+  "applies_to": "239 V8 (EBU). The six holds less oil; see p.153.",
+  "interval": "Not yet sourced. Use the interval in your owner's manual.",
+  "difficulty": "easy",
+  "tools": [
+    "Wrench or socket for the drain plug",
+    "Drain pan",
+    "Filter wrench, if using a spin-on adapter",
+    "Funnel",
+    "Jack and jack stands or ramps"
+  ],
+  "supplies": [
+    "Engine oil, about 6 qt (choose the grade by temperature, see the specifications)",
+    "Filter element or spin-on filter",
+    "Filter gaskets",
+    "Shop rags"
+  ],
+  "specs": [
+    {
+      "label": "Oil capacity (V8)",
+      "value": "5 qt",
+      "source_ref": "Ford 7098-54 p.153 (scan PDF p.49)",
+      "confidence": "unverified",
+      "notes": "Ford's AMA sheet says 5 quarts without the filter. On p.153 the footnote \"add 1 qt. with filter element change\" is printed on the six's figure only, so check how much the V8 filter takes on your car."
+    },
+    {
+      "label": "Oil capacity (six)",
+      "value": "4 qt, add 1 qt with filter element change",
+      "source_ref": "Ford 7098-54 p.153 (scan PDF p.49)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Oil filter to cylinder block or head torque",
+      "value": "20 to 25 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Oil pan to cylinder block torque",
+      "value": "12 to 15 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Oil filter type",
+      "value": "Full flow",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=6",
+      "confidence": "factory",
+      "notes": "Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Oil grade above 32 F",
+      "value": "SAE 20W",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=6",
+      "confidence": "factory",
+      "notes": "Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Oil grade from 32 F down to -10 F",
+      "value": "SAE 10 or 10W",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=6",
+      "confidence": "factory",
+      "notes": "Ford's specification sheet covers the Customline and has no Crestline column."
+    },
+    {
+      "label": "Oil grade below -10 F",
+      "value": "SAE 5W",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=6",
+      "confidence": "factory",
+      "notes": "Ford's specification sheet covers the Customline and has no Crestline column."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Warm the engine",
+      "text": "Run the engine until it is at normal temperature so the oil drains fully and carries dirt out with it, then shut it off."
+    },
+    {
+      "title": "Drain the oil",
+      "text": "Raise and support the car, set the pan under the oil pan drain plug, and remove the plug. Let it drain until it drips slowly.",
+      "part_ids": [
+        "engine_block_239"
+      ],
+      "caution": "Hot oil burns. Keep your arm clear as the plug comes out."
+    },
+    {
+      "title": "Inspect the drained oil",
+      "text": "Look at what came out. Milky oil points to coolant in the oil; metal flakes or heavy sludge are worth a closer look before going further."
+    },
+    {
+      "title": "Replace the filter",
+      "text": "Remove the filter element or the spin-on filter, wipe the sealing surface clean, and fit a new gasket. If your car has the spin-on adapter, oil the new gasket and tighten by hand. If the filter housing was removed from the engine, torque its bolts to spec.",
+      "part_ids": [
+        "engine_oil_filter_239",
+        "engine_oil_filter_adapter"
+      ],
+      "spec_refs": [
+        2,
+        4
+      ],
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)"
+    },
+    {
+      "title": "Refit the drain plug",
+      "text": "Clean the plug, use a new gasket if it has one, and tighten it snug. Do not overtighten into the pan. If any oil pan bolts are weeping, check them against the pan torque.",
+      "spec_refs": [
+        3
+      ],
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)"
+    },
+    {
+      "title": "Refill",
+      "text": "Pick the oil grade in the specs that matches the temperatures you will drive in. Fill through the oil filler with the capacity in the specs, plus what the filter takes. Check the dipstick, start the engine, and check that the oil pressure warning light goes out within a few seconds. If it stays on, shut the engine off at once.",
+      "part_ids": [
+        "engine_oil_pressure_sender"
+      ],
+      "spec_refs": [
+        0,
+        1,
+        5,
+        6,
+        7
+      ],
+      "source_ref": "Ford 7098-54 p.153 (scan PDF p.49) https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=6 Ford 7098-54 p.109 (scan PDF p.39)"
+    },
+    {
+      "title": "Check for leaks and recheck the level",
+      "text": "Let it idle a minute and look under the car at the drain plug and filter. Shut it off, wait a few minutes, and top up to the full mark on the dipstick."
+    },
+    {
+      "title": "Clean the crankcase breather",
+      "text": "While you are under the hood, check the crankcase breather screen and clean it if it is clogged.",
+      "part_ids": [
+        "engine_breather_screen"
+      ]
+    }
+  ],
+  "source_ref": "Ford 7098-54 p.153 (scan PDF p.49) Ford 7098-54 p.155 (scan PDF p.50) https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=6 Ford 7098-54 p.109 (scan PDF p.39)",
+  "status": "draft"
+}

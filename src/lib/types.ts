@@ -85,6 +85,46 @@ export interface KbEntry {
   status: "draft" | "published";
 }
 
+/** One value a walkthrough needs, with its own source. */
+export interface ServiceSpec {
+  label: string;
+  value: string;
+  source_ref: SourceRef;
+  confidence: Confidence;
+  notes?: string;
+}
+
+export interface ServiceStep {
+  title: string;
+  /** Plain text; blank lines split paragraphs, lines starting with "- " are list items. */
+  text: string;
+  /** Parts handled in this step; each links to its part page and, when modeled, to the 3D view. */
+  part_ids?: string[];
+  /** Indexes into the walkthrough's specs. */
+  spec_refs?: number[];
+  caution?: string;
+  /** Absent means general shop practice, shown as such. */
+  source_ref?: SourceRef;
+}
+
+/** A step-by-step guide for a common service job, e.g. a tune-up or brake adjustment. */
+export interface Walkthrough {
+  id: string;
+  title: string;
+  system_id: SystemId;
+  summary: string;
+  /** Which engines or models the values apply to, e.g. "239 V8". */
+  applies_to: string;
+  interval?: string;
+  difficulty: "easy" | "moderate" | "involved";
+  tools: string[];
+  supplies: string[];
+  specs: ServiceSpec[];
+  steps: ServiceStep[];
+  source_ref: SourceRef;
+  status: "draft" | "published";
+}
+
 export interface Vehicle {
   id: string;
   name: string;
@@ -96,6 +136,7 @@ export interface Vehicle {
   connections: Connection[];
   groups: Group[];
   kb: KbEntry[];
+  walkthroughs: Walkthrough[];
 }
 
 export const COLOR_NAMES: Record<ColorCode, string> = {

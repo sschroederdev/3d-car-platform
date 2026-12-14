@@ -1,0 +1,262 @@
+{
+  "id": "svc-ignition-tune-up-v8",
+  "title": "Ignition tune-up: plugs, points and timing",
+  "system_id": "electrical",
+  "summary": "Replace and gap the spark plugs, set the breaker points, and set initial timing with a timing light on the 239 V8.",
+  "applies_to": "239 V8 (EBU). Six-cylinder values differ; see the same pages.",
+  "interval": "Spark plugs: clean, inspect, adjust and test every 5000 miles (7098-54 p.38).",
+  "difficulty": "moderate",
+  "tools": [
+    "Spark plug socket, 14 mm plug",
+    "Wire feeler gauge or plug gapper",
+    "Flat feeler gauges",
+    "Dwell meter (6 V capable)",
+    "Timing light",
+    "Torque wrench (ft-lb)",
+    "Compressed air",
+    "Chalk"
+  ],
+  "supplies": [
+    "Spark plugs, 8",
+    "Spark plug gaskets (new plugs usually include them)",
+    "Breaker points and condenser, if replacing"
+  ],
+  "specs": [
+    {
+      "label": "Spark plug",
+      "value": "Ford 7RA-12405, type H-10, 14 mm",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52) Ford 7098-54 p.38 (scan PDF p.4)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Spark plug gap (V8)",
+      "value": "0.033 to 0.037 in",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52) Ford 7098-54 p.38 (scan PDF p.4)",
+      "confidence": "unverified",
+      "notes": "The six is 0.034 to 0.037 in on p.158 but 0.033 to 0.037 in on p.38."
+    },
+    {
+      "label": "Spark plug torque",
+      "value": "25 to 30 ft-lb",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52) Ford 7098-54 p.38 (scan PDF p.4)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Firing order (V8)",
+      "value": "1-5-4-8-6-3-7-2",
+      "source_ref": "Ford 7098-54 p.39 (scan PDF p.4) Ford 7098-54 p.153 (scan PDF p.49)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Cylinder numbering (V8)",
+      "value": "Front to rear: right bank 1-2-3-4, left bank 5-6-7-8",
+      "source_ref": "Ford 7098-54 p.39 (scan PDF p.4)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Distributor cap wiring",
+      "value": "No. 1 socket is marked \"1\" on the cap; wires go in counterclockwise in firing order",
+      "source_ref": "Ford 7098-54 p.39 (scan PDF p.4)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Breaker point gap (V8, FAE-12127-A)",
+      "value": "0.014 to 0.016 in",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)",
+      "confidence": "unverified",
+      "notes": "Ford's AMA sheet gives the same gap."
+    },
+    {
+      "label": "Dwell at idle (V8)",
+      "value": "58 to 63 percent",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)",
+      "confidence": "unverified",
+      "notes": "Ford's AMA sheet gives 26 to 28.5 degrees, which is the same range on a degree scale (45 degrees per lobe on a V8)."
+    },
+    {
+      "label": "Breaker arm spring tension",
+      "value": "17 to 20 oz",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Condenser capacity (V8, FAB-12300-A)",
+      "value": "0.21 to 0.25 microfarad",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Initial timing (V8)",
+      "value": "3 degrees BTDC with standard or overdrive transmission; 6 degrees BTDC with Fordomatic",
+      "source_ref": "Ford 7098-54 p.40 (scan PDF p.5) Ford 7098-54 p.158 (scan PDF p.52)",
+      "confidence": "unverified",
+      "notes": "p.40 allows advancing a standard or overdrive V8 up to 6 degrees BTDC with higher octane fuel, until a light ping is heard under heavy load in high gear."
+    },
+    {
+      "label": "Timing marks (V8)",
+      "value": "Six marks on the crankshaft pulley: wide mark TDC, then 2, 4, 6, 8 and 10 degrees BTDC; pointer bolted to the water pump",
+      "source_ref": "Ford 7098-54 p.40 (scan PDF p.5)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Coil current draw",
+      "value": "5.0 to 5.5 A engine stopped; 2.75 to 3.0 A at idle",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Initial timing limit (V8)",
+      "value": "6 degrees BTDC, with any fuel, transmission or driving conditions",
+      "source_ref": "Ford 7098-54 p.40 (scan PDF p.5) Ford 7098-54 p.158 (scan PDF p.52)",
+      "confidence": "unverified"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Note where every wire goes",
+      "text": "Before pulling anything, make sure each plug wire is labeled by cylinder. On the V8 the cylinders are numbered front to rear, right bank 1-2-3-4 and left bank 5-6-7-8.",
+      "part_ids": [
+        "distributor"
+      ],
+      "spec_refs": [
+        4,
+        5
+      ],
+      "source_ref": "Ford 7098-54 p.39 (scan PDF p.4)"
+    },
+    {
+      "title": "Pull the plug wires by the cap",
+      "text": "Grasp the molded cap on the plug end, not the wire. Pulling on the wire can separate the connection inside the cap or damage the weather seal.",
+      "source_ref": "Ford 7098-54 p.39 (scan PDF p.4)"
+    },
+    {
+      "title": "Blow out the plug wells",
+      "text": "Before removing the plugs, clean the area around each plug with compressed air so dirt does not fall into the cylinder.",
+      "part_ids": [
+        "spark_plugs"
+      ],
+      "source_ref": "Ford 7098-54 p.38 (scan PDF p.4)"
+    },
+    {
+      "title": "Remove and read the old plugs",
+      "text": "Remove the plugs and keep them in cylinder order. Look at each one for fouling, wear or a cracked insulator; a plug that looks very different from the rest points to a problem in that cylinder.",
+      "part_ids": [
+        "spark_plugs"
+      ]
+    },
+    {
+      "title": "Gap the new plugs",
+      "text": "Set the gap by bending the side electrode only. Never bend the center electrode.",
+      "part_ids": [
+        "spark_plugs"
+      ],
+      "spec_refs": [
+        0,
+        1
+      ],
+      "source_ref": "Ford 7098-54 p.38 (scan PDF p.4)"
+    },
+    {
+      "title": "Install and torque the plugs",
+      "text": "Clean the plug seat, put a new gasket on each plug, and tighten to spec. The gasket takes a set, so recheck the torque after about 100 miles.",
+      "part_ids": [
+        "spark_plugs"
+      ],
+      "spec_refs": [
+        2
+      ],
+      "source_ref": "Ford 7098-54 p.38 (scan PDF p.4)"
+    },
+    {
+      "title": "Inspect the cap, rotor and points",
+      "text": "Remove the distributor cap. Check the cap for cracks and carbon tracks and the rotor for wear. Look at the point contacts: pitted or burned points should be replaced along with the condenser.",
+      "part_ids": [
+        "distributor"
+      ],
+      "spec_refs": [
+        9
+      ]
+    },
+    {
+      "title": "Set the point gap",
+      "text": "Bump the engine until the rubbing block sits on the peak of a cam lobe. Loosen the stationary contact and adjust until a clean feeler gauge of the spec thickness drags lightly between the contacts. Tighten and recheck.",
+      "part_ids": [
+        "distributor"
+      ],
+      "spec_refs": [
+        6,
+        8
+      ],
+      "caution": "Keep the ignition off while the cap is off, except when bumping the engine."
+    },
+    {
+      "title": "Reconnect the plug wires",
+      "text": "Refit the rotor and cap. Install the wires in firing order, counterclockwise around the cap starting at the socket marked 1. Push all weather seals into position.",
+      "part_ids": [
+        "distributor",
+        "spark_plugs"
+      ],
+      "spec_refs": [
+        3,
+        5
+      ],
+      "source_ref": "Ford 7098-54 p.39 (scan PDF p.4)"
+    },
+    {
+      "title": "Check dwell",
+      "text": "Start the engine and read dwell at idle with a meter that works on a 6 V positive ground system. Dwell and gap move together: a wider gap gives less dwell.",
+      "part_ids": [
+        "distributor",
+        "coil"
+      ],
+      "spec_refs": [
+        7
+      ]
+    },
+    {
+      "title": "Prepare to time the engine",
+      "text": "Disconnect the distributor vacuum line. Connect the timing light lead to the No. 1 plug and its other two leads to the battery. Wipe the timing marks and pointer clean and chalk them if needed.",
+      "part_ids": [
+        "engine_crank_pulley_239",
+        "battery"
+      ],
+      "spec_refs": [
+        11
+      ],
+      "source_ref": "Ford 7098-54 p.40 (scan PDF p.5)",
+      "caution": "This car has a positive ground. Check how your timing light expects to be connected before clipping it to the battery."
+    },
+    {
+      "title": "Set initial timing",
+      "text": "Run the engine at idle and aim the light at the pulley. If the correct mark does not line up with the pointer, loosen the distributor and turn it until it does. On the V8, turning the distributor body clockwise advances timing and counterclockwise retards it. Tighten the distributor.",
+      "part_ids": [
+        "distributor",
+        "engine_crank_pulley_239"
+      ],
+      "spec_refs": [
+        10,
+        13
+      ],
+      "source_ref": "Ford 7098-54 p.40 (scan PDF p.5)"
+    },
+    {
+      "title": "Check the vacuum advance",
+      "text": "Reconnect the vacuum line. Hold the light on the marks and accelerate the engine. If the timing does not advance, the likely causes are: no vacuum at the distributor, a leaking or disconnected vacuum diaphragm, or a breaker plate binding in the housing or on its bushing.",
+      "part_ids": [
+        "distributor"
+      ],
+      "source_ref": "Ford 7098-54 p.40 (scan PDF p.5)"
+    },
+    {
+      "title": "Road test",
+      "text": "Drive the car under load. If you advanced the timing for better fuel, a light ping under heavy load in high gear is as far as it should go. Back off if it pings more than that. Never set the timing past the limit in the specs, even if you hear no ping.",
+      "spec_refs": [
+        10,
+        13
+      ],
+      "source_ref": "Ford 7098-54 p.40 (scan PDF p.5)"
+    }
+  ],
+  "source_ref": "Ford 7098-54 p.38 (scan PDF p.4) Ford 7098-54 p.39 (scan PDF p.4) Ford 7098-54 p.40 (scan PDF p.5) Ford 7098-54 p.153 (scan PDF p.49) Ford 7098-54 p.158 (scan PDF p.52)",
+  "status": "published"
+}

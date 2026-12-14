@@ -1,0 +1,188 @@
+{
+  "id": "svc-charging-system-check",
+  "title": "Charging system check: belt, generator and regulator",
+  "system_id": "electrical",
+  "summary": "Check the fan and generator belt, confirm the generator charges, and test the regulator's cut-in voltage, voltage limit and current limit.",
+  "applies_to": "Standard regulator FAC-10505-A, 6 V positive ground. The heavy duty regulator 8BA-10505-A has different values.",
+  "difficulty": "involved",
+  "tools": [
+    "Voltmeter, 0 to 10 V, readable to 0.1 V",
+    "Ammeter, 0 to 50 A",
+    "Thermometer",
+    "Ruler for belt deflection",
+    "Wrenches"
+  ],
+  "supplies": [
+    "Fan belt, if worn"
+  ],
+  "specs": [
+    {
+      "label": "Belt deflection (V8, EBU-8620-A)",
+      "value": "1/2 in, measured between the generator and water pump pulleys",
+      "source_ref": "Ford 7098-54 p.157 (scan PDF p.51)",
+      "confidence": "unverified",
+      "notes": "The table cell reads \"Rt. Side 1/2\"."
+    },
+    {
+      "label": "Generator, V8 (FBC-10000-A)",
+      "value": "250 W; charging starts at 425 engine rpm; 35 A maximum at 900 engine rpm",
+      "source_ref": "Ford 7098-54 p.157 (scan PDF p.51)",
+      "confidence": "unverified",
+      "notes": "FBC-10000-A is replaced in service by FAA-10002-A."
+    },
+    {
+      "label": "Generator brushes",
+      "value": "2 brushes, 0.86 in original length, 30 oz spring tension",
+      "source_ref": "Ford 7098-54 p.157 (scan PDF p.51)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Regulator cut-in voltage",
+      "value": "6.0 to 6.6 V",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)",
+      "confidence": "unverified",
+      "notes": "Ford's AMA sheet agrees."
+    },
+    {
+      "label": "Regulator voltage regulation",
+      "value": "7.4 to 7.8 V at 70 to 80 F ambient",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)",
+      "confidence": "unverified",
+      "notes": "Ford's AMA sheet agrees."
+    },
+    {
+      "label": "Regulator current regulation",
+      "value": "34 to 38 A (standard regulator FAC-10505-A)",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)",
+      "confidence": "unverified",
+      "notes": "Chosen from the shop manual supplement, which is Ford's service document for setting the regulator. Re-read on 2026-12-13 at 300 dpi: the FAC-10505-A row clearly reads 34 min, 38 max; the heavy duty 8BA-10505-A reads 55 to 60. Ford's AMA specification sheet (January 1954, revised March 1954) was read as 34 to 36 A for FAC-10505-A1 or A2; that page could not be re-checked from here. 34 to 36 A sits inside 34 to 38 A, so a regulator holding 34 to 36 A passes both."
+    },
+    {
+      "label": "Voltage setting at other temperatures",
+      "value": "35 F 7.8 to 8.2 V; 45 F 7.7 to 8.1; 55 F 7.6 to 8.0; 65 F 7.5 to 7.9; 75 F 7.4 to 7.8; 85 F 7.3 to 7.7; 95 F 7.2 to 7.6; 105 F 7.1 to 7.5; 115 F 7.0 to 7.4; 125 F 6.9 to 7.3; 135 F 6.8 to 7.2; 145 F 6.7 to 7.1",
+      "source_ref": "Ford 7098-54 p.106 (scan PDF p.38)",
+      "confidence": "unverified",
+      "notes": "Table 1 is for the standard regulator only."
+    },
+    {
+      "label": "Battery",
+      "value": "6 V; 90 amp-hour (FDA-10655-A)",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Ground polarity",
+      "value": "Positive terminal grounded",
+      "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=8",
+      "confidence": "factory"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Know the polarity",
+      "text": "This car is 6 V with the positive terminal grounded. Hook every meter up for positive ground, and when you disconnect the battery, take the grounded (positive) cable off first.",
+      "part_ids": [
+        "battery"
+      ],
+      "spec_refs": [
+        7,
+        8
+      ],
+      "caution": "Reversing polarity on the generator or regulator can damage them. If the battery has been disconnected or replaced, look up how to polarize the generator before running the engine."
+    },
+    {
+      "title": "Check the battery first",
+      "text": "A weak or sulfated battery makes every charging test misleading. Clean and tighten the terminals and charge or test the battery before going on.",
+      "part_ids": [
+        "battery"
+      ]
+    },
+    {
+      "title": "Check the belt",
+      "text": "Look for cracks, glazing and fraying. Press the belt midway between the generator and water pump pulleys and measure deflection. Adjust by moving the generator on its bracket.",
+      "part_ids": [
+        "cooling_fan_belt_v8",
+        "generator",
+        "cooling_water_pump_v8"
+      ],
+      "spec_refs": [
+        0
+      ],
+      "source_ref": "Ford 7098-54 p.157 (scan PDF p.51)"
+    },
+    {
+      "title": "Confirm the generator charges",
+      "text": "Start the engine and raise the speed above idle. The charge indicator light should go out and the battery voltage should rise. If it does not charge, check the wiring between generator, regulator and battery before blaming either unit.",
+      "part_ids": [
+        "generator",
+        "regulator"
+      ],
+      "spec_refs": [
+        1
+      ]
+    },
+    {
+      "title": "Inspect the brushes",
+      "text": "If the generator output is low, look at the brushes through the band or end frame. Worn brushes or weak springs cause low or erratic output.",
+      "part_ids": [
+        "generator"
+      ],
+      "spec_refs": [
+        2
+      ],
+      "source_ref": "Ford 7098-54 p.157 (scan PDF p.51)"
+    },
+    {
+      "title": "Bring the regulator to operating temperature",
+      "text": "Regulator settings depend on temperature. Hang a thermometer 1/2 inch from the regulator cover, not touching it, and run the engine for about half an hour so the regulator reaches normal temperature. Let the thermometer settle for a few minutes.",
+      "part_ids": [
+        "regulator"
+      ],
+      "source_ref": "Ford 7098-54 p.106 (scan PDF p.38) Ford 7098-54 p.107 (scan PDF p.38)"
+    },
+    {
+      "title": "Check cut-in voltage",
+      "text": "With a voltmeter across the generator armature terminal and ground, slowly raise engine speed and note the voltage where the cutout points close.",
+      "part_ids": [
+        "regulator",
+        "generator"
+      ],
+      "spec_refs": [
+        3
+      ],
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)"
+    },
+    {
+      "title": "Check voltage regulation",
+      "text": "With the battery near full charge, read the regulated voltage at the regulator battery terminal at a fast idle. Compare it to the setting for the air temperature you read, not only the 70 to 80 F figure.",
+      "part_ids": [
+        "regulator"
+      ],
+      "spec_refs": [
+        4,
+        6
+      ],
+      "source_ref": "Ford 7098-54 p.106 (scan PDF p.38) Ford 7098-54 p.158 (scan PDF p.52)"
+    },
+    {
+      "title": "Check current regulation",
+      "text": "With an ammeter in series in the battery lead and a load on the system (headlights on), read the maximum current the regulator allows.",
+      "part_ids": [
+        "regulator"
+      ],
+      "spec_refs": [
+        5
+      ],
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)"
+    },
+    {
+      "title": "Decide: adjust or replace",
+      "text": "If readings are outside the range, the regulator can be adjusted or replaced. Adjustment procedures are not in the pages scanned so far; until they are sourced, replacement with a known good 6 V positive ground unit is the safe path.",
+      "part_ids": [
+        "regulator"
+      ]
+    }
+  ],
+  "source_ref": "Ford 7098-54 p.106 (scan PDF p.38) Ford 7098-54 p.107 (scan PDF p.38) Ford 7098-54 p.157 (scan PDF p.51) Ford 7098-54 p.158 (scan PDF p.52)",
+  "status": "published"
+}
