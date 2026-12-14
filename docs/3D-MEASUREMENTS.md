@@ -36,7 +36,7 @@ Five sets of photos settle the most:
 | Generator | Length and diameter of the body, and a photo of its bracket. |
 | Distributor | Photo from the passenger side with the air cleaner off. |
 | Headlamp switch | Photo of the instrument panel straight on. |
-| Front fender (not in the parts list) | Photo straight from the side, taken from far away. |
+| Front fender (not in the parts list) | Height of the wheel opening above the ground, and its width at hub height. |
 | Roof (not in the parts list) | Photo straight from the side, taken from far away. |
 | Grille (not in the parts list) | Photo straight from the front. |
 | Instrument panel (not in the parts list) | Photo of the instrument panel straight on. |
@@ -83,8 +83,9 @@ Five sets of photos settle the most:
 | Right tail lamp | Outside diameter of the chrome ring and how far the lens stands out. |
 | Left tail lamp | Outside diameter of the chrome ring and how far the lens stands out. |
 | Door (not in the parts list) | Length of the door at the belt and at the sill. |
-| Quarter panel (not in the parts list) | Length from the door to the tail lamp. |
-| Hood (not in the parts list) | Length of the hood and its width at the back. |
+| Quarter panel (not in the parts list) | Length from the door gap to the tail lamp, and height of the wheel opening. |
+| Hood (not in the parts list) | Length of the hood along the center, and its width at the back and at the nose. |
+| Front panel (not in the parts list) | Height of the grille opening at the center and at the ends. |
 | Side trim (not in the parts list) | Photo of the trim behind the door. |
 | Quarter panel script, "Crestline" | Length of the script and its distance from the door. |
 | Crest emblem, door, quarter and back seat | Which of those places carry one on your car, and its height. |
@@ -138,7 +139,8 @@ Five sets of photos settle the most:
 | Horn button / horn ring spring | Diameter and free length. |
 | Drag link seals, set of 4 | Outside diameter of one seal. |
 | Battery | Distance from the battery to the radiator and to the fender. |
-| Trunk lid (not in the parts list) | Length of the lid over the curve. |
+| Trunk lid (not in the parts list) | Length of the lid over the curve, and its width at the widest point. |
+| Rear panel (not in the parts list) | Height of the lower edge of the trunk lid above the ground. |
 | Front bumper (not in the parts list) | Height of the bumper face. |
 | Rear bumper (not in the parts list) | Height of the bumper face. |
 | Front hood emblem bezel | Height and width of the bezel. |
