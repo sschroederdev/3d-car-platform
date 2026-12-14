@@ -38,7 +38,7 @@ Five sets of photos settle the most:
 | Headlamp switch | Photo of the instrument panel straight on. |
 | Front fender (not in the parts list) | Photo straight from the side, taken from far away. |
 | Roof (not in the parts list) | Photo straight from the side, taken from far away. |
-| Grille (not in the parts list) | Photo straight from the front. |
+| Grille (not in the parts list) | Photo straight from the front, the height of the bar, and the outside diameter of the center ring. |
 | Instrument panel (not in the parts list) | Photo of the instrument panel straight on. |
 | Gauges (not in the parts list) | Photo of the instrument panel straight on. |
 
@@ -80,12 +80,16 @@ Five sets of photos settle the most:
 | Starter motor | Length and diameter of the body. |
 | Ignition coil | Photo showing where the coil is bolted. |
 | Ignition switch | Distance from the steering column to the key. |
-| Right tail lamp | Outside diameter of the chrome ring and how far the lens stands out. |
-| Left tail lamp | Outside diameter of the chrome ring and how far the lens stands out. |
+| Headlamp ring (not in the parts list) | Outside diameter and depth of the painted headlamp door. |
+| Right tail lamp | Outside diameter of the chrome band and how far the lens stands out. |
+| Left tail lamp | Outside diameter of the chrome band and how far the lens stands out. |
 | Door (not in the parts list) | Length of the door at the belt and at the sill. |
 | Quarter panel (not in the parts list) | Length from the door to the tail lamp. |
 | Hood (not in the parts list) | Length of the hood and its width at the back. |
-| Side trim (not in the parts list) | Photo of the trim behind the door. |
+| Side trim (not in the parts list) | Height of the molding on the door and at the tail lamp, and a straight-on photo of the wedge behind the door and of the stone shield. |
+| Window trim (not in the parts list) | Photo of the molding at the foot of the rear roof post, and the height of the belt molding. |
+| Front bumper (not in the parts list) | Height of the bumper face and distance between the guards. |
+| Rear bumper (not in the parts list) | Height of the bumper face and distance between the guards. |
 | Quarter panel script, "Crestline" | Length of the script and its distance from the door. |
 | Crest emblem, door, quarter and back seat | Which of those places carry one on your car, and its height. |
 | Windshield seal, hardtop and convertible | Length around the windshield opening. |
@@ -138,10 +142,16 @@ Five sets of photos settle the most:
 | Horn button / horn ring spring | Diameter and free length. |
 | Drag link seals, set of 4 | Outside diameter of one seal. |
 | Battery | Distance from the battery to the radiator and to the fender. |
+| Headlamp (not in the parts list) | How far the front of the lamp sits behind the edge of the headlamp door. |
 | Trunk lid (not in the parts list) | Length of the lid over the curve. |
-| Front bumper (not in the parts list) | Height of the bumper face. |
-| Rear bumper (not in the parts list) | Height of the bumper face. |
-| Front hood emblem bezel | Height and width of the bezel. |
+| Belt script (not in the parts list) | Length of the small Victoria script on the door belt and its distance from the door edge. |
+| Parking lamp lens (not in the parts list) | Diameter of the parking lamp lens. |
+| Plate (not in the parts list) | Photo of the plate bracket. |
+| Hood ornament (not in the parts list) | Length of the ornament and its distance from the front edge of the hood. |
+| Door handle (not in the parts list) | Distance from the handle to the rear edge of the door and to the belt molding. |
+| Mirror (not in the parts list) | Whether your car has an outside mirror, on which side, and its diameter. |
+| Wiper (not in the parts list) | Length of the wiper arm and blade. |
+| Front hood emblem bezel | Height and width of the crest and its distance from the front edge of the hood. |
 | Front fender emblem, "V8" | Height of the emblem and its distance from the headlamp. |
 | Trunk emblem | Width across the emblem and its height above the plate. |
 | Hood to cowl lace | Width of the lace. |
