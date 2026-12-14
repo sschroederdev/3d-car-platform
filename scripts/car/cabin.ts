@@ -6,7 +6,7 @@
 // that has to follow the body shell are surfaces built here, because they take their shape from the functions in body.ts.
 import * as THREE from "three";
 import { C, ball, bothSides, box, crisp, cyl, deg, ink, lathe, mirror, part, pipe, skin, slab, solid, turn, type Geo, type P2, type P3 } from "./kit";
-import { GOLD, curve, glassEdge, glassZ, header, rearBase, rearGlassAt, rearTop, railY, railZ, roofAt, sideZ, windowRear, windshieldBase } from "./body";
+import { GOLD, curve, firewallX, flat, glassEdge, glassZ, header, rearBase, rearGlassAt, rearTop, railY, railZ, ridge, roofAt, sideZ, windowRear, windshieldBase } from "./body";
 import { INTERIOR } from "./colors";
 import { DASH_X } from "./layout";
 import { tone } from "./solidcraft/interior-parts";
@@ -43,8 +43,8 @@ function track(pts: P2[], side = 1) {
 /** Stations between seams, close together next to each seam so the stitching shows. */
 const stations = (seams: number[], near = 0.22, far = 1.1) => merge(...seams.slice(1).map((b, i) => { const a = seams[i], l = b - a; return l > far * 2.6 ? [a, a + near, a + far, (a + b) / 2, b - far, b - near, b] : [a, a + Math.min(near, l / 4), (a + b) / 2, b - Math.min(near, l / 4), b]; }));
 /** Stuffed panel sewn along `across` (lengths on the track) and `down` (z), with the outer edges tucked in. `warp` bends the upper edge. */
-function tufted(t: ReturnType<typeof track>, across: number[], down: number[], o: { puff?: number; buttons?: P2[]; warp?: (z: number) => number } = {}): Geo {
-  const puff = o.puff ?? 0.42, S = stations(across), Z = stations(down), last = across[across.length - 1], near = (v: number, l: number[]) => Math.min(...l.map((q) => Math.abs(v - q)));
+function tufted(t: ReturnType<typeof track>, across: number[], down: number[], o: { fine?: boolean; puff?: number; buttons?: P2[]; warp?: (z: number) => number } = {}): Geo {
+  const puff = o.puff ?? 0.42, S = o.fine ? merge(stations(across), range(across[0], across[across.length - 1], 18)) : stations(across), Z = o.fine ? merge(stations(down), range(-11, 11, 22)) : stations(down), last = across[across.length - 1], near = (v: number, l: number[]) => Math.min(...l.map((q) => Math.abs(v - q)));
   return skin(S.map((d) => Z.map((z): P3 => {
     const edge = Math.min(d - across[0], last - d, z - down[0], down[down.length - 1] - z), gap = Math.min(near(d, across), near(z, down));
     const dimple = (o.buttons ?? []).reduce((a, [bs, bz]) => a + 0.34 * Math.exp(-(((d - bs) ** 2 + (z - bz) ** 2) / 1.3)), 0);
@@ -60,9 +60,10 @@ const round = (pts: P2[], n = 30): P2[] => new THREE.CatmullRomCurve3(pts.map(([
 const padded = (outline: P2[], z0: number, z1: number, bevel = 1.3) => slab(round(outline), "z", z0, z1 - z0, { bevel, seg: 4 });
 
 /** Lift anything that would sink into the floor or its hump. */
-const above = (g: Geo) => { const p = g.getAttribute("position"); for (let i = 0; i < p.count; i++) p.setY(i, Math.max(p.getY(i), floorAt(p.getX(i), p.getZ(i)) + 0.15)); g.computeVertexNormals(); return g; };
+const above = (g: Geo) => { const p = g.getAttribute("position"); for (let i = 0; i < p.count; i++) p.setY(i, Math.max(p.getY(i), floorAt(p.getX(i), p.getZ(i)) + 0.3)); g.computeVertexNormals(); return g; };
+const inset = (o: P2[], d = 0.35): P2[] => { const c = [0, 1].map((k) => o.reduce((a, p) => a + p[k], 0) / o.length); return o.map(([x, y]) => { const l = Math.hypot(c[0] - x, c[1] - y); return [x + ((c[0] - x) / l) * d, y + ((c[1] - y) / l) * d]; }); };
 /** Seat cushion stuffing: two padded ends and a middle that clears the hump. */
-const stuffing = (outline: P2[], w: number) => { const ring = round(outline); return [padded(outline, 10.6, w), padded(outline, -w, -10.6), above(skin(range(-11.4, 11.4, 24).map((z) => [...ring, ring[0]].map(([x, y]): P3 => [x, y, z]))))]; };
+const stuffing = (outline: P2[], w: number) => { outline = inset(outline); const ring = round(outline); return [padded(outline, 10.6, w), padded(outline, -w, -10.6), above(skin(range(-11.4, 11.4, 24).map((z) => [...ring, ring[0]].map(([x, y]): P3 => [x, y, z]))))]; };
 
 function seats() {
   // Front cushion edge 13.0 in above the floor and 18.2 in deep; the seat back starts 13.8 in behind the wheel.
@@ -78,7 +79,7 @@ function seats() {
     return [ink(TRIM, padded(squab, lo, hi)), ink(VINYL, tufted(bt, [0, bt.len * 0.54, bt.len], z, { buttons: b.map(([d, v]): P2 => [d * (1 - drop(v) * 0.22), v]), warp: drop }), ...b.map(([d, v]) => button(bt, [d * (1 - drop(v) * 0.22), v]))), ink(VINYL, piping(bt, (v) => bt.len * (1 - drop(v)), Z, 0.14, 0.1))];
   };
   part(s, "standin_cabin_front_seat", "cloth", [0, 14, 0], [
-    ink(VINYL, ...stuffing(cushion, W), tufted(ct, [0, roll * 0.52, roll], cz, { buttons: cb }), above(tufted(ct, [roll, ct.len], [cz[0], cz[2], cz[4], cz[6], cz[8]], { puff: 0.5 })), piping(ct, () => roll, range(cz[0], cz[8], 10)), ...cb.map((b) => button(ct, b))), ...half(1), ...half(-1),
+    ink(VINYL, ...stuffing(cushion, W), tufted(ct, [0, roll * 0.52, roll], cz, { buttons: cb }), above(tufted(ct, [roll, ct.len], [cz[0], cz[2], cz[4], cz[6], cz[8]], { puff: 0.5, fine: true })), piping(ct, () => roll, range(cz[0], cz[8], 10)), ...cb.map((b) => button(ct, b))), ...half(1), ...half(-1),
   ], { sourced: "Cushion edge 13.0 in above the floor, cushion 18.2 in deep, seat back 13.8 in behind the wheel.", need: "Width of the cushion, height of the seat back above it, and a photo of the seat covers: their greens are only matched to the Skyhaze Green paint.", value: 1 });
   part(s, "standin_cabin_seat_frame", "paint", [0, 8, 0], [solid("seatBase").translate(back + 8.1, FLOOR + 0.3, 0), ink(C.chrome, ...[-1, 1].flatMap((k) => [box([back - 3.2, top - 2.3, k * 27.75], [4.0, 1.5, 0.3], 0.1), cyl([back - 4.2, top - 2.3, k * 27.7], [back - 4.2, top - 2.3, k * 28.1], 0.55, 0.5, 14)]))], { need: "Height of the painted skirt under the front seat, and its length.", value: 3 });
 
@@ -91,7 +92,7 @@ function seats() {
   // Seam down the middle of the painted-color shell, just proud of it.
   const seam = round(rs, 60).filter(([x, y]) => y > rTop + 8.6 && x > b - 7.4).map(([x, y]): P3 => [x + 0.02, y + 0.02, 0]).sort((p, q) => q[0] - p[0]);
   part(s, "standin_cabin_rear_seat", "cloth", [-10, 14, 0], [
-    ink(VINYL, ...stuffing(rc, R), tufted(rt, [0, rr * 0.5, rr], rz, { buttons: rb }), above(tufted(rt, [rr, rt.len], [rz[0], rz[2], rz[4], rz[6], rz[8]], { puff: 0.5 })), piping(rt, () => rr, range(rz[0], rz[8], 10)), ...rb.map((q) => button(rt, q))),
+    ink(VINYL, ...stuffing(rc, R), tufted(rt, [0, rr * 0.5, rr], rz, { buttons: rb }), above(tufted(rt, [rr, rt.len], [rz[0], rz[2], rz[4], rz[6], rz[8]], { puff: 0.5, fine: true })), piping(rt, () => rr, range(rz[0], rz[8], 10)), ...rb.map((q) => button(rt, q))),
     ink(TRIM, padded(rs, -R, R, 1.6)), ink(VINYL, tufted(st, [0, st.len * 0.55, st.len], rz, { buttons: sb }), piping(st, () => st.len, range(rz[0], rz[8], 10)), ...sb.map((q) => button(st, q))), ink(tone(0.55), pipe(seam, 0.1, 24, 6)),
   ], { sourced: "Cushion edge 13.5 in above the floor, cushion 19.0 in deep.", need: "Width of the cushion, height of the seat back, and a photo of the covers for their color.", value: 2 });
   // Shelf from the top of the seat back to the rear window.
@@ -182,28 +183,25 @@ function controls() {
 }
 
 // ---- floor ----
-// Heights of the floor pan, its hump and the firewall as drawn by inner() in body.ts. They are not exported there, so keep these in step.
-const ridge = curve([35, 27.8], [28, 27.6], [20, 24.6], [10, 22], [0, 19.6], [-20, 18.4], [-36, 21]), pan = curve([35, 20], [31, 14.5], [27, 13.1], [-29, 13.1], [-33, 14.4], [-36, 15.4], [-40, 20.5], [-46, 24.5]);
-const firewall = curve([20, 35], [28, 35.2], [36, 36.2], [42, 39.5], [45, 41]);
-const low = (x: number) => pan(x) + 0.35;
-const floorAt = (x: number, z: number) => { const e = ease((10.3 - Math.abs(z)) / 5); return low(x) + (Math.max(ridge(x) + 0.4, low(x)) - low(x)) * e; };
+/** Top of the carpet: the floor pan of body.ts with 0.35 in of padding and pile, flat over the pressed ribs. */
+const floorAt = (x: number, z: number) => { const f = flat(x); return f + (Math.max(f, ridge(x)) - f) * ease((10.35 - Math.abs(z)) / 5) + 0.35; };
 function floor() {
-  // It runs out to the side trim ahead of and behind the sill plates.
-  const out = (x: number) => (x > 28.1 || x < -14.1 ? wall(x, 14) : 30.5), X = [34.6, 34, 33.3, 32.6, 31.8, 31, 30, 29, 28, 27, 25, 20, 14, 7, 0, -10, -14, -14.3, -20, -29, -33, -36];
+  // It runs out under the sill plates and to the inner body panels.
+  const out = (x: number) => (x > 30.2 ? 29.9 : x > -14.1 ? 29.6 : 30.35), X = [34.6, 34, 33.3, 32.6, 31.8, 31, 30, 29, 28, 27, 25, 20, 14, 7, 0, -10, -14, -14.3, -20, -29, -33, -36];
   part(s, "standin_cabin_carpet", "cloth", [0, -8, 0], ink(MAT, skin(X.map((x) => [...range(-out(x), -10.3, 3), ...range(-9.4, 9.4, 14), ...range(10.3, out(x), 3)].map((z): P3 => [x, floorAt(x, z), z])))), { need: "Photo of the carpet or mats, for their color.", value: 3 });
   // Dark pad over the firewall, from the toe board up behind the panel.
-  part(s, "standin_cabin_firewall_pad", "rubber", [6, 2, 0], ink(0x26282a, skin([20.2, 23, 26, 28.4, 31, 34, 37, 40].map((y) => range(-29.4, 29.4, 14).map((z): P3 => [firewall(y) - 0.45 - (y < 28.5 && Math.abs(z) < 10 ? 0.6 : 0) - Math.max(0, Math.abs(z) - 20) * 0.35, y, z])))), { need: "Photo of the firewall under the panel, to see what covers it.", value: 3 });
+  part(s, "standin_cabin_firewall_pad", "rubber", [6, 2, 0], ink(0x26282a, skin([20.2, 21.5, 23, 24.5, 26, 27.2, 28.4, 31, 34, 37, 40].map((y) => merge(range(-29.9, 29.9, 14), range(-11, 11, 44)).map((z): P3 => [firewallX(y, z) - 0.6 - (y < 28.5 && Math.abs(z) < 10 ? 0.6 : 0), Math.max(y, floorAt(34, z) - 0.1), z])))), { need: "Photo of the firewall under the panel, to see what covers it.", value: 3 });
   // Ribbed rubber mats over the carpet in front.
   const mat = skin([31, 30, 29, 28, 27, 25, 20, 17].map((x, i, l) => range(11.2, 27.6, 54).map((z, j): P3 => [x, floorAt(x, z) + (i === 0 || i === l.length - 1 || j < 2 || j > 52 ? 0.12 : 0.22 + (j % 3 ? 0 : 0.13)), z])));
   part(s, "standin_cabin_floor_mats", "rubber", [0, -4, 0], ink(C.rubber, mat, mirror(mat)), { need: "Photo of the front floor.", value: 3 });
-  bothSides(s, "standin_cabin_sill_plate", "steel", [0, -4, 14], [solid("sillPlate").translate(7, FLOOR + 0.55, 30.5), ink(C.rubber, pipe(range(-16.4, 30.6, 8).map((x): P3 => [x, Y.foot - 0.15, wall(x, Y.foot) + 0.1]), 0.34, 24, 8))], { need: "Length and width of the sill plate.", value: 3 });
+  bothSides(s, "standin_cabin_sill_plate", "steel", [0, -4, 14], [solid("sillPlate").translate(7, FLOOR + 0.55, 27.9), ink(C.rubber, pipe(range(-15.6, 28.9, 8).map((x): P3 => [x, Y.foot - 0.35, 31.1]), 0.24, 24, 8))], { need: "Length and width of the sill plate.", value: 3 });
   // Trim ahead of the doors, down to the floor.
-  bothSides(s, "standin_cabin_kick_panel", "cloth", [6, 0, 10], ink(MAT, skin([31.0, 31.5, 31.9].map((x) => [floorAt(x, 29) + 0.2, 22, 30, 38].map((y): P3 => [x, y, 29.9 + (x - 31) * 0.1])))));
+  bothSides(s, "standin_cabin_kick_panel", "cloth", [6, 0, 10], ink(MAT, skin([29.7, 30.4, 31, 31.5, 31.9].map((x) => [floorAt(x, 29) + 0.1, 22, 30, 38].map((y): P3 => [x, y, 30.3 - Math.max(0, x - 30.4) * 0.2])))));
 }
 
 // ---- doors, quarters, roof ----
-/** Inner face of the doors and quarters: flat above the arm rest, leaning out toward the sill. */
-const wall = (x: number, y: number) => Math.min(sideZ(x, 30) - 4.4, glassZ(42) - 0.9) + (y < 30 ? ((30 - y) / 16) * 1.2 : 0);
+/** Inner face of the doors and quarters: flat above the arm rest. The doors lean out toward the sill; the quarters stay inside the body's inner panel. */
+const wall = (x: number, y: number) => Math.min(sideZ(x, 30) - 4.4, glassZ(42) - 0.9) + (y < 30 && x > -16.5 ? ((30 - y) / 16) * 1.2 : 0);
 /** Heights of the bands on the side trim, from the kick strip up to the painted sill. */
 const Y = { foot: 13.9, kick: 15.0, strip: 26.3, band: 30.0, rib: 37.6, molding: 38.6, top: 41.4 };
 const sheetOn = (xs: number[], ys: number[], lift = 0) => skin(xs.map((x) => ys.map((y): P3 => [x, y, wall(x, y) - lift])));
@@ -217,7 +215,7 @@ const squaresOn = (xs: number[], ys: number[]) => { const X = stations(xs, 0.2, 
 const hang = (name: string, x: number, y: number) => solid(name).translate(x, y, wall(x, y) - 0.1);
 
 function sides() {
-  const F = 30.5, B = -16.2, at = (t: number) => F + (B - F) * t, xs = range(F, B, 8);
+  const F = 29.4, B = -15.9, at = (t: number) => F + (B - F) * t, xs = range(F, B, 8);
   const front = curve([Y.band, at(0.075)], [32, at(0.1)], [34, at(0.135)], [36, at(0.165)], [Y.rib, at(0.23)]);
   bothSides(s, "standin_cabin_door_trim", "cloth", [0, 0, 14], [
     ink(INTERIOR, capOn(xs)), ink(RIBBED, ribbedOn(front, B)), ink(BAND, sheetOn(xs, [Y.strip, Y.band], 0.05), sheetOn(xs, [Y.foot, Y.kick], 0.05)), ink(VINYL, squaresOn(range(F, B, 6), [Y.kick, (Y.kick + Y.strip) / 2, Y.strip])), hang("armRest", at(0.475), 28.2),

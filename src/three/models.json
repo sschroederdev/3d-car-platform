@@ -259,6 +259,8 @@
       "standin_body_quarter_glass",
       "standin_body_floor",
       "standin_body_firewall",
+      "standin_body_door_opening__rh",
+      "standin_body_door_opening",
       "standin_body_inner_fender__rh",
       "standin_body_inner_fender",
       "standin_body_radiator_support",
@@ -950,6 +952,10 @@
       },
       "standin_body_rear_window": {
         "sourced": "56.9 in wide and 43 degrees from upright, as published. Ford gives this for the Customline sedan, so a Crestline may differ."
+      },
+      "standin_body_floor": {
+        "need": "Height of the floor above the ground at the front seat, and width and height of the tunnel there.",
+        "value": 3
       },
       "standin_body_side_trim": {
         "sourced": "Follows the published width over the moldings. Ford gives this for the Customline sedan, so a Crestline may differ.",
