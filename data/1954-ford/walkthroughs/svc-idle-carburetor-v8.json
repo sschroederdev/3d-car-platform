@@ -95,7 +95,7 @@
     },
     {
       "title": "Make the first mixture setting",
-      "text": "With the engine off, find the two idle mixture screws low on the carburetor. Turning a screw in makes the mixture leaner, and turning it out makes it richer. Turn each one in gently until it just touches, then back it out to the first setting in the specs.\nOn a Fordomatic car: page 48 sends carburetor adjustments to the Fordomatic section, but that section changes only the idle speed and linkage. It gives no mixture steps, so using these ones is our assumption.",
+      "text": "With the engine off, find the two idle mixture screws low on the carburetor. Turning a screw in makes the mixture leaner, and turning it out makes it richer. Turn each one in gently until it just touches, then back it out to the first setting in the specs.\n\nOn a Fordomatic car: page 48 sends carburetor adjustments to the Fordomatic section, but that section changes only the idle speed and linkage. It gives no mixture steps, so using these ones is our assumption.",
       "part_ids": [
         "carburetor"
       ],
@@ -140,7 +140,7 @@
     },
     {
       "title": "Set idle speed: Fordomatic",
-      "text": "Put the selector in neutral (N) before starting. With the engine warm, turn the idle speed screw until the tachometer reads the Fordomatic figure.\nIf the anti-stall dashpot holds the throttle open and you cannot get down to speed, loosen its locknut and turn its adjusting screw clockwise until you can.\nFord's two sources disagree here. The shop manual gives the lower Fordomatic figure, and the specification sheet gives one higher figure without naming a transmission. Both are in the specs.",
+      "text": "Put the selector in neutral (N) before starting. With the engine warm, turn the idle speed screw until the tachometer reads the Fordomatic figure.\n\nIf the anti-stall dashpot holds the throttle open and you cannot get down to speed, loosen its locknut and turn its adjusting screw clockwise until you can.\n\nFord's two sources disagree here. The shop manual gives the lower Fordomatic figure, and the specification sheet gives one higher figure without naming a transmission. Both are in the specs.",
       "part_ids": [
         "carburetor"
       ],

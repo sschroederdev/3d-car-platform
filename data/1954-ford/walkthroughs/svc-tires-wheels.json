@@ -68,7 +68,7 @@
   "steps": [
     {
       "title": "Read the tire size",
-      "text": "Find the size on the sidewall of each tire, including the spare. Compare it with the sizes in the specs, and use the line that matches your transmission.\nThese pressures are for the original tire sizes. If your tires are another size or type, such as radials, follow the tire maker instead.",
+      "text": "Find the size on the sidewall of each tire, including the spare. Compare it with the sizes in the specs, and use the line that matches your transmission.\n\nThese pressures are for the original tire sizes. If your tires are another size or type, such as radials, follow the tire maker instead.",
       "part_ids": [
         "wheel"
       ],
