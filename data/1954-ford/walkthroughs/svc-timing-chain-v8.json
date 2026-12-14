@@ -1,0 +1,273 @@
+{
+  "id": "svc-timing-chain-v8",
+  "title": "Timing chain and sprocket replacement",
+  "system_id": "engine",
+  "summary": "Take off the front of the 239 V8, replace the timing chain and sprockets with the marks lined up, and put it back together.",
+  "applies_to": "239 V8 (EBU). The procedure comes from a 1954 to 1962 Y-block guide, because the engine overhaul pages of Ford's 1954 supplement are not in the scan; torques and capacities are Ford's 1954 values.",
+  "interval": "Only when needed. The book says the chain normally lasts past 100,000 miles.",
+  "difficulty": "involved",
+  "tools": [
+    "Socket set and breaker bar",
+    "Torque wrench (ft-lb)",
+    "Damper puller that bolts to the hub",
+    "Gasket scraper",
+    "Drain pans for oil and coolant"
+  ],
+  "supplies": [
+    "Timing chain and both sprockets",
+    "Front cover gasket set and crankshaft front seal",
+    "Oil pan gasket set",
+    "Engine oil",
+    "Coolant"
+  ],
+  "specs": [
+    {
+      "label": "Chain pins between the sprocket timing marks",
+      "value": "12",
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.15 Toboldt, Fix Your Ford (1962) p.16",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Normal chain life",
+      "value": "Usually needs no replacement before about 100,000 miles",
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.15",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Camshaft sprocket bolt torque",
+      "value": "35 to 45 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Vibration damper to crankshaft torque",
+      "value": "85 to 95 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Cylinder front cover torque (V8)",
+      "value": "23 to 28 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)",
+      "confidence": "unverified",
+      "notes": "The six is 6 to 9 ft-lb on the same line; use the 8 Cyl. column."
+    },
+    {
+      "label": "Water pump to block or front cover torque (V8)",
+      "value": "12 to 15 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Oil pan to block torque",
+      "value": "12 to 15 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Fan belt deflection (V8)",
+      "value": "1/2 in between the generator and water pump pulleys",
+      "source_ref": "Ford 7098-54 p.157 (scan PDF p.51)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Cooling system capacity by radiator",
+      "value": "AD-8005-G-J 15 qt; AD-8005-H 15 qt (extra cooling); AE-8005-G-H 20 qt; AE-8005-J 19.5 qt (extra cooling). Add 1 qt with a heater.",
+      "source_ref": "Ford 7098-54 p.157 (scan PDF p.51)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Oil capacity (V8)",
+      "value": "5 qt",
+      "source_ref": "Ford 7098-54 p.153 (scan PDF p.49)",
+      "confidence": "unverified",
+      "notes": "On p.153 the footnote \"add 1 qt. with filter element change\" is printed on the six's figure only, so check how much the V8 filter takes on your car."
+    },
+    {
+      "label": "Initial timing (V8)",
+      "value": "3 degrees BTDC with standard or overdrive transmission; 6 degrees BTDC with Fordomatic",
+      "source_ref": "Ford 7098-54 p.40 (scan PDF p.5) Ford 7098-54 p.158 (scan PDF p.52)",
+      "confidence": "unverified"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Disconnect the battery and drain",
+      "text": "Disconnect the battery ground strap. Drain the cooling system and the engine oil.",
+      "part_ids": [
+        "battery",
+        "cooling_radiator"
+      ],
+      "spec_refs": [
+        8,
+        9
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.15"
+    },
+    {
+      "title": "Remove the radiator",
+      "text": "Disconnect the hoses and remove the radiator to get room at the front of the engine.",
+      "part_ids": [
+        "cooling_radiator",
+        "cooling_upper_hose",
+        "cooling_lower_hose"
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.15"
+    },
+    {
+      "title": "Remove the fuel pump",
+      "text": "The fuel pump bolts to the left side of the front cover. Disconnect the fuel lines, and the vacuum lines too if it is the combination fuel and vacuum pump, then unbolt the pump.",
+      "part_ids": [
+        "fuel_pump_v8"
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.15 Toboldt, Fix Your Ford (1962) p.20"
+    },
+    {
+      "title": "Remove the belt, fan and pulleys",
+      "text": "Remove the drive belt, the fan with its spacer, and the pulley.",
+      "part_ids": [
+        "cooling_fan_belt_v8",
+        "cooling_fan_v8"
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.15"
+    },
+    {
+      "title": "Remove the crankshaft damper",
+      "text": "Remove the damper retaining bolt and pull the damper off the crankshaft with a puller that bolts to the hub.",
+      "part_ids": [
+        "engine_crank_pulley_239"
+      ],
+      "caution": "Do not pull on the outer ring of the damper; it can separate from the hub.",
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.15"
+    },
+    {
+      "title": "Remove the stabilizer bar and oil pan",
+      "text": "Unbolt the front stabilizer bar, then remove the oil pan as in the Oil pan removal walkthrough.",
+      "part_ids": [
+        "engine_oil_pump_239"
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.15"
+    },
+    {
+      "title": "Power steering cars: free the pump",
+      "text": "If the car has power steering, unbolt the power steering pump bracket from the water pump and tie the pump up so it does not drain.",
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.15"
+    },
+    {
+      "title": "Remove the front cover",
+      "text": "Remove the cylinder front cover bolts and take off the cover.",
+      "part_ids": [
+        "cooling_water_pump_v8"
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.15"
+    },
+    {
+      "title": "Line up the timing marks",
+      "text": "Remove the oil slinger from the crankshaft. Turn the engine until the timing marks on both sprockets are on the same side (the book says the right side), and count 12 chain pins between the two marks. Write down or photograph how it looks.",
+      "part_ids": [
+        "engine_timing_chain",
+        "engine_cam_sprocket"
+      ],
+      "spec_refs": [
+        0
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.15"
+    },
+    {
+      "title": "Remove the sprockets and chain",
+      "text": "Remove the camshaft sprocket bolt, washer and spacer, and the fuel pump eccentric from the end of the camshaft. Slide both sprockets and the chain off together.",
+      "part_ids": [
+        "engine_timing_chain",
+        "engine_cam_sprocket",
+        "engine_cam_239",
+        "engine_crankshaft_239"
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.15"
+    },
+    {
+      "title": "Inspect",
+      "text": "Look at the sprocket teeth for hooked or worn tips and at the chain for stretch and side play. Replace the chain and both sprockets as a set if any of them is worn.",
+      "part_ids": [
+        "engine_timing_chain",
+        "engine_cam_sprocket"
+      ]
+    },
+    {
+      "title": "Fit the chain and sprockets",
+      "text": "Put the chain on both sprockets with 12 pins between the two timing marks, as it was when it came apart. Slide them on together with the sprocket keys in their keyways.",
+      "part_ids": [
+        "engine_timing_chain",
+        "engine_cam_sprocket"
+      ],
+      "spec_refs": [
+        0
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.16"
+    },
+    {
+      "title": "Fit the eccentric and camshaft bolt",
+      "text": "Install the fuel pump eccentric, spacer, washer and bolt, and torque the bolt. Recount the 12 pins.",
+      "part_ids": [
+        "engine_cam_sprocket"
+      ],
+      "spec_refs": [
+        0,
+        2
+      ],
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50) Toboldt, Fix Your Ford (1962) p.15 Toboldt, Fix Your Ford (1962) p.16"
+    },
+    {
+      "title": "Refit the slinger and front cover",
+      "text": "Refit the oil slinger. Fit the front cover with a new gasket and a new crankshaft seal, and torque the bolts.",
+      "part_ids": [
+        "engine_crankshaft_239"
+      ],
+      "spec_refs": [
+        4
+      ],
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)"
+    },
+    {
+      "title": "Refit the damper",
+      "text": "Press the damper back on and torque its bolt.",
+      "part_ids": [
+        "engine_crank_pulley_239"
+      ],
+      "spec_refs": [
+        3
+      ],
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)"
+    },
+    {
+      "title": "Reassemble the front of the engine",
+      "text": "Refit the oil pan, stabilizer bar, fuel pump, power steering pump bracket, pulley, fan and belt, and the radiator and hoses. Set belt tension.",
+      "part_ids": [
+        "fuel_pump_v8",
+        "cooling_fan_v8",
+        "cooling_fan_belt_v8",
+        "cooling_radiator"
+      ],
+      "spec_refs": [
+        5,
+        6,
+        7
+      ],
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50) Ford 7098-54 p.157 (scan PDF p.51)"
+    },
+    {
+      "title": "Refill and check timing",
+      "text": "Refill the oil and coolant, start the engine and look for leaks. Check the ignition timing with a timing light.",
+      "part_ids": [
+        "distributor"
+      ],
+      "spec_refs": [
+        8,
+        9,
+        10
+      ],
+      "source_ref": "Ford 7098-54 p.153 (scan PDF p.49) Ford 7098-54 p.157 (scan PDF p.51) Ford 7098-54 p.158 (scan PDF p.52)"
+    }
+  ],
+  "source_ref": "Toboldt, Fix Your Ford (1962) p.15 Toboldt, Fix Your Ford (1962) p.16 Toboldt, Fix Your Ford (1962) p.20 Ford 7098-54 p.40 (scan PDF p.5) Ford 7098-54 p.153 (scan PDF p.49) Ford 7098-54 p.155 (scan PDF p.50) Ford 7098-54 p.157 (scan PDF p.51) Ford 7098-54 p.158 (scan PDF p.52)",
+  "status": "draft"
+}

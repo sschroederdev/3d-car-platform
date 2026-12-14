@@ -1,0 +1,157 @@
+{
+  "id": "svc-oil-pan-v8",
+  "title": "Oil pan removal and installation",
+  "system_id": "engine",
+  "summary": "Drop the oil pan on the 239 V8 to replace the gaskets, clean the pickup or reach the bottom end, and put it back.",
+  "applies_to": "239 V8 (EBU). The procedure comes from a 1954 to 1962 Y-block guide, because the engine overhaul pages of Ford's 1954 supplement are not in the scan; torques and capacities are Ford's 1954 values.",
+  "interval": "Only when needed: leaking pan gaskets, or to reach the oil pump pickup, rods or main bearings.",
+  "difficulty": "involved",
+  "tools": [
+    "Jack and jack stands",
+    "Socket set",
+    "Torque wrench (ft-lb)",
+    "Drain pan",
+    "Gasket scraper"
+  ],
+  "supplies": [
+    "Oil pan gasket set with end seals",
+    "O-ring for the oil pump inlet tube",
+    "Engine oil"
+  ],
+  "specs": [
+    {
+      "label": "Oil pan to block torque",
+      "value": "12 to 15 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Oil pump to block torque (V8)",
+      "value": "12 to 15 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)",
+      "confidence": "unverified",
+      "notes": "The six is 30 to 35 ft-lb on the same line; use the 8 Cyl. column."
+    },
+    {
+      "label": "Oil pump to oil pan tube nut torque (V8)",
+      "value": "10 to 12 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Oil pump cover plate torque",
+      "value": "12 to 15 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Oil capacity (V8)",
+      "value": "5 qt",
+      "source_ref": "Ford 7098-54 p.153 (scan PDF p.49)",
+      "confidence": "unverified",
+      "notes": "On p.153 the footnote \"add 1 qt. with filter element change\" is printed on the six's figure only, so check how much the V8 filter takes on your car."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Raise and support the car",
+      "text": "Raise the front of the car and set it on jack stands. Disconnect the battery ground strap, because the starter comes off.",
+      "part_ids": [
+        "battery"
+      ]
+    },
+    {
+      "title": "Drain the oil",
+      "text": "Drain the crankcase.",
+      "part_ids": [
+        "engine_block_239"
+      ],
+      "caution": "Hot oil burns. Let the engine cool first.",
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.14"
+    },
+    {
+      "title": "Remove the dipstick, splash aprons and covers",
+      "text": "Remove the oil level indicator (dipstick) and the engine front splash aprons. On a Fordomatic car also remove the converter housing cover. Remove the starter and the front cover of the flywheel housing.",
+      "part_ids": [
+        "starter"
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.14"
+    },
+    {
+      "title": "Drop the steering idler arm support",
+      "text": "Remove the two bolts that hold the steering idler arm support to the frame and pull the linkage down for clearance.",
+      "caution": "The book prints this for \"1953 models\". There was no overhead valve Ford V8 in 1953, so it is likely meant for 1954; check your car.",
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.14"
+    },
+    {
+      "title": "Free the oil pump inlet tube",
+      "text": "The oil pump sits outside the crankcase and draws oil through a tube from the pan. Disconnect the tube at the pump, where it seals with an O-ring, and loosen it at the pan so the pan can come down. The book lists the inlet tube step only for later engines; look at how yours is fastened before forcing anything.",
+      "part_ids": [
+        "engine_oil_pump_239"
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.14"
+    },
+    {
+      "title": "Put No. 1 at top center",
+      "text": "Turn the engine until No. 1 piston is at top center.",
+      "part_ids": [
+        "engine_crankshaft_239"
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.14"
+    },
+    {
+      "title": "Remove the pan",
+      "text": "Remove the pan bolts and lower the pan.",
+      "caution": "Support the pan as the last bolts come out; it still holds some oil.",
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.14"
+    },
+    {
+      "title": "Clean and inspect",
+      "text": "Clean the pan, the pickup screen and both gasket surfaces. Look in the pan for metal flakes or bearing material before you wash it out."
+    },
+    {
+      "title": "Install the pan",
+      "text": "Fit new pan gaskets and end seals, raise the pan into place and torque the bolts evenly.",
+      "part_ids": [
+        "engine_block_239"
+      ],
+      "spec_refs": [
+        0
+      ],
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)"
+    },
+    {
+      "title": "Reconnect the inlet tube",
+      "text": "Use a new O-ring at the pump. Tighten the tube nut at the pan and any pump bolts you loosened.",
+      "part_ids": [
+        "engine_oil_pump_239"
+      ],
+      "spec_refs": [
+        1,
+        2
+      ],
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50) Toboldt, Fix Your Ford (1962) p.14"
+    },
+    {
+      "title": "Reassemble",
+      "text": "Refit the idler arm support bolts, the flywheel housing cover, starter, converter housing cover if fitted, splash aprons and dipstick.",
+      "part_ids": [
+        "starter"
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.14"
+    },
+    {
+      "title": "Refill and check",
+      "text": "Fill with oil, start the engine and check that the oil pressure warning light goes out within a few seconds. Look for leaks at the pan and the inlet tube.",
+      "part_ids": [
+        "engine_oil_pressure_sender"
+      ],
+      "spec_refs": [
+        4
+      ],
+      "source_ref": "Ford 7098-54 p.153 (scan PDF p.49)"
+    }
+  ],
+  "source_ref": "Toboldt, Fix Your Ford (1962) p.14 Ford 7098-54 p.153 (scan PDF p.49) Ford 7098-54 p.155 (scan PDF p.50)",
+  "status": "draft"
+}

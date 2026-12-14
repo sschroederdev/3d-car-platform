@@ -1,0 +1,289 @@
+{
+  "id": "svc-head-gasket-v8",
+  "title": "Cylinder head gasket replacement",
+  "system_id": "engine",
+  "summary": "Remove one or both cylinder heads on the 239 V8, check the surfaces, fit a new gasket and torque the heads down in sequence.",
+  "applies_to": "239 V8 (EBU). The procedure comes from a 1954 to 1962 Y-block guide, because the engine overhaul pages of Ford's 1954 supplement are not in the scan; torques and capacities are Ford's 1954 values.",
+  "interval": "Only when needed: coolant in the oil, oil or water leaking at the head joint, combustion gas in the cooling system, or low compression in neighboring cylinders.",
+  "difficulty": "involved",
+  "tools": [
+    "Socket set and breaker bar",
+    "Torque wrench (ft-lb), and an inch-pound wrench for the rocker covers",
+    "Gasket scraper",
+    "Steel straightedge and feeler gauges",
+    "Oilstone",
+    "Drain pan",
+    "Tags or tape for labeling wires and hoses",
+    "Push rod holder (a board with numbered holes)"
+  ],
+  "supplies": [
+    "Cylinder head gasket, one per head",
+    "Gasket sealer for both sides of the head gasket",
+    "Intake and exhaust manifold gaskets",
+    "Rocker cover gaskets",
+    "Coolant"
+  ],
+  "specs": [
+    {
+      "label": "Cylinder head bolt torque",
+      "value": "65 to 75 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50) Toboldt, Fix Your Ford (1962) p.12 Toboldt, Fix Your Ford (1962) p.13",
+      "confidence": "unverified",
+      "notes": "Fix Your Ford tightens in three passes, 55, 65 and then 75 ft-lb. Its final figure is the top of Ford's range, not a conflict."
+    },
+    {
+      "label": "Cylinder head bolt order",
+      "value": "Ten bolts per head, tightened in the book's numbered sequence from the center bolts outward, three passes",
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.12",
+      "confidence": "unverified",
+      "notes": "The sequence is drawn in the book's Fig. A-3 (scan in the project files). Ford's own 1954 head pages are not in the 7098-54 scan."
+    },
+    {
+      "label": "Intake manifold torque",
+      "value": "23 to 28 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Exhaust manifold torque",
+      "value": "23 to 28 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Rocker shaft to cylinder head torque (V8)",
+      "value": "12 to 15 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)",
+      "confidence": "unverified",
+      "notes": "The six is 45 to 55 ft-lb on the same line; use the 8 Cyl. column."
+    },
+    {
+      "label": "Rocker arm cover torque",
+      "value": "2.0 to 2.5 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)",
+      "confidence": "unverified",
+      "notes": "That is about 24 to 30 in-lb. Use an inch-pound wrench or just snug the nuts."
+    },
+    {
+      "label": "Spark plug torque",
+      "value": "25 to 30 ft-lb",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Cylinder head flatness limit",
+      "value": "0.006 in overall, and no more than 0.003 in within any 6 in",
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.99",
+      "confidence": "unverified",
+      "notes": "From the book's general chapter for all Fords, where it is given as Ford's limit. Not in the Ford 1954 pages scanned so far."
+    },
+    {
+      "label": "Most metal to remove when resurfacing an overhead valve head",
+      "value": "0.010 in",
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.99",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Valve clearance, intake and exhaust, engine hot",
+      "value": "0.019 in",
+      "source_ref": "Ford 7098-54 p.154 (scan PDF p.50) Toboldt, Fix Your Ford (1962) p.13",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Water outlet connection torque (V8)",
+      "value": "12 to 15 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Cooling system capacity by radiator",
+      "value": "AD-8005-G-J 15 qt; AD-8005-H 15 qt (extra cooling); AE-8005-G-H 20 qt; AE-8005-J 19.5 qt (extra cooling). Add 1 qt with a heater.",
+      "source_ref": "Ford 7098-54 p.157 (scan PDF p.51)",
+      "confidence": "unverified"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Let it cool and disconnect the battery",
+      "text": "Work on a cold engine. Disconnect the battery ground strap before unbolting anything electrical.",
+      "part_ids": [
+        "battery"
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.9"
+    },
+    {
+      "title": "Drain the coolant",
+      "text": "Drain the cooling system at the radiator and the block drains. Catch it if you plan to reuse it.",
+      "part_ids": [
+        "cooling_radiator",
+        "cooling_lower_hose"
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.9"
+    },
+    {
+      "title": "Remove the air cleaner, carburetor, intake manifold and coil",
+      "text": "Label the fuel line, vacuum lines, throttle and choke linkage before you disconnect them. Remove the air cleaner, then the carburetor and intake manifold, and the ignition coil.",
+      "part_ids": [
+        "fuel_air_cleaner",
+        "carburetor",
+        "engine_intake_manifold_239",
+        "coil",
+        "cooling_thermostat_housing"
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.9"
+    },
+    {
+      "title": "Remove the rocker covers, exhaust manifolds and spark plugs",
+      "text": "Label the plug wires by cylinder first. Then take off both rocker arm covers, unbolt the exhaust manifolds from the heads, and pull the spark plugs.",
+      "part_ids": [
+        "engine_rocker_covers_239",
+        "engine_exhaust_crossover_v8",
+        "spark_plugs"
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.9"
+    },
+    {
+      "title": "Clear the right bank",
+      "text": "Unbolt the dipstick tube bracket. Loosen the generator mounting bolts and the adjusting arm bolt, swing the generator in and take off the drive belt. Remove the generator front mounting bolts and move it out of the way. Unbolt the ignition wire bracket from the head, and the carburetor choke heat tube if your engine has one.",
+      "part_ids": [
+        "generator",
+        "cooling_fan_belt_v8"
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.9"
+    },
+    {
+      "title": "Clear the left bank",
+      "text": "Disconnect the temperature sending unit wire and the engine ground strap.",
+      "part_ids": [
+        "cooling_temp_sender"
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.10"
+    },
+    {
+      "title": "Remove the rocker shaft",
+      "text": "Back off the rocker adjusting screws to take the spring load off the rockers. Then loosen the rocker shaft support bolts two turns at a time, working along the shaft in turn, so the shaft is not bent. Lift off the rocker shaft assembly and its oil tube.",
+      "part_ids": [
+        "engine_rocker_arms_239"
+      ],
+      "caution": "Loosening one support bolt all the way while the others hold the shaft can bend it.",
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.10"
+    },
+    {
+      "title": "Remove the push rods in order",
+      "text": "Lift out the push rods and keep them in order, for example in a board with numbered holes, so each goes back where it came from.",
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.10"
+    },
+    {
+      "title": "Remove the head",
+      "text": "Remove the cylinder head bolts and lift the head off. It is heavy; get help or a hoist.",
+      "part_ids": [
+        "engine_heads_239"
+      ],
+      "caution": "Do not pry between the head and the block; the gasket surfaces are easily gouged.",
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.10"
+    },
+    {
+      "title": "Clean and check both surfaces",
+      "text": "Scrape all carbon from the combustion chambers and make sure the water passages in the head and block are free of rust and scale. Clean both gasket surfaces down to bare metal. Check the head for flatness with a steel straightedge and feeler gauge, across both diagonals and lengthwise. A head past the limit goes to a machine shop to be resurfaced. Dress small burrs with an oilstone.",
+      "part_ids": [
+        "engine_heads_239",
+        "engine_block_239"
+      ],
+      "spec_refs": [
+        7,
+        8
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.12 Toboldt, Fix Your Ford (1962) p.99"
+    },
+    {
+      "title": "Fit the new gasket",
+      "text": "Use a new head gasket. Coat both sides with gasket sealer, then lay it on the block over the dowels with the word \"front\" toward the front of the engine. Look at both sides before placing it; some gaskets are marked for which side faces up.",
+      "part_ids": [
+        "engine_block_239"
+      ],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.12 Toboldt, Fix Your Ford (1962) p.101"
+    },
+    {
+      "title": "Install the head and torque the bolts",
+      "text": "Set the head on the dowels and run all the bolts in finger tight. Then tighten them in sequence in three passes, finishing at the torque in the specs. The book says the head bolt tension should not be changed after that.",
+      "part_ids": [
+        "engine_heads_239"
+      ],
+      "spec_refs": [
+        0,
+        1
+      ],
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50) Toboldt, Fix Your Ford (1962) p.12 Toboldt, Fix Your Ford (1962) p.13"
+    },
+    {
+      "title": "Install the push rods and rocker shaft",
+      "text": "Put each push rod back in its own hole. Install the rocker shaft assembly and oil tube, then draw the support bolts down evenly to the torque in the specs.",
+      "part_ids": [
+        "engine_rocker_arms_239",
+        "engine_tappets_239"
+      ],
+      "spec_refs": [
+        4
+      ],
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50) Toboldt, Fix Your Ford (1962) p.13"
+    },
+    {
+      "title": "Set the valve clearance",
+      "text": "Make a first adjustment of every valve cold, following the Valve clearance (lash) adjustment walkthrough. The final setting is made hot, after the engine runs.",
+      "part_ids": [
+        "engine_rocker_arms_239"
+      ],
+      "spec_refs": [
+        9
+      ],
+      "source_ref": "Ford 7098-54 p.154 (scan PDF p.50) Toboldt, Fix Your Ford (1962) p.13"
+    },
+    {
+      "title": "Refit the manifolds and accessories",
+      "text": "Install the exhaust manifolds, the intake manifold with new gaskets, carburetor, coil and spark plugs, each to its torque. Refit the generator and belt and set belt tension, and reconnect the wires, linkage and lines you labeled.",
+      "part_ids": [
+        "engine_intake_manifold_239",
+        "engine_exhaust_crossover_v8",
+        "carburetor",
+        "coil",
+        "spark_plugs",
+        "generator",
+        "cooling_fan_belt_v8"
+      ],
+      "spec_refs": [
+        2,
+        3,
+        6,
+        10
+      ],
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50) Ford 7098-54 p.158 (scan PDF p.52)"
+    },
+    {
+      "title": "Install the rocker covers",
+      "text": "Use new rocker cover gaskets if the old ones are hard or torn. Tighten the cover nuts lightly; the torque is very low.",
+      "part_ids": [
+        "engine_rocker_covers_239",
+        "engine_rocker_cover_gaskets"
+      ],
+      "spec_refs": [
+        5
+      ],
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)"
+    },
+    {
+      "title": "Refill, run and recheck",
+      "text": "Refill the cooling system, reconnect the battery, start the engine and look for water, oil and exhaust leaks. Bring it to full temperature, then set the valve clearance hot and check the ignition timing.",
+      "part_ids": [
+        "cooling_radiator",
+        "battery"
+      ],
+      "spec_refs": [
+        9,
+        11
+      ],
+      "source_ref": "Ford 7098-54 p.157 (scan PDF p.51) Toboldt, Fix Your Ford (1962) p.13"
+    }
+  ],
+  "source_ref": "Toboldt, Fix Your Ford (1962) p.9 Toboldt, Fix Your Ford (1962) p.10 Toboldt, Fix Your Ford (1962) p.12 Toboldt, Fix Your Ford (1962) p.13 Toboldt, Fix Your Ford (1962) p.99 Toboldt, Fix Your Ford (1962) p.101 Ford 7098-54 p.154 (scan PDF p.50) Ford 7098-54 p.155 (scan PDF p.50) Ford 7098-54 p.157 (scan PDF p.51) Ford 7098-54 p.158 (scan PDF p.52)",
+  "status": "draft"
+}
