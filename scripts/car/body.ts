@@ -34,6 +34,8 @@ export const innerY = curve([88, 37.8], [80, 39.4], [75, 40], [60, 40.6], [45, 4
 
 /** Center of the right headlamp, on the front edge of the fender opening. Height 34 9/16 in and 29 5/16 in from the center line: Ford manual 7098-54, page 159 (page 108 gives the same pair as 58 11/16 in apart). The distance along the car is estimated. */
 export const HEADLAMP: P3 = [85.5, 34.5625, 29.3125];
+/** Center of the right tail lamp, on the end of the rear fender. The radius of the hole is TAILLAMP_R. */
+export const TAILLAMP: P3 = [-94.8, 32.7, 30.3], TAILLAMP_R = 2.6;
 /** Lower edge of the side: wheel openings, sill, and the run up to the bumpers. */
 export function bottom(x: number) {
   const f = (x - XF) / 15.3, r = (x - XR) / 15.2;
@@ -50,7 +52,7 @@ export function sideZ(x: number, y: number) {
 }
 export const onSide = (x: number, y: number, lift = 0): P3 => [x, y, sideZ(x, y) + lift];
 /** The front of the fender leans back below the headlamp. */
-const leanBack = ([x, y, z]: P3): P3 => [x > 74 ? x - ((x - 74) / 11.5) * 5.5 * ease((33 - y) / 9) : x, y, z];
+export const leanBack = ([x, y, z]: P3): P3 => [x > 74 ? x - ((x - 74) / 11.5) * 5.5 * ease((33 - y) / 9) : x, y, z];
 function section(x: number, inset = 0): P3[] {
   const yb = bottom(x), top = crown(x), d = round(x), zs = sideZ(x, top - 3), zi = innerZ(x), yi = innerY(x);
   const pts: P3[] = [...[...range(yb, 28.4, 5), ...range(28.4, top - 3, 5).slice(1)].map((y) => onSide(x, y, -inset)), ...[18, 36, 54, 72, 90].map((a): P3 => [x, top - 3 + (3 - inset) * Math.sin(deg(a)), zs - d + (d - inset) * Math.cos(deg(a))])];
@@ -89,6 +91,22 @@ export const reverse = (p: P3[]) => [...p].reverse();
 /** Roof surface: u from the windshield (0) to the rear window (1), t across. */
 export const roofAt = (u: number, t: number): P3 => { const a = Math.abs(t), f = header(t), r = rearTop(t), x = mix(f[0], r[0], u), xs = mix(18.3, -49.5, u); return [x, railY(xs) + (roofY(mix(26.9, -54, u)) - railY(xs)) * (1 - a ** 2.5) ** 0.72, railZ(xs) * t]; };
 
+const hoodMid = curve([44, 47], [55, 46.9], [62, 46.5], [70, 45.7], [77, 44.6], [82, 43.2], [86, 40.9], [88.4, 37.6]);
+/** Hood surface: u from the cowl (0) to the nose (1), t across. */
+export const hoodAt = (u: number, t: number): P3 => { const a = Math.abs(t), x = mix(44.4 - 4 * a ** 2.4, 88.4 - 3.4 * a * a, u), xc = mix(44.4, 88.4, u), e = innerY(x) + 0.15; return [x, e + (hoodMid(xc) - e) * (1 - a ** 2.3), (innerZ(x) - 0.25) * t]; };
+/** Front panel between the fenders: how far forward it stands at a distance from the center line. */
+export const noseX = (z: number) => 88.4 - 3.4 * (z / 22.3) ** 2;
+/** Heights of the upper and lower edge of the grille opening. */
+export const GRILLE = { top: 31.6, bottom: 20.6 };
+const lidLine = along([[-69, 43.4, 25.05], [-76, 42.8, 25.05], [-84, 41.5, 24.9], [-91, 39.3, 24.7], [-94.6, 36.4, 24.2], [-96.2, 32, 23.4], [-97, 27, 22.6], [-96.8, 21.2, 22]]);
+/** Trunk lid surface: v from the front edge (0) to the lower edge (1), t across. */
+export const lidAt = (v: number, t: number, lift = 0): P3 => { const p = lidLine(v), a = Math.abs(t), drop = curve([0, 2.2], [0.4, 2.4], [0.56, 1.5], [0.75, 0.2], [1, 0])(v), fwd = curve([0, 0], [0.4, 0.6], [0.6, 1.8], [1, 1.6])(v); return [p[0] + fwd * a ** 2.4 - (v > 0.6 ? lift : 0), p[1] - drop * a ** 2.2 + (v > 0.6 ? 0 : lift), p[2] * t]; };
+/** Roof panel between the side window and the rear window: v from the roof (0) down to the belt (1), w from windowRear (0) to glassEdge (1). */
+export const sailAt = (v: number, w: number): P3 => {
+  const p = between(windowRear(v), glassEdge(v), w), top = between(windowRear(0), glassEdge(0), w), k = (1 - v) ** 4;
+  return [p[0], p[1] + (railY(top[0]) - top[1]) * k, p[2] + (railZ(top[0]) - top[2]) * k + 0.55 * Math.sin(Math.PI * w) * Math.sin(Math.PI * v)];
+};
+
 function panels() {
   const fender = [...range(31.15, XF - 15.35, 6), ...arch(XF, 15.3).reverse(), ...range(XF + 15.35, 84.5, 6)];
   const nose = [0.25, 0.5, 0.75, 1].map((u) => section(84.5 + u, 1.0 * (1 - Math.sqrt(1 - u * u))));
@@ -100,12 +118,10 @@ function panels() {
   bothSides(s, "standin_body_quarter_panel", "paint", [-14, 4, 26], [ink(PAINT, panel(quarter), skin([section(-93.8), ...tail]), face(-94.8, 1.1, [30.3, 32.7], 2.6, (p) => p), lip(XR, 15.2))], { sourced: "The tail matches the published rear overhang.", need: "Length from the door to the tail lamp.", value: 2 });
 
   // Hood: edges follow the fenders, the nose bows forward.
-  const mid = curve([44, 47], [55, 46.9], [62, 46.5], [70, 45.7], [77, 44.6], [82, 43.2], [86, 40.9], [88.4, 37.6]);
-  const hoodAt = (u: number, t: number): P3 => { const a = Math.abs(t), x = mix(44.4 - 4 * a ** 2.4, 88.4 - 3.4 * a * a, u), xc = mix(44.4, 88.4, u), e = innerY(x) + 0.15; return [x, e + (mid(xc) - e) * (1 - a ** 2.3), (innerZ(x) - 0.25) * t]; };
   part(s, "standin_body_hood", "paint", [10, 34, 0], ink(PAINT, skin([...range(0, 0.8, 14), ...range(0.83, 1, 7)].map((u) => T.map((t) => hoodAt(u, t))))), { need: "Length of the hood and its width at the back.", value: 2 });
 
   // Front between the fenders: panel above the grille, the dark opening, and the pan below.
-  const nosX = (z: number) => 88.4 - 3.4 * (z / 22.3) ** 2, Z = range(-23.4, 23.4, 20), strip = (rows: [number, number][]) => skin(rows.map(([y, dx]) => Z.map((z): P3 => [nosX(z) + dx, y === 38 ? hoodAt(1, z / 22.3)[1] - 0.12 : y, z])));
+  const Z = range(-23.4, 23.4, 20), strip = (rows: [number, number][]) => skin(rows.map(([y, dx]) => Z.map((z): P3 => [noseX(z) + dx, y === 38 ? hoodAt(1, z / 22.3)[1] - 0.12 : y, z])));
   part(s, "standin_body_front_panel", "paint", [20, 0, 0], ink(PAINT, strip([[38, -0.1], [36, 0.3], [34, 0.1], [32.2, -0.9], [31.6, -1.8]]), strip([[20.6, -3.4], [19.4, -2.6], [17, -3.2], [14.5, -6]])));
   part(s, "standin_body_grille_opening", "cloth", [18, 0, 0], ink(DARK, strip([[31.6, -1.8], [31, -7], [21, -7.5], [20.6, -3.4]])));
 
@@ -115,15 +131,10 @@ function panels() {
 
   // Roof, with the panels that come down behind the side windows.
   const TR = [...range(-1, -0.86, 5), ...range(-0.8, 0.8, 18), ...range(0.86, 1, 5)];
-  const sail = [0, 0.12, 0.28, 0.46, 0.64, 0.82, 1].map((v) => range(0, 1, 8).map((w): P3 => {
-    const p = between(windowRear(v), glassEdge(v), w), top = between(windowRear(0), glassEdge(0), w), k = (1 - v) ** 4;
-    return [p[0], p[1] + (railY(top[0]) - top[1]) * k, p[2] + (railZ(top[0]) - top[2]) * k + 0.55 * Math.sin(Math.PI * w) * Math.sin(Math.PI * v)];
-  }));
+  const sail = [0, 0.12, 0.28, 0.46, 0.64, 0.82, 1].map((v) => range(0, 1, 8).map((w) => sailAt(v, w)));
   part(s, "standin_body_roof", "paint", [0, 40, 0], ink(ROOF, skin(range(0, 1, 26).map((u) => TR.map((t) => roofAt(u, t)))), skin(sail), mirror(skin(sail))), { sourced: `Highest point ${HEIGHT} in above the road.`, need: "Photo straight from the side, taken from far away.", value: 1 });
 
   // Trunk lid: 50.1 in wide at the top of the opening and 44.0 at the bottom.
-  const lid = along([[-69, 43.4, 25.05], [-76, 42.8, 25.05], [-84, 41.5, 24.9], [-91, 39.3, 24.7], [-94.6, 36.4, 24.2], [-96.2, 32, 23.4], [-97, 27, 22.6], [-96.8, 21.2, 22]]);
-  const lidAt = (v: number, t: number, lift = 0): P3 => { const p = lid(v), a = Math.abs(t), drop = curve([0, 2.2], [0.4, 2.4], [0.56, 1.5], [0.75, 0.2], [1, 0])(v), fwd = curve([0, 0], [0.4, 0.6], [0.6, 1.8], [1, 1.6])(v); return [p[0] + fwd * a ** 2.4 - (v > 0.6 ? lift : 0), p[1] - drop * a ** 2.2 + (v > 0.6 ? 0 : lift), p[2] * t]; };
   const V = [...range(0, 0.45, 8), ...range(0.5, 0.75, 7), ...range(0.82, 1, 3)];
   part(s, "standin_body_trunk_lid", "paint", [-14, 30, 0], ink(PAINT, skin(V.map((v) => T.map((t) => lidAt(v, t * 0.993))))), { sourced: "Opening 50.1 in wide at the top and 44.0 in at the bottom.", need: "Length of the lid over the curve.", value: 3 });
   const frontOfLid: Line = (t) => { const a = Math.abs(t); if (a < 0.75) { const p = lidAt(0, t / 0.75); return [p[0] + 0.2, p[1], p[2]]; } const x = mix(-69, -44.5, (a - 0.75) / 0.25); return [x, innerY(x), Math.sign(t) * innerZ(x)]; };
