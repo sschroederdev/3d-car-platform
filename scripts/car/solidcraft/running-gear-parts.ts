@@ -2,7 +2,7 @@
 // Printed sizes come from Ford's shop manual supplement 7098-54, read by hand: frame p. 66 fig. 4, rear spring p. 73 fig. 19, brakes p. 99 fig. 1
 // and the tables on p. 151-153. Whatever the manual does not print is scaled off its drawings or estimated.
 import { arc, Design, hexagon, type P2, type P3 } from "./sc";
-import { around, keepInside, label, rounded, tip, twin } from "./tools";
+import { keepInside, rounded, tip, twin } from "./tools";
 
 const FRAME = 0x2a2a2c;
 /** Front end of the frame, in front of the middle of the car. Ford's drawing counts distances back from here. */
@@ -545,7 +545,65 @@ export function tieRodEnd() {
   return m;
 }
 
+/**
+ * Reverse-flow muffler lying along x, its middle at the origin. Ford's specification sheet gives the type and the 2 in pipes; the size is estimated.
+ * The inlet (+x) sits toward the car's middle and the outlet (-x) toward the rail, as the two passages of a reverse-flow muffler lie side by side.
+ */
+export const MUFFLER = { half: 10, w: 8, h: 4.4, inlet: -1.6, outlet: 1.6, neck: 1.9 } as const;
+export function exhaustMuffler() {
+  const m = new Design(0.2), { half: H, w, h } = MUFFLER, STEEL = 0x8f8b84, SEAM = 0x7d7973, r = h / 2, flat = w / 2 - r;
+  const oval = (e: number): P2[] => [...arc(flat, 0, r + e, -90, 90, 20), ...arc(-flat, 0, r + e, 90, 270, 20)];
+  m.extrude("x", oval(0), -H, 2 * H, { new: "Shell", color: STEEL });
+  // Rolled seams at the ends, the pressed heads sunk behind them, and the lap along the top of the wrapper.
+  for (const k of [-1, 1]) {
+    m.extrude("x", oval(0.16), k > 0 ? H - 0.32 : -H, 0.32, { new: `Seam${k}`, color: SEAM });
+    m.fillet(`Seam${k}`, 0.1, [k * H, r + 0.16, 0], [k * (H - 0.32), r + 0.16, 0]);
+    for (const b of ["Shell", `Seam${k}`]) m.extrude("x", oval(-0.14), k > 0 ? H - 0.22 : -H - 0.1, 0.32, { cut: b });
+  }
+  for (const x of [-5, 0, 5]) { m.extrude("x", oval(0.07), x - 0.2, 0.4, { new: `Bead${x}`, color: STEEL }); m.fillet(`Bead${x}`, 0.06, [x + 0.2, r + 0.07, 0], [x - 0.2, r + 0.07, 0]); }
+  m.box([0, r + 0.02, -0.6], [2 * H - 0.7, 0.09, 0.9], { new: "Lap", color: STEEL });
+  for (let i = 0; i < 18; i++) m.lathe([[0, 0], [0.1, 0], [0.07, 0.035], [0, 0.045]], [-H + 1.1 + i * 1.05, r + 0.065, -0.6], [0, 1, 0], { new: `Spot${i}`, color: SEAM });
+  // Necks, slit so the clamps can close them on the pipes.
+  for (const [k, z] of [[1, MUFFLER.inlet], [-1, MUFFLER.outlet]] as const) {
+    m.lathe(rounded([[1.0, H - 0.5], [1.35, H - 0.5], [1.35, H - 0.22], [1.12, H], [1.12, H + MUFFLER.neck], [1.0, H + MUFFLER.neck]], 0.06, 3), [0, 0, z], [k, 0, 0], { new: `Neck${k}`, color: STEEL });
+    m.box([k * (H + MUFFLER.neck - 0.4), 0, z], [1.0, 3, 0.1], { cut: `Neck${k}` });
+  }
+  m.cyl([-H + 0.5, -r - 0.5, 0], [0, 1, 0], 0.07, 0.6, { cut: "Shell" }); // drain hole
+  return m;
+}
+/** Guillotine clamp around a 2 in pipe along x: U-bolt from below, saddle and two nuts on top. */
+export function pipeClamp() {
+  const m = new Design(0.12), R = 1.14, n = (name: string, color = 0x9b9ea1) => ({ new: name, color });
+  m.pipe([0, 0, 0], [0, 0, 1], [0, 1, 0], [[-R - 0.16, 2.0], [-R - 0.16, 0], [-0.9, -0.96], [0, -R - 0.16], [0.9, -0.96], [R + 0.16, 0], [R + 0.16, 2.0]], 0.3, 0.45, n("UBolt", BARE));
+  m.extrude("x", [[-1.75, 1.55], [-1.75, 1.0], [-R, 0.35], ...arc(0, 0, R, 162, 18, 16), [R, 0.35], [1.75, 1.0], [1.75, 1.55], [0.9, 1.7], [-0.9, 1.7]], -0.36, 0.72, n("Saddle"));
+  for (const k of [-1, 1]) bolt(m, `Nut${k}`, "y", [0, 1.55, k * (R + 0.16)], 1, 0.5);
+  return m;
+}
+/** Hanger: bracket bolted up to the frame or floor at y = `HANG`, a strip of rubber fabric, and the strap around the pipe at the origin. */
+export const HANG = 3.1;
+export function pipeHanger() {
+  const m = new Design(0.15), n = (name: string, color = CASTDARK) => ({ new: name, color });
+  m.extrude("x", [...arc(0, 0, 1.12, 115, 425, 28), [0.48, 1.75], [0.36, 1.75], ...arc(0, 0, 1.02, 70, -250, 28), [-0.36, 1.75], [-0.48, 1.75]], -0.5, 1, n("Strap"));
+  m.extrude("z", rounded([[-0.5, 1.15], [0.5, 1.15], [0.5, HANG - 0.2], [-0.5, HANG - 0.2]], 0.12, 3), -0.16, 0.32, n("Rubber", BLACK));
+  m.extrude("x", [[0.18, 2.1], [0.3, 2.1], [0.3, HANG - 0.12], [1.5, HANG - 0.12], [1.5, HANG], [0.18, HANG]], -0.5, 1, n("Bracket"));
+  m.cyl([0, 1.45, -0.65], [0, 0, 1], 0.13, 1.3, n("StrapBolt", BARE)); bolt(m, "StrapNut", "z", [0, 1.45, 0.48], 1, 0.5);
+  m.cyl([0, 2.45, -0.4], [0, 0, 1], 0.13, 0.9, n("UpperBolt", BARE)); bolt(m, "UpperNut", "z", [0, 2.45, 0.3], 1, 0.5);
+  bolt(m, "FrameBolt", "y", [0, HANG - 0.12, 0.95], -1, 0.56);
+  return m;
+}
+/** Two-bolt flange for a 2 in pipe, its face at the origin looking along +x, bolts on the z = y diagonal. */
+export function exhaustFlange() {
+  const m = new Design(0.12), q = Math.SQRT1_2, n = (name: string, color = CAST) => ({ new: name, color });
+  const lobes: P2[] = [...arc(1.62 * q, 1.62 * q, 0.48, -20, 110, 10), ...arc(0, 0, 1.45, 85, 185, 10), ...arc(-1.62 * q, -1.62 * q, 0.48, 160, 290, 10), ...arc(0, 0, 1.45, 265, 365, 10)];
+  m.extrude("x", lobes, -0.42, 0.42, n("Flange"));
+  m.cyl([-1, 0, 0], [1, 0, 0], 1.01, 2, { cut: "Flange" });
+  m.lathe([[0.95, 0], [1.3, 0], [1.3, 0.09], [0.95, 0.09]], [0, 0, 0], [1, 0, 0], n("Gasket", 0x6b6a64));
+  for (const k of [-1, 1]) { m.cyl([-0.95, k * 1.62 * q, k * 1.62 * q], [1, 0, 0], 0.16, 1.3, n(`Stud${k}`, BARE)); bolt(m, `Nut${k}`, "x", [-0.42, k * 1.62 * q, k * 1.62 * q], -1, 0.56); }
+  return m;
+}
+
 export const runningGear: Record<string, () => Design> = { carFrame, rearAxle, rearSpring, springClamp, rearShock, rearShackle, clutchHousing, transmission, driveShaft, uJointRear: joint(true), uJointFront: joint(false), slipYoke,
   brakePlateFront: brakePlate(false), brakePlateRear: brakePlate(true), shoePrimary: brakeShoe(3 / 16, 2.25), shoeSecondary: brakeShoe(15 / 64, 2.25), shoeRear: brakeShoe(3 / 16, 1.75), shoeRearLever: brakeShoe(3 / 16, 1.75, true), brakeAdjuster, brakeHoldDown, frontHub, rearCylinder,
-  steeringBox, steeringSector, steeringArm: linkArm(false), idlerArm: linkArm(true), idlerBracket, crossRod, tieRodInner, tieSleeve, tieRodEnd };
-void hexagon; void around; void label;
+  steeringBox, steeringSector, steeringArm: linkArm(false), idlerArm: linkArm(true), idlerBracket, crossRod, tieRodInner, tieSleeve, tieRodEnd,
+  exhaustMuffler, pipeClamp, pipeHanger, exhaustFlange };
+
