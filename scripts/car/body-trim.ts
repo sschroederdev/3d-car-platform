@@ -208,7 +208,8 @@ function seals() {
   const hook = (a: P3, b: P3) => [spring(a, b, 0.5, 0.1, 16, 10, 5), pipe([a, [a[0] - 0.5, a[1] - 0.2, a[2]], [a[0] - 0.9, a[1], a[2]]], 0.1, 6, 5), pipe([b, [b[0] + 0.5, b[1] + 0.2, b[2]], [b[0] + 0.9, b[1], b[2]]], 0.1, 6, 5)];
   bothSides(s, "standin_body_hood_hinge", "iron", [0, 22, 8], ink(DARK, beam([[38.4, 38.2, 25.0], [43.4, 40.8, 25.0], [50, 40.4, 24.6]], 0.2, 1.3), beam([[38.8, 36.6, 25.4], [44.6, 38.8, 25.4], [47.6, 40.2, 25]], 0.2, 1.0), box([38.6, 37.2, 25.2], [0.4, 4.0, 2.2], 0.1)));
   bothSides(s, "body_hood_hinge_spring", "steel", [0, 30, 10], ink(C.steel, ...hook([39.4, 37.4, 24.2], [45.6, 39.6, 24.2])), { need: "Length of the spring with the hood open.", value: 3 });
-  bothSides(s, "body_hood_hinge_pads", "rubber", [0, 26, 10], ink(C.rubber, box([50.6, 41.0, 24.6], [3.4, 0.22, 1.8], 0.08)), { need: "Photo of the hinge with the hood open.", value: 3 });
+  // The pads lie flat against the underside of the hood, on the ends of the hinge arms.
+  bothSides(s, "body_hood_hinge_pads", "rubber", [0, 26, 10], seat(ink(C.rubber, box([0, 0, 0], [3.4, 0.22, 1.4], 0.08)), on("standin_body_hood", [50.6, 90, 24.95], [0, -1, 0]), "y", -0.21, [1, 0, 0]), { need: "Photo of the hinge with the hood open.", value: 3 });
   const bump = (p: P3) => [ink(C.rubber, lathe([[0, 0], [0.5, 0], [0.52, 0.2], [0.4, 0.5], [0, 0.6]], p, "y", 16)), ink(C.steel, cyl([p[0], p[1] - 0.8, p[2]], p, 0.15, 0.15, 8))];
   part(s, "body_hood_bumper_kit", "rubber", [4, 24, 0], [[78, 20.5], [66, 23.4], [50, 25.2]].flatMap(([x, z]) => [z, -z].flatMap((k) => bump([x, on("standin_body_hood", [x, 90, k], [0, -1, 0]).p.y - 1.1, k]))), { need: "How many there are, and where.", value: 3 });
 
