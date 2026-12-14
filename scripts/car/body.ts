@@ -148,7 +148,11 @@ export const sailAt = (v: number, w: number): P3 => {
 };
 
 /** Half width of the trunk lid, as a share of its edge: the four corners are round. */
-export const lidWidth = (v: number) => (v < 0.12 ? 0.74 + 0.26 * Math.sqrt(1 - ((0.12 - v) / 0.12) ** 2) : v > 0.86 ? 0.7 + 0.3 * Math.sqrt(1 - ((v - 0.86) / 0.14) ** 2) : 1);
+export const lidWidth = (v: number) => {
+  // A touch less than a full quarter circle, so the edge never runs along the front or lower edge.
+  const turn = (u: number) => (1 - Math.sqrt(1 - 0.97 * u * u)) / (1 - Math.sqrt(0.03));
+  return v < 0.12 ? 1 - 0.26 * turn((0.12 - v) / 0.12) : v > 0.86 ? 1 - 0.3 * turn((v - 0.86) / 0.14) : 1;
+};
 /** Rear window glass: v from the top (0) to the base (1), t across. */
 export const rearGlassAt = (v: number, t: number): P3 => { const c = between(rearTop(0), rearBase(0), v), e = glassEdge(v), a = Math.abs(t) ** mix(2.6, 3.8, v); return [mix(c[0] - 0.9 * Math.sin(Math.PI * v), e[0], a), mix(c[1] + 0.5 * Math.sin(Math.PI * v), e[1], a), e[2] * t]; };
 
