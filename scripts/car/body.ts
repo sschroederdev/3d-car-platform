@@ -65,6 +65,8 @@ export function bottom(x: number) { return x > FRONT_OPENING[0][0] && x < FRONT_
 const away = (x: number, y: number, l: P2[]) => Math.min(...l.slice(1).map(([bx, by], i) => { const [ax, ay] = l[i], k = clamp(((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)); return Math.hypot(x - ax - k * (bx - ax), y - ay - k * (by - ay)); }));
 /** Upper edge of the raised rear quarter, just under the side molding. */
 export const pocketTop = curve([-24.5, 28.6], [-27, 29.4], [-45, 29.3], [-61, 29], [-75, 28.5], [-90, 28]);
+/** Width of the slanted crease behind the door, measured along the car. */
+const CREASE = 0.8;
 /** Skin of the side at a height, with the lip over the front wheel and the raised rear quarter that starts in a slanted crease. */
 export function sideZ(x: number, y: number) {
   const y2 = crown(x) - 3, [a, b, c] = [sill(x), wide(x), shoulder(x)];
@@ -72,18 +74,21 @@ export function sideZ(x: number, y: number) {
   z -= 0.35 * Math.max(0, 11.4 - y) ** 2; // rolls under at the sill
   if (x > 37 && x < 78 && y < 31) z += 0.5 * ease((3.5 - (x > FRONT_OPENING[0][0] && x < FRONT_OPENING[16][0] && y < openF(x) ? 0 : away(x, y, FRONT_OPENING))) / 2.6) * mix(ease((y - 13) / 8), 1, ease((x - 45) / 9));
   const slant = -24.1 - (26.8 - y) * 0.56 + 0.35 * Math.max(0, y - 27) ** 2;
-  return z + 0.85 * ease((slant - x) / 1.5) * ease((pocketTop(x) - y) / 1.3) * ease((x + 93) / 22);
+  return z + 0.85 * ease((slant - x) / CREASE) * ease((pocketTop(x) - y) / 1.3) * ease((x + 93) / 22);
 }
 export const onSide = (x: number, y: number, lift = 0): P3 => [x, y, sideZ(x, y) + lift];
 /** The front of the fender stands upright below the headlamp, so nothing leans back any more. Kept for parts that were placed through it. */
 export const leanBack = (p: P3): P3 => p;
 const YS = [8.6, 9.6, 10.8, 12.4, 14, 16, 18, 19.5, 21, 22.5, 24, 25.2, 26.2, 27, 27.7, 28.3, 28.9, 29.5, 30.2];
+/** The same heights, closer together around the upper edge of the raised rear quarter, so the step there stays a step and does not ripple up the side. */
+export const YS_STEP = [...YS.slice(0, 13), 26.7, 27.1, 27.5, 27.9, 28.3, 28.7, 29.1, 29.5, 29.9, 30.4, 31.1];
 /** Lower edge of the panels, with the wheel openings bridged: those are cut afterwards. */
 export const lower = (x: number) => (x > FRONT_OPENING[0][0] ? mix(9.4, 15.8 + 0.085 * Math.max(0, x - 73), ease((x - 46) / 25)) : x < REAR_OPENING[14][0] ? (x < REAR_OPENING[0][0] ? low(x) : mix(9.9, 11.3, ease((-45 - x) / 27))) : low(x));
 /** Cross section of the side at x, from the sill over the crown to the inner edge. Near the lamps it turns into a circle around them. */
-export function section(x: number, from = YS[0]): P2[] {
+export function section(x: number, from = YS[0], ys = YS): P2[] {
+  const last = ys[ys.length - 1];
   const top = crown(x), d = round(x), zs = sideZ(x, top - 3), zi = innerZ(x), yi = innerY(x);
-  const pts: P2[] = [...[...YS.map((y) => mix(from, 30.2, (y - YS[0]) / (30.2 - YS[0]))), ...range(30.2, top - 3, 4).slice(1)].map((y): P2 => [sideZ(x, y), y]), ...[18, 36, 54, 72, 90].map((a): P2 => [zs - d * (1 - Math.cos((a * Math.PI) / 180)), top - 3 + 3 * Math.sin((a * Math.PI) / 180)])];
+  const pts: P2[] = [...[...ys.map((y) => mix(from, last, (y - ys[0]) / (last - ys[0]))), ...range(last, top - 3, 4).slice(1)].map((y): P2 => [sideZ(x, y), y]), ...[18, 36, 54, 72, 90].map((a): P2 => [zs - d * (1 - Math.cos((a * Math.PI) / 180)), top - 3 + 3 * Math.sin((a * Math.PI) / 180)])];
   for (const t of [0.35, 0.7, 1]) pts.push([mix(zs - d, zi, t), mix(top, yi, t ** 1.6)]);
   const w = x > 0 ? ease((x - 72) / (NOSE_X - 72)) : ease((-84 - x) / 10), [lamp, r] = x > 0 ? [HEADLAMP, NOSE_R] : [TAILLAMP, TAIL_R];
   if (!w) return pts;

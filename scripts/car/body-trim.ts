@@ -72,12 +72,12 @@ function brightwork() {
   // Pointed front end.
   const tip = molding(range(0, 1, 5).map((t) => { const x = 72.6 + 2.6 * t, k = 1 - t ** 1.6; return ribs([[-0.85, -0.085, 0.22], [0.085, 0.85, 0.3]]).map(([u, d]): P3 => onSide(x, line(x) + 0.25 * t + u * Math.max(0.04, k), d * Math.max(0.2, k))); }), [0, 0, 1]);
   const under = curve([-15.9, 0], [-18.4, 0.5], [-20.7, 1.35], [-22.1, 2.5], [-22.96, 3.35], [-23.8, 2.95], [-24.4, 1.9], [-24.95, 1.0], [-26.0, 0.45], [-27.3, 0.05]);
-  const X = range(doorRear(29) - GAP, -27.3, 36), low = (x: number) => line(x) - tall(x) / 2 - under(x), edge = X.map((x) => onSide(x, low(x)));
-  const wedge = [molding(X.map((x) => range(0, 1, 6).map((v) => onSide(x, mix(line(x) - tall(x) * 0.4, low(x), v), 0.1 + 0.1 * (2 * v - 1) ** 2))), [0, 0, 1]), sweep(edge, (i) => offSide(X[i], low(X[i])), bead(0.3, 0.26))];
+  const X = range(doorRear(29) - GAP, -27.3, 36), low = (x: number) => line(x) - tall(x) / 2 - under(x), carried = (x: number, y: number, lift = 0): P3 => [x, y, Math.max(...range(-0.6, 0.6, 6).map((k) => sideZ(x + k, y))) + lift], edge = X.map((x) => carried(x, low(x))); // it bridges the crease
+  const wedge = [molding(X.map((x) => range(0, 1, 6).map((v) => carried(x, mix(line(x) - tall(x) * 0.4, low(x), v), 0.1 + 0.1 * (2 * v - 1) ** 2))), [0, 0, 1]), sweep(edge, (i) => offSide(X[i], low(X[i])), bead(0.3, 0.26))];
   // Rocker molding under the door: a convex upper half over four fine ribs.
-  const sillY = bottom(0) + 0.45, rocker = ribs([[0.15, 1.15, 0.42], [-0.15, 0.15, 0.16], [-0.46, -0.15, 0.16], [-0.77, -0.46, 0.16], [-1.15, -0.77, 0.14]]), R = range(FRONT_OPENING[0][0] - 0.8, REAR_OPENING[13][0] + 0.4, 40);
+  const sillY = bottom(0) + 0.45, rocker = ribs([[0.15, 1.15, 0.42], [-0.15, 0.15, 0.16], [-0.46, -0.15, 0.16], [-0.77, -0.46, 0.16], [-1.15, -0.77, 0.14]]), R = [...range(FRONT_OPENING[0][0] - 0.8, -32.3, 36), ...range(-32.7, -34.9, 8), ...range(-35.5, REAR_OPENING[13][0] + 0.4, 4)]; // close together where it climbs the crease
   bothSides(s, "standin_body_side_trim", "chrome", [0, 0, 44], ink(C.chrome, tip, trim(72.6, doorFront(30.3) + GAP, 30), trim(doorFront(30.3) - GAP, doorRear(29.3) + GAP, 36), trim(doorRear(29.3) - GAP, -27.2, 10), trim(-27.3, -88.6, 48), ...wedge,
-    sweep(R.map((x) => onSide(x, sillY)), (i) => offSide(R[i], sillY), rocker), wrap(solid("stoneShield"), (x, y, z) => onSide(x, y, z))),
+    sweep(R.map((x) => carried(x, sillY)), (i) => offSide(R[i], sillY), rocker), wrap(solid("stoneShield"), (x, y, z) => onSide(x, y, z))),
   { need: "Height of the molding on the door and at the tail lamp, and a straight-on photo of the wedge behind the door and of the stone shield.", value: 2 });
 
   // Belt cap, drip rail, window frames, and the molding and panel where the roof post meets the body.

@@ -1,7 +1,7 @@
 // SolidCraft designs for the body shell. Every panel is sheet metal with real thickness, lofted through stations of the master surface in
 // ../body.ts and cut along the panel gaps read off photos. Sizes without a source there are estimates.
 import { C } from "../kit";
-import { BELT, DARK, DOOR_BOTTOM, FRONT_OPENING, HEADLAMP, INNER_MARK, NOSE_R, NOSE_X, PAINT_MARK as PAINT, REAR_OPENING, ROOF_MARK as ROOF, TAILLAMP, TAILLAMP_R, TAIL_R, between, curve, doorFront, doorRear, firewallX, floorAt, glassEdge, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, lower, mix, noseX, railY, railZ, range, rearBase, rearGlassAt, rearTop, roofEnd, roofOver, section, sideZ, windowRear, windshieldBase } from "../body";
+import { BELT, DARK, DOOR_BOTTOM, FRONT_OPENING, HEADLAMP, INNER_MARK, NOSE_R, NOSE_X, PAINT_MARK as PAINT, REAR_OPENING, ROOF_MARK as ROOF, TAILLAMP, TAILLAMP_R, TAIL_R, YS_STEP, between, curve, doorFront, doorRear, firewallX, floorAt, glassEdge, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, lower, mix, noseX, railY, railZ, range, rearBase, rearGlassAt, rearTop, roofEnd, roofOver, section, sideZ, windowRear, windshieldBase } from "../body";
 import { WHEEL_Y, XF, XR } from "../layout";
 import { Design, arc, at, mm, type P2, type P3 } from "./sc";
 
@@ -173,8 +173,8 @@ function quarter() {
   const d = new Body();
   // The raised rear quarter starts in a slanted crease. Stations lean with it there, so it runs along one of them and stays straight.
   const lean = curve([-5, 0], [-6, 0], [-14, 0.28], [-21, 0.53], [-22.8, 0.56], [-29, 0.56], [-34, 0.42], [-44, 0.1], [-50, 0]), Y0 = 26.8;
-  const leaning = (x0: number): [Plane, P2[]] => { const k = x0 > -50 ? Math.max(0, lean(x0)) : 0, l = Math.hypot(1, k); return [{ o: [x0, Y0, 0], u: [0, 0, 1], v: [k / l, 1 / l, 0] }, section(x0, lower(x0)).map(([, y], i): P2 => { const p = section(x0 + k * (y - Y0), lower(x0))[i]; return [p[0], (p[1] - Y0) * l]; })]; };
-  d.sheet("Quarter", PAINT, [-6, -8.5, -11, -13.5, -16, -18.5, -20.5, -22, -23.2, -23.8, -24.2, -24.6, -25, -25.4, -25.9, -26.8, -28.6, -31, -34, -38, ...range(-43, -84, 11), ...range(-86, END, 5)].map(leaning), SHEET);
+  const leaning = (x0: number): [Plane, P2[]] => { const k = x0 > -50 ? Math.max(0, lean(x0)) : 0, l = Math.hypot(1, k); return [{ o: [x0, Y0, 0], u: [0, 0, 1], v: [k / l, 1 / l, 0] }, section(x0, lower(x0), YS_STEP).map(([, y], i): P2 => { const p = section(x0 + k * (y - Y0), lower(x0), YS_STEP)[i]; return [p[0], (p[1] - Y0) * l]; })]; };
+  d.sheet("Quarter", PAINT, [-6, -8.5, -11, -13.5, -16, -18.5, -20.5, -22, -23, -23.6, -23.9, -24.05, -24.2, -24.35, -24.5, -24.65, -24.8, -24.95, -25.1, -25.4, -26, -27, -28.6, -31, -34, -38, ...range(-43, -84, 11), ...range(-86, END, 5)].map(leaning), SHEET);
   d.cut("Quarter", Z(0), [[[-74.4, 9.4], ...REAR_OPENING, [-38.6, 9.3]], ...join([-38.6, 9.3], [-38.6, 2], [-74.4, 2], [-74.4, 9.4])], 10, 35);
   d.cut("Quarter", Z(0), [shift(door.rear, -GAP), ...join([door.rear[35][0] - GAP, 43], [-2, 43], [-2, 8], [door.rear[0][0] - GAP, 8])], 10, 35);
   d.strip("ArchLip", PAINT, REAR_OPENING.map(([x, y]): P3 => [x, y, sideZ(x, y) - 0.02]), IN, 0.9);
