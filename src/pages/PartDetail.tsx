@@ -1,4 +1,5 @@
-import { vehicle } from "../data";
+import { profile, vehicle } from "../data";
+import { fieldsForPart } from "../lib/profile";
 import { href } from "../lib/router";
 import { partOf } from "../lib/graph";
 import { wireLabel } from "../lib/search";
@@ -31,6 +32,7 @@ export function PartDetail({ id }: { id: string }) {
   const connections = vehicle.connections.filter((c) => [c.from, c.to].some((end) => partOf(end) === id));
   const kb = vehicle.kb.filter((k) => k.related_ids.includes(id));
   const services = walkthroughsForPart(vehicle.walkthroughs, id);
+  const decidedBy = fieldsForPart(profile, id);
 
   return (
     <main className="page part-detail">
@@ -53,6 +55,13 @@ export function PartDetail({ id }: { id: string }) {
         <>
           <h2>Service walkthroughs</h2>
           <ul className="links">{services.map((w) => <li key={w.id}><a href={href.service(w.id)}>{w.title}</a></li>)}</ul>
+        </>
+      )}
+
+      {decidedBy.length > 0 && (
+        <>
+          <h2>Depends on your car</h2>
+          <ul className="links">{decidedBy.map((f) => <li key={f.id}><a href={href.carField(f.id)}>{f.label}</a>{f.value !== null && <span className="mono"> {f.value}</span>}</li>)}</ul>
         </>
       )}
 

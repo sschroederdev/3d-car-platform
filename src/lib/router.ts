@@ -7,6 +7,7 @@ export type Route =
   | { page: "part"; id: string }
   | { page: "3d" }
   | { page: "kb" }
+  | { page: "car" }
   | { page: "services" }
   | { page: "service"; id: string }
   | { page: "notfound" };
@@ -17,7 +18,7 @@ export function parseHash(hash: string): Route {
   if (rest.length > (takesId ? 1 : 0)) return { page: "notfound" };
   switch (first) {
     case "": return { page: "parts" };
-    case "wiring": case "parts": case "3d": case "kb": case "services": return { page: first };
+    case "wiring": case "parts": case "3d": case "kb": case "services": case "car": return { page: first };
     case "part": case "service": return rest[0] ? { page: first, id: decodeURIComponent(rest[0]) } : { page: "notfound" };
     default: return { page: "notfound" };
   }
@@ -29,6 +30,8 @@ export const href = {
   part: (id: string) => `#/part/${encodeURIComponent(id)}`,
   viewer3d: "#/3d",
   kb: "#/kb",
+  car: "#/car",
+  carField: (id: string) => `#/car?field=${encodeURIComponent(id)}`,
   kbEntry: (id: string) => `#/kb?entry=${encodeURIComponent(id)}`,
   services: "#/services",
   service: (id: string) => `#/service/${encodeURIComponent(id)}`,

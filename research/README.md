@@ -11,6 +11,7 @@ Web research, 2026-12-04, 2026-12-05 and 2026-12-11. Every fact links to a page 
 | [parts-numbers-sources.md](parts-numbers-sources.md) | Ford part number structure, basic number groups, vendor sources, 1954 front brake parts list |
 | [systems-parts.md](systems-parts.md) | Vendor and forum part numbers for suspension, steering, fuel, cooling, electrical and remaining brake items; wheel cylinder side and bearing questions |
 | [codes-electrical.md](codes-electrical.md) | Serial and data plate decoding (plants, body letters, paint, trim, date codes) and electrical facts |
+| [car-profile-codes.md](car-profile-codes.md) | Engine casting numbers and date codes, CF mark, distributor, carburetor and axle tags, for the car profile decoders |
 | [engines-specs.md](engines-specs.md) | 239 and 223 specs, tune-up values (many 1955), 1954-only Y-block differences, drivetrain ratios |
 | [tech-specs-knowledge.md](tech-specs-knowledge.md) | Electrical, brakes, engines, serial decoding, forums, common problems |
 | [ocmp-bulletins-index.md](ocmp-bulletins-index.md) | Index of the 1954 Ford service bulletins on OCMP |
