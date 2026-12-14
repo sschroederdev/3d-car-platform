@@ -225,11 +225,12 @@ function hornRing() {
 /** Frame under the front seat, 56 in wide: painted skirt with three pressed grooves at each end and the name plate. Origin at the floor under the middle of the cushion. */
 function seatBase() {
   const m = new Design(0.3), side: P2[] = [[-9.6, 1.2], [8.2, 1.2], [9.3, 2.0], [9.7, 4.6], [9.3, 6.3], [-10.2, 6.3], [-10.4, 3.0]];
-  m.extrude("z", side, -28, 56, { new: "Skirt", color: TRIM });
-  m.extrude("z", side.map(([x, y]): P2 => [x * 0.93, y - (y < 3 ? 0.6 : -0.4)]), -26.8, 53.6, { cut: "Skirt" }); // open underneath, to the seat tracks
-  m.extrude("x", [[-10.6, -0.5], [-7.4, 6.8], [7.4, 6.8], [10.6, -0.5]], -12, 24, { cut: "Skirt" }); // room for the hump over the transmission
-  for (const k of [-1, 1]) {
-    for (const [i, y] of [2.2, 3.0, 3.8].entries()) m.box([-0.2 + i * 0.25, y, k * 28], [15.4 - i * 0.5, 0.26, 0.3], { cut: "Skirt" });
+  for (const k of [-1, 1]) { // one half each side of the hump over the transmission
+    const name = `Skirt${k}`, from = (a: number, b: number): [number, number] => [Math.min(a * k, b * k), b - a];
+    m.extrude("z", side, ...from(7.2, 28), { new: name, color: TRIM });
+    m.extrude("z", side.map(([x, y]): P2 => [x * 0.93, y - (y < 3 ? 0.6 : -0.4)]), ...from(7, 26.8), { cut: name }); // open underneath, to the seat tracks
+    m.extrude("x", [[k * 7, -0.5], [k * 10.6, -0.5], [k * 7.4, 6.8], [k * 7, 6.8]], -12, 24, { cut: name });
+    for (const [i, y] of [2.2, 3.0, 3.8].entries()) m.box([-0.2 + i * 0.25, y, k * 28], [15.4 - i * 0.5, 0.26, 0.3], { cut: name });
     m.box([5.4, 5.2, k * 28.02], [2.5, 0.75, 0.14], { new: `Plate${k}`, color: CHROME });
     m.box([0, 0.75, k * 21], [17, 1.5, 1.3], { new: `Track${k}`, color: BLACK });
     m.box([0, 1.6, k * 21], [15, 0.4, 2.0], { new: `Slide${k}`, color: STEEL });

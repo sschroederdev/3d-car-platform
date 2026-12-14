@@ -328,6 +328,7 @@
       "standin_cabin_pedals",
       "standin_cabin_dimmer_switch",
       "standin_cabin_carpet",
+      "standin_cabin_firewall_pad",
       "standin_cabin_floor_mats",
       "standin_cabin_sill_plate__rh",
       "standin_cabin_sill_plate",
@@ -1115,6 +1116,10 @@
       },
       "standin_cabin_dimmer_switch": {
         "sourced": "On the toe board. Ford gives this for the Customline sedan, so a Crestline may differ."
+      },
+      "standin_cabin_firewall_pad": {
+        "need": "Photo of the firewall under the panel, to see what covers it.",
+        "value": 3
       },
       "standin_cabin_floor_mats": {
         "need": "Photo of the front floor.",

@@ -175,19 +175,23 @@ function turned(): Geo {
 function controls() {
   const gas = turn(solid("accelerator"), "z", deg(-42)).translate(25.7, 14.8, -10.2);
   part(s, "standin_cabin_pedals", "iron", [-6, -6, 0], [...[-19.8, -12.9].map((z) => solid("pedal").translate(28, 18.1, z)), gas], { sourced: "6.5 in of pedal travel.", need: "Distance between the pedals, and the size of each pad.", value: 3 });
-  part(s, "standin_cabin_dimmer_switch", "steel", [-4, -4, -4], [ink(C.steel, lathe(crisp([[0, 0], [0.8, 0], [0.8, 0.5], [0.4, 0.6], [0.4, 1.3], [0, 1.35]]), [31.6, 15.9, -24.6], [-0.75, 0.66, 0], 20))], { sourced: "On the toe board." });
+  part(s, "standin_cabin_dimmer_switch", "steel", [-4, -4, -4], [ink(C.steel, lathe(crisp([[0, 0], [0.8, 0], [0.8, 0.5], [0.4, 0.6], [0.4, 1.3], [0, 1.35]]), [31.9, floorAt(31.9, -24.6) - 0.1, -24.6], [-0.75, 0.66, 0], 20))], { sourced: "On the toe board." });
 }
 
 // ---- floor ----
-const ridge = curve([33, 27.9], [28, 27.9], [20, 24.9], [10, 22.3], [0, 19.9], [-20, 18.7], [-36, 21.2]);
-const low = (x: number) => FLOOR + 0.35 + 3.4 * Math.max(0, (x - 28.4) / 3.2) + 2.3 * Math.max(0, (-29 - x) / 7);
-const floorAt = (x: number, z: number) => { const e = ease((10.3 - Math.abs(z)) / 5); return low(x) + (Math.max(ridge(x) + 0.2, low(x)) - low(x)) * e; };
+// Heights of the floor pan, its hump and the firewall as drawn by inner() in body.ts. They are not exported there, so keep these in step.
+const ridge = curve([35, 27.8], [28, 27.6], [20, 24.6], [10, 22], [0, 19.6], [-20, 18.4], [-36, 21]), pan = curve([35, 20], [31, 14.5], [27, 13.1], [-29, 13.1], [-33, 14.4], [-36, 15.4], [-40, 20.5], [-46, 24.5]);
+const firewall = curve([20, 35], [28, 35.2], [36, 36.2], [42, 39.5], [45, 41]);
+const low = (x: number) => pan(x) + 0.35;
+const floorAt = (x: number, z: number) => { const e = ease((10.3 - Math.abs(z)) / 5); return low(x) + (Math.max(ridge(x) + 0.4, low(x)) - low(x)) * e; };
 function floor() {
   // It runs out to the side trim ahead of and behind the sill plates.
-  const out = (x: number) => (x > 28.1 || x < -14.1 ? wall(x, 14) : 30.5), X = [31.8, 31, 30, 29, 28.4, 28, 25, 20, 14, 7, 0, -10, -14, -14.3, -20, -29, -33, -36];
+  const out = (x: number) => (x > 28.1 || x < -14.1 ? wall(x, 14) : 30.5), X = [34.6, 34, 33.3, 32.6, 31.8, 31, 30, 29, 28, 27, 25, 20, 14, 7, 0, -10, -14, -14.3, -20, -29, -33, -36];
   part(s, "standin_cabin_carpet", "cloth", [0, -8, 0], ink(MAT, skin(X.map((x) => [...range(-out(x), -10.3, 3), ...range(-9.4, 9.4, 14), ...range(10.3, out(x), 3)].map((z): P3 => [x, floorAt(x, z), z])))));
+  // Dark pad over the firewall, from the toe board up behind the panel.
+  part(s, "standin_cabin_firewall_pad", "rubber", [6, 2, 0], ink(0x26282a, skin([20.2, 23, 26, 28.4, 31, 34, 37, 40].map((y) => range(-29.4, 29.4, 14).map((z): P3 => [firewall(y) - 0.45 - (y < 28.5 && Math.abs(z) < 10 ? 0.6 : 0) - Math.max(0, Math.abs(z) - 20) * 0.35, y, z])))), { need: "Photo of the firewall under the panel, to see what covers it.", value: 3 });
   // Ribbed rubber mats over the carpet in front.
-  const mat = skin([31, 30, 29, 28.4, 25, 20, 17].map((x, i, l) => range(11.2, 27.6, 54).map((z, j): P3 => [x, floorAt(x, z) + (i === 0 || i === l.length - 1 || j < 2 || j > 52 ? 0.12 : 0.22 + (j % 3 ? 0 : 0.13)), z])));
+  const mat = skin([31, 30, 29, 28, 27, 25, 20, 17].map((x, i, l) => range(11.2, 27.6, 54).map((z, j): P3 => [x, floorAt(x, z) + (i === 0 || i === l.length - 1 || j < 2 || j > 52 ? 0.12 : 0.22 + (j % 3 ? 0 : 0.13)), z])));
   part(s, "standin_cabin_floor_mats", "rubber", [0, -4, 0], ink(C.rubber, mat, mirror(mat)), { need: "Photo of the front floor.", value: 3 });
   bothSides(s, "standin_cabin_sill_plate", "steel", [0, -4, 14], [solid("sillPlate").translate(7, FLOOR + 0.55, 30.5), ink(C.rubber, pipe(range(-16.4, 30.6, 8).map((x): P3 => [x, Y.foot - 0.15, wall(x, Y.foot) + 0.1]), 0.34, 24, 8))], { need: "Length and width of the sill plate.", value: 3 });
   // Trim ahead of the doors, down to the floor.

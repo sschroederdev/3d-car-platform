@@ -169,6 +169,7 @@ Five sets of photos settle the most:
 | Speaker grille (not in the parts list) | Width of the speaker grille. |
 | Parking brake (not in the parts list) | Distance from the steering column. |
 | Pedals (not in the parts list) | Distance between the pedals, and the size of each pad. |
+| Firewall pad (not in the parts list) | Photo of the firewall under the panel, to see what covers it. |
 | Floor mats (not in the parts list) | Photo of the front floor. |
 | Sill plate (not in the parts list) | Length and width of the sill plate. |
 | Door hardware (not in the parts list) | Distance from the front edge of the door to the window crank and to the door handle. |
