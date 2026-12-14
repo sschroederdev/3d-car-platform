@@ -168,7 +168,7 @@ function panels() {
   bothSides(s, "standin_body_quarter_panel", "paint", [-14, 4, 26], painted("bodyQuarter"), { sourced: "The tail matches the published rear overhang.", need: "Length from the door gap to the tail lamp, and height of the wheel opening.", value: 2 });
   part(s, "standin_body_hood", "paint", [10, 34, 0], painted("bodyHood"), { need: "Length of the hood along the center, and its width at the back and at the nose.", value: 2 });
   part(s, "standin_body_front_panel", "paint", [20, 0, 0], painted("bodyFrontPanel"), { need: "Height of the grille opening at the center and at the ends.", value: 2 });
-  part(s, "standin_body_grille_opening", "iron", [18, 0, 0], solid("bodyGrilleOpening"));
+  part(s, "standin_body_grille_opening", "chassis", [18, 0, 0], solid("bodyGrilleOpening"));
   part(s, "standin_body_cowl", "paint", [0, 20, 0], painted("bodyCowl", (_, y) => y < 0.4));
   part(s, "standin_body_roof", "paint", [0, 40, 0], painted("bodyRoof"), { sourced: `Highest point ${HEIGHT} in above the road.`, need: "Photo straight from the side, taken from far away.", value: 1 });
   bothSides(s, "standin_body_roof_post", "paint", [-6, 30, 16], painted("bodyRoofPost"));
@@ -199,12 +199,12 @@ export const firewallX = (y: number, z: number) => curve([20, 35], [28, 35.2], [
 
 /** Sheet metal under and inside the body, and the openings the doors close against. Shapes and sizes are estimates that fit the frame, the engine and the wheels. */
 function inner() {
-  part(s, "standin_body_floor", "iron", [0, -20, 0], solid("bodyFloor"), { need: "Height of the floor above the ground at the front seat, and width and height of the tunnel there.", value: 3 });
-  part(s, "standin_body_firewall", "paint", [4, 6, 0], painted("bodyFirewall", (x) => x < 0));
+  part(s, "standin_body_floor", "chassis", [0, -20, 0], solid("bodyFloor"), { need: "Height of the floor above the ground at the front seat, and width and height of the tunnel there.", value: 3 });
+  part(s, "standin_body_firewall", "enamel", [4, 6, 0], painted("bodyFirewall", (x) => x < 0));
   bothSides(s, "standin_body_door_opening", "paint", [0, -6, 22], painted("bodyDoorOpening"));
-  bothSides(s, "standin_body_inner_fender", "iron", [0, 10, 12], solid("bodyInnerFender"), { need: "Photo into the front wheel opening with the wheel off, to see the shape of the inner fender.", value: 3 });
-  part(s, "standin_body_radiator_support", "iron", [26, 0, 0], solid("bodyRadiatorSupport"));
-  bothSides(s, "standin_body_rear_wheelhouse", "iron", [0, 10, -6], solid("bodyWheelhouse"));
+  bothSides(s, "standin_body_inner_fender", "chassis", [0, 10, 12], solid("bodyInnerFender"), { need: "Photo into the front wheel opening with the wheel off, to see the shape of the inner fender.", value: 3 });
+  part(s, "standin_body_radiator_support", "chassis", [26, 0, 0], solid("bodyRadiatorSupport"));
+  bothSides(s, "standin_body_rear_wheelhouse", "chassis", [0, 10, -6], solid("bodyWheelhouse"));
 }
 
 export function body() { panels(); inner(); }

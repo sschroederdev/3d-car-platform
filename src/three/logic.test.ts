@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { explodeBySystem, explodeOffsets, groupBySystem, modelForNode, partForNode, type Vec3 } from "./logic";
+import { explodeBySystem, explodeOffsets, groupBySystem, inCabin, modelForNode, partForNode, type Vec3 } from "./logic";
 import models from "./models.json";
 import { vehicle } from "../data";
 import type { Part } from "../lib/types";
@@ -78,4 +78,9 @@ describe("groupBySystem", () => {
       { name: "d", ancestors: ["sys_brakes"] },
     ])).toEqual({ brakes: ["a", "d"], engine: ["b"], other: ["c"] });
   });
+});
+
+it("knows what sits under the roof", () => {
+  for (const n of ["standin_cabin_front_seat__vinyl", "standin_cabin_kick_panel__rh", "standin_steering_wheel", "standin_horn_ring"]) expect(inCabin(n), n).toBe(true);
+  for (const n of ["standin_body_roof", "standin_steering_box", "steering_worm_shaft", "battery"]) expect(inCabin(n), n).toBe(false);
 });

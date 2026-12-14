@@ -24,11 +24,11 @@ const swung = (g: Geo, from: P3, to: P3) => turn(g, "x", -Math.atan2(to[1] - fro
 function front() {
   const s = "suspension";
   // Coil spring between the lower arm and the frame, around the shock.
-  bothSides(s, "standin_front_coil_spring", "steel", [0, 0, 10], ink(0x33363a, spring(COIL_LOW, COIL_TOP, 2.015 + 0.339, 0.339, 7, 18, 8)), { sourced: "0.678 in wire, 9.59 in tall at normal load: shop manual supplement, p. 153. 4.03 in inside." });
+  bothSides(s, "standin_front_coil_spring", "chassis", [0, 0, 10], ink(0x33363a, spring(COIL_LOW, COIL_TOP, 2.015 + 0.339, 0.339, 7, 18, 8)), { sourced: "0.678 in wire, 9.59 in tall at normal load: shop manual supplement, p. 153. 4.03 in inside." });
   bothSides(s, "susp_coil_spring_insulator", "rubber", [0, 11, 10], ink(C.rubber, lathe(crisp([[1.75, -0.9], [1.95, -0.9], [1.98, -0.1], [2.75, -0.1], [2.75, 0.2], [1.75, 0.2], [1.75, -0.9]]), [COIL_TOP[0], COIL_TOP[1] + 0.32, COIL_TOP[2]], "y", 32)), { sourced: "Inside diameter follows the 4.03 in spring.", need: "Thickness of the pad.", value: 3 });
 
-  bothSides(s, "standin_upper_arm", "iron", [0, 9, 24], swung(solid("upperArm"), SHAFT, HIGH), { sourced: "Pressed steel wishbone on a shaft bolted to the frame: shop manual supplement, p. 67. The size is estimated." });
-  bothSides(s, "standin_lower_arm", "iron", [0, -12, 14], swung(solid("lowerArm"), PIVOT, LOW), { sourced: "A beam to the second crossmember carries the spring, and a long leg runs forward to the front crossmember. The pivots are 20.7 in apart and 7.1 in from the center of the car: shop manual supplement, p. 66 and 67." });
+  bothSides(s, "standin_upper_arm", "chassis", [0, 9, 24], swung(solid("upperArm"), SHAFT, HIGH), { sourced: "Pressed steel wishbone on a shaft bolted to the frame: shop manual supplement, p. 67. The size is estimated." });
+  bothSides(s, "standin_lower_arm", "chassis", [0, -12, 14], swung(solid("lowerArm"), PIVOT, LOW), { sourced: "A beam to the second crossmember carries the spring, and a long leg runs forward to the front crossmember. The pivots are 20.7 in apart and 7.1 in from the center of the car: shop manual supplement, p. 66 and 67." });
 
   // Ball joint: riveted plate, socket, dust boot, tapered stud and castle nut. `up` is the way the stud points.
   const ballJoint = (at: P3, up: 1 | -1) => {
@@ -68,7 +68,7 @@ function front() {
 
   // Tube shock through the middle of the spring. Piston 1.0 to 1.18 in, so the tube is a little wider.
   const a: P3 = [XF, 8.0, 17.35], dir = v3([XF, 22, 16.95]).sub(v3(a)).normalize(), at = (t: number) => tuple(v3(a).addScaledVector(dir, t)), D = tuple(dir);
-  bothSides(s, "susp_front_shock", "steel", [0, -20, 9], [
+  bothSides(s, "susp_front_shock", "enamel", [0, -20, 9], [
     ink(0x4a5a66, lathe(crisp([[0, 0.9], [0.9, 0.95], [0.95, 1.2], [0.95, 7.2], [0, 7.2]]), a, D, 24), lathe(crisp([[1.1, 5.6], [1.1, 11.8], [0.4, 12.1], [0, 12.1]]), a, D, 24)), ink(C.bright, cyl(at(7), at(12), 0.27, 0.27, 14)),
     ink(C.steel, cyl(at(12), at(14.2), 0.2, 0.2, 12), hex(at(13.6), D, 0.6, 0.35), cyl([XF - 1.4, a[1], a[2]], [XF + 1.4, a[1], a[2]], 0.22, 0.22, 12), slab(circle(XF, a[2], 1.75, 24), "y", 8.15, 0.14), ring(a, "x", 0.5, 0.7, 1.1, 20)),
     ink(C.rubber, ring(a, "x", 0.22, 0.5, 1.2, 18), lathe([[0.25, 12.5], [0.75, 12.6], [0.75, 12.9], [0.25, 13.0]], a, D, 18), lathe([[0.25, 13.1], [0.75, 13.2], [0.75, 13.4], [0.25, 13.5]], a, D, 18)),
@@ -77,7 +77,7 @@ function front() {
   // Stabilizer bar ahead of the arms, with its links and frame bushings.
   const barY = 13.2, link: P3 = [XF + 4.8, 0, 17.4];
   const barHalf: P3[] = [[link[0] - 0.8, barY + 0.2, link[2]], [link[0] + 2, barY + 0.1, 17.5], [XF + 9.8, barY, 17.4], [XF + 10.85, barY, 16.7], [XF + 11, barY, 15.6], [XF + 11, barY, 14.4]];
-  part(s, "standin_stabilizer_bar", "steel", [18, 0, 0], ink(DARK, pipe([...barHalf, ...[...barHalf].reverse().map(([x, y, z]): P3 => [x, y, -z])], 0.36, 60, 12, true, 0.3)));
+  part(s, "standin_stabilizer_bar", "chassis", [18, 0, 0], ink(DARK, pipe([...barHalf, ...[...barHalf].reverse().map(([x, y, z]): P3 => [x, y, -z])], 0.36, 60, 12, true, 0.3)));
   bothSides(s, "susp_stabilizer_frame_bushing", "rubber", [18, 8, 0], [ink(C.rubber, box([XF + 11, barY + 0.1, 15.6], [1.5, 1.5, 1.6], 0.35, 2)),
     ink(C.steel, slab([...arc(0, 0.05, 0.92, 0, -Math.PI, 12), [-0.92, 0.95], [-1.75, 0.95], [-1.75, 0.83], [-0.82, 0.83], ...arc(0, 0.05, 0.82, -Math.PI, 0, 12), [0.82, 0.83], [1.75, 0.83], [1.75, 0.95], [0.92, 0.95]], "z", -0.55, 1.1).translate(XF + 11, barY, 15.6))], { need: "Diameter of the stabilizer bar.", value: 2 });
   const grommet = (y: number) => lathe([[0.2, -0.28], [0.62, -0.28], [0.7, 0], [0.62, 0.28], [0.2, 0.28]], [link[0], y, link[2]], "y", 18), washer = (y: number) => ring([link[0], y, link[2]], "y", 0.2, 0.68, 0.08, 18);
@@ -90,15 +90,15 @@ function front() {
 
 function frameAndRear() {
   const s = "suspension";
-  part(s, "standin_frame", "iron", [0, 0, 0], solid("carFrame").translate(0, FRAME_Y, 0), { sourced: "Victoria and Skyliner frame, 178.8 in long: widths, hole positions, body brackets, spring eye and rail heights as printed in the shop manual supplement, p. 66. The curves between those points are scaled off the drawing.", need: "Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground.", value: 1 });
+  part(s, "standin_frame", "chassis", [0, 0, 0], solid("carFrame").translate(0, FRAME_Y, 0), { sourced: "Victoria and Skyliner frame, 178.8 in long: widths, hole positions, body brackets, spring eye and rail heights as printed in the shop manual supplement, p. 66. The curves between those points are scaled off the drawing.", need: "Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground.", value: 1 });
 
   // Rear leaf springs, hung under the axle (figure 19 on page 73). Solids are drawn around the axle line.
   const axle: P3 = [XR, WHEEL_Y, REAR_SPRING.z], eye: P3 = [XR + REAR_SPRING.rear[0], WHEEL_Y + REAR_SPRING.rear[1], REAR_SPRING.z];
-  bothSides(s, "standin_rear_leaf_spring", "iron", [0, -6, 14], solid("rearSpring").translate(...axle), { sourced: "53 x 2 in, five leaves with waxed fabric between their ends, nearly flat under load, below the axle: shop manual supplement, p. 73 and 153. Front eye where the frame drawing on p. 66 puts it.", need: "Distance from the front eye to the axle, and the thickness of one leaf.", value: 2 });
+  bothSides(s, "standin_rear_leaf_spring", "chassis", [0, -6, 14], solid("rearSpring").translate(...axle), { sourced: "53 x 2 in, five leaves with waxed fabric between their ends, nearly flat under load, below the axle: shop manual supplement, p. 73 and 153. Front eye where the frame drawing on p. 66 puts it.", need: "Distance from the front eye to the axle, and the thickness of one leaf.", value: 2 });
   bothSides(s, "standin_rear_shackle", "steel", [-12, 0, 14], solid("rearShackle").translate(...eye), { need: "Photo of the shackle from the side, and its length between bolts.", value: 3 });
-  bothSides(s, "standin_rear_u_bolts", "steel", [0, -14, 14], solid("springClamp").translate(...axle), { sourced: "Spring plate, pads in retainers, and two clips looped over the axle: shop manual supplement, p. 73.", need: "Thickness of the spring plate.", value: 3 });
+  bothSides(s, "standin_rear_u_bolts", "chassis", [0, -14, 14], solid("springClamp").translate(...axle), { sourced: "Spring plate, pads in retainers, and two clips looped over the axle: shop manual supplement, p. 73.", need: "Thickness of the spring plate.", value: 3 });
   const a: P3 = [XR + 3.15, WHEEL_Y - 4.5, REAR_SPRING.z - 2.9], b = v3([X_EAR, FRAME_Y + 9, 8.6]), d = b.clone().sub(v3(a));
-  bothSides(s, "standin_rear_shock", "steel", [-8, -10, 8], solid("rearShock").scale(1, d.length() / REAR_SHOCK, 1).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())).translate(...a), { sourced: "Stands on the inner end of the spring plate and leans forward and inward to the rear crossmember: shop manual supplement, p. 66 and 73.", need: "Closed and open length, and tube diameter.", value: 2 });
+  bothSides(s, "standin_rear_shock", "enamel", [-8, -10, 8], solid("rearShock").scale(1, d.length() / REAR_SHOCK, 1).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())).translate(...a), { sourced: "Stands on the inner end of the spring plate and leans forward and inward to the rear crossmember: shop manual supplement, p. 66 and 73.", need: "Closed and open length, and tube diameter.", value: 2 });
   bothSides(s, "standin_rear_axle_bumper", "rubber", [0, 4, 14], ink(C.rubber, lathe([[0, 0], [1.1, 0], [1.15, 0.5], [0.85, 1.2], [0.4, 1.6], [0, 1.65]], [XR, FRAME_Y + 6.6, 19.95], [0, -1, 0], 28)), { need: "Photo of the rubber above the axle.", value: 3 });
 }
 
@@ -131,13 +131,13 @@ function steering() {
 
   // Column tube, its upper bearing, the wheel and the horn ring. The solids are in solidcraft/interior-parts.ts.
   const flat = (g: Geo) => aimed(g, WHEEL); // drawn level around the hub: +x toward the top of the wheel, z across
-  part(s, "standin_steering_column", "paint", [0, 4, 0], flat(solid("steeringColumn")), { sourced: "Column shift.", need: "Photo of the column from the driver's door. Black to match your car. The levers and the bowl still follow photos of two other 1954 Victorias.", value: 2 });
+  part(s, "standin_steering_column", "interior", [0, 4, 0], flat(solid("steeringColumn")), { sourced: "Column shift.", need: "Photo of the column from the driver's door. Black to match your car. The levers and the bowl still follow photos of two other 1954 Victorias.", value: 2 });
   part(s, "steering_upper_tube_bearing_kit", "steel", [-6, 16, 0], [ink(C.steel, ring(at(len - 2.7), D, 0.4, 0.52, 0.45, 20), ring(at(len - 2.7), D, 0.82, 0.94, 0.5, 24)), ink(C.bright, ...balls(10, len - 2.7))], { need: "Outside and inside diameter.", value: 3 });
-  part(s, "standin_steering_wheel", "paint", [-12, 12, 0], [
+  part(s, "standin_steering_wheel", "plastic", [-12, 12, 0], [
     flat(solid("steeringWheel")),
   ], { sourced: "18 in across, centered 15.0 in from the center of the car.", need: "Photo straight on, and the thickness of the rim.", value: 2 });
   part(s, "standin_horn_ring", "chrome", [-18, 18, 0], flat(solid("hornRing")), { need: "Photo straight on. Taken from photos of two 1954 Victorias: check the bell and the half ring on your car.", value: 2 });
-  part(s, "steering_horn_ring_insulator", "rubber", [-15, 22, 0], ink(C.bakelite, flat(lathe(crisp([[0.6, -0.05], [1.35, -0.05], [1.35, 0.18], [1.1, 0.18], [1.1, 0.08], [0.6, 0.08]]), [0, 0, 0], "y", 28))), { need: "Diameter and thickness.", value: 3 });
+  part(s, "steering_horn_ring_insulator", "plastic", [-15, 22, 0], ink(C.bakelite, flat(lathe(crisp([[0.6, -0.05], [1.35, -0.05], [1.35, 0.18], [1.1, 0.18], [1.1, 0.08], [0.6, 0.08]]), [0, 0, 0], "y", 28))), { need: "Diameter and thickness.", value: 3 });
   part(s, "steering_horn_ring_spring", "steel", [-13, 27, 0], ink(C.steel, flat(spring([0, 0.1, 0], [0, 0.62, 0], 0.5, 0.05, 3.5, 16, 6))), { need: "Diameter and free length.", value: 3 });
 
   // Linkage behind the front wheels, square to the sector shaft: steering arm, rod across to the idler arm, and a tie rod to each wheel.
@@ -146,7 +146,7 @@ function steering() {
   const set = (name: string, p: THREE.Vector3, z: number) => framed(solid(name), p.clone().setZ(z), ahead, Zc);
   part(s, "standin_pitman_arm", "iron", [-4, -18, -6], set("steeringArm", hub, -ROD.half), { sourced: "On splines at the lower end of the sector shaft, pointing forward: shop manual supplement, p. 74.", need: "Length of the arm between centers.", value: 2 });
   const rod = eye.clone().addScaledVector(up, 0.88 - ROD.rise);
-  part(s, "standin_drag_link", "steel", [-8, -24, 0], set("crossRod", rod, 0), { sourced: "Rod from the steering arm to the idler arm, its ends bent up, with the tie rods bolted to it near the middle: shop manual supplement, p. 74 and p. 97, where it carries power steering.", need: "Photo of the steering linkage from below.", value: 1 });
+  part(s, "standin_drag_link", "chassis", [-8, -24, 0], set("crossRod", rod, 0), { sourced: "Rod from the steering arm to the idler arm, its ends bent up, with the tie rods bolted to it near the middle: shop manual supplement, p. 74 and p. 97, where it carries power steering.", need: "Photo of the steering linkage from below.", value: 1 });
   part(s, "steering_drag_link_seals", "rubber", [-8, -18, 0], ink(C.rubber, ...[-1, 1].map((k) => lathe(crisp([[0.3, 0.3], [0.74, 0.34], [0.74, 0.46], [0.3, 0.5], [0.3, 0.3]]), tuple(eye.clone().setZ(k * ROD.half)), tuple(up), 28))), { need: "Outside diameter of one seal.", value: 3 });
   part(s, "steering_idler_arm_kit", "iron", [-4, -16, 10], [set("idlerArm", hub, ROD.half), set("idlerBracket", hub, ROD.half)], { sourced: "Arm on a bracket bolted to the right rail, with a bushing above and below: shop manual supplement, p. 74 and p. 97.", need: "Length of the arm between centers.", value: 2 });
   const inner = rod.clone().addScaledVector(ahead, 1.3).setZ(ROD.joints), end = v3([XF - 8.1, 9.2, 24.2]), out = end.clone().sub(inner), L = out.length();

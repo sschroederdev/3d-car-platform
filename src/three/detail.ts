@@ -46,13 +46,25 @@ export function weave(u: number, v: number, threads: number): number {
 
 // ---- the details, by material name (the finish names in scripts/car/kit.ts) ----
 export const DETAILS: Record<string, Detail> = {
-  // Sand-cast grain showing through the enamel. Pressed steel shares the finish, so the bumps stay faint.
+  // Sand-cast grain, plain on bare iron and softened by the enamel on the engine.
   iron: { tile: 0.05, normal: 0.3, rough: [0.85, 1], height: (u, v) => fbm(u, v, 16, 4, 1) },
-  // Painted and bare steel: no bumps, a slight unevenness in the sheen.
+  engine: { tile: 0.05, normal: 0.16, rough: [0.9, 1], height: (u, v) => fbm(u, v, 16, 3, 1) },
+  // Bare metal that was rolled, machined or die-cast: no bumps, an uneven sheen.
   steel: { tile: 0.25, rough: [0.8, 1], height: (u, v) => fbm(u, v, 4, 3, 2) },
-  rubber: { tile: 0.03, normal: 0.15, rough: [0.9, 1], height: (u, v) => fbm(u, v, 32, 2, 3) },
-  // Woven upholstery and headliner, about 1.5 mm threads.
+  sheet: { tile: 0.3, rough: [0.7, 1], height: (u, v) => fbm(u, v, 3, 5, 7) },
+  aluminum: { tile: 0.04, normal: 0.06, rough: [0.85, 1], height: (u, v) => fbm(u, v, 32, 2, 8) },
+  // Brushed chassis paint.
+  chassis: { tile: 0.25, rough: [0.85, 1], height: (u, v) => fbm(u, v, 6, 3, 9) },
+  rubber: { tile: 0.03, normal: 0.08, rough: [0.9, 1], height: (u, v) => fbm(u, v, 32, 2, 3) },
+  tire: { tile: 0.04, normal: 0.1, rough: [0.92, 1], height: (u, v) => fbm(u, v, 24, 3, 10) },
+  // Woven upholstery, about 1.5 mm threads.
   cloth: { tile: 0.012, normal: 0.6, rough: [0.9, 1], height: (u, v) => 0.85 * weave(u, v, 8) + 0.15 * noise(u, v, 32, 4) },
+  // Napped lining cloth. The real pattern is not known, so it has no weave.
+  headliner: { tile: 0.02, normal: 0.22, rough: [0.95, 1], height: (u, v) => fbm(u, v, 48, 2, 11) },
+  // Pressed fibers.
+  felt: { tile: 0.015, normal: 0.5, rough: [0.95, 1], height: (u, v) => fbm(u, v, 40, 2, 12) },
+  // Molded lining: a fine grit with coarser flecks.
+  lining: { tile: 0.02, normal: 0.35, rough: [0.85, 1], height: (u, v) => 0.6 * noise(u, v, 64, 13) + 0.4 * noise(u, v, 12, 14) ** 3 },
   // Upholstery vinyl: a faint leather grain, no weave.
   vinyl: { tile: 0.03, normal: 0.12, rough: [0.85, 1], height: (u, v) => fbm(u, v, 24, 2, 6) },
   // Loop pile.
