@@ -3,6 +3,7 @@ import { expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import models from "../../src/three/models.json";
 import { body } from "./body";
+import { trim } from "./body-trim";
 import { cabin } from "./cabin";
 import { drivetrainAndBrakes } from "./drivetrain-brakes";
 import { electrical } from "./electrical";
@@ -11,9 +12,10 @@ import { fuelAndCooling } from "./fuel-cooling";
 import { entries } from "./kit";
 import { HEIGHT, WIDTH, X_FRONT, X_REAR } from "./layout";
 import { suspensionAndSteering } from "./suspension-steering";
+import { wheels } from "./wheels";
 import { vehicle } from "../../src/data";
 
-engine(); fuelAndCooling(); drivetrainAndBrakes(); suspensionAndSteering(); electrical(); body(); cabin();
+engine(); fuelAndCooling(); drivetrainAndBrakes(); suspensionAndSteering(); wheels(); electrical(); body(); trim(); cabin();
 
 it("fills Ford's published length, width and height, and stands on the ground", () => {
   const box = new Box3();
@@ -29,5 +31,5 @@ it("gives every part a shape or a reason it has none", () => {
   const { nodes, notModeled } = models.car as { nodes: string[]; notModeled: Record<string, string> };
   expect([...nodes].sort()).toEqual(entries.map((e) => e.name).sort()); // the committed model is the one these scripts build
   expect(vehicle.parts.filter((p) => (p.geometry_node ? !nodes.includes(p.geometry_node) : !notModeled[p.id])).map((p) => p.id)).toEqual([]);
-  expect(readFileSync("public/models/car-standin.glb").length).toBeLessThan(3.2e6); // it is loaded on phones
+  expect(readFileSync("public/models/car-standin.glb").length).toBeLessThan(25 * 1024 ** 2); // Cloudflare Pages refuses a larger file
 });

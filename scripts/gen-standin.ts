@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import * as THREE from "three";
 import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
 import { body } from "./car/body";
+import { trim } from "./car/body-trim";
 import { cabin } from "./car/cabin";
 import { drivetrainAndBrakes } from "./car/drivetrain-brakes";
 import { electrical } from "./car/electrical";
@@ -14,6 +15,7 @@ import { engine } from "./car/engine";
 import { fuelAndCooling } from "./car/fuel-cooling";
 import { entries, FINISH, info, notModeled } from "./car/kit";
 import { suspensionAndSteering } from "./car/suspension-steering";
+import { wheels } from "./car/wheels";
 import { optimizeGlb } from "./optimize-glb";
 import { loadVehicle } from "../src/lib/load";
 import { readVehicleFiles } from "./read-vehicle";
@@ -25,7 +27,7 @@ import { readVehicleFiles } from "./read-vehicle";
   readAsArrayBuffer(blob: Blob) { blob.arrayBuffer().then((b) => { this.result = b; this.onloadend?.(); }); }
 };
 
-engine(); fuelAndCooling(); drivetrainAndBrakes(); suspensionAndSteering(); electrical(); body(); cabin();
+engine(); fuelAndCooling(); drivetrainAndBrakes(); suspensionAndSteering(); wheels(); electrical(); body(); trim(); cabin();
 // Ford's sheet describes the Customline. The two emblem notes come from part listings instead.
 for (const [n, i] of Object.entries(info)) if (/^(body|standin_(body|cabin))_(?!cr)/.test(n) && i.sourced) i.sourced += " Ford gives this for the Customline sedan, so a Crestline may differ.";
 

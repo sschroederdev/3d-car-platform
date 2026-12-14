@@ -114,6 +114,8 @@
       "brake_front_adjusting_screw_spring",
       "brake_front_hold_down_kit__rh",
       "brake_front_hold_down_kit",
+      "standin_brake_front_eccentric__rh",
+      "standin_brake_front_eccentric",
       "brake_front_wheel_cylinder__rh",
       "brake_front_wheel_cylinder",
       "brake_front_wheel_cylinder_kit__rh",
@@ -134,10 +136,15 @@
       "standin_rear_shoes",
       "standin_rear_backing_plate__rh",
       "standin_rear_backing_plate",
+      "standin_rear_brake_hardware__rh",
+      "standin_rear_brake_hardware",
       "brake_parking_lever_clip__rh",
       "brake_parking_lever_clip",
+      "standin_parking_brake_cable__rh",
+      "standin_parking_brake_cable",
       "brake_master_cylinder",
       "brake_line_kit",
+      "standin_brake_hose_rear",
       "standin_front_coil_spring__rh",
       "standin_front_coil_spring",
       "susp_coil_spring_insulator__rh",
@@ -182,18 +189,8 @@
       "standin_rear_u_bolts",
       "standin_rear_shock__rh",
       "standin_rear_shock",
-      "standin_tire_front__rh",
-      "standin_tire_front",
-      "standin_wheel_front__rh",
-      "standin_wheel_front",
-      "standin_wheel_cover_front__rh",
-      "standin_wheel_cover_front",
-      "standin_tire_rear__rh",
-      "standin_tire_rear",
-      "standin_wheel_rear__rh",
-      "standin_wheel_rear",
-      "standin_wheel_cover_rear__rh",
-      "standin_wheel_cover_rear",
+      "standin_rear_axle_bumper__rh",
+      "standin_rear_axle_bumper",
       "steering_worm_shaft",
       "steering_worm_gear",
       "steering_worm_bearing",
@@ -216,6 +213,18 @@
       "steering_tie_rod_sleeve",
       "standin_tie_rod_inner__rh",
       "standin_tie_rod_inner",
+      "standin_tire_front__rh",
+      "standin_tire_front",
+      "standin_wheel_front__rh",
+      "standin_wheel_front",
+      "standin_wheel_cover_front__rh",
+      "standin_wheel_cover_front",
+      "standin_tire_rear__rh",
+      "standin_tire_rear",
+      "standin_wheel_rear__rh",
+      "standin_wheel_rear",
+      "standin_wheel_cover_rear__rh",
+      "standin_wheel_cover_rear",
       "battery",
       "standin_battery_tray",
       "standin_heater_blower",
@@ -230,10 +239,14 @@
       "light_switch",
       "standin_headlamp__rh",
       "standin_headlamp",
+      "standin_headlamp_lens__rh",
+      "standin_headlamp_lens",
       "standin_headlamp_ring__rh",
       "standin_headlamp_ring",
       "tail_r",
       "tail_l",
+      "standin_tail_lamp_trim__rh",
+      "standin_tail_lamp_trim",
       "standin_body_front_fender__rh",
       "standin_body_front_fender",
       "standin_body_door__rh",
@@ -245,6 +258,8 @@
       "standin_body_grille_opening",
       "standin_body_cowl",
       "standin_body_roof",
+      "standin_body_roof_post__rh",
+      "standin_body_roof_post",
       "standin_body_trunk_lid",
       "standin_body_rear_panel",
       "standin_body_windshield",
@@ -257,6 +272,8 @@
       "standin_body_quarter_glass",
       "standin_body_floor",
       "standin_body_firewall",
+      "standin_body_door_opening__rh",
+      "standin_body_door_opening",
       "standin_body_inner_fender__rh",
       "standin_body_inner_fender",
       "standin_body_radiator_support",
@@ -266,14 +283,21 @@
       "standin_body_side_trim",
       "standin_body_window_trim__rh",
       "standin_body_window_trim",
+      "standin_body_belt_script",
+      "standin_body_belt_script__rh",
       "standin_body_glass_trim",
       "standin_body_grille",
+      "standin_parking_lamp_lens__rh",
+      "standin_parking_lamp_lens",
       "standin_body_front_bumper",
       "standin_body_rear_bumper",
       "standin_body_plate",
       "standin_body_hood_ornament",
       "standin_body_door_handle__rh",
       "standin_body_door_handle",
+      "standin_body_mirror",
+      "standin_body_wiper__rh",
+      "standin_body_wiper",
       "body_crestline_script",
       "body_crestline_script__rh",
       "body_crest_emblem",
@@ -309,6 +333,7 @@
       "body_fender_skirt_seal__rh",
       "body_fender_skirt_seal",
       "standin_cabin_front_seat",
+      "standin_cabin_seat_frame",
       "standin_cabin_rear_seat",
       "standin_cabin_package_shelf",
       "standin_cabin_instrument_panel",
@@ -316,15 +341,23 @@
       "standin_cabin_speedometer",
       "standin_cabin_speedometer_lens",
       "standin_cabin_gauges",
+      "standin_cabin_panel_knobs",
       "standin_cabin_radio",
       "standin_cabin_clock",
       "standin_cabin_glove_box",
+      "standin_cabin_ash_tray",
       "standin_cabin_heater_control",
       "standin_cabin_speaker_grille",
       "standin_cabin_parking_brake",
       "standin_cabin_pedals",
       "standin_cabin_dimmer_switch",
       "standin_cabin_carpet",
+      "standin_cabin_firewall_pad",
+      "standin_cabin_floor_mats",
+      "standin_cabin_sill_plate__rh",
+      "standin_cabin_sill_plate",
+      "standin_cabin_kick_panel__rh",
+      "standin_cabin_kick_panel",
       "standin_cabin_door_trim__rh",
       "standin_cabin_door_trim",
       "standin_cabin_door_hardware__rh",
@@ -333,9 +366,11 @@
       "standin_cabin_quarter_trim",
       "standin_cabin_headliner",
       "standin_cabin_garnish",
+      "standin_cabin_rear_post_trim__rh",
+      "standin_cabin_rear_post_trim",
+      "standin_cabin_dome_lamp",
       "standin_cabin_sun_visors",
-      "standin_cabin_mirror",
-      "standin_cabin_dome_lamp"
+      "standin_cabin_mirror"
     ],
     "parts": {
       "engine_block_239": {
@@ -566,6 +601,15 @@
       "clutch_disc_v8": {
         "sourced": "10 in outside, 6.75 in inside, two facings 0.125 in thick, 10 splines."
       },
+      "standin_bell_housing": {
+        "need": "Photo of the clutch housing from below and from the left.",
+        "value": 3
+      },
+      "standin_transmission": {
+        "sourced": "Rear engine mount on the transmission, over the tubular crossmember of the frame: shop manual supplement, p. 64. Its length follows from the 53.06 in drive shaft.",
+        "need": "Which transmission is in the car, and a photo of it from the left and from below.",
+        "value": 1
+      },
       "standin_driveshaft": {
         "sourced": "2.75 in tube, 53.06 in from joint to joint."
       },
@@ -573,7 +617,9 @@
         "sourced": "Cross type with 1 in caps and wings 3.125 in across."
       },
       "standin_rear_axle": {
-        "sourced": "The lowest point clears the road by 8.1 in, as published."
+        "sourced": "The lowest point clears the road by 8.1 in, as published. Spring perches under the tubes: shop manual supplement, p. 73.",
+        "need": "Photo of the axle from behind: does it have a round cover with bolts at the back?",
+        "value": 1
       },
       "brake_front_drum": {
         "sourced": "10 in inside, steel disc with a cast iron drum, wide enough for the 2.25 in lining.",
@@ -591,6 +637,7 @@
         "value": 2
       },
       "brake_front_backing_plate": {
+        "sourced": "Four bolts in a square, with the shoes leaning 12.5 degrees off it: photo in the shop manual supplement, p. 99.",
         "need": "Outside diameter of the plate and a photo of its back.",
         "value": 2
       },
@@ -603,33 +650,39 @@
         "value": 3
       },
       "brake_front_anchor_pin": {
-        "sourced": "One per wheel, which is how a duo-servo brake works.",
+        "sourced": "One per wheel, at the top, with a guide plate over the ends of the shoes: shop manual supplement, p. 99.",
         "need": "Diameter of the pin.",
         "value": 3
       },
       "brake_front_shoe_primary": {
-        "sourced": "Lining 10.85 x 2.25 x 0.187 in, riveted, for a 10 in drum.",
+        "sourced": "Lining 10.84 x 2 1/4 x 3/16 in, for a 10 in drum: shop manual supplement, p. 151. Shape of the shoe from the photo on p. 99.",
         "need": "Photo of the assembled brake with the drum off.",
         "value": 1
       },
       "brake_front_shoe_secondary": {
-        "sourced": "Lining 10.85 x 2.25 x 0.232 in, riveted, for a 10 in drum."
+        "sourced": "Lining 10.84 x 2 1/4 x 15/64 in, for a 10 in drum: shop manual supplement, p. 151. Shape of the shoe from the photo on p. 99."
       },
       "brake_front_retracting_spring": {
+        "sourced": "One from the anchor pin to each shoe: shop manual supplement, p. 99.",
         "need": "Length of one spring, free.",
         "value": 3
       },
       "brake_front_adjusting_screw": {
+        "sourced": "At the bottom, its star wheel toward the front shoe: shop manual supplement, p. 99.",
         "need": "Overall length screwed in.",
         "value": 3
       },
       "brake_front_adjusting_screw_spring": {
+        "sourced": "Above the adjusting screw, hooked into both shoes: shop manual supplement, p. 99.",
         "need": "Length of the spring, free.",
         "value": 3
       },
       "brake_front_hold_down_kit": {
         "need": "Photo of the pins, springs and cups.",
         "value": 3
+      },
+      "standin_brake_front_eccentric": {
+        "sourced": "Eccentric and adjusting spring on the rear shoe: shop manual supplement, p. 99."
       },
       "brake_front_wheel_cylinder": {
         "sourced": "1.125 in bore.",
@@ -660,11 +713,20 @@
         "value": 2
       },
       "standin_rear_shoes": {
-        "sourced": "Lining 10.85 x 1.75 x 0.187 in."
+        "sourced": "Lining 10.84 x 1 3/4 x 3/16 in: shop manual supplement, p. 151."
+      },
+      "standin_rear_brake_hardware": {
+        "sourced": "7/8 in wheel cylinder: shop manual supplement, p. 151. The rest follows the front brake.",
+        "need": "Photo of a rear brake with the drum off.",
+        "value": 1
       },
       "brake_parking_lever_clip": {
         "need": "Photo of the parking brake lever on a rear shoe.",
         "value": 3
+      },
+      "standin_parking_brake_cable": {
+        "need": "Photo from below of the route of the parking brake cables. The route shown is a guess.",
+        "value": 2
       },
       "brake_master_cylinder": {
         "sourced": "1.00 in bore, stop lamp switch on the cylinder.",
@@ -675,6 +737,10 @@
         "sourced": "Six pieces.",
         "need": "Photos from underneath showing where each brake line runs. The routes shown are a guess.",
         "value": 1
+      },
+      "standin_brake_hose_rear": {
+        "need": "Length of the hose between the frame and the axle.",
+        "value": 3
       },
       "standin_front_coil_spring": {
         "sourced": "0.678 in wire, 9.59 in tall at normal load: shop manual supplement, p. 153. 4.03 in inside."
@@ -745,24 +811,32 @@
         "value": 3
       },
       "standin_frame": {
-        "sourced": "Victoria and Skyliner frame, 178.8 in long with five crossmembers and K bracing, drawn to the widths and distances in the shop manual supplement, p. 66.",
+        "sourced": "Victoria and Skyliner frame, 178.8 in long: widths, hole positions, body brackets, spring eye and rail heights as printed in the shop manual supplement, p. 66. The curves between those points are scaled off the drawing.",
         "need": "Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground.",
         "value": 1
       },
       "standin_rear_leaf_spring": {
-        "sourced": "53 x 2 in, five leaves."
+        "sourced": "53 x 2 in, five leaves with waxed fabric between their ends, nearly flat under load, below the axle: shop manual supplement, p. 73 and 153. Front eye where the frame drawing on p. 66 puts it.",
+        "need": "Distance from the front eye to the axle, and the thickness of one leaf.",
+        "value": 2
       },
-      "standin_tire_front": {
-        "sourced": "6.70-15 tire at the radius that gives 753 turns per mile."
+      "standin_rear_shackle": {
+        "need": "Photo of the shackle from the side, and its length between bolts.",
+        "value": 3
       },
-      "standin_wheel_front": {
-        "sourced": "15 x 5 in rim, five studs on a 4.5 in circle."
+      "standin_rear_u_bolts": {
+        "sourced": "Spring plate, pads in retainers, and two clips looped over the axle: shop manual supplement, p. 73.",
+        "need": "Thickness of the spring plate.",
+        "value": 3
       },
-      "standin_tire_rear": {
-        "sourced": "6.70-15 tire at the radius that gives 753 turns per mile."
+      "standin_rear_shock": {
+        "sourced": "Stands on the inner end of the spring plate and leans forward and inward to the rear crossmember: shop manual supplement, p. 66 and 73.",
+        "need": "Closed and open length, and tube diameter.",
+        "value": 2
       },
-      "standin_wheel_rear": {
-        "sourced": "15 x 5 in rim, five studs on a 4.5 in circle."
+      "standin_rear_axle_bumper": {
+        "need": "Photo of the rubber above the axle.",
+        "value": 3
       },
       "steering_worm_shaft": {
         "sourced": "Runs to the center of the wheel, 15.0 in from the center of the car.",
@@ -775,7 +849,8 @@
         "value": 3
       },
       "steering_worm_bearing": {
-        "need": "Outside diameter.",
+        "sourced": "Tapered roller bearings at both ends of the worm: shop manual supplement, p. 152.",
+        "need": "Number stamped on the bearing.",
         "value": 3
       },
       "steering_worm_bearing_race": {
@@ -783,16 +858,16 @@
         "value": 3
       },
       "standin_steering_sector": {
-        "sourced": "Two-tooth roller."
+        "sourced": "Two-tooth roller on needle bearings, on a shaft up to 1.1245 in thick that turns in needle bearings: shop manual supplement, p. 152."
       },
       "standin_steering_box": {
-        "sourced": "Worm and two-tooth roller, 20.1 to 1.",
+        "sourced": "Worm and two-tooth roller, 20.1 to 1. Upper, center and lower bolts to the frame: shop manual supplement.",
         "need": "Photo of the box on the frame from above.",
         "value": 1
       },
       "standin_steering_column": {
         "sourced": "Column shift.",
-        "need": "Photo of the column from the driver's door.",
+        "need": "Photo of the column from the driver's door. Black to match your car. The levers and the bowl still follow photos of two other 1954 Victorias.",
         "value": 2
       },
       "steering_upper_tube_bearing_kit": {
@@ -805,7 +880,7 @@
         "value": 2
       },
       "standin_horn_ring": {
-        "need": "Photo straight on.",
+        "need": "Photo straight on. Taken from photos of two 1954 Victorias: check the bell and the half ring on your car.",
         "value": 2
       },
       "steering_horn_ring_insulator": {
@@ -816,14 +891,22 @@
         "need": "Diameter and free length.",
         "value": 3
       },
+      "standin_pitman_arm": {
+        "sourced": "On splines at the lower end of the sector shaft, pointing forward: shop manual supplement, p. 74.",
+        "need": "Length of the arm between centers.",
+        "value": 2
+      },
       "standin_drag_link": {
-        "sourced": "Cross link behind the wheels."
+        "sourced": "Rod from the steering arm to the idler arm, its ends bent up, with the tie rods bolted to it near the middle: shop manual supplement, p. 74 and p. 97, where it carries power steering.",
+        "need": "Photo of the steering linkage from below.",
+        "value": 1
       },
       "steering_drag_link_seals": {
         "need": "Outside diameter of one seal.",
         "value": 3
       },
       "steering_idler_arm_kit": {
+        "sourced": "Arm on a bracket bolted to the right rail, with a bushing above and below: shop manual supplement, p. 74 and p. 97.",
         "need": "Length of the arm between centers.",
         "value": 2
       },
@@ -832,8 +915,42 @@
         "value": 2
       },
       "steering_tie_rod_sleeve": {
+        "sourced": "Turns on both threads, with a clamp at each end: shop manual supplement, p. 74.",
         "need": "Length of the sleeve.",
         "value": 2
+      },
+      "standin_tie_rod_inner": {
+        "sourced": "Bent near its inner joint, which sits ahead of the cross rod: shop manual supplement, p. 97."
+      },
+      "standin_tire_front": {
+        "sourced": "6.70-15 tire at the radius that gives 753 turns per mile. Whitewall as wide as on a photo of a 1954 Victoria.",
+        "need": "Brand and tread of the tires on the car, and the width of the whitewall.",
+        "value": 3
+      },
+      "standin_wheel_front": {
+        "sourced": "15 x 5K rim with a 0.062 in offset, five studs on a 4.5 in circle: shop manual supplement, p. 151.",
+        "need": "Photo of a wheel with its cover off, from the front and from the back.",
+        "value": 2
+      },
+      "standin_wheel_cover_front": {
+        "sourced": "Full cover with a ribbed step and the crest on red, read off photos of two 1954 Victorias.",
+        "need": "Diameter of a cover, and how far its center stands out.",
+        "value": 3
+      },
+      "standin_tire_rear": {
+        "sourced": "6.70-15 tire at the radius that gives 753 turns per mile. Whitewall as wide as on a photo of a 1954 Victoria.",
+        "need": "Brand and tread of the tires on the car, and the width of the whitewall.",
+        "value": 3
+      },
+      "standin_wheel_rear": {
+        "sourced": "15 x 5K rim with a 0.062 in offset, five studs on a 4.5 in circle: shop manual supplement, p. 151.",
+        "need": "Photo of a wheel with its cover off, from the front and from the back.",
+        "value": 2
+      },
+      "standin_wheel_cover_rear": {
+        "sourced": "Full cover with a ribbed step and the crest on red, read off photos of two 1954 Victorias.",
+        "need": "Diameter of a cover, and how far its center stands out.",
+        "value": 3
       },
       "battery": {
         "sourced": "Group 2 case, 10 3/8 x 7 1/8 x 9 3/8 in, at the right front of the engine bay.",
@@ -884,21 +1001,27 @@
         "value": 1
       },
       "standin_headlamp": {
-        "sourced": "Two 4030 sealed beam lamps."
+        "sourced": "Two 4030 sealed beam lamps. Height and distance from the center line are Ford's, shop manual page 159.",
+        "need": "How far the front of the lamp sits behind the edge of the headlamp door.",
+        "value": 3
+      },
+      "standin_headlamp_ring": {
+        "need": "Outside diameter and depth of the painted headlamp door.",
+        "value": 2
       },
       "tail_r": {
         "sourced": "One 1154 bulb for tail, stop and turn.",
-        "need": "Outside diameter of the chrome ring and how far the lens stands out.",
+        "need": "Outside diameter of the chrome band and how far the lens stands out.",
         "value": 2
       },
       "tail_l": {
         "sourced": "One 1154 bulb for tail, stop and turn.",
-        "need": "Outside diameter of the chrome ring and how far the lens stands out.",
+        "need": "Outside diameter of the chrome band and how far the lens stands out.",
         "value": 2
       },
       "standin_body_front_fender": {
-        "sourced": "The front and the width of the car match the published overhang and width. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Photo straight from the side, taken from far away.",
+        "sourced": "Headlamp center 34 9/16 in above the ground and 29 5/16 in from the center line (Ford manual 7098-54, page 159). The front and the width of the car match the published overhang and width. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Height of the wheel opening above the ground, and its width at hub height.",
         "value": 1
       },
       "standin_body_door": {
@@ -907,11 +1030,15 @@
       },
       "standin_body_quarter_panel": {
         "sourced": "The tail matches the published rear overhang. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Length from the door to the tail lamp.",
+        "need": "Length from the door gap to the tail lamp, and height of the wheel opening.",
         "value": 2
       },
       "standin_body_hood": {
-        "need": "Length of the hood and its width at the back.",
+        "need": "Length of the hood along the center, and its width at the back and at the nose.",
+        "value": 2
+      },
+      "standin_body_front_panel": {
+        "need": "Height of the grille opening at the center and at the ends.",
         "value": 2
       },
       "standin_body_roof": {
@@ -920,33 +1047,72 @@
         "value": 1
       },
       "standin_body_trunk_lid": {
-        "sourced": "Opening 50.1 in wide at the top and 44.0 in at the bottom. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Length of the lid over the curve.",
+        "sourced": "The opening under it is 50.1 in wide at the top and 44.0 in at the bottom. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Length of the lid over the curve, and its width at the widest point.",
+        "value": 3
+      },
+      "standin_body_rear_panel": {
+        "need": "Height of the lower edge of the trunk lid above the ground.",
         "value": 3
       },
       "standin_body_windshield": {
         "sourced": "56.0 in wide and 44 degrees from upright, one piece. Ford gives this for the Customline sedan, so a Crestline may differ."
       },
       "standin_body_rear_window": {
-        "sourced": "43 degrees from upright, as published. Ford gives this for the Customline sedan, so a Crestline may differ."
+        "sourced": "56.9 in wide and 43 degrees from upright, as published. Ford gives this for the Customline sedan, so a Crestline may differ."
+      },
+      "standin_body_floor": {
+        "need": "Height of the floor above the ground at the front seat, and width and height of the tunnel there.",
+        "value": 3
       },
       "standin_body_side_trim": {
-        "sourced": "Follows the published width over the moldings. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Photo of the trim behind the door.",
+        "need": "Height of the molding on the door and at the tail lamp, and a straight-on photo of the wedge behind the door and of the stone shield.",
         "value": 2
       },
+      "standin_body_window_trim": {
+        "need": "Photo of the molding at the foot of the rear roof post, and the height of the belt molding.",
+        "value": 2
+      },
+      "standin_body_belt_script": {
+        "need": "Length of the small Victoria script on the door belt and its distance from the door edge.",
+        "value": 3
+      },
       "standin_body_grille": {
-        "need": "Photo straight from the front.",
+        "need": "Photo straight from the front, the height of the bar, and the outside diameter of the center ring.",
         "value": 1
+      },
+      "standin_parking_lamp_lens": {
+        "need": "Diameter of the parking lamp lens.",
+        "value": 3
       },
       "standin_body_front_bumper": {
         "sourced": "Lower edge 14.3 in above the road, guards 13.4 in, 35.1 in ahead of the front axle. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Height of the bumper face.",
-        "value": 3
+        "need": "Height of the bumper face and distance between the guards.",
+        "value": 2
       },
       "standin_body_rear_bumper": {
         "sourced": "Lower edge 12.8 in above the road, guards 12.0 in, 47.6 in behind the rear axle. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Height of the bumper face.",
+        "need": "Height of the bumper face and distance between the guards.",
+        "value": 2
+      },
+      "standin_body_plate": {
+        "need": "Photo of the plate bracket.",
+        "value": 3
+      },
+      "standin_body_hood_ornament": {
+        "need": "Length of the ornament and its distance from the front edge of the hood.",
+        "value": 3
+      },
+      "standin_body_door_handle": {
+        "need": "Distance from the handle to the rear edge of the door and to the belt molding.",
+        "value": 3
+      },
+      "standin_body_mirror": {
+        "need": "Whether your car has an outside mirror, on which side, and its diameter.",
+        "value": 3
+      },
+      "standin_body_wiper": {
+        "need": "Length of the wiper arm and blade.",
         "value": 3
       },
       "body_crestline_script": {
@@ -960,7 +1126,7 @@
         "value": 2
       },
       "body_hood_emblem_bezel": {
-        "need": "Height and width of the bezel.",
+        "need": "Height and width of the crest and its distance from the front edge of the hood.",
         "value": 3
       },
       "body_fender_emblem_v8": {
@@ -1035,41 +1201,62 @@
       },
       "standin_cabin_front_seat": {
         "sourced": "Cushion edge 13.0 in above the floor, cushion 18.2 in deep, seat back 13.8 in behind the wheel. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Photo of the seat with its pattern, and the height of the seat back.",
-        "value": 2
+        "need": "Width of the cushion, height of the seat back above it, and a photo of the seat covers: their greens are only matched to the Skyhaze Green paint.",
+        "value": 1
+      },
+      "standin_cabin_seat_frame": {
+        "need": "Height of the painted skirt under the front seat, and its length.",
+        "value": 3
       },
       "standin_cabin_rear_seat": {
         "sourced": "Cushion edge 13.5 in above the floor, cushion 19.0 in deep. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Photo of the rear seat.",
-        "value": 3
+        "need": "Width of the cushion, height of the seat back, and a photo of the covers for their color.",
+        "value": 2
       },
       "standin_cabin_instrument_panel": {
-        "need": "Photo of the instrument panel straight on.",
+        "need": "Width between the doors at the strip, and the height of the strip above the floor.",
+        "value": 1
+      },
+      "standin_cabin_panel_trim": {
+        "need": "Length and height of the bright strip.",
         "value": 1
       },
       "standin_cabin_speedometer": {
-        "need": "Diameter of the dial.",
+        "sourced": "Half-round dial under a hood with a clear top, as Ford pictured it for 1954. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Width of the dial, and how far the hood stands above the panel.",
         "value": 2
       },
       "standin_cabin_gauges": {
         "sourced": "Electric fuel and temperature gauges, and lamps for charge and oil. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Photo of the instrument panel straight on.",
-        "value": 1
+        "need": "Width of the chrome frame around both gauges.",
+        "value": 2
+      },
+      "standin_cabin_panel_knobs": {
+        "need": "Photo of the knobs with their lettering, and the distance between them. What each knob does was partly guessed.",
+        "value": 3
       },
       "standin_cabin_radio": {
-        "need": "Photo of the radio.",
+        "need": "Distance between the two radio knobs.",
         "value": 3
       },
       "standin_cabin_clock": {
-        "need": "Photo of the clock.",
+        "need": "Width and height of the clock.",
         "value": 3
       },
       "standin_cabin_glove_box": {
         "need": "Width and height of the glove box door.",
         "value": 3
       },
+      "standin_cabin_ash_tray": {
+        "need": "Width of the ash tray door.",
+        "value": 3
+      },
       "standin_cabin_heater_control": {
-        "need": "Photo of the controls below the radio.",
+        "need": "Width of the heater control.",
+        "value": 3
+      },
+      "standin_cabin_speaker_grille": {
+        "need": "Width of the speaker grille.",
         "value": 3
       },
       "standin_cabin_parking_brake": {
@@ -1079,16 +1266,64 @@
       },
       "standin_cabin_pedals": {
         "sourced": "6.5 in of pedal travel. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Distance between the pedals.",
+        "need": "Distance between the pedals, and the size of each pad.",
         "value": 3
       },
       "standin_cabin_dimmer_switch": {
         "sourced": "On the toe board. Ford gives this for the Customline sedan, so a Crestline may differ."
       },
+      "standin_cabin_carpet": {
+        "need": "Photo of the carpet or mats, for their color.",
+        "value": 3
+      },
+      "standin_cabin_firewall_pad": {
+        "need": "Photo of the firewall under the panel, to see what covers it.",
+        "value": 3
+      },
+      "standin_cabin_floor_mats": {
+        "need": "Photo of the front floor.",
+        "value": 3
+      },
+      "standin_cabin_sill_plate": {
+        "need": "Length and width of the sill plate.",
+        "value": 3
+      },
       "standin_cabin_door_trim": {
         "sourced": "Follows the published shoulder and hip room. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Photo of a door panel.",
+        "need": "Height of the chrome strip and of the arm rest above the sill, and a photo of the door panel for its cloth and colors.",
         "value": 2
+      },
+      "standin_cabin_door_hardware": {
+        "need": "Distance from the front edge of the door to the window crank and to the door handle.",
+        "value": 3
+      },
+      "standin_cabin_quarter_trim": {
+        "need": "Photo of the panel beside the rear seat, for its cloth and colors.",
+        "value": 3
+      },
+      "standin_cabin_headliner": {
+        "need": "Photo of the headliner, for its color and the number of seams.",
+        "value": 3
+      },
+      "standin_cabin_garnish": {
+        "need": "Photo of the trim around the windshield from inside.",
+        "value": 3
+      },
+      "standin_cabin_rear_post_trim": {
+        "need": "Photo of the rear roof post from inside.",
+        "value": 3
+      },
+      "standin_cabin_dome_lamp": {
+        "need": "Diameter of the lamp on the rear roof post.",
+        "value": 3
+      },
+      "standin_cabin_sun_visors": {
+        "need": "Length and depth of a sun visor.",
+        "value": 3
+      },
+      "standin_cabin_mirror": {
+        "need": "Width of the mirror, and how far it hangs below the header.",
+        "value": 3
       }
     },
     "notModeled": {

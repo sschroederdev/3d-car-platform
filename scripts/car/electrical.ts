@@ -1,6 +1,8 @@
 // Electrical parts. Sourced: battery case (group 2), pinion teeth and gear mesh, belt length (which places the generator),
 // plug thread, bulb numbers. Locations of the regulator, relay and coil are estimated. No wires: none of their routes are sourced.
-import { C, ball, bothSides, box, crisp, cyl, deg, gear, hex, ink, inFrame, lathe, mirror, part, pipe, ring, slab, solid, spring, turn, type P3 } from "./kit";
+import { C, ball, bothSides, box, crisp, cyl, deg, gear, hex, ink, inFrame, lathe, mirror, move, part, pipe, ring, slab, solid, spring, turn } from "./kit";
+import { HEADLAMP, TAILLAMP } from "./body";
+import { EXTERIOR } from "./colors";
 import { BELT_X, GEN_PULLEY, GEN_Y, GEN_Z } from "./engine";
 import { DASH_X, ENGINE } from "./layout";
 
@@ -70,32 +72,30 @@ function engineBay() {
 
 function atTheDash() {
   // Ignition switch at the lower left of the panel, light switch on the panel. Drawn with +x toward the firewall.
-  inFrame([DASH_X, 35.4, -21.6], () => part(s, "ign_switch", "steel", [8, 6, 0], [
+  inFrame([DASH_X + 1.4, 34.1, -23.9], () => part(s, "ign_switch", "steel", [8, 6, 0], [
     ink(C.alu, lathe(crisp([[0, 0.1], [0.75, 0.1], [0.8, 0.3], [0.8, 1.4], [0, 1.4]]), [0, 0, 0], "x", 24)), ink(C.bakelite, lathe(crisp([[0, 1.4], [0.85, 1.4], [0.85, 1.9], [0, 1.9]]), [0, 0, 0], "x", 24)), ink(C.brass, ...[0, 120, 240].map((a) => turn(cyl([1.9, 0.5, 0], [2.3, 0.5, 0], 0.09, 0.09, 8), "x", deg(a)))),
-    ink(C.chrome, lathe(crisp([[0.55, -0.25], [0.8, -0.15], [0.85, 0.05], [0.55, 0.05]]), [0, 0, 0], "x", 26)), ink(C.steel, cyl([-0.2, 0, 0], [0.1, 0, 0], 0.52, 0.52, 20)), ink(C.black, box([-0.21, 0, 0], [0.03, 0.42, 0.1], 0.01)),
+    solid("ignitionBezel"),
   ], { sourced: "At the lower left of the instrument panel. Four positions.", need: "Distance from the steering column to the key.", value: 2 }));
-  inFrame([DASH_X, 39.4, -25.2], () => part(s, "light_switch", "steel", [9, 10, 0], [
-    ink(C.steel, box([1.3, 0, 0], [1.5, 1.5, 1.9], 0.15), cyl([-1.0, 0, 0], [0.6, 0, 0], 0.13, 0.13, 10)), ink(C.bakelite, box([2.2, 0, 0], [0.4, 1.4, 1.8], 0.06)), ink(0xb9965a, spring([1.9, 0.95, -0.7], [1.9, 0.95, 0.7], 0.22, 0.04, 8, 8, 4)),
-    ink(C.brass, ...[-0.6, 0, 0.6].map((z) => cyl([2.4, -0.3, z], [2.8, -0.3, z], 0.08, 0.08, 8))), ink(C.cream, lathe([[0, -1.75], [0.45, -1.7], [0.62, -1.45], [0.55, -1.1], [0.3, -0.95]], [0, 0, 0], "x", 22)),
+  inFrame([DASH_X + 1.63, 36.975, -21.25], () => part(s, "light_switch", "steel", [9, 10, 0], [
+    ink(C.steel, box([1.3, 0, 0], [1.5, 1.5, 1.9], 0.15), cyl([-0.4, 0, 0], [0.6, 0, 0], 0.13, 0.13, 10)), ink(C.bakelite, box([2.2, 0, 0], [0.4, 1.4, 1.8], 0.06)), ink(0xb9965a, spring([1.9, 0.95, -0.7], [1.9, 0.95, 0.7], 0.22, 0.04, 8, 8, 4)),
+    ink(C.brass, ...[-0.6, 0, 0.6].map((z) => cyl([2.4, -0.3, z], [2.8, -0.3, z], 0.08, 0.08, 8))), solid("panelKnob"),
   ], { sourced: "Pull switch with two stops; turning the knob dims the instruments.", need: "Photo of the instrument panel straight on.", value: 1 }));
 }
 
+/** Headlamps and tail lamps, built in SolidCraft (solidcraft/trim-parts.ts) around the centers body.ts exports. */
 function lamps() {
   // Headlamps: two 7 in sealed beams. Parking lamps are part of the grille.
-  const h: P3 = [85.2, 36.5, 29.5];
-  bothSides(s, "standin_headlamp", "steel", [16, 0, 4], [ink(0xdfe6e6, lathe([[3.5, 0], [3.45, 0.2], [2.6, 0.85], [1.4, 1.2], [0, 1.3]], h, "x", 36), ...[-2.4, -1.6, -0.8, 0, 0.8, 1.6, 2.4].map((z) => box([h[0] + 1.12 - z * z * 0.1, h[1], h[2] + z], [0.05, 2 * Math.sqrt(8.4 - z * z), 0.08], 0.02))), ink(C.alu, lathe([[3.5, 0], [3.1, -1.1], [1.6, -2.6], [0.8, -3.0], [0, -3.0]], h, "x", 32))], { sourced: "Two 4030 sealed beam lamps." });
-  bothSides(s, "standin_headlamp_ring", "chrome", [24, 0, 4], ink(C.chrome, lathe([[3.4, 0.35], [3.5, 0.85], [3.9, 1.0], [4.25, 0.6], [4.35, -0.2], [4.3, -0.6]], h, "x", 44)));
+  const ahead = (name: string) => move(solid(name), HEADLAMP);
+  bothSides(s, "standin_headlamp", "steel", [16, 0, 4], [ahead("headlampBeam"), ahead("headlampRim")], { sourced: "Two 4030 sealed beam lamps. Height and distance from the center line are Ford's, shop manual page 159.", need: "How far the front of the lamp sits behind the edge of the headlamp door.", value: 3 });
+  bothSides(s, "standin_headlamp_lens", "glass", [20, 0, 4], ahead("headlampLens"));
+  bothSides(s, "standin_headlamp_ring", "paint", [26, 0, 4], ink(EXTERIOR, ahead("headlampDoor")), { need: "Outside diameter and depth of the painted headlamp door.", value: 2 });
 
-  // Tail lamp: round red lens in a chrome ring at the end of the fender, one 1154 bulb for tail, stop and turn.
-  const at: P3 = [-94.2, 32.7, 30.3];
-  const lamp = [
-    ink(C.red, lathe([[2.55, 0.4], [2.5, 0.9], [2.2, 1.5], [1.5, 1.95], [0.75, 2.1], [0, 2.12]], at, [-1, 0, 0], 40), ...[0.9, 1.5, 2.05].map((r, i) => ring([at[0] - [2.1, 1.97, 1.62][i], at[1], at[2]], "x", r, r + 0.1, 0.1, 32))),
-    ink(C.chrome, lathe([[2.5, 0.5], [2.6, 0.95], [2.95, 0.95], [3.2, 0.5], [3.25, -0.1], [3.15, -0.5]], at, [-1, 0, 0], 44)), ink(C.black, ring([at[0] + 0.45, at[1], at[2]], "x", 2.6, 3.3, 0.18, 40)),
-    ink(C.steel, lathe([[2.6, -0.4], [2.5, -1.6], [0.9, -2.2], [0.75, -3.0], [0, -3.0]], at, [-1, 0, 0], 30), ring([at[0] + 2.7, at[1], at[2]], "x", 0.5, 0.8, 0.3, 20)), ink(C.glass, ball([at[0] + 0.1, at[1], at[2]], 0.55, [1.3, 1, 1], 14)),
-  ];
-  const about = { sourced: "One 1154 bulb for tail, stop and turn.", need: "Outside diameter of the chrome ring and how far the lens stands out.", value: 2 as const };
-  part(s, "tail_r", "paint", [-16, 0, 6], lamp, about);
-  part(s, "tail_l", "paint", [-16, 0, -6], lamp.map(mirror), about);
+  // Tail lamp: round red lens in a slotted chrome band at the end of the fender, one 1154 bulb for tail, stop and turn.
+  const behind = (name: string) => move(turn(solid(name), "y", Math.PI), [TAILLAMP[0] - 0.2, TAILLAMP[1], TAILLAMP[2]]);
+  const lens = [behind("tailLampLens"), ink(C.glass, ball([TAILLAMP[0] + 0.4, TAILLAMP[1], TAILLAMP[2]], 0.55, [1.3, 1, 1], 14))], about = { sourced: "One 1154 bulb for tail, stop and turn.", need: "Outside diameter of the chrome band and how far the lens stands out.", value: 2 as const };
+  part(s, "tail_r", "paint", [-16, 0, 6], lens, about);
+  part(s, "tail_l", "paint", [-16, 0, -6], lens.map(mirror), about);
+  bothSides(s, "standin_tail_lamp_trim", "chrome", [-22, 0, 6], behind("tailLampTrim"));
 }
 
 export function electrical() { engineBay(); atTheDash(); lamps(); }
