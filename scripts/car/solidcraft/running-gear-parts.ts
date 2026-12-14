@@ -140,7 +140,7 @@ export function rearAxle() {
   }
   // Vent, and the block where the brake hose divides.
   m.cyl([0.4, 1.4, 12], [0, 1, 0], 0.2, 0.55, { new: "Vent", color: STEEL });
-  m.box([1.1, 3.4, 3.4], [0.9, 0.8, 1.3], { new: "BrakeTee", color: 0xb8963f });
+  m.box([1.1, 3.4, -3.4], [0.9, 0.8, 1.3], { new: "BrakeTee", color: 0xb8963f });
   return m;
 }
 
@@ -344,5 +344,84 @@ export function slipYoke() {
   return m;
 }
 
-export const runningGear: Record<string, () => Design> = { carFrame, rearAxle, rearSpring, springClamp, rearShock, rearShackle, clutchHousing, transmission, driveShaft, uJointRear: joint(true), uJointFront: joint(false), slipYoke };
+/**
+ * Brakes, around the wheel center with +z away from the car. Where things sit was measured in Ford's photo of a front brake (p. 99, fig. 1) after
+ * turning it by BRAKE_TILT, which makes both shoes mirror images: the whole assembly leans that much to the rear on the square of its four bolts.
+ */
+export const BRAKE_TILT = 12.5;
+export const BRAKE = { plate: -2.75, shoe: -1.25, r: 4.98, anchor: 4.75, cylinder: 2.95, screw: -4.5, hold: [4.5, -1.4], hook: [4.35, 2.4], low: [1.8, -4.1], eccentric: [-3.95, 0.2], adjust: [-4.72, 0.74] } as const;
+const LINING = 10.84; // in long, p. 151
+const brakePlate = (rear: boolean) => () => {
+  const m = new Design(0.25), P = BRAKE.plate, n = (name: string) => ({ new: name, color: 0x1c1c1e }), c = { cut: "Plate" };
+  m.lathe(rounded([[1.5, -0.36], [2.75, -0.36], [3.05, -0.08], [5.2, -0.08], [5.35, -0.2], [5.62, -0.2], [5.7, 0.28], [5.9, 0.28], [5.9, 0.16], [5.8, 0.12], [5.74, -0.32], [5.3, -0.32], [5.15, -0.2], [3.1, -0.2], [2.8, -0.48], [1.5, -0.48]], 0.06, 3), [0, 0, P], [0, 0, 1], n("Plate"));
+  const t = rear ? 0 : (BRAKE_TILT * Math.PI) / 180, on = ([x, y]: P2): P2 => [x * Math.cos(t) - y * Math.sin(t), x * Math.sin(t) + y * Math.cos(t)];
+  for (const a of [45, 135, 225, 315]) { const [[x, y]] = arc(0, 0, 2.2, a, a, 1); m.cyl([x, y, P], [0, 0, -1], 0.24, 0.8, c); }
+  m.extrude("z", rounded([[-0.5, -4.3], [0.5, -4.3], [0.5, -4.75], [-0.5, -4.75]], 0.2, 4).map(on), P - 0.5, 1, c); // slot for the adjusting tool
+  for (const [i, p] of ([[4.6, 1.5], [4.55, -0.6], [3.2, -3.5], [-4.6, 1.5], [-4.55, -0.6], [-3.2, -3.5]] as P2[]).entries()) { const [x, y] = on(p); m.lathe(rounded([[0, -0.12], [0.5, -0.12], [0.36, 0.2], [0, 0.2]], 0.06, 3), [x, y, P], [0, 0, 1], n(`Ledge${i}`)); }
+  for (const x of [-3.05, 3.05]) { const [a, b] = on([x, -1.9]); m.lathe(rounded([[0, -0.3], [0.45, -0.3], [0.7, -0.14], [0.7, -0.06], [0.5, -0.1], [0.4, -0.2], [0, -0.2]], 0.04, 2), [a, b, P], [0, 0, 1], n(`Boss${x}`)); }
+  m.extrude("z", rounded([[-1.5, 2.45], [1.5, 2.45], [1.5, 3.5], [-1.5, 3.5]], 0.4, 5).map(on), P - 0.16, 0.32, n("CylinderSeat"));
+  m.extrude("z", rounded([[-0.8, 4.2], [0.8, 4.2], [0.55, 5.3], [-0.55, 5.3]], 0.25, 4).map(on), P - 0.34, 0.5, n("AnchorSeat"));
+  return m;
+};
+const brakeShoe = (thick: number, width: number, parking = false) => () => {
+  const m = new Design(0.2), { r: R, shoe: Z } = BRAKE, half = (LINING / (2 * R)) * (180 / Math.PI), r1 = R - thick, r0 = r1 - 0.11, TABLE = 0x3a3a38;
+  m.extrude("z", [...arc(0, 0, R, -half, half, 40), ...arc(0, 0, r1, half, -half, 40)], Z - width / 2, width, { new: "Lining", color: 0x6b5b48 });
+  m.extrude("z", [...arc(0, 0, r1, -71, 74, 44), ...arc(0, 0, r0, 74, -71, 44)], Z - width / 2, width, { new: "Table", color: TABLE });
+  const web: P2[] = [...arc(0, 0, r0 + 0.03, -70, 78, 40), [0.55, 5.1], ...arc(0, BRAKE.anchor, 0.33, 60, -50, 6), [0.75, 4.2], [1.75, 3.55], [2.3, 3.2], [2.2, 2.8], [2.55, 2.65], [2.75, 2.9], [3.45, 2.2], [3.35, 1.4], [3.85, 0.9], [3.95, 0], [3.85, -1.4], [3.2, -2.6], [2.1, -3.55], [1.5, -3.85], [1.35, -4.2], [1.75, -4.3], [1.75, -4.65]];
+  m.extrude("z", web, Z - 0.1, 0.2, { new: "Web", color: TABLE });
+  for (const [x, y, r] of [[2.85, 3.82, 0.2], [4.55, 0.8, 0.12], [2.74, -3.74, 0.24], [BRAKE.low[0], BRAKE.low[1], 0.12], [BRAKE.hold[0] - 0.15, BRAKE.hold[1], 0.16], [BRAKE.hook[0] - 0.12, BRAKE.hook[1] - 0.05, 0.12]]) m.cyl([x, y, -3], [0, 0, 1], r, 3, { cut: "Web" });
+  // Rivets, sunk below the face of the lining.
+  for (const [i, a] of [-54, -38, -21, 0, 21, 38, 54].entries()) for (const k of [-1, 1]) {
+    const c = Math.cos((a * Math.PI) / 180), s = Math.sin((a * Math.PI) / 180), z = Z + k * width * 0.29, d: P3 = [-c, -s, 0];
+    m.cyl([(R + 0.05) * c, (R + 0.05) * s, z], d, 0.19, 0.05 + thick * 0.55, { cut: "Lining" });
+    m.lathe([[0, thick * 0.4], [0.17, thick * 0.45], [0.17, thick * 0.65], [0.08, thick * 0.65], [0.08, thick + 0.15], [0, thick + 0.15]], [R * c, R * s, z], d, { new: `Rivet${i}${k}`, color: 0xb8963f });
+  }
+  if (parking) { // lever on the back of the rear shoe, pulled by the cable at its lower end
+    m.extrude("z", rounded([[2.75, 3.65], [3.2, 4.1], [3.6, 3.6], [3.75, 2.4], [3.55, 0.6], [2.6, -2.2], [2.2, -2.15], [2.35, -0.8], [3.0, 1.4], [3.05, 2.6]], 0.2, 4), Z - 0.27, 0.15, { new: "Lever", color: 0x55585a });
+    m.lathe([[0, -0.36], [0.26, -0.36], [0.26, -0.3], [0.15, -0.28], [0.15, 0.12], [0.24, 0.14], [0.24, 0.2], [0, 0.2]], [3.2, 3.68, Z], [0, 0, 1], { new: "LeverPin", color: BARE });
+  }
+  return m;
+};
+/** Star wheel adjuster along x at the bottom of the shoes, its star toward +x. */
+export function brakeAdjuster() {
+  const m = new Design(0.15), AX: P3 = [1, 0, 0], o: P3 = [0, BRAKE.screw, BRAKE.shoe], cut = (b: string, x: number) => m.box([x, BRAKE.screw, BRAKE.shoe], [0.5, 0.7, 0.22], { cut: b });
+  m.lathe(rounded([[0, -1.72], [0.22, -1.72], [0.27, -1.4], [0.3, -1.3], [0.3, 0.35], [0.24, 0.4], [0, 0.4]], 0.04, 2), o, AX, { new: "Tube", color: BARE });
+  m.lathe([[0, 0.3], [0.19, 0.3], [0.19, 1.15], [0.26, 1.15], [0.26, 1.35], [0.2, 1.4], [0.2, 1.72], [0, 1.72]], o, AX, { new: "Screw", color: 0xd2d5d8 });
+  const star: P2[] = Array.from({ length: 24 }, (_, i): P2[] => [[0, 0.44], [0.25, 0.54], [0.55, 0.54], [0.8, 0.44]].map(([f, r]): P2 => { const a = ((i + f) / 24) * 2 * Math.PI; return [BRAKE.shoe + r * Math.cos(a), BRAKE.screw + r * Math.sin(a)]; })).flat();
+  m.extrude("x", star, 0.7, 0.22, { new: "Star", color: CAST });
+  cut("Tube", -1.75); cut("Screw", 1.75);
+  return m;
+}
+/** Pin, spring seat and cup that hold a shoe against the plate, along z at the origin of the shoe's web. */
+export function brakeHoldDown() {
+  const m = new Design(0.12), Z: P3 = [0, 0, 1], back = BRAKE.plate - BRAKE.shoe;
+  m.lathe([[0, back - 0.26], [0.2, back - 0.24], [0.2, back - 0.18], [0.075, back - 0.16], [0.075, 0.78], [0.12, 0.8], [0.12, 0.86], [0, 0.88]], [0, 0, 0], Z, { new: "Pin", color: BARE });
+  m.lathe(rounded([[0.09, 0.66], [0.22, 0.66], [0.3, 0.78], [0.42, 0.78], [0.42, 0.72], [0.34, 0.72], [0.25, 0.6], [0.09, 0.6]], 0.02, 2), [0, 0, 0], Z, { new: "Cup", color: BARE });
+  m.lathe([[0.09, 0.1], [0.42, 0.1], [0.42, 0.18], [0.36, 0.18], [0.36, 0.15], [0.09, 0.15]], [0, 0, 0], Z, { new: "Seat", color: BARE });
+  return m;
+}
+/** Front hub with its five studs and the grease cap. `face` is where the drum and wheel sit. */
+export const HUB_FACE = 0.112;
+export function frontHub() {
+  const m = new Design(0.2), Z: P3 = [0, 0, 1], f = HUB_FACE;
+  m.lathe(rounded([[1.0, -2.55], [1.5, -2.55], [1.5, -1.35], [1.3, -1.0], [1.3, f - 0.7], [1.5, f - 0.5], [2.85, f - 0.46], [2.95, f - 0.4], [2.95, f - 0.17], [1.45, f - 0.17], [1.36, f - 0.05], [1.36, 1.5], [1.22, 1.9], [0.8, 1.9], [0.8, 1.1], [0.65, 1.1], [0.65, -1.7], [1.0, -1.75]], 0.07, 3), [0, 0, 0], Z, { new: "Hub", color: CAST });
+  for (let i = 0; i < 5; i++) { const [[x, y]] = arc(0, 0, 2.25, i * 72, i * 72, 1); m.lathe(rounded([[0, f - 0.62], [0.42, f - 0.62], [0.42, f - 0.45], [0.25, f - 0.43], [0.25, f + 0.85], [0.19, f + 0.93], [0, f + 0.93]], 0.03, 2), [x, y, 0], Z, { new: `Stud${i}`, color: BARE }); }
+  m.lathe(rounded([[0, 3.05], [0.45, 3.02], [0.86, 2.75], [0.95, 2.3], [0.97, 2.02], [1.22, 2.0], [1.22, 1.9], [0.8, 1.9], [0.8, 1.75], [0, 1.75]], 0.06, 3), [0, 0, 0], Z, { new: "GreaseCap", color: BARE });
+  return m;
+}
+/** Rear wheel cylinder, 7/8 in bore, with its boots and push rods. Origin on the bore. */
+export function rearCylinder() {
+  const m = new Design(0.2), AX: P3 = [1, 0, 0];
+  m.lathe(rounded([[0, -1.0], [0.68, -1.0], [0.68, -0.78], [0.6, -0.7], [0.6, 0.7], [0.68, 0.78], [0.68, 1.0], [0, 1.0]], 0.05, 3), [0, 0, 0], AX, { new: "Body", color: CAST });
+  m.box([0, 0, -0.75], [1.7, 0.9, 0.7], { new: "Pad", color: CAST });
+  m.cyl([0.3, 0.5, -0.3], [0, 0.6, -0.8], 0.13, 0.9, { new: "Bleeder", color: BARE });
+  for (const k of [-1, 1]) {
+    m.lathe(rounded([[0, 0.8], [0.72, 0.8], [0.74, 1.02], [0.56, 1.14], [0.56, 1.26], [0.3, 1.42], [0.14, 1.42], [0, 1.42]], 0.05, 3), [0, 0, 0], [k, 0, 0], { new: `Boot${k}`, color: BLACK });
+    m.cyl([k * 1.3, 0, 0], [k, 0, 0], 0.13, 1.0, { new: `Rod${k}`, color: BARE });
+  }
+  return m;
+}
+
+export const runningGear: Record<string, () => Design> = { carFrame, rearAxle, rearSpring, springClamp, rearShock, rearShackle, clutchHousing, transmission, driveShaft, uJointRear: joint(true), uJointFront: joint(false), slipYoke,
+  brakePlateFront: brakePlate(false), brakePlateRear: brakePlate(true), shoePrimary: brakeShoe(3 / 16, 2.25), shoeSecondary: brakeShoe(15 / 64, 2.25), shoeRear: brakeShoe(3 / 16, 1.75), shoeRearLever: brakeShoe(3 / 16, 1.75, true), brakeAdjuster, brakeHoldDown, frontHub, rearCylinder };
 void hexagon; void around; void label;

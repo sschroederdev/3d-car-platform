@@ -114,6 +114,8 @@
       "brake_front_adjusting_screw_spring",
       "brake_front_hold_down_kit__rh",
       "brake_front_hold_down_kit",
+      "standin_brake_front_eccentric__rh",
+      "standin_brake_front_eccentric",
       "brake_front_wheel_cylinder__rh",
       "brake_front_wheel_cylinder",
       "brake_front_wheel_cylinder_kit__rh",
@@ -134,10 +136,15 @@
       "standin_rear_shoes",
       "standin_rear_backing_plate__rh",
       "standin_rear_backing_plate",
+      "standin_rear_brake_hardware__rh",
+      "standin_rear_brake_hardware",
       "brake_parking_lever_clip__rh",
       "brake_parking_lever_clip",
+      "standin_parking_brake_cable__rh",
+      "standin_parking_brake_cable",
       "brake_master_cylinder",
       "brake_line_kit",
+      "standin_brake_hose_rear",
       "standin_front_coil_spring__rh",
       "standin_front_coil_spring",
       "susp_coil_spring_insulator__rh",
@@ -604,6 +611,7 @@
         "value": 2
       },
       "brake_front_backing_plate": {
+        "sourced": "Four bolts in a square, with the shoes leaning 12.5 degrees off it: photo in the shop manual supplement, p. 99.",
         "need": "Outside diameter of the plate and a photo of its back.",
         "value": 2
       },
@@ -616,33 +624,39 @@
         "value": 3
       },
       "brake_front_anchor_pin": {
-        "sourced": "One per wheel, which is how a duo-servo brake works.",
+        "sourced": "One per wheel, at the top, with a guide plate over the ends of the shoes: shop manual supplement, p. 99.",
         "need": "Diameter of the pin.",
         "value": 3
       },
       "brake_front_shoe_primary": {
-        "sourced": "Lining 10.85 x 2.25 x 0.187 in, riveted, for a 10 in drum.",
+        "sourced": "Lining 10.84 x 2 1/4 x 3/16 in, for a 10 in drum: shop manual supplement, p. 151. Shape of the shoe from the photo on p. 99.",
         "need": "Photo of the assembled brake with the drum off.",
         "value": 1
       },
       "brake_front_shoe_secondary": {
-        "sourced": "Lining 10.85 x 2.25 x 0.232 in, riveted, for a 10 in drum."
+        "sourced": "Lining 10.84 x 2 1/4 x 15/64 in, for a 10 in drum: shop manual supplement, p. 151. Shape of the shoe from the photo on p. 99."
       },
       "brake_front_retracting_spring": {
+        "sourced": "One from the anchor pin to each shoe: shop manual supplement, p. 99.",
         "need": "Length of one spring, free.",
         "value": 3
       },
       "brake_front_adjusting_screw": {
+        "sourced": "At the bottom, its star wheel toward the front shoe: shop manual supplement, p. 99.",
         "need": "Overall length screwed in.",
         "value": 3
       },
       "brake_front_adjusting_screw_spring": {
+        "sourced": "Above the adjusting screw, hooked into both shoes: shop manual supplement, p. 99.",
         "need": "Length of the spring, free.",
         "value": 3
       },
       "brake_front_hold_down_kit": {
         "need": "Photo of the pins, springs and cups.",
         "value": 3
+      },
+      "standin_brake_front_eccentric": {
+        "sourced": "Eccentric and adjusting spring on the rear shoe: shop manual supplement, p. 99."
       },
       "brake_front_wheel_cylinder": {
         "sourced": "1.125 in bore.",
@@ -673,11 +687,20 @@
         "value": 2
       },
       "standin_rear_shoes": {
-        "sourced": "Lining 10.85 x 1.75 x 0.187 in."
+        "sourced": "Lining 10.84 x 1 3/4 x 3/16 in: shop manual supplement, p. 151."
+      },
+      "standin_rear_brake_hardware": {
+        "sourced": "7/8 in wheel cylinder: shop manual supplement, p. 151. The rest follows the front brake.",
+        "need": "Photo of a rear brake with the drum off.",
+        "value": 1
       },
       "brake_parking_lever_clip": {
         "need": "Photo of the parking brake lever on a rear shoe.",
         "value": 3
+      },
+      "standin_parking_brake_cable": {
+        "need": "Photo from below of the route of the parking brake cables. The route shown is a guess.",
+        "value": 2
       },
       "brake_master_cylinder": {
         "sourced": "1.00 in bore, stop lamp switch on the cylinder.",
@@ -688,6 +711,10 @@
         "sourced": "Six pieces.",
         "need": "Photos from underneath showing where each brake line runs. The routes shown are a guess.",
         "value": 1
+      },
+      "standin_brake_hose_rear": {
+        "need": "Length of the hose between the frame and the axle.",
+        "value": 3
       },
       "standin_front_coil_spring": {
         "sourced": "0.678 in wire, 9.59 in tall at normal load: shop manual supplement, p. 153. 4.03 in inside."

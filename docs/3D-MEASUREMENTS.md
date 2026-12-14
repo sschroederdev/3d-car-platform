@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 139 parts in the list, 130 have a shape in the 3D model and 9 do not. 48 of the shapes are built to at least one published size. 26 follow a published description, with an estimated size. 56 are estimated from the parts around them. No shape is exact in every detail.
+Of 139 parts in the list, 130 have a shape in the 3D model and 9 do not. 49 of the shapes are built to at least one published size. 29 follow a published description, with an estimated size. 52 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -30,6 +30,7 @@ Five sets of photos settle the most:
 | Transmission (not in the parts list) | Which transmission is in the car, and a photo of it from the left and from below. |
 | Rear axle (not in the parts list) | Photo of the axle from behind: does it have a round cover with bolts at the back? |
 | Front brake shoe, primary | Photo of the assembled brake with the drum off. |
+| Rear brake hardware (not in the parts list) | Photo of a rear brake with the drum off. |
 | Brake master cylinder | Photo of the cylinder on the firewall with a ruler beside it. |
 | Brake line kit, 6 pieces | Photos from underneath showing where each brake line runs. The routes shown are a guess. |
 | Frame (not in the parts list) | Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground. |
@@ -66,6 +67,7 @@ Five sets of photos settle the most:
 | Front wheel bearings and cups | Numbers stamped on the bearings, which give their outside sizes. |
 | Front brake backing plate | Outside diameter of the plate and a photo of its back. |
 | Rear brake drum, 10 in | Depth and outside diameter of a drum. |
+| Parking brake cable (not in the parts list) | Photo from below of the route of the parking brake cables. The route shown is a guess. |
 | Upper ball joint | Photo of the joint from below with a ruler, and the stud diameter. |
 | Lower ball joint | Photo of the joint with a ruler, and the stud diameter. |
 | Upper control arm shaft kit | Length of the shaft and the distance between its two bolts. |
@@ -129,6 +131,7 @@ Five sets of photos settle the most:
 | Brake hose connector bolt | Thread size and length. |
 | Brake hose clip to frame | Photo of the bracket on the frame. |
 | Parking brake lever retainer clip | Photo of the parking brake lever on a rear shoe. |
+| Brake hose rear (not in the parts list) | Length of the hose between the frame and the axle. |
 | Front coil spring insulator | Thickness of the pad. |
 | Ball joint washer kit, upper and lower | Outside and inside diameter of the washers. |
 | Upper control arm inner bushing, front | Outside diameter and length. |

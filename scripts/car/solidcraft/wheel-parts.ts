@@ -58,12 +58,12 @@ export function steelWheel() {
   const lean: P3 = [0, 0.31, 0.951], foot: P3 = [0, -7.12, 1.5];
   m.lathe([[0, 0], [0.3, 0], [0.31, 0.06], [0.3, 0.12], [0.22, 0.16], [0.2, 0.24], [0.17, 1.25], [0, 1.25]], foot, lean, { new: "Stem", color: RUBBER });
   m.lathe([[0, 1.25], [0.15, 1.25], [0.15, 1.3], [0.13, 1.32], [0.13, 1.36], [0.15, 1.38], [0.15, 1.62], [0.1, 1.7], [0, 1.7]], foot, lean, { new: "Cap", color: BRASS });
-  // Nuts with a cone toward the wheel, on the studs of the hub.
+  // Nuts with a cone toward the wheel. The studs belong to the hub.
   m.lathe([[0.255, f + 0.1], [0.4, f + 0.24], [0.4, f + 0.3], [0.255, f + 0.3]], [2.25, 0, 0], OUT, { new: "Cone", color: STEEL });
   m.extrude("z", arc(2.25, 0, 0.4375, 0, 300, 5), f + 0.28, 0.5, { new: "Nut", color: STEEL });
+  m.cyl([2.25, 0, 0], OUT, 0.255, 2, { cut: "Nut" });
   m.lathe([[0.36, 0.1], [0.6, 0.1], [0.6, -0.06]], [2.25, 0, f + 0.78], OUT, { cut: "Nut" }); // corners turned off
-  m.lathe([[0, 0], [0.25, 0], [0.25, 0.94], [0.19, 1.0], [0, 1.0]], [2.25, 0, f], OUT, { new: "Stud", color: STEEL });
-  around(m, { bodies: ["Cone", "Nut", "Stud"] }, 5);
+  around(m, { bodies: ["Cone", "Nut"] }, 5);
   return m;
 }
 
