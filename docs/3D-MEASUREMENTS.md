@@ -168,6 +168,7 @@ Five sets of photos settle the most:
 | Trunk lid (not in the parts list) | Length of the lid over the curve, and its width at the widest point. |
 | Rear panel (not in the parts list) | Height of the lower edge of the trunk lid above the ground. |
 | Floor (not in the parts list) | Height of the floor above the ground at the front seat, and width and height of the tunnel there. |
+| Inner fender (not in the parts list) | Photo into the front wheel opening with the wheel off, to see the shape of the inner fender. |
 | Belt script (not in the parts list) | Length of the small Victoria script on the door belt and its distance from the door edge. |
 | Parking lamp lens (not in the parts list) | Diameter of the parking lamp lens. |
 | Plate (not in the parts list) | Photo of the plate bracket. |
