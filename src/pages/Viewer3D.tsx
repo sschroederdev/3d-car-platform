@@ -3,7 +3,7 @@ import { Component, lazy, Suspense, type ReactNode } from "react";
 // three.js lives in its own chunk, fetched only when this route opens.
 const Viewer = lazy(() => import("../three/Viewer"));
 
-class LoadError extends Component<{ children: ReactNode }, { failed: boolean }> {
+export class LoadError extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
   render() {

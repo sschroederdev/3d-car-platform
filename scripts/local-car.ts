@@ -8,6 +8,7 @@ import { ALL_EXTENSIONS, KHRMaterialsClearcoat } from "@gltf-transform/extension
 import { transformMesh } from "@gltf-transform/functions";
 import { externalUris } from "./glb-uris";
 import { optimizeGlb } from "./optimize-glb";
+import { pieces } from "../src/edit/split";
 
 const OUT = "local-models/crestline.glb";
 type Vec3 = [number, number, number];
@@ -49,25 +50,6 @@ export function place({ material, min, max }: Piece): { sys: string; node: strin
   const finish = (material === "black" || material === "material") && min[1] > 1 && max[0] < 0.65 ? "soft_top" : BY_MATERIAL[material];
   if (!finish) throw new Error(`no node for material ${material} at ${min} to ${max}`);
   return { sys: "body", node: `standin_body_${finish}`, finish };
-}
-
-/** Splits an indexed triangle list into connected pieces. Vertices at the same position count as one. */
-function pieces(pos: ArrayLike<number>, index: ArrayLike<number>): number[][] {
-  const first = new Map<string, number>(), root: number[] = [];
-  const find = (i: number) => { while (root[i] !== i) i = root[i] = root[root[i]]; return i; };
-  const ids = Array.from({ length: pos.length / 3 }, (_, i) => {
-    root[i] = i;
-    const key = `${pos[i * 3]},${pos[i * 3 + 1]},${pos[i * 3 + 2]}`;
-    return first.get(key) ?? (first.set(key, i), i);
-  });
-  for (let t = 0; t < index.length; t += 3) for (const k of [1, 2]) root[find(ids[index[t + k]])] = find(ids[index[t]]);
-  const out = new Map<number, number[]>();
-  for (let t = 0; t < index.length; t += 3) {
-    const r = find(ids[index[t]]);
-    if (!out.has(r)) out.set(r, []);
-    out.get(r)!.push(index[t], index[t + 1], index[t + 2]);
-  }
-  return [...out.values()];
 }
 
 // The file's colors are 8-bit sRGB values stored unconverted in fields that glTF defines as linear.
