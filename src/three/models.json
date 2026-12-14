@@ -568,6 +568,15 @@
       "clutch_disc_v8": {
         "sourced": "10 in outside, 6.75 in inside, two facings 0.125 in thick, 10 splines."
       },
+      "standin_bell_housing": {
+        "need": "Photo of the clutch housing from below and from the left.",
+        "value": 3
+      },
+      "standin_transmission": {
+        "sourced": "Rear engine mount on the transmission, over the tubular crossmember of the frame: shop manual supplement, p. 64. Its length follows from the 53.06 in drive shaft.",
+        "need": "Which transmission is in the car, and a photo of it from the left and from below.",
+        "value": 1
+      },
       "standin_driveshaft": {
         "sourced": "2.75 in tube, 53.06 in from joint to joint."
       },

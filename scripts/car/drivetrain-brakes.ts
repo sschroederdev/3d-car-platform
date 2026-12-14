@@ -25,32 +25,15 @@ function drivetrain() {
     ink(0x3d4a44, lathe([[5.0, -1.5], [5.9, -1.0], [5.9, -1.6], [5.6, -2.6], [4.6, -3.1], [2.6, -3.2], [2.4, -3.0]], [x0, CY, 0], "x", 40)), ink(C.cast, ring([x0 - 1.75, CY, 0], "x", 3.2, 5.1, 0.6, 40)),
     ink(C.steel, ...[90, 210, 330].map((a) => turn(beam([[x0 - 3.1, CY + 4.2, 0], [x0 - 3.4, CY + 1.0, 0]], 0.5, 0.25), "x", deg(a), [0, CY, 0])), ...circle(0, 0, 4.1, 9).map(([z, y]) => cyl([x0 - 3.35, CY + y, z], [x0 - 2.9, CY + y, z], 0.55, 0.6, 14))),
   ]);
-  part("drivetrain", "standin_bell_housing", "iron", [-14, 0, 0], ink(C.cast,
-    lathe([[7.9, 0], [8.2, -0.1], [8.2, -0.5], [7.7, -0.7], [7.5, -3.0], [6.2, -6.0], [4.6, -7.6], [4.4, -8.0]], [x0 + 0.6, CY, 0], "x", 40, deg(0), Math.PI * 2), ring([x0 - 7.4, CY, 0], "x", 2.0, 4.6, 0.5, 30)));
-  const tx = x0 - 7.7, ext = FRONT_JOINT[0] + 2.4;
-  part("drivetrain", "standin_transmission", "iron", [-26, 0, 0], [
-    ink(C.cast, box([tx - 4.9, CY - 0.9, 0], [9.6, 8.6, 7.4], 0.9, 3), box([tx - 0.2, CY, 0], [0.8, 8.2, 8.6], 0.3), lathe(crisp([[3.6, 0], [3.6, -0.6]]).concat([[2.8, -1.6], [1.9, -4], [1.7, -9], [1.75, ext - (tx - 9.7)]]), [tx - 9.7, CY, 0], "x", 28), lathe([[0, 0], [1.75, 0]], [ext, CY, 0], "x", 28)),
-    ink(C.castDark, box([tx - 4.9, CY + 3.6, 0], [8.2, 0.5, 5.8], 0.15), box([tx - 4.9, CY - 0.4, -3.95], [6.4, 5.2, 0.6], 0.2)),
-    ink(C.steel, cyl([tx - 3.4, CY + 0.6, -4.2], [tx - 3.4, CY + 0.6, -5.0], 0.4), cyl([tx - 6.4, CY - 0.8, -4.2], [tx - 6.4, CY - 0.8, -5.0], 0.4), beam([[tx - 3.4, CY + 0.6, -5.0], [tx - 3.4, CY + 3.4, -5.1]], 0.2, 0.7), beam([[tx - 6.4, CY - 0.8, -5.0], [tx - 6.4, CY - 3.4, -5.1]], 0.2, 0.7), cyl([x0 - 3.5, CY, 0], [tx, CY, 0], 0.55, 0.55, 14)),
-  ]);
+  part("drivetrain", "standin_bell_housing", "iron", [-14, 0, 0], solid("clutchHousing").translate(x0, CY, 0), { need: "Photo of the clutch housing from below and from the left.", value: 3 });
+  const tx = x0 - 7.7;
+  part("drivetrain", "standin_transmission", "iron", [-26, 0, 0], solid("transmission").translate(tx, CY, 0), { sourced: "Rear engine mount on the transmission, over the tubular crossmember of the frame: shop manual supplement, p. 64. Its length follows from the 53.06 in drive shaft.", need: "Which transmission is in the car, and a photo of it from the left and from below.", value: 1 });
 
   // Drive shaft, 53.06 in between joint centers. Built level at the rear joint, then raised to the transmission.
   const tilt = (g: Geo) => move(turn(g, "z", DROP), REAR_JOINT);
-  const yoke = (x: number, s: 1 | -1, y: boolean) => {
-    const ears = [-1, 1].map((k) => (y ? box([x, k * 1.32, 0], [1.5, 0.45, 1.3], 0.18) : box([x, 0, k * 1.32], [1.5, 1.3, 0.45], 0.18)));
-    return fuse([...ears, box([x + s * 1.0, 0, 0], y ? [0.9, 3.0, 1.3] : [0.9, 1.3, 3.0], 0.3)]);
-  };
-  const cross = (wings: boolean) => [
-    ink(C.steel, box([0, 0, 0], [0.95, 0.95, 0.95], 0.2), cyl([0, -1.5, 0], [0, 1.5, 0], 0.3), cyl([0, 0, -1.5], [0, 0, 1.5], 0.3)),
-    ink(C.bright, ...[-1, 1].flatMap((k) => [cyl([0, k * 0.95, 0], [0, k * 1.6, 0], 0.5, 0.5, 22), cyl([0, 0, k * 0.95], [0, 0, k * 1.6], 0.5, 0.5, 22)])),
-    ink(C.black, ...[-1, 1].flatMap((k) => [ring([0, k * 0.88, 0], "y", 0.3, 0.46, 0.14, 18), ring([0, 0, k * 0.88], "z", 0.3, 0.46, 0.14, 18)])),
-    ...(wings ? [ink(C.cast, ...[-1, 1].flatMap((k) => [box([0, 0, k * 1.36], [2.4, 0.5, 0.42], 0.12), ...[-0.86, 0.86].map((x) => ring([x, 0, k * 1.36], "z", 0.16, 0.36, 0.44, 14))]))] : []),
-  ];
-  part("drivetrain", "standin_driveshaft", "steel", [0, -14, 0], tilt(fuse([
-    ink(0x56585b, cyl([1.6, 0, 0], [SHAFT - 1.6, 0, 0], 1.375, 1.375, 28)), ink(C.cast, yoke(0, 1, true), yoke(SHAFT, -1, true)), ink(C.steel, box([20, 1.4, 0], [1.2, 0.12, 0.8], 0.05)),
-  ])), { sourced: "2.75 in tube, 53.06 in from joint to joint." });
-  part("drivetrain", "driveshaft_rear_ujoint", "steel", [-9, -22, 0], tilt(fuse(cross(true))), { sourced: "Cross type with 1 in caps and wings 3.125 in across." });
-  part("drivetrain", "standin_driveshaft_front_joint", "steel", [4, -22, 0], [move(fuse(cross(false)), FRONT_JOINT), ink(C.cast, move(yoke(0, 1, false), FRONT_JOINT), cyl([FRONT_JOINT[0] + 1.2, CY, 0], [FRONT_JOINT[0] + 4.5, CY, 0], 0.85, 0.85, 22))]);
+  part("drivetrain", "standin_driveshaft", "steel", [0, -14, 0], tilt(solid("driveShaft")), { sourced: "2.75 in tube, 53.06 in from joint to joint." });
+  part("drivetrain", "driveshaft_rear_ujoint", "steel", [-9, -22, 0], tilt(solid("uJointRear")), { sourced: "Cross type with 1 in caps and wings 3.125 in across." });
+  part("drivetrain", "standin_driveshaft_front_joint", "steel", [4, -22, 0], [solid("uJointFront").translate(...FRONT_JOINT), solid("slipYoke").translate(...FRONT_JOINT)]);
 
   part("drivetrain", "standin_rear_axle", "iron", [-16, 0, 0], solid("rearAxle").translate(XR, WHEEL_Y, 0), { sourced: "The lowest point clears the road by 8.1 in, as published. Spring perches under the tubes: shop manual supplement, p. 73.", need: "Photo of the axle from behind: does it have a round cover with bolts at the back?", value: 1 });
   notModeled.clutch_disc_six = "Fits the 223 six. The model shows the V8, which has a 10 in disc.";

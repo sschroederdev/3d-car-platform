@@ -27,6 +27,7 @@ Five sets of photos settle the most:
 | Gas tank | Where the filler neck leaves the tank, and how far the tank sits behind the axle. |
 | Radiator | Height, width and thickness of the core, and the distance from core to fan. |
 | Water pump, 239 V8 | Photo of the front of the engine with the fan off, and the distance between pump shaft and crankshaft. |
+| Transmission (not in the parts list) | Which transmission is in the car, and a photo of it from the left and from below. |
 | Rear axle (not in the parts list) | Photo of the axle from behind: does it have a round cover with bolts at the back? |
 | Front brake shoe, primary | Photo of the assembled brake with the drum off. |
 | Brake master cylinder | Photo of the cylinder on the firewall with a ruler beside it. |
@@ -114,6 +115,7 @@ Five sets of photos settle the most:
 | Gas filler neck grommet | Hole size in the rear panel. |
 | Gas cap | Diameter of the cap. |
 | Thermostat | Flange diameter. |
+| Bell housing (not in the parts list) | Photo of the clutch housing from below and from the left. |
 | Front hub | Overall length of the hub. |
 | Front brake baffle gasket | Trace of the old gasket on paper. |
 | Adjusting hole cover | Size of the slot in the backing plate. |

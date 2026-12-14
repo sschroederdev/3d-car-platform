@@ -221,5 +221,128 @@ export function rearShackle() {
   return m;
 }
 
-export const runningGear: Record<string, () => Design> = { carFrame, rearAxle, rearSpring, springClamp, rearShock, rearShackle };
+const CAST = 0x77797b, CASTDARK = 0x4b4d50, BARE = 0xa9adb1, BLACK = 0x232325;
+/** Bolt with a washer: base, direction (+1 or -1 along the axis), size across flats. */
+const bolt = (m: Design, name: string, axis: "x" | "y" | "z", [x, y, z]: P3, s: 1 | -1, af = 0.56) => {
+  const p: P2 = axis === "x" ? [z, y] : axis === "y" ? [x, z] : [x, y], v = axis === "x" ? x : axis === "y" ? y : z, h = af * 0.5;
+  m.cyl([x, y, z], axis === "x" ? [s, 0, 0] : axis === "y" ? [0, s, 0] : [0, 0, s], af * 0.72, 0.07, { new: `${name}W`, color: BARE });
+  m.extrude(axis, hexagon(af, ...p), s > 0 ? v + 0.07 : v - 0.07 - h, h, { new: name, color: BARE });
+};
+/** Clutch housing with the release fork. Origin on the crankshaft line at the face of the crank flange, +x toward the engine. */
+export function clutchHousing() {
+  const m = new Design(0.3), AX: P3 = [1, 0, 0];
+  const skin = (e: number): P2[] => [[8.2 - e, 0.6], [8.2 - e, 0.1], [7.75 - e, -0.1], [7.6 - e, -2.6], [6.35 - e, -5.4], [4.9 - e, -6.9 + e], [4.75 - e, -7.65]];
+  m.lathe([...rounded(skin(0), 0.4, 4, false), [0, -7.65], [0, 0.6]], [0, 0, 0], AX, { new: "Housing", color: CAST });
+  m.lathe([...rounded([[7.3, 0.7], [7.3, -2.5], [6.05, -5.2], [4.6, -6.6], [4.6, -7.35]], 0.4, 4, false), [0, -7.35], [0, 0.7]], [0, 0, 0], AX, { cut: "Housing" });
+  m.cyl([-9, 0, 0], AX, 2.35, 3, { cut: "Housing" });
+  // Ears and bolts to the block; two lower ones carry the starter side and the dust cover.
+  for (const a of [28, 62, 118, 152, 205, 335]) {
+    const z = 7.85 * Math.cos((a * Math.PI) / 180), y = 7.85 * Math.sin((a * Math.PI) / 180);
+    m.cyl([-0.35, y, z], AX, 0.62, 0.95, { new: `Ear${a}`, color: CAST });
+    bolt(m, `Bolt${a}`, "x", [-0.35, y, z], -1, 0.62);
+  }
+  m.extrude("z", [[-0.2, 7.5], [-2.6, 7.85], [-5.4, 6.6], [-6.9, 5.2], [-6.9, 4.6], [-5, 5.6], [-2.6, 7.1], [-0.2, 7.2]], -0.14, 0.28, { new: "Rib", color: CAST });
+  m.run("solid.pattern.circular", { bodies: ["Rib"], axis: { origin: [0, 0, 0], dir: [1, 0, 0] }, count: 10 });
+  // Inspection cover underneath.
+  m.box([-1.9, -7.72, 0], [3.6, 0.5, 5.2], { new: "Cover", color: CASTDARK });
+  m.fillet("Cover", 0.15, [-1.9, -7.97, 2.6], [-1.9, -7.97, -2.6]);
+  for (const z of [-2.1, 2.1]) for (const x of [-3.2, -0.6]) bolt(m, `CoverBolt${z}${x}`, "y", [x, -7.97, z], -1, 0.44);
+  // Release fork through the left side, with its boot, and the bearing it pushes.
+  m.box([-4.7, -0.2, -6.4], [1.7, 1.5, 3], { cut: "Housing" });
+  m.extrude("y", [[-4.95, -0.6], [-4.45, -0.6], [-4.35, -5], [-4.75, -9.6], [-5.0, -9.6], [-5.2, -5]], -0.6, 0.8, { new: "Fork", color: BARE });
+  m.extrude("z", rounded([[-5.75, -1.1], [-3.65, -1.1], [-3.65, 0.7], [-5.75, 0.7]], 0.3, 4), -7.05, 0.4, { new: "Boot", color: BLACK });
+  m.extrude("z", rounded([[-5.3, -0.75], [-4.1, -0.75], [-4.1, 0.35], [-5.3, 0.35]], 0.25, 4), -7.7, 0.7, { new: "BootLip", color: BLACK });
+  m.lathe([[0.9, -4.3], [1.75, -4.3], [1.75, -3.75], [1.4, -3.6], [1.4, -3.5], [0.9, -3.5]], [0, 0, 0], AX, { new: "Bearing", color: BARE });
+  m.lathe([[0.9, -5.4], [1.25, -5.4], [1.25, -4.3], [0.9, -4.3]], [0, 0, 0], AX, { new: "BearingHub", color: CAST });
+  return m;
+}
+/** Three speed transmission for the column shift. Origin on the shaft line at its front face, +x forward. `TAIL` is the end of the extension. */
+export const TRANS = { case: 9.6, tail: 20.15 } as const;
+export function transmission() {
+  const m = new Design(0.3), AX: P3 = [1, 0, 0], E = -TRANS.case, T = -TRANS.tail;
+  const shell = (a: number, b: number): P2[] => [...arc(0, 0, a, -18, 198, 22), ...arc(0, -3.0, b, 205, 335, 12)];
+  m.extrude("x", shell(3.55, 2.55), E, TRANS.case, { new: "Case", color: CAST });
+  for (const x of [E, -0.45]) m.extrude("x", shell(3.8, 2.8), x, 0.45, { new: `Lip${x}`, color: CAST });
+  for (const x of [-3.4, -6.3]) m.extrude("x", shell(3.68, 2.68), x, 0.22, { new: `Band${x}`, color: CAST });
+  // Front flange with four bolts into the clutch housing.
+  m.extrude("x", rounded([[4.1, 3.6], [-4.1, 3.6], [-4.1, -4.4], [4.1, -4.4]], 0.9, 5), -0.55, 0.55, { new: "Flange", color: CAST });
+  for (const z of [-3.4, 3.4]) for (const y of [2.9, -3.7]) bolt(m, `FlangeBolt${z}${y}`, "x", [-0.55, y, z], -1, 0.68);
+  // Cover with the shift shafts on the driver's side.
+  m.extrude("z", rounded([[-1.0, 1.9], [-8.6, 1.9], [-8.6, -3.6], [-1.0, -3.6]], 0.9, 5), -3.95, 0.6, { new: "SideCover", color: CASTDARK });
+  m.extrude("z", rounded([[-1.8, 1.1], [-7.8, 1.1], [-7.8, -2.9], [-1.8, -2.9]], 0.8, 5), -4.25, 0.4, { new: "SideBulge", color: CASTDARK });
+  for (const x of [-1.4, -4.8, -8.2]) for (const y of [1.5, -3.2]) bolt(m, `SideBolt${x}${y}`, "z", [x, y, -3.95], -1, 0.5);
+  for (const x of [-1.35, -8.25]) bolt(m, `SideMid${x}`, "z", [x, -0.85, -3.95], -1, 0.5);
+  for (const [i, [x, y, s]] of ([[-3.4, 0.2, 1], [-6.3, -1.4, -1]] as const).entries()) {
+    m.lathe([[0, 0], [0.62, 0], [0.55, 0.3], [0.42, 0.35], [0.38, 0.95], [0, 0.95]], [x, y, -4.2], [0, 0, -1], { new: `ShiftShaft${i}`, color: BARE });
+    m.extrude("z", [...arc(x, y, 0.5, s > 0 ? 180 : 0, s > 0 ? 360 : 180, 10), ...arc(x + 0.2, y + s * 3, 0.32, s > 0 ? 0 : 180, s > 0 ? 180 : 360, 8)], -5.08, 0.2, { new: `Lever${i}`, color: BARE });
+    m.cyl([x + 0.2, y + s * 3, -6], [0, 0, 1], 0.17, 2, { cut: `Lever${i}` });
+    bolt(m, `LeverNut${i}`, "z", [x, y, -5.08], -1, 0.56);
+  }
+  bolt(m, "FillPlug", "z", [-6.2, -2.6, 2.45], 1, 0.8);
+  bolt(m, "DrainPlug", "y", [-5.2, -5.5, 0], -1, 0.8);
+  // Extension housing with the pad of the rear engine mount and the speedometer drive.
+  m.lathe([...rounded([[0, E + 0.05], [3.45, E + 0.05], [3.45, E - 0.45], [3.0, E - 0.65], [2.4, E - 2.2], [1.95, E - 4.5], [1.75, T + 2.3], [1.75, T + 1.7], [1.95, T + 1.5], [1.95, T]], 0.3, 3, false), [0, T]], [0, 0, 0], AX, { new: "Extension", color: CAST });
+  m.lathe([[0, T - 0.3], [1.45, T - 0.3], [1.7, T - 0.1], [1.7, T + 0.1], [0, T + 0.1]], [0, 0, 0], AX, { new: "Seal", color: BLACK });
+  for (const a of [40, 90, 140, 215, 325]) { const r = 3.05, z = r * Math.cos((a * Math.PI) / 180), y = r * Math.sin((a * Math.PI) / 180); m.cyl([E - 0.75, y, z], AX, 0.42, 0.5, { new: `ExtEar${a}`, color: CAST }); bolt(m, `ExtBolt${a}`, "x", [E - 0.75, y, z], -1, 0.56); }
+  for (const a of [45, 135, 225, 315]) { m.extrude("z", [[E - 0.4, 2.9], [E - 2.2, 2.75], [E - 6.5, 1.9], [E - 6.5, 1.4], [E - 0.4, 1.4]], -0.12, 0.24, { new: `ExtRib${a}`, color: CAST }); tip(m, [`ExtRib${a}`], [1, 0, 0], a + 12); }
+  m.cyl([E - 7.2, 0.9, -0.6], [0, 0, -1], 0.7, 2.0, { new: "SpeedoBoss", color: CAST });
+  m.cyl([E - 7.2, 0.9, -2.5], [0, 0, -1], 0.42, 0.8, { new: "SpeedoNut", color: BARE });
+  // Rear engine mount: bracket on the extension, rubber block, and the pad on the frame's tube.
+  m.extrude("x", [[-2.1, -2.2], [2.1, -2.2], [2.1, -5.95], [-2.1, -5.95]], E - 1.75, 0.3, { new: "MountPlate", color: CASTDARK });
+  m.extrude("z", [[E - 1.75, -5.65], [E - 1.75, -5.95], [E + 4.7, -6.05], [E + 4.7, -5.75]], -2.1, 4.2, { new: "MountArm", color: CASTDARK });
+  for (const z of [-1.4, 1.4]) bolt(m, `MountBolt${z}`, "x", [E - 1.75, -2.75, z], -1, 0.62);
+  m.extrude("z", rounded([[E + 1.9, -8.45], [E + 4.7, -8.45], [E + 4.5, -6.05], [E + 2.1, -6.05]], 0.25, 4), -1.7, 3.4, { new: "MountRubber", color: BLACK });
+  // Input shaft with its ten splines, and the sleeve the release bearing slides on.
+  m.lathe(rounded([[0.6, 0], [2.3, 0], [2.3, 0.3], [1.15, 0.5], [0.88, 0.8], [0.88, 3.6], [0.6, 3.6]], 0.1, 3), [0, 0, 0], AX, { new: "Sleeve", color: CAST });
+  m.lathe([[0, 0], [0.5, 0], [0.5, 6.5], [0.33, 6.6], [0.33, 7.6], [0, 7.7]], [0, 0, 0], AX, { new: "Input", color: BARE });
+  for (let i = 0; i < 10; i++) { const a = (i / 10) * 2 * Math.PI; m.extrude("x", [[0.08, 0.45], [0.08, 0.58], [-0.08, 0.58], [-0.08, 0.45]].map(([p, q]): P2 => [p * Math.cos(a) - q * Math.sin(a), p * Math.sin(a) + q * Math.cos(a)]), 4.1, 2.35, { new: `Spline${i}`, color: BARE }); }
+  return m;
+}
+/** Fork of a universal joint at x = 0, opening toward -x·s, its ears on the `y` or `z` axis. */
+const yoke = (m: Design, name: string, x: number, s: 1 | -1, axis: "y" | "z", color: number) => {
+  const X = (d: number) => x + s * d, eye = arc(x, 0, 0.78, s > 0 ? 90 : -90, s > 0 ? 270 : 90, 12);
+  for (const k of [-1, 1]) {
+    m.extrude(axis, [...eye, [X(1.2), s > 0 ? -1.2 : 1.2], [X(1.9), s > 0 ? -1.2 : 1.2], [X(1.9), s > 0 ? 1.2 : -1.2], [X(1.2), s > 0 ? 1.2 : -1.2]], k > 0 ? 1.12 : -1.62, 0.5, { new: `${name}Ear${k}`, color });
+    m.cyl(axis === "y" ? [x, 2 * k, 0] : [x, 0, 2 * k], axis === "y" ? [0, -k, 0] : [0, 0, -k], 0.5, 1.2, { cut: `${name}Ear${k}` });
+  }
+  m.lathe(rounded([[0, 1.35], [1.62, 1.35], [1.66, 1.8], [1.45, 2.2], [0, 2.2]], 0.15, 3), [x, 0, 0], [s, 0, 0], { new: `${name}Base`, color });
+};
+/** Drive shaft level along x, its rear joint at the origin. */
+export const SHAFT_LENGTH = 53.06;
+export function driveShaft() {
+  const m = new Design(0.2), L = SHAFT_LENGTH, TUBE = 0x56585b;
+  m.cyl([2.2, 0, 0], [1, 0, 0], 1.375, L - 4.4, { new: "Tube", color: TUBE });
+  yoke(m, "Rear", 0, 1, "y", CAST); yoke(m, "Front", L, -1, "y", CAST);
+  for (const [i, x] of [2.2, L - 2.2].entries()) m.lathe([[1.3, -0.14], [1.4, -0.13], [1.5, -0.05], [1.5, 0.05], [1.4, 0.13], [1.3, 0.14]], [x, 0, 0], [1, 0, 0], { new: `Weld${i}`, color: TUBE });
+  for (const [i, x] of [4.2, L - 4.6].entries()) m.extrude("x", [...arc(0, 0, 1.5, 60, 100, 5), ...arc(0, 0, 1.36, 100, 60, 5)], x, 1.1, { new: `Balance${i}`, color: BARE });
+  return m;
+}
+/** Cross with four caps. `wings`: the caps on z carry lugs that bolt to the pinion flange. */
+const joint = (wings: boolean) => () => {
+  const m = new Design(0.15);
+  m.box([0, 0, 0], [0.95, 0.95, 0.95], { new: "Cross", color: BARE });
+  m.fillet("Cross", 0.2, [0.475, 0.475, 0], [0.475, -0.475, 0], [-0.475, 0.475, 0], [-0.475, -0.475, 0]);
+  for (const [i, d] of ([[0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]] as P3[]).entries()) {
+    const lug = wings && i > 1;
+    m.lathe([[0, 0.4], [0.36, 0.4], [0.32, 0.9], [0, 0.9]], [0, 0, 0], d, { new: `Arm${i}`, color: BARE });
+    m.lathe(rounded([[0.31, 0.78], [0.47, 0.78], [0.47, 0.92], [0.31, 0.92]], 0.04, 2), [0, 0, 0], d, { new: `Seal${i}`, color: BLACK });
+    m.lathe(rounded([[0, 0.92], [0.5, 0.92], [0.5, 1.5], [0.42, 1.5625], [0, 1.5625]], 0.04, 2), [0, 0, 0], d, { new: `Cap${i}`, color: 0xd2d5d8 });
+    if (!lug) m.lathe([[0.3, 1.5625], [0.5, 1.5625], [0.5, 1.62], [0.3, 1.62]], [0, 0, 0], d, { new: `Ring${i}`, color: 0x55585a });
+    else {
+      const z = i === 2 ? 1 : -1;
+      m.extrude("z", [...arc(0, 0.86, 0.36, 20, 160, 8), ...arc(0, 0, 0.64, 130, 230, 8).map((p) => p), ...arc(0, -0.86, 0.36, 200, 340, 8), ...arc(0, 0, 0.64, -50, 50, 8)], z > 0 ? 1.08 : -1.5, 0.42, { new: `Wing${i}`, color: CAST });
+      for (const y of [-0.86, 0.86]) m.cyl([0, y, z * 1.8], [0, 0, -z], 0.17, 1, { cut: `Wing${i}` });
+    }
+  }
+  return m;
+};
+/** Fork that slides on the transmission's output shaft. Origin at the front joint, ears on z. */
+export function slipYoke() {
+  const m = new Design(0.2);
+  yoke(m, "Slip", 0, 1, "z", CAST);
+  m.lathe(rounded([[0, 2], [1.05, 2], [0.95, 2.6], [0.95, 5.2], [0, 5.2]], 0.1, 3), [0, 0, 0], [1, 0, 0], { new: "Sleeve", color: 0xb9bcbe });
+  return m;
+}
+
+export const runningGear: Record<string, () => Design> = { carFrame, rearAxle, rearSpring, springClamp, rearShock, rearShackle, clutchHousing, transmission, driveShaft, uJointRear: joint(true), uJointFront: joint(false), slipYoke };
 void hexagon; void around; void label;
