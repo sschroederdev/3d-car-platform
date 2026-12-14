@@ -114,7 +114,7 @@
     },
     {
       "title": "Refill",
-      "text": "Pick the oil grade in the specs for the coldest weather you expect before the next change. Fill through the oil filler with the capacity in the specs, plus what the filter takes. Check the dipstick, start the engine, and watch the oil pressure gauge or light come up within a few seconds.",
+      "text": "Pick the oil grade in the specs that matches the temperatures you will drive in. Fill through the oil filler with the capacity in the specs, plus what the filter takes. Check the dipstick, start the engine, and check that the oil pressure warning light goes out within a few seconds. If it stays on, shut the engine off at once.",
       "part_ids": [
         "engine_oil_pressure_sender"
       ],
@@ -125,7 +125,7 @@
         6,
         7
       ],
-      "source_ref": "Ford 7098-54 p.153 (scan PDF p.49) https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=6"
+      "source_ref": "Ford 7098-54 p.153 (scan PDF p.49) https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=6 Ford 7098-54 p.109 (scan PDF p.39)"
     },
     {
       "title": "Check for leaks and recheck the level",
@@ -139,6 +139,6 @@
       ]
     }
   ],
-  "source_ref": "Ford 7098-54 p.153 (scan PDF p.49) Ford 7098-54 p.155 (scan PDF p.50) https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=6",
+  "source_ref": "Ford 7098-54 p.153 (scan PDF p.49) Ford 7098-54 p.155 (scan PDF p.50) https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=6 Ford 7098-54 p.109 (scan PDF p.39)",
   "status": "draft"
 }
