@@ -175,9 +175,10 @@ function panels() {
 
 /** Floor: a flat pan with the tunnel over the drive shaft, the kick up over the rear axle, and the trunk floor. Ribs are pressed down in the cabin and up in the trunk. */
 /** Top of the tunnel along the center line. It clears the drive shaft and the transmission by at least 3/4 in. */
-export const tunnelY = curve([35, 27.8], [28, 27.6], [20, 25.1], [17.5, 24.4], [10, 22.9], [4, 22], [0, 21.5], [-10, 20.4], [-20, 19.4], [-30, 19.6], [-36, 21]);
+export const ridge = curve([35, 27.8], [28, 27.6], [20, 25.1], [17.5, 24.4], [10, 22.9], [4, 22], [0, 21.5], [-10, 20.4], [-20, 19.4], [-30, 19.6], [-36, 21]);
 /** Height of the floor pan beside the tunnel. */
-export const panY = curve([35, 20], [31, 14.5], [27, 13.1], [-29, 13.1], [-33, 14.4], [-36, 15.4], [-40, 20.5], [-46, 24.5], [-62, 24.5], [-66, 22], [-88, 22], [-95, 21.8]);
+export const flat = curve([35, 20], [31, 14.5], [27, 13.1], [-29, 13.1], [-33, 14.4], [-36, 15.4], [-40, 20.5], [-46, 24.5], [-62, 24.5], [-66, 22], [-88, 22], [-95, 21.8]);
+export const tunnelY = ridge, panY = flat;
 const bead = (z: number, at: number, w: number) => ease((w - Math.abs(Math.abs(z) - at)) / (w * 0.6));
 export function floorAt(x: number, z: number) {
   const f = panY(x), y = mix(f, x > -38 ? Math.max(f, tunnelY(x)) : f, ease((10 - Math.abs(z)) / 5));
