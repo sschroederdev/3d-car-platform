@@ -24,6 +24,7 @@ export const FINISH = {
   paint: { metalness: 0, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.03 },
   chrome: { metalness: 1, roughness: 0.05 },
   cloth: { metalness: 0, roughness: 0.85, sheen: 1, sheenRoughness: 0.6, sheenColor: 0x3a3a3a },
+  vinyl: { metalness: 0, roughness: 0.5 },
   carpet: { metalness: 0, roughness: 0.95, sheen: 1, sheenRoughness: 0.8, sheenColor: 0x4a4a4a },
   glass: { metalness: 0, roughness: 0.02, ior: 1.52, transparent: true, opacity: 0.32 },
 } satisfies Record<string, THREE.MeshPhysicalMaterialParameters>;

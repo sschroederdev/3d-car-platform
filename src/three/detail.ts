@@ -53,6 +53,8 @@ export const DETAILS: Record<string, Detail> = {
   rubber: { tile: 0.03, normal: 0.15, rough: [0.9, 1], height: (u, v) => fbm(u, v, 32, 2, 3) },
   // Woven upholstery and headliner, about 1.5 mm threads.
   cloth: { tile: 0.012, normal: 0.6, rough: [0.9, 1], height: (u, v) => 0.85 * weave(u, v, 8) + 0.15 * noise(u, v, 32, 4) },
+  // Upholstery vinyl: a faint leather grain, no weave.
+  vinyl: { tile: 0.03, normal: 0.12, rough: [0.85, 1], height: (u, v) => fbm(u, v, 24, 2, 6) },
   // Loop pile.
   carpet: { tile: 0.02, normal: 0.9, rough: [0.95, 1], height: (u, v) => fbm(u, v, 64, 2, 5) },
 };
