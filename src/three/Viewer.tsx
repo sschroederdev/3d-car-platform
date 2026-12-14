@@ -245,7 +245,7 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
         {credit && (
           <p className="v3d-credit">
             Based on <a href={credit.source}>{credit.title}</a> by {credit.authorUrl ? <a href={credit.authorUrl}>{credit.author}</a> : credit.author},
-            licensed under <a href={credit.licenseUrl}>{credit.license}</a>. Modified: decimated and compressed.
+            licensed under <a href={credit.licenseUrl}>{credit.license}</a>. Changed here: fewer polygons and a compressed file.
           </p>
         )}
         {__LOCAL_CAR__ && stated && (
@@ -281,14 +281,14 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
               {basis?.need && <p>To make it exact: {basis.need}</p>}
             </>
             : inside ? <p>Drag to look around.</p>
-            : <p>Drag to turn, pinch or scroll to zoom. {hasBody && !system && !seeThrough && !exploded ? "Use See-through to tap the parts inside." : "Tap a part to see its name."}</p>}
+            : <p>Drag to turn, pinch or scroll to zoom. {hasBody && !system && !seeThrough && !exploded ? <>Turn on <span className="v3d-term">See-through</span> to tap the parts inside.</> : "Tap a part to see its name."}</p>}
         </div>
         <div className="v3d-buttons">
           {hasCabin && <button type="button" aria-pressed={inside} onClick={goInside}>Interior</button>}
           {hasBody && <button type="button" aria-pressed={seeThrough} onClick={() => { setInside(false); setSeeThrough(!seeThrough); }}>See-through</button>}
           <button type="button" aria-pressed={exploded} onClick={() => { setInside(false); setExploded(!exploded); }}>Exploded</button>
         </div>
-        <details>
+        <details className="sys">
           <summary>Parts in this model</summary>
           <ul className="v3d-nodes">
             {shown.filter((m) => inData(m.name) && baseNode(m.name) === m.name).map((m) => (

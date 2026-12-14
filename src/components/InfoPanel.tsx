@@ -22,7 +22,7 @@ export function InfoPanel({ v, id, onSelect }: { v: Vehicle; id: string; onSelec
         <>
           <h2>{part.name}</h2>
           <dl>
-            {part.type && (<><dt>Type</dt><dd>{part.type}</dd></>)}
+            {part.type && (<><dt>Type</dt><dd>{part.type.replace(/_/g, " ")}</dd></>)}
             {part.location && (<><dt>Location</dt><dd>{part.location}</dd></>)}
             {part.ford_numbers.length ? (<><dt>Ford numbers</dt><dd className="mono">{part.ford_numbers.join(", ")}</dd></>) : null}
             {part.notes && (<><dt>Notes</dt><dd>{part.notes}</dd></>)}
