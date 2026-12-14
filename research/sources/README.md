@@ -26,3 +26,7 @@ Ford form 7098-54, 1954 Ford Passenger Car Shop Manual Supplement (January 1954)
 | 49-52 | 152-159 | Specifications: rear axles, frame, engines, cooling, fuel, generating, starting, ignition, lights and horns |
 
 Not in this scan: pages 1-4, 6-37 (engine overhaul body of Ch. I and II), 54-57, 116-123, 132-150.
+
+## Not in the repo: Fix Your Ford (1962), part 1
+
+Bill Toboldt, Fix Your Ford: V8s and 6s, 1962 to 1946 (Goodheart-Willcox, 1962). Stefan's copy, phone scan 2026-12-14, 54 PDF pages. This is a copyrighted third-party book, not Ford literature, so decision 0003 does not cover it and the scan is not committed here. It is kept in the project files and Stefan's local scans folder. Page index and findings: [../fix-your-ford-1962.md](../fix-your-ford-1962.md).
