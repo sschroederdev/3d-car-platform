@@ -6,9 +6,9 @@ const parts = import.meta.glob<{ id: string }[]>("../../../data/1954-ford/parts/
 const partIds = new Set(Object.values(parts).flat().map((p) => p.id));
 
 describe("kb.json", () => {
-  it("every entry cites only http(s) sources", () => {
+  it("every entry cites only http(s) sources and pages of the 1954 shop manual scan", () => {
     for (const e of kb) {
-      const tokens = e.source_ref.split(/\s+/).filter(Boolean);
+      const tokens = e.source_ref.replace(/Ford 7098-54 p\.\d+ \(scan PDF p\.\d+\)/g, "https://manual").split(/\s+/).filter(Boolean);
       expect(tokens.length, e.id).toBeGreaterThan(0);
       for (const t of tokens) expect(t, e.id).toMatch(/^https?:\/\/\S+$/);
     }
