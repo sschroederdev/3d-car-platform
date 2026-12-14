@@ -163,7 +163,7 @@ function panels() {
   bothSides(s, "standin_body_quarter_panel", "paint", [-14, 4, 26], painted("bodyQuarter"), { sourced: "The tail matches the published rear overhang.", need: "Length from the door gap to the tail lamp, and height of the wheel opening.", value: 2 });
   part(s, "standin_body_hood", "paint", [10, 34, 0], painted("bodyHood"), { need: "Length of the hood along the center, and its width at the back and at the nose.", value: 2 });
   part(s, "standin_body_front_panel", "paint", [20, 0, 0], painted("bodyFrontPanel"), { need: "Height of the grille opening at the center and at the ends.", value: 2 });
-  part(s, "standin_body_grille_opening", "cloth", [18, 0, 0], solid("bodyGrilleOpening"));
+  part(s, "standin_body_grille_opening", "iron", [18, 0, 0], solid("bodyGrilleOpening"));
   part(s, "standin_body_cowl", "paint", [0, 20, 0], painted("bodyCowl", (_, y) => y < 0));
   part(s, "standin_body_roof", "paint", [0, 40, 0], painted("bodyRoof"), { sourced: `Highest point ${HEIGHT} in above the road.`, need: "Photo straight from the side, taken from far away.", value: 1 });
   bothSides(s, "standin_body_roof_post", "paint", [-6, 30, 16], painted("bodyRoofPost"));
