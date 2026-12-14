@@ -176,7 +176,7 @@ function headlampDoor() {
 /** Bright cone and retaining ring inside the door. */
 function headlampRim() {
   const m = new Trim(0.2), o: P3 = [0, 0, 0], X: P3 = [1, 0, 0];
-  m.lathe([[3.8, 0.95], [3.72, 0.55], [3.58, 0.1], [3.48, -0.2], [3.62, -0.2], [3.95, 0.75]], o, X, { new: "Cone", color: CHROME });
+  m.lathe([[3.8, 0.95], [3.66, 0.55], [3.5, 0.14], [3.46, -0.2], [3.6, -0.2], [3.95, 0.75]], o, X, { new: "Cone", color: CHROME });
   m.lathe([[3.24, -0.02], [3.3, 0.1], [3.42, 0.12], [3.5, 0.0], [3.5, -0.4], [3.4, -0.4]], o, X, { new: "Retainer", color: CHROME });
   for (const a of [90, 210, 330]) { const t = (a * Math.PI) / 180; m.lathe([[0, 0], [0.13, 0], [0.12, 0.06], [0, 0.08]], [0.06, 3.5 * Math.sin(t), 3.5 * Math.cos(t)], X, { new: `Screw${a}`, color: STEEL }); }
   return m;
@@ -189,15 +189,15 @@ function headlampLens() {
   const dome = (r: number, lift = 0, n = 10) => range(n + 1).map((i): P2 => { const k = r * (1 - i / n); return [k, Math.sqrt((BALL + lift) ** 2 - k * k) + cx]; });
   m.lathe([[LENS, -0.24], ...dome(LENS), ...dome(LENS - 0.1, -0.12).reverse(), [LENS - 0.1, -0.24]], [0, 0, 0], X, { new: "Lens", color: CLEAR });
   const w = 0.2, names: string[] = [];
-  for (let i = -15; i <= 15; i++) {
+  for (let i = -16; i <= 16; i++) {
     const z = i * w, ring = (k: number): P2 => [Math.sqrt(BALL ** 2 - (z + k) ** 2), k], a = ring(-w * 0.46), b = ring(w * 0.46), c = Math.sqrt(BALL ** 2 - z * z);
-    const n = `Flute${i + 15}`; names.push(n);
+    const n = `Flute${i + 16}`; names.push(n);
     m.lathe([[a[0] - 0.06, a[1]], a, [c + 0.035, -w * 0.25], [c + 0.05, 0], [c + 0.035, w * 0.25], b, [b[0] - 0.06, b[1]]], [cx, 0, z], [0, 0, 1], { new: n, color: CLEAR });
   }
   // Keep only what lies on the face of the lens.
   for (const [i, n] of names.entries()) {
-    const half = Math.sqrt(3.08 ** 2 - ((i - 15) * w) ** 2);
-    m.run("solid.box", { center: at([0.6, 0, (i - 15) * w]), length: mm(2.6), width: mm(w), height: mm(2 * half), operation: "new", body_name: `Keep${i}` });
+    const half = Math.sqrt(3.3 ** 2 - ((i - 16) * w) ** 2);
+    m.run("solid.box", { center: at([0.6, 0, (i - 16) * w]), length: mm(2.6), width: mm(w), height: mm(2 * half), operation: "new", body_name: `Keep${i}` });
     m.run("solid.combine", { target: n, tools: [`Keep${i}`], operation: "intersect" });
   }
   m.lathe([[0, BALL + cx - 0.02], [0.5, BALL + cx - 0.04], [0.5, BALL + cx + 0.03], [0.44, BALL + cx + 0.07], [0, BALL + cx + 0.08]], [0, 0, 0], X, { new: "Mark", color: CLEAR });
