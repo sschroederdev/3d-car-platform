@@ -1,10 +1,11 @@
-import { Box3, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from "three";
+import { Box3, Color, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from "three";
 import { expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import models from "../../src/three/models.json";
 import { body, range } from "./body";
 import { trim } from "./body-trim";
 import { cabin } from "./cabin";
+import { EXTERIOR } from "./colors";
 import { drivetrainAndBrakes } from "./drivetrain-brakes";
 import { electrical } from "./electrical";
 import { engine } from "./engine";
@@ -69,5 +70,15 @@ it("hides the engine behind the inner fender when looking in over a front tire",
     // The arch stays off the tire.
     const tire = corners(`standin_tire_front${rh}`).filter(([, y, z], i) => i % 7 === 0 && y > 16 && Math.abs(z) < 29);
     for (const p of tire) for (const h of hits([`standin_body_inner_fender${rh}`], p, [0, 1, 0]).slice(0, 1)) expect(h.distance).toBeGreaterThan(0.3);
+  }
+}, 60_000);
+
+it("shows no daylight and no outside paint beside the seats, from the sill up to the glass", () => {
+  const walls = entries.filter((e) => /^(standin_cabin_|body_door|body_quarter|body_vent|standin_body_(door|quarter_panel|front_fender|window_trim|floor))/.test(e.name) && !e.name.includes("glass")).map((e) => e.name);
+  for (const k of [1, -1]) for (const eye of [[-7.9, 48, 0], [-17.7, 47.2, 7.9]] as const) for (const x of range(-50, 33, 30)) for (const y of [15, 20, 27, 34, 39, 41.6]) {
+    const h = hits(walls, [eye[0], eye[1], k * eye[2]], [x - eye[0], y - eye[1], k * (32 - eye[2])])[0], at = `from ${eye} toward ${x}, ${y}, side ${k}`;
+    expect(h, at).toBeDefined();
+    const c = shape(h.object.name).getAttribute("color"), i = h.face!.a, paint = new Color(EXTERIOR);
+    expect(Math.hypot(c.getX(i) - paint.r, c.getY(i) - paint.g, c.getZ(i) - paint.b), `${h.object.name} ${at}`).toBeGreaterThan(0.1);
   }
 }, 60_000);
