@@ -189,9 +189,9 @@ function floor() {
   // Ribbed rubber mats over the carpet in front.
   const mat = skin([31, 30, 29, 28.4, 25, 20, 17].map((x, i, l) => range(11.2, 27.6, 54).map((z, j): P3 => [x, floorAt(x, z) + (i === 0 || i === l.length - 1 || j < 2 || j > 52 ? 0.12 : 0.22 + (j % 3 ? 0 : 0.13)), z])));
   part(s, "standin_cabin_floor_mats", "rubber", [0, -4, 0], ink(C.rubber, mat, mirror(mat)), { need: "Photo of the front floor.", value: 3 });
-  bothSides(s, "standin_cabin_sill_plate", "steel", [0, -4, 14], [solid("sillPlate").translate(7, FLOOR + 0.55, 30.5), ink(C.rubber, pipe(range(-16.4, 31.6, 8).map((x): P3 => [x, Y.foot - 0.15, wall(x, Y.foot) + 0.1]), 0.34, 24, 8))], { need: "Length and width of the sill plate.", value: 3 });
+  bothSides(s, "standin_cabin_sill_plate", "steel", [0, -4, 14], [solid("sillPlate").translate(7, FLOOR + 0.55, 30.5), ink(C.rubber, pipe(range(-16.4, 30.6, 8).map((x): P3 => [x, Y.foot - 0.15, wall(x, Y.foot) + 0.1]), 0.34, 24, 8))], { need: "Length and width of the sill plate.", value: 3 });
   // Trim ahead of the doors, down to the floor.
-  bothSides(s, "standin_cabin_kick_panel", "cloth", [6, 0, 10], ink(MAT, skin([31.0, 31.6, 32.1].map((x) => [floorAt(x, 29) + 0.2, 22, 30, 38].map((y): P3 => [x, y, 29.9 + (x - 31) * 0.1])))));
+  bothSides(s, "standin_cabin_kick_panel", "cloth", [6, 0, 10], ink(MAT, skin([31.0, 31.5, 31.9].map((x) => [floorAt(x, 29) + 0.2, 22, 30, 38].map((y): P3 => [x, y, 29.9 + (x - 31) * 0.1])))));
 }
 
 // ---- doors, quarters, roof ----
@@ -215,7 +215,7 @@ function sides() {
   bothSides(s, "standin_cabin_door_trim", "cloth", [0, 0, 14], [
     ink(PANEL, capOn(xs)), ink(RIBBED, ribbedOn(front, B)), ink(BAND, sheetOn(xs, [Y.strip, Y.band], 0.05), sheetOn(xs, [Y.foot, Y.kick], 0.05)), ink(VINYL, squaresOn(range(F, B, 6), [Y.kick, (Y.kick + Y.strip) / 2, Y.strip])), hang("armRest", at(0.475), 28.2),
   ], { sourced: "Follows the published shoulder and hip room.", need: "Height of the chrome strip and of the arm rest above the sill.", value: 2 });
-  bothSides(s, "standin_cabin_door_hardware", "chrome", [0, 0, 8], [ink(C.chrome, lineOn(F, B, Y.molding, 0.13), lineOn(F, B, Y.strip, 0.14)), hang("cabinDoorHandle", at(0.4), 34.7), hang("windowCrank", at(0.16), 28.6), ink(C.chrome, lathe([[0, 0], [0.2, 0.02], [0.17, 0.7], [0.3, 1.1], [0.26, 1.3], [0, 1.35]], [B + 2.2, Y.top + 0.2, wall(B, 41) + 0.35], "y", 12))], { need: "Distance from the front edge of the door to the window crank and to the door handle.", value: 3 });
+  bothSides(s, "standin_cabin_door_hardware", "chrome", [0, 0, 8], [ink(C.chrome, lineOn(F, B, Y.molding, 0.13), lineOn(F, B, Y.strip, 0.14)), hang("cabinDoorHandle", at(0.4), 34.7), hang("windowCrank", at(0.16), 28.6), ink(C.chrome, lathe([[0, 0], [0.2, 0.02], [0.17, 0.7], [0.3, 1.1], [0.26, 1.3], [0, 1.35]], [B + 2.2, Y.top + 0.2, wall(B, 41) + 0.1], "y", 12))], { need: "Distance from the front edge of the door to the window crank and to the door handle.", value: 3 });
   const Q0 = -17.0, Q1 = -41, qs = range(Q0, Q1, 6), rest = slab([[0, 0], [-0.2, 3.1], [-1.2, 3.6], [-2.6, 3.4], [-2.9, 2.6], [-2.7, 0.2]].map(([z, y]): P2 => [z + wall(-27, 28), y + Y.strip + 0.1]), "x", -37.5, 15.5, { bevel: 0.4 });
   bothSides(s, "standin_cabin_quarter_trim", "cloth", [-6, 0, 14], [ink(PANEL, capOn(qs)), ink(RIBBED, ribbedOn(() => Q0, Q1)), ink(BAND, sheetOn(qs, [Y.strip, Y.band], 0.05), above(sheetOn(qs, [Y.foot, Y.kick], 0.05)), rest), ink(VINYL, above(squaresOn(range(Q0, Q1, 3), [Y.kick, (Y.kick + Y.strip) / 2, Y.strip]))), ink(C.chrome, lineOn(Q0, Q1, Y.molding, 0.13), lineOn(Q0, Q1, Y.strip, 0.14)), hang("windowCrank", -19.2, 31.6)], { need: "Photo of the panel beside the rear seat.", value: 3 });
 }
