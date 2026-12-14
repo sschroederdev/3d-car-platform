@@ -249,6 +249,8 @@
       "standin_body_grille_opening",
       "standin_body_cowl",
       "standin_body_roof",
+      "standin_body_roof_post__rh",
+      "standin_body_roof_post",
       "standin_body_trunk_lid",
       "standin_body_rear_panel",
       "standin_body_windshield",
@@ -914,8 +916,8 @@
         "value": 2
       },
       "standin_body_front_fender": {
-        "sourced": "The front and the width of the car match the published overhang and width. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Photo straight from the side, taken from far away.",
+        "sourced": "Headlamp center 34 9/16 in above the ground and 29 5/16 in from the center line (Ford manual 7098-54, page 159). The front and the width of the car match the published overhang and width. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Height of the wheel opening above the ground, and its width at hub height.",
         "value": 1
       },
       "standin_body_door": {
@@ -924,11 +926,15 @@
       },
       "standin_body_quarter_panel": {
         "sourced": "The tail matches the published rear overhang. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Length from the door to the tail lamp.",
+        "need": "Length from the door gap to the tail lamp, and height of the wheel opening.",
         "value": 2
       },
       "standin_body_hood": {
-        "need": "Length of the hood and its width at the back.",
+        "need": "Length of the hood along the center, and its width at the back and at the nose.",
+        "value": 2
+      },
+      "standin_body_front_panel": {
+        "need": "Height of the grille opening at the center and at the ends.",
         "value": 2
       },
       "standin_body_roof": {
@@ -937,15 +943,19 @@
         "value": 1
       },
       "standin_body_trunk_lid": {
-        "sourced": "Opening 50.1 in wide at the top and 44.0 in at the bottom. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Length of the lid over the curve.",
+        "sourced": "The opening under it is 50.1 in wide at the top and 44.0 in at the bottom. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Length of the lid over the curve, and its width at the widest point.",
+        "value": 3
+      },
+      "standin_body_rear_panel": {
+        "need": "Height of the lower edge of the trunk lid above the ground.",
         "value": 3
       },
       "standin_body_windshield": {
         "sourced": "56.0 in wide and 44 degrees from upright, one piece. Ford gives this for the Customline sedan, so a Crestline may differ."
       },
       "standin_body_rear_window": {
-        "sourced": "43 degrees from upright, as published. Ford gives this for the Customline sedan, so a Crestline may differ."
+        "sourced": "56.9 in wide and 43 degrees from upright, as published. Ford gives this for the Customline sedan, so a Crestline may differ."
       },
       "standin_body_side_trim": {
         "need": "Height of the molding on the door and at the tail lamp, and a straight-on photo of the wedge behind the door and of the stone shield.",

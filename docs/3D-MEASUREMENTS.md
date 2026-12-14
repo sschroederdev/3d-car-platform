@@ -36,7 +36,7 @@ Five sets of photos settle the most:
 | Generator | Length and diameter of the body, and a photo of its bracket. |
 | Distributor | Photo from the passenger side with the air cleaner off. |
 | Headlamp switch | Photo of the instrument panel straight on. |
-| Front fender (not in the parts list) | Photo straight from the side, taken from far away. |
+| Front fender (not in the parts list) | Height of the wheel opening above the ground, and its width at hub height. |
 | Roof (not in the parts list) | Photo straight from the side, taken from far away. |
 | Grille (not in the parts list) | Photo straight from the front, the height of the bar, and the outside diameter of the center ring. |
 | Instrument panel (not in the parts list) | Photo of the instrument panel straight on. |
@@ -84,8 +84,9 @@ Five sets of photos settle the most:
 | Right tail lamp | Outside diameter of the chrome band and how far the lens stands out. |
 | Left tail lamp | Outside diameter of the chrome band and how far the lens stands out. |
 | Door (not in the parts list) | Length of the door at the belt and at the sill. |
-| Quarter panel (not in the parts list) | Length from the door to the tail lamp. |
-| Hood (not in the parts list) | Length of the hood and its width at the back. |
+| Quarter panel (not in the parts list) | Length from the door gap to the tail lamp, and height of the wheel opening. |
+| Hood (not in the parts list) | Length of the hood along the center, and its width at the back and at the nose. |
+| Front panel (not in the parts list) | Height of the grille opening at the center and at the ends. |
 | Side trim (not in the parts list) | Height of the molding on the door and at the tail lamp, and a straight-on photo of the wedge behind the door and of the stone shield. |
 | Window trim (not in the parts list) | Photo of the molding at the foot of the rear roof post, and the height of the belt molding. |
 | Front bumper (not in the parts list) | Height of the bumper face and distance between the guards. |
@@ -143,7 +144,8 @@ Five sets of photos settle the most:
 | Drag link seals, set of 4 | Outside diameter of one seal. |
 | Battery | Distance from the battery to the radiator and to the fender. |
 | Headlamp (not in the parts list) | How far the front of the lamp sits behind the edge of the headlamp door. |
-| Trunk lid (not in the parts list) | Length of the lid over the curve. |
+| Trunk lid (not in the parts list) | Length of the lid over the curve, and its width at the widest point. |
+| Rear panel (not in the parts list) | Height of the lower edge of the trunk lid above the ground. |
 | Belt script (not in the parts list) | Length of the small Victoria script on the door belt and its distance from the door edge. |
 | Parking lamp lens (not in the parts list) | Diameter of the parking lamp lens. |
 | Plate (not in the parts list) | Photo of the plate bracket. |
