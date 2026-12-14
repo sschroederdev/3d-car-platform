@@ -3,10 +3,11 @@
 // The proportions of the cover, the whitewall and the painted rim edge were read off a straight side photo of a 1954 Victoria
 // (FordVictoria54Oct07Leftside) and the crest off a close photo of a cover (FordVictoria54Oct07Hubcap, credits in public/models/README.md).
 // How deep each step of the cover is, the tread and the wheel disc are estimated.
+import { EXTERIOR } from "../colors";
 import { arc, Design, type P2, type P3 } from "./sc";
 import { around, bevel, label, mids, rounded } from "./tools";
 
-const RUBBER = 0x1b1b1c, PAINT = 0x2f7f86, STEEL = 0xa9adb1, CHROME = 0xe4e6e8, BRASS = 0xb8963f;
+const RUBBER = 0x1b1b1c, STEEL = 0xa9adb1, CHROME = 0xe4e6e8, BRASS = 0xb8963f;
 const OUT: P3 = [0, 0, 1], O: P3 = [0, 0, 0];
 /** Sheet metal section: one face, then the other, as [radius, distance out]. */
 const sheet = (a: P2[], b: P2[]): P2[] => [...a, ...[...b].reverse()];
@@ -41,18 +42,18 @@ export function steelWheel() {
   const half: P2[] = [[8.2, 2.97], [8.22, 2.8], [8.06, 2.6], [7.62, 2.5], [7.47, 2.34], [7.4, 1.5], [6.62, 0.9]];
   const inner: P2[] = [[8.09, 2.97], [8.08, 2.86], [7.96, 2.72], [7.52, 2.61], [7.34, 2.36], [7.28, 1.56], [6.5, 0.97]];
   const full = (h: P2[], k: P2[]): P2[] => rounded([...h, ...k], 0.16, 3, false);
-  m.lathe(sheet(full(half, [[6.62, -0.75], [7.4, -1.4], ...half.slice(0, 5).reverse().map(([r, z]): P2 => [r, -z])]), full(inner, [[6.5, -0.82], [7.28, -1.46], ...inner.slice(0, 5).reverse().map(([r, z]): P2 => [r, -z])])), O, OUT, { new: "Rim", color: PAINT });
+  m.lathe(sheet(full(half, [[6.62, -0.75], [7.4, -1.4], ...half.slice(0, 5).reverse().map(([r, z]): P2 => [r, -z])]), full(inner, [[6.5, -0.82], [7.28, -1.46], ...inner.slice(0, 5).reverse().map(([r, z]): P2 => [r, -z])])), O, OUT, { new: "Rim", color: EXTERIOR });
   // Pressed disc: flat where it bolts on, crowned, its edge welded inside the rim.
   const f = MOUNT, t = 0.16;
   m.lathe(sheet(
     rounded([[1.42, f], [2.95, f], [3.25, f + 0.14], [3.9, 0.95], [4.5, 1.2], [5.2, 1.12], [5.9, 0.78], [6.28, 0.36], [6.34, 0], [6.34, -0.5]], 0.3, 4, false),
-    rounded([[1.42, f + t], [2.9, f + t], [3.12, f + 0.3], [3.78, 1.1], [4.48, 1.37], [5.26, 1.28], [6.02, 0.9], [6.44, 0.4], [6.5, 0], [6.5, -0.5]], 0.3, 4, false)), O, OUT, { new: "Disc", color: PAINT });
+    rounded([[1.42, f + t], [2.9, f + t], [3.12, f + 0.3], [3.78, 1.1], [4.48, 1.37], [5.26, 1.28], [6.02, 0.9], [6.44, 0.4], [6.5, 0], [6.5, -0.5]], 0.3, 4, false)), O, OUT, { new: "Disc", color: EXTERIOR });
   m.cyl([2.25, 0, -0.5], OUT, 0.28, 1, { cut: "Disc" });
   around(m, { features: [label(m, "Lug")] }, 5);
   m.extrude("z", [...arc(0.5, 5.72, 0.2, -90, 90, 8), ...arc(-0.5, 5.72, 0.2, 90, 270, 8)], 0.3, 1.4, { cut: "Disc" });
   around(m, { features: [label(m, "Vent")] }, 8);
   // Spot welds that hold the disc in the rim.
-  m.cyl([0, 6.44, -0.25], [0, -1, 0], 0.16, 0.14, { new: "Weld", color: PAINT });
+  m.cyl([0, 6.44, -0.25], [0, -1, 0], 0.16, 0.14, { new: "Weld", color: EXTERIOR });
   around(m, { bodies: ["Weld"] }, 16);
   // Rubber valve stem in the rim, with a brass tip. It comes out through the cover.
   const lean: P3 = [0, 0.31, 0.951], foot: P3 = [0, -7.12, 1.5];
