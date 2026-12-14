@@ -1,0 +1,138 @@
+{
+  "id": "svc-valve-lash-v8",
+  "title": "Valve clearance (lash) adjustment",
+  "system_id": "engine",
+  "summary": "Set the clearance between each rocker arm and valve stem on the 239 V8 in three crankshaft positions, then recheck with the engine hot.",
+  "applies_to": "239 V8 (EBU). The procedure comes from a 1954 to 1962 Y-block guide; the clearance and torques are Ford's 1954 values.",
+  "interval": "Not yet sourced. Check whenever the valve train is noisy, after head or rocker work, and at tune-ups.",
+  "difficulty": "moderate",
+  "tools": [
+    "Feeler gauges (0.019 in blade), or a dial indicator",
+    "Wrench or socket for the rocker cover nuts",
+    "Wrench for the rocker arm adjusting screws and locknuts",
+    "Socket and breaker bar to turn the crankshaft, or a remote starter switch",
+    "Chalk or paint marker",
+    "Torque wrench (inch-pound range for the cover nuts)"
+  ],
+  "supplies": [
+    "Rocker cover gaskets, if the old ones are hard or torn",
+    "Shop rags"
+  ],
+  "specs": [
+    {
+      "label": "Valve clearance, intake and exhaust, engine hot",
+      "value": "0.019 in",
+      "source_ref": "Ford 7098-54 p.154 (scan PDF p.50) Toboldt, Fix Your Ford (1962) p.13",
+      "confidence": "unverified",
+      "notes": "Ford's 1954 specification sheet gives the same figure. Fix Your Ford gives 0.019 in hot for the 1954 to 1962 239, 272, 292 and 312."
+    },
+    {
+      "label": "Firing order (V8)",
+      "value": "1-5-4-8-6-3-7-2",
+      "source_ref": "Ford 7098-54 p.39 (scan PDF p.4) Toboldt, Fix Your Ford (1962) p.9",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Cylinder numbering (V8)",
+      "value": "Front to rear: right bank 1-2-3-4, left bank 5-6-7-8",
+      "source_ref": "Ford 7098-54 p.39 (scan PDF p.4) Toboldt, Fix Your Ford (1962) p.9",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Valve order along each bank, front to rear",
+      "value": "E-I-I-E-E-I-I-E (E exhaust, I intake)",
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.9",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Valves to set with No. 1 at top center, compression stroke",
+      "value": "Exhaust 1, 4, 5; intake 1, 2, 7",
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.13",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Valves to set after a further half turn (No. 4 at top center)",
+      "value": "Exhaust 6, 8; intake 4, 5",
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.13",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Valves to set after a further three quarter turn (No. 3 at top center)",
+      "value": "Exhaust 2, 3, 7; intake 3, 6, 8",
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.13",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Rocker arm adjusting nut torque",
+      "value": "30 to 35 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)",
+      "confidence": "unverified",
+      "notes": "Fix Your Ford describes later self-locking adjusting screws with no locknut instead (next spec). Look at your rockers to see which kind you have."
+    },
+    {
+      "label": "Least drag torque on a self-locking adjusting screw",
+      "value": "3 ft-lb; less than that, fit a new screw, and if still low, a new rocker arm and screw",
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.13",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Rocker cover nut torque",
+      "value": "2.0 to 2.5 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)",
+      "confidence": "unverified"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Warm the engine and remove the rocker covers",
+      "text": "The clearance is a hot figure, so run the engine to normal temperature first. Shut it off, then remove both rocker covers. Work quickly or do a cold first pass and a hot final pass (last step).",
+      "part_ids": ["engine_rocker_covers_239", "engine_rocker_cover_gaskets"],
+      "spec_refs": [0],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.13",
+      "caution": "The exhaust manifolds and covers are hot enough to burn. Wear gloves and keep clear of the fan."
+    },
+    {
+      "title": "Mark the crankshaft damper",
+      "text": "Put four chalk marks on the crankshaft damper 90 degrees apart, the first one on the damper's own timing mark. These let you stop the crank at each of the three positions below.",
+      "part_ids": ["engine_crank_pulley_239"],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.13"
+    },
+    {
+      "title": "Position 1: No. 1 at top center",
+      "text": "Turn the engine until No. 1 piston is at top center at the end of its compression stroke (both No. 1 rockers loose, timing mark at the pointer). Set the valves listed in the spec. Slide the feeler blade between the rocker arm and the valve stem and turn the adjusting screw until the blade drags lightly.\n\nIf your rockers have a locknut, hold the screw and tighten the nut, then check the gap again.",
+      "part_ids": ["engine_rocker_arms_239", "engine_valves_intake_239", "engine_valves_exhaust_239"],
+      "spec_refs": [0, 1, 2, 3, 4, 7],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.13 Ford 7098-54 p.155 (scan PDF p.50)"
+    },
+    {
+      "title": "Position 2: half a turn more",
+      "text": "Turn the crankshaft half a turn (two chalk marks) in its normal direction. No. 4 is now at top center. Set the valves listed in the spec the same way.",
+      "part_ids": ["engine_rocker_arms_239"],
+      "spec_refs": [0, 5],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.13"
+    },
+    {
+      "title": "Position 3: three quarters of a turn more",
+      "text": "Turn the crankshaft a further three quarters of a turn (270 degrees, three chalk marks). No. 3 is now at top center. Set the remaining valves listed in the spec. Every valve has now been set once.",
+      "part_ids": ["engine_rocker_arms_239"],
+      "spec_refs": [0, 6],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.13"
+    },
+    {
+      "title": "Check self-locking screws",
+      "text": "If your rockers have no locknuts, the screws hold by friction. Check the torque needed to turn each one. A screw below the figure in the spec will drift; replace it.",
+      "part_ids": ["engine_rocker_arms_239"],
+      "spec_refs": [8],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.13"
+    },
+    {
+      "title": "Final check hot",
+      "text": "Refit the covers loosely, run the engine about 30 minutes or drive it about as long, then recheck every valve at the clearance in the spec and correct any that moved. Fit the covers with good gaskets and tighten the nuts only to the torque in the spec; more crushes the gasket and the cover leaks.",
+      "part_ids": ["engine_rocker_covers_239", "engine_rocker_cover_gaskets"],
+      "spec_refs": [0, 9],
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.13-14 Ford 7098-54 p.155 (scan PDF p.50)"
+    }
+  ],
+  "source_ref": "Toboldt, Fix Your Ford (1962) p.9 p.13-14 Ford 7098-54 p.39 (scan PDF p.4) Ford 7098-54 p.154-155 (scan PDF p.50)",
+  "status": "draft"
+}
