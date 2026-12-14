@@ -10,6 +10,7 @@ import { Box3, BoxHelper, Group, Mesh, Object3D, PerspectiveCamera, PMREMGenerat
 import { vehicle } from "../data";
 import { href } from "../lib/router";
 import { partForNode } from "../three/logic";
+import { shortcut } from "./keys";
 import { splitMesh } from "./split";
 import { freeNodeName, partsTree } from "./tree";
 import "../three/viewer.css";
@@ -166,11 +167,11 @@ export default function Editor() {
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
-      const k = e.key.toLowerCase();
-      if (k === "g") setMode("translate"); else if (k === "r") setMode("rotate"); else if (k === "s") setMode("scale");
-      else if (k === "escape") select(null);
-      else if (selected && k === "h") toggle();
-      else if (selected && (k === "x" || k === "delete")) remove();
+      const action = shortcut(e);
+      if (action === "translate" || action === "rotate" || action === "scale") setMode(action);
+      else if (action === "deselect") select(null);
+      else if (selected && action === "hide") toggle();
+      else if (selected && action === "remove") remove();
     };
     addEventListener("keydown", key);
     return () => removeEventListener("keydown", key);

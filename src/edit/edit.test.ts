@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { BoxGeometry, Group, Mesh } from "three";
+import { BoxGeometry, Group, InterleavedBuffer, InterleavedBufferAttribute, Mesh } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { shortcut } from "./keys";
 import { splitGeometry, splitMesh } from "./split";
 import { freeNodeName, partsTree } from "./tree";
 import type { Part } from "../lib/types";
@@ -20,6 +21,17 @@ describe("splitGeometry", () => {
 
   it("handles non-indexed geometry", () => {
     expect(splitGeometry(mergeGeometries([box(0), box(3)]).toNonIndexed())).toHaveLength(2);
+  });
+
+  // GLTFLoader hands over the compressed stand-in car like this: positions padded to four values, so the raw array is not x, y, z in a row.
+  it("finds the same pieces when positions are interleaved", () => {
+    const g = mergeGeometries([box(0), box(5, 2), box(9)]), pos = g.getAttribute("position"), padded = new Float32Array(pos.count * 4);
+    for (let i = 0; i < pos.count; i++) padded.set([pos.getX(i), pos.getY(i), pos.getZ(i), 0], i * 4);
+    g.setAttribute("position", new InterleavedBufferAttribute(new InterleavedBuffer(padded, 4), 3, 0));
+    const out = splitGeometry(g);
+    expect(out.map((p) => p.index!.count)).toEqual([60, 36, 36]);
+    out[0].computeBoundingBox();
+    expect(out[0].boundingBox!.min.x).toBeCloseTo(4.5);
   });
 });
 
@@ -66,5 +78,13 @@ describe("freeNodeName", () => {
     expect(freeNodeName("a", new Set())).toBe("a");
     expect(freeNodeName("a", new Set(["a"]))).toBe("a__rh");
     expect(freeNodeName("a", new Set(["a", "a__rh", "a__3"]))).toBe("a__4");
+  });
+});
+
+describe("shortcut", () => {
+  it("reads plain keys and ignores browser shortcuts such as Ctrl+X", () => {
+    const key = (k: string, over = {}) => shortcut({ key: k, ctrlKey: false, metaKey: false, altKey: false, ...over });
+    expect([key("g"), key("R"), key("s"), key("h"), key("x"), key("Delete"), key("Escape")]).toEqual(["translate", "rotate", "scale", "hide", "remove", "remove", "deselect"]);
+    expect([key("x", { ctrlKey: true }), key("x", { metaKey: true }), key("Delete", { altKey: true }), key("q")]).toEqual([null, null, null, null]);
   });
 });

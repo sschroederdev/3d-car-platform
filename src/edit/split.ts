@@ -23,7 +23,10 @@ export function pieces(pos: ArrayLike<number>, index: ArrayLike<number>): number
 export function splitGeometry(geo: BufferGeometry): BufferGeometry[] {
   const pos = geo.getAttribute("position");
   const index = geo.index ? geo.index.array : Array.from({ length: pos.count }, (_, i) => i);
-  return pieces(pos.array, index).sort((a, b) => b.length - a.length).map((tris) => {
+  // Read through the accessors: a compressed model keeps its positions interleaved, so pos.array is not x, y, z in a row.
+  const xyz = new Float32Array(pos.count * 3);
+  for (let i = 0; i < pos.count; i++) xyz.set([pos.getX(i), pos.getY(i), pos.getZ(i)], i * 3);
+  return pieces(xyz, index).sort((a, b) => b.length - a.length).map((tris) => {
     const remap = new Map<number, number>();
     for (const i of tris) if (!remap.has(i)) remap.set(i, remap.size);
     const out = new BufferGeometry();
