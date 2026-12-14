@@ -12,7 +12,7 @@ export function Parts() {
   return (
     <main className="page">
       <h1>Parts</h1>
-      <p>Parts marked factory are on Ford's 1954 specification sheet. The rest come mostly from vendor listings and forum posts, so check them before you order.</p>
+      <p>Parts marked factory are in Ford's 1954 shop manual supplement or on its specification sheet. The rest come mostly from vendor listings and forum posts, so check them before you order.</p>
       <input type="search" aria-label="Search parts" placeholder="Search by name or Ford number" value={query} onChange={(e) => setQuery(e.target.value)} />
       {vehicle.systems.map((s) => {
         const shown = vehicle.parts.filter((p) => p.system_id === s.id && matches(p, query));
