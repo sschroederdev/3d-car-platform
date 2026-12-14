@@ -8,15 +8,18 @@ export type Route =
   | { page: "3d" }
   | { page: "edit" }
   | { page: "kb" }
+  | { page: "services" }
+  | { page: "service"; id: string }
   | { page: "notfound" };
 
 export function parseHash(hash: string): Route {
   const [first = "", ...rest] = hash.replace(/^#\/?/, "").split("?")[0].split("/").filter(Boolean);
-  if (rest.length > (first === "part" ? 1 : 0)) return { page: "notfound" };
+  const takesId = first === "part" || first === "service";
+  if (rest.length > (takesId ? 1 : 0)) return { page: "notfound" };
   switch (first) {
     case "": return { page: "parts" };
-    case "wiring": case "parts": case "3d": case "edit": case "kb": return { page: first };
-    case "part": return rest[0] ? { page: "part", id: decodeURIComponent(rest[0]) } : { page: "notfound" };
+    case "wiring": case "parts": case "3d": case "edit": case "kb": case "services": return { page: first };
+    case "part": case "service": return rest[0] ? { page: first, id: decodeURIComponent(rest[0]) } : { page: "notfound" };
     default: return { page: "notfound" };
   }
 }
@@ -29,6 +32,10 @@ export const href = {
   editor: "#/edit",
   kb: "#/kb",
   kbEntry: (id: string) => `#/kb?entry=${encodeURIComponent(id)}`,
+  services: "#/services",
+  service: (id: string) => `#/service/${encodeURIComponent(id)}`,
+  /** 3D view focused on a model node. */
+  viewer3dPart: (node: string) => `#/3d?part=${encodeURIComponent(node)}`,
 };
 
 const subscribe = (cb: () => void) => {

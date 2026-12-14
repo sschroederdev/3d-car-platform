@@ -54,5 +54,11 @@ it("adds detail by material name, and leaves smooth finishes alone", () => {
   const again = new MeshPhysicalMaterial({ name: "carpet" });
   addDetail(again);
   expect(again.normalMap).toBe(carpet.normalMap);
-  for (const name of ["paint", "chrome", "glass", "shell"]) expect(addDetail(new MeshStandardMaterial({ name }))).toBe(false);
+  for (const name of ["paint", "interior", "enamel", "chrome", "glass", "lens", "plastic", "dial", "shell"]) expect(addDetail(new MeshStandardMaterial({ name }))).toBe(false);
+});
+
+it("raises a weave only on upholstery, and no bumps on rolled or painted sheet metal", () => {
+  const ridged = (name: string) => { const d = DETAILS[name]; return Array.from({ length: 8 }, (_, i) => d.height((i + 0.5) / 8, 0.5 / 8)).every((h) => h > 0.8); }; // the top of every thread
+  expect(Object.keys(DETAILS).filter(ridged)).toEqual(["cloth"]);
+  for (const name of ["steel", "sheet", "chassis"]) expect(DETAILS[name].normal, name).toBeUndefined();
 });

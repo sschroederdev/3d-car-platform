@@ -1,0 +1,172 @@
+{
+  "id": "svc-cooling-system-service",
+  "title": "Cooling system service: flush, thermostat and hoses",
+  "system_id": "cooling",
+  "summary": "Drain and refill the coolant, test or replace the thermostat, and check the hoses, pressure cap, belt and water pump.",
+  "applies_to": "Passenger car. Capacity depends on the radiator part number and whether a heater is fitted.",
+  "difficulty": "moderate",
+  "tools": [
+    "Drain pan",
+    "Screwdrivers and wrenches",
+    "Torque wrench (ft-lb)",
+    "Pot of water and a thermometer, for testing the thermostat",
+    "Cooling system pressure tester, if available"
+  ],
+  "supplies": [
+    "Coolant or anti-freeze",
+    "Distilled water",
+    "Thermostat housing gasket",
+    "Hoses and clamps, if worn"
+  ],
+  "specs": [
+    {
+      "label": "System capacity by radiator",
+      "value": "AD-8005-G-J 15 qt; AD-8005-H 15 qt (extra cooling); AE-8005-G-H 20 qt; AE-8005-J 19.5 qt (extra cooling). Add 1 qt with a heater.",
+      "source_ref": "Ford 7098-54 p.157 (scan PDF p.51)",
+      "confidence": "unverified",
+      "notes": "Ford's AMA sheet gives the V8 20 qt without heater and 21 with."
+    },
+    {
+      "label": "Pressure cap",
+      "value": "6-1/4 to 7-3/4 psi, all cars",
+      "source_ref": "Ford 7098-54 p.157 (scan PDF p.51)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Thermostat EAA-8575-A",
+      "value": "Opens at 157 to 162 F, fully open at 177 to 182 F",
+      "source_ref": "Ford 7098-54 p.157 (scan PDF p.51)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Thermostat EAA-8575-B",
+      "value": "Opens at 177 to 182 F; for permanent type anti-freeze",
+      "source_ref": "Ford 7098-54 p.157 (scan PDF p.51)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Belt deflection (V8)",
+      "value": "1/2 in between the generator and water pump pulleys",
+      "source_ref": "Ford 7098-54 p.157 (scan PDF p.51)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Water outlet connection torque (V8)",
+      "value": "12 to 15 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Water pump to block or front cover torque (V8)",
+      "value": "12 to 15 ft-lb",
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Water pump impeller to housing clearance (EBU-8512)",
+      "value": "0.030 to 0.040 in",
+      "source_ref": "Ford 7098-54 p.157 (scan PDF p.51)",
+      "confidence": "unverified"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Let it cool",
+      "text": "Work on a cold engine.",
+      "caution": "Never open the pressure cap on a hot engine. The system is pressurized and coolant can boil out and scald you."
+    },
+    {
+      "title": "Drain the coolant",
+      "text": "Open the radiator drain and the block drains if fitted, and collect the coolant. Old coolant is poisonous to pets and people; dispose of it properly.",
+      "part_ids": [
+        "cooling_radiator",
+        "engine_block_239"
+      ]
+    },
+    {
+      "title": "Remove and test the thermostat",
+      "text": "Remove the water outlet connection and lift out the thermostat. Heat it in a pot of water with a thermometer and watch where it starts to open and where it is fully open.",
+      "part_ids": [
+        "cooling_thermostat",
+        "cooling_thermostat_housing"
+      ],
+      "spec_refs": [
+        2,
+        3
+      ],
+      "source_ref": "Ford 7098-54 p.157 (scan PDF p.51)"
+    },
+    {
+      "title": "Refit the thermostat",
+      "text": "Clean both gasket faces, fit the thermostat and a new gasket, and torque the outlet connection bolts to spec.",
+      "part_ids": [
+        "cooling_thermostat",
+        "cooling_thermostat_housing"
+      ],
+      "spec_refs": [
+        5
+      ],
+      "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)"
+    },
+    {
+      "title": "Check the hoses",
+      "text": "Squeeze each hose. Replace any that are hard, cracked, swollen or soft and spongy, and any lower hose that collapses. Replace clamps that are rusted.",
+      "part_ids": [
+        "cooling_upper_hose",
+        "cooling_lower_hose"
+      ]
+    },
+    {
+      "title": "Check the water pump and belt",
+      "text": "Look for coolant weeping from the pump's vent hole, and rock the fan to feel for play in the pump bearing. Check belt condition and deflection.",
+      "part_ids": [
+        "cooling_water_pump_v8",
+        "cooling_fan_v8",
+        "cooling_fan_belt_v8"
+      ],
+      "spec_refs": [
+        4,
+        6
+      ],
+      "source_ref": "Ford 7098-54 p.157 (scan PDF p.51)"
+    },
+    {
+      "title": "Flush",
+      "text": "Close the drains and fill with clean water, run the engine to temperature with the heater on, then drain again. Repeat until the water comes out clear.",
+      "part_ids": [
+        "cooling_radiator"
+      ]
+    },
+    {
+      "title": "Refill",
+      "text": "Close the drains and fill with the coolant mix, using the capacity for your radiator and heater. Run the engine with the cap off until the thermostat opens and the level drops, then top up.",
+      "part_ids": [
+        "cooling_radiator"
+      ],
+      "spec_refs": [
+        0
+      ],
+      "source_ref": "Ford 7098-54 p.157 (scan PDF p.51)"
+    },
+    {
+      "title": "Check the pressure cap",
+      "text": "If you have a tester, check that the cap holds pressure in the spec range and that the system holds pressure without dropping.",
+      "part_ids": [
+        "cooling_radiator"
+      ],
+      "spec_refs": [
+        1
+      ],
+      "source_ref": "Ford 7098-54 p.157 (scan PDF p.51)"
+    },
+    {
+      "title": "Check the gauge",
+      "text": "On a test drive, the temperature gauge should come up to normal and stay there. If it reads nothing, check the temperature sender and its wire.",
+      "part_ids": [
+        "cooling_temp_sender"
+      ]
+    }
+  ],
+  "source_ref": "Ford 7098-54 p.155 (scan PDF p.50) Ford 7098-54 p.157 (scan PDF p.51)",
+  "status": "published"
+}

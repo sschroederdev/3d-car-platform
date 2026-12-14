@@ -1,7 +1,7 @@
 // Builds public/models/car-standin.glb, the whole car in meters, from the shapes in scripts/car/ (see public/models/README.md),
 // its entry in src/three/models.json (label, note, mesh names, what each shape is based on; imported models there are kept),
 // and docs/3D-MEASUREMENTS.md, the list of what to measure on the real car.
-// Node names equal part ids where a part exists; "__rh" marks a right-hand twin of the same part; others start with "standin_".
+// Node names equal part ids where a part exists; "__rh" marks a right-hand twin of the same part, and a finish such as "__chrome" the surfaces of a part made of something else; others start with "standin_".
 // Run: npm run gen:standin
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import * as THREE from "three";
@@ -13,6 +13,7 @@ import { drivetrainAndBrakes } from "./car/drivetrain-brakes";
 import { electrical } from "./car/electrical";
 import { engine } from "./car/engine";
 import { fuelAndCooling } from "./car/fuel-cooling";
+import { split } from "./car/finishes";
 import { entries, FINISH, info, notModeled } from "./car/kit";
 import { suspensionAndSteering } from "./car/suspension-steering";
 import { wheels } from "./car/wheels";
@@ -35,7 +36,8 @@ const IN = 0.0254, FILE = "public/models/car-standin.glb";
 const car = new THREE.Scene(), groups: Record<string, THREE.Group> = {};
 // One material per finish, named after it, so the file stays small and the viewer knows which surface detail to add. Colors sit on the vertices.
 const materials = Object.fromEntries(Object.entries(FINISH).map(([k, f]) => [k, new THREE.MeshPhysicalMaterial({ ...f, name: k, color: 0xffffff, vertexColors: true, side: THREE.DoubleSide })]));
-for (const e of entries) {
+const meshes = entries.flatMap(split);
+for (const e of meshes) {
   if (!groups[e.system]) { groups[e.system] = new THREE.Group(); groups[e.system].name = `sys_${e.system}`; car.add(groups[e.system]); }
   const m = new THREE.Mesh(e.geometry.scale(IN, IN, IN), materials[e.finish]);
   m.name = e.name;
@@ -50,10 +52,10 @@ const models = JSON.parse(readFileSync("src/three/models.json", "utf8"));
 models.car = {
   label: "Car", url: "/models/car-standin.glb",
   note: "Crestline Victoria hardtop with the 239 V8. Published dimensions are used where they exist; everything else is estimated. Colors are not factory paint matches. Wires are left out until their routes are known.",
-  nodes: entries.map((e) => e.name), parts: info, notModeled,
+  nodes: meshes.map((e) => e.name), parts: info, notModeled,
 };
 writeFileSync("src/three/models.json", JSON.stringify(models, null, 2) + "\n");
-console.log(`wrote ${FILE} and src/three/models.json: ${entries.length} meshes`);
+console.log(`wrote ${FILE} and src/three/models.json: ${meshes.length} meshes`);
 
 const { parts } = loadVehicle(readVehicleFiles("data/1954-ford")), nameOf = (id: string) => parts.find((p) => p.id === id)?.name;
 // A published size, as opposed to a published description such as "one on each side".

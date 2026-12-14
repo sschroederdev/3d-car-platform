@@ -9,7 +9,7 @@ const onEngine = (p: P3): P3 => [p[0] + ENGINE[0], p[1] + ENGINE[1], p[2] + ENGI
 
 function fuelOnEngine() {
   inFrame([0.2 + ENGINE[0], 13.2 + ENGINE[1], 0], () => {
-    part("fuel", "carburetor", "steel", [0, 16, 0], [
+    part("fuel", "carburetor", "aluminum", [0, 16, 0], [
       solid("carburetor"),
       ink(C.steel, rod([-0.3, 0.75, 0], "z", 0.16, 5.2, 10), box([-0.3, 1.25, -2.55], [0.35, 1.5, 0.12], 0.04), cyl([-0.3, 1.9, -2.85], [-0.3, 1.9, -2.4], 0.17, 0.17, 10), box([-0.3, 0.75, 2.5], [0.5, 1.1, 0.12], 0.04),
         rod([-0.3, 5.0, 0], "z", 0.1, 3.0, 8), box([0.1, 4.8, -1.5], [1.1, 0.2, 0.1], 0.03), pipe([[-0.2, 1.1, 2.6], [0.4, 2.2, 2.5], [0.75, 3.7, 1.9], [0.75, 3.75, 1.5]], 0.07, 12, 6),
@@ -18,7 +18,7 @@ function fuelOnEngine() {
       ink(C.brass, turn(rod([-0.3, 5.0, 0], "y", 1.07, 0.06, 24), "z", deg(70), [-0.3, 5.0, 0])),
       ink(C.copper, spring([-0.3, 2.0, -2.65], [1.4, 1.0, -2.65], 0.14, 0.03, 8, 8, 4)),
     ], { sourced: "Two barrels, Holley-Ford AA-1 with a manual choke, 1 1/4 in throttle bores. Outline read off a photo of the same type.", need: "Photos from the front, left and above, the height from base to air horn, and how many studs hold it.", value: 1 });
-    part("fuel", "fuel_air_cleaner", "paint", [0, 27, 0], [
+    part("fuel", "fuel_air_cleaner", "enamel", [0, 27, 0], [
       ink(C.black, lathe([[1.36, 0], [1.4, 0.5], [3.9, 0.55], [4.35, 0.7], [4.5, 1.0], [4.5, 2.85], [4.68, 2.9], [4.68, 3.05], [4.5, 3.1], [4.5, 4.6], [4.35, 4.85], [3.8, 4.95], [3.75, 5.0], [3.75, 5.45], [3.95, 5.5], [4.05, 5.65], [3.9, 5.85], [2.7, 6.0], [2.5, 6.15], [0, 6.2]], [-0.3, 4.75, 0], "y", 48)),
       ink(C.steel, cyl([-0.3, 10.9, 0], [-0.3, 11.2, 0], 0.16, 0.16, 10), box([-0.3, 11.2, 0], [0.2, 0.35, 1.2], 0.08)),
     ], { sourced: "Dry type, as standard. Tall can with a smaller lid, read off the engine picture in the shop manual supplement, p. 5.", need: "Diameter and height, and whether the car has the dry or the oil bath type.", value: 1 });
@@ -26,13 +26,13 @@ function fuelOnEngine() {
   // Pump: on the left of the timing cover, upside down, with the glass bowl that holds the filter on top.
   inFrame(onEngine([10.9, 1.2, -3.95]), () => {
     const z = -2.3, seat = 1.5;
-    part("fuel", "fuel_pump_v8", "steel", [6, -4, -16], [
+    part("fuel", "fuel_pump_v8", "aluminum", [6, -4, -16], [
       solid("fuelPump"),
       ink(C.steel, cyl([0, 0, 0], [0, 2.3, 3.0], 0.26, 0.2, 12), // the straight arm, up to the cam
         pipe([[-1.2, 0.95, z], [-1.3, 2.0, z], [-1.15, 3.0, z], [0, 3.4, z], [1.15, 3.0, z], [1.3, 2.0, z], [1.2, 0.95, z]], 0.05, 30, 5), cyl([0, 2.95, z], [0, 3.35, z], 0.22, 0.22, 14), box([0, 3.45, z], [0.8, 0.25, 0.14], 0.06)),
     ], { sourced: "Mechanical, at the front left of the engine. The 1954 pump sits upside down, with its glass bowl on top and a straight arm.", need: "Photo of the pump from the left side, and whether it has the second (vacuum) chamber.", value: 1 });
     part("fuel", "standin_fuel_pump_bowl", "glass", [6, 8, -16], ink(C.glass, lathe([[1.0, 0], [1.0, 0.75], [0.9, 1.1], [0.6, 1.38], [0.25, 1.48], [0, 1.5]], [0, seat, z], "y", 28)));
-    part("fuel", "fuel_filter", "cloth", [6, 5, -24], ink(0xd8c79c, slab(Array.from({ length: 40 }, (_, i): P2 => { const a = (i / 40) * Math.PI * 2, r = i % 2 ? 0.78 : 0.66; return [r * Math.cos(a), r * Math.sin(a) + z]; }), "y", seat + 0.03, 1.0, { holes: [circle(0, z, 0.32, 14)] })),
+    part("fuel", "fuel_filter", "felt", [6, 5, -24], ink(0xd8c79c, slab(Array.from({ length: 40 }, (_, i): P2 => { const a = (i / 40) * Math.PI * 2, r = i % 2 ? 0.78 : 0.66; return [r * Math.cos(a), r * Math.sin(a) + z]; }), "y", seat + 0.03, 1.0, { holes: [circle(0, z, 0.32, 14)] })),
       { sourced: "Laminated paper, in the sediment bowl of the pump.", need: "Diameter and height of one element.", value: 3 });
   });
 }
@@ -41,7 +41,7 @@ function fuelOnEngine() {
 export const TANK = { x: -77.5, top: 19.4 };
 function tank() {
   inFrame([TANK.x, TANK.top, 0], () => {
-    part("fuel", "fuel_tank", "steel", [0, 0, 0], solid("gasTank"), { sourced: "28.5 x 23 in over the flange, 26.5 x 21 in without it, 7.5 in deep, measured by two sellers on the reproduction tank.", need: "Where the filler neck leaves the tank, and how far the tank sits behind the axle.", value: 1 });
+    part("fuel", "fuel_tank", "sheet", [0, 0, 0], solid("gasTank"), { sourced: "28.5 x 23 in over the flange, 26.5 x 21 in without it, 7.5 in deep, measured by two sellers on the reproduction tank.", need: "Where the filler neck leaves the tank, and how far the tank sits behind the axle.", value: 1 });
     const strap = (z: number) => {
       const p: P2[] = [[-11.8, 1.0], [-11.75, -3.6], [-10.8, -6.4], [-9.4, -7.75], [9.4, -7.75], [10.8, -6.4], [11.75, -3.6], [11.8, 1.0]];
       return skin(p.map(([x, y]) => [[x, y, z - 0.75], [x, y, z + 0.75]]));
@@ -77,7 +77,7 @@ function cooling() {
   part("cooling", "cooling_lower_hose", "rubber", [10, -10, -4], [ink(C.rubber, pipe(lower, 0.92, 30, 18)), ink(C.steel, ...clamps(lower, 0.93))], { sourced: "1.50 in inside, 10.6 in long, molded S shape." });
 
   inFrame(ENGINE, () => {
-    part("cooling", "cooling_thermostat_housing", "iron", [3, 14, 0], [
+    part("cooling", "cooling_thermostat_housing", "engine", [3, 14, 0], [
       ink(C.block, slab([...arc(0, 0.0, 1.45, deg(-60), deg(60), 8), [0.6, 2.1], [-0.6, 2.1], ...arc(0, 0, 1.45, deg(120), deg(240), 8), [-0.6, -2.1], [0.6, -2.1]], "y", 12.55, 0.4, { bevel: 0.08 }).translate(8.2, 0, 0),
         pipe([[8.2, 12.8, 0], [8.3, 13.7, 0.1], [9.0, 14.4, 0.4], [10.4, 15.15, 0.7]], 0.78, 16, 18, false), lathe([[1.3, 0], [1.1, 0.5], [0.8, 1.0]], [8.2, 12.9, 0], "y", 22)),
       ink(C.steel, ...[-1.75, 1.75].map((z) => hex([8.2, 12.95, z], "y", 0.55, 0.3))),
@@ -86,12 +86,12 @@ function cooling() {
       ink(C.steel, spring([8.2, 11.7, 0], [8.2, 12.4, 0], 0.5, 0.04, 4, 10, 5), ...[-1, 1].map((s) => pipe([[8.2, 12.5, s * 0.62], [8.2, 13.0, s * 0.35], [8.2, 13.05, 0]], 0.06, 8, 6)))], { need: "Flange diameter.", value: 3 });
     part("cooling", "cooling_temp_sender", "steel", [3, 5, -13], [ink(C.brass, hex([7.2, 10.7, -3.9], [0, 0, -1], 0.75, 0.35), lathe(crisp([[0, 0.35], [0.36, 0.35], [0.36, 1.0], [0, 1.0]]), [7.2, 10.7, -3.9], [0, 0, -1], 18)), ink(C.black, cyl([7.2, 10.7, -4.9], [7.2, 10.7, -5.05], 0.24, 0.24, 12)), ink(C.brass, cyl([7.2, 10.7, -5.05], [7.2, 10.7, -5.35], 0.08, 0.08, 8))], { sourced: "One prong.", need: "Photo showing where it screws in.", value: 2 });
     // Water pump on the front of the timing cover.
-    part("cooling", "cooling_water_pump_v8", "iron", [16, 0, 0], [
+    part("cooling", "cooling_water_pump_v8", "engine", [16, 0, 0], [
       solid("waterPump"), ink(C.steel, cyl([11.2, FAN_Y, 0], [BELT_X + 0.9, FAN_Y, 0], 0.32, 0.32, 16)),
       ink(C.cast, lathe(crisp([[0.3, 0], [2.0, 0], [2.0, 0.1], [0.3, 0.1]]), [11.5, FAN_Y, 0], "x", 26), ...Array.from({ length: 6 }, (_, i) => turn(box([11.3, FAN_Y + 1.25, 0], [0.5, 1.4, 0.14], 0.04), "x", (i * Math.PI) / 3, [0, FAN_Y, 0]))),
     ], { sourced: "4 in impeller. One pump on the V8. The inlet runs down the left side, as in a photo of a 1954 Victoria.", need: "Photo of the front of the engine with the fan off, and the distance between pump shaft and crankshaft.", value: 1 });
     const R = 2.95 / 0.97;
-    part("cooling", "standin_fan_pulley", "steel", [24, 0, 0], ink(C.black, lathe(crisp([[0.33, 0.5], [0.9, 0.5], [0.9, 0.2], [R - 0.5, -0.1], [R, 0.2], [R - 0.42, 0.03], [R - 0.42, -0.03], [R, -0.2], [R - 0.5, -0.3], [0.33, -0.1]]), [BELT_X, FAN_Y, 0], "x", 36)));
+    part("cooling", "standin_fan_pulley", "enamel", [24, 0, 0], ink(C.black, lathe(crisp([[0.33, 0.5], [0.9, 0.5], [0.9, 0.2], [R - 0.5, -0.1], [R, 0.2], [R - 0.42, 0.03], [R - 0.42, -0.03], [R, -0.2], [R - 0.5, -0.3], [0.33, -0.1]]), [BELT_X, FAN_Y, 0], "x", 36)));
     // Three blades, unequally spaced. The exact angles are not published.
     const blade = (a: number) => {
       const rows = [2.2, 3.4, 5.5, 7.6, 9.25].map((r, i) => [-1, -0.5, 0, 0.5, 1].map((t): P3 => { const w = [1.1, 2.1, 2.6, 2.75, 2.5][i], p = deg(30 - i * 2.5); return [w * t * Math.sin(p) + 0.35 * (1 - t * t), Math.sqrt(r * r - (i === 4 ? (w * t * Math.cos(p)) ** 2 : 0)), w * t * Math.cos(p)]; }));
@@ -109,7 +109,7 @@ function exhaust() {
   const left: P3[] = [[8.87, 6.72, -13.43], [10.1, 7.4, -13.1], [11.4, 10.2, -11.4], [12.2, 12.3, -8.2], [12.45, 12.9, -4]], R: P3 = [38.28, 22.27, 13.43], down: P3[] = [R, [38.2, 19, 13.1], [37.2, 13, 11], [34.5, 8.8, 9.8], [30, 7.3, 9.7], [20, 7.1, 10], [10, 7.2, 10.5], [0, 8.8, 10.6], [-5, 9.8, 10.6], [-7.3, 9.8, 10.6]];
   const across: P3[] = [...left, ...[...left].reverse().map(([x, y, z], i): P3 => [i === 4 ? 9.77 : x, y, -z])];
   const RUST = 0x8a7f74, flange = (p: P3, d: P3) => solid("exhaustFlange").applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), v3(d).normalize())).translate(...p);
-  part("engine", "engine_exhaust_crossover_v8", "iron", [18, 10, 0], [
+  part("engine", "engine_exhaust_crossover_v8", "sheet", [18, 10, 0], [
     ink(RUST, pipe(across.map(onEngine), 1.0, 90, 24), pipe(down, 1.0, 70, 24)),
     flange(onEngine([8.87, 6.72, -13.43]), [-1, 0, 0]), flange(onEngine([9.77, 6.72, 13.43]), [-1, 0, 0]), flange([R[0], R[1], R[2]], [0, 1, 0]),
   ], { sourced: "2 in pipe. It crosses over the front of the engine, and a single pipe leaves the right manifold at the rear: shop manual supplement, p. 5.", need: "Photo of the front of the engine with the pipe in view.", value: 2 });
@@ -117,7 +117,7 @@ function exhaust() {
   const M: P3 = [-17, 9.8, 12.2], rear = M[0] - MUFFLER.half, zi = M[2] + MUFFLER.inlet, zo = M[2] + MUFFLER.outlet;
   const tail: P3[] = [[rear + 0.3, M[1], zo], [rear - 3, M[1], zo], [-36, 10.0, 14.3], [-43, 12, 15.6], [-49, 14.2, 16.2], [-53.5, 16.6, 16.3], [XR, 18.2, 16.3], [-62, 17.6, 16.3], [-69, 13.6, 16.3], [-76, 11, 16.3], [-90, 10.6, 16.3], [-104, 10.4, 16.3]];
   const clamp = (x: number, z: number) => solid("pipeClamp").translate(x, M[1], z);
-  part("engine", "engine_muffler", "iron", [-30, -30, 0], [
+  part("engine", "engine_muffler", "sheet", [-30, -30, 0], [
     solid("exhaustMuffler").translate(...M), clamp(M[0] + MUFFLER.half + 1.3, zi), clamp(rear - 1.3, zo),
     ink(RUST, pipe(tail, 1.0, 130, 24, false), pipe(tail, 0.93, 130, 24, false), ring(tail[tail.length - 1], "x", 0.93, 1.0, 0.04, 24)),
     solid("pipeHanger").translate(-33.5, 9.9, 14.05), solid("pipeHanger").translate(-84, 10.75, 16.3),

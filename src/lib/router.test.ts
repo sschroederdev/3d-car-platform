@@ -14,6 +14,10 @@ describe("parseHash", () => {
     ["#/kb?entry=kb-brakes", { page: "kb" }],
     ["#/part/tail_l", { page: "part", id: "tail_l" }],
     ["#/part", { page: "notfound" }],
+    ["#/services", { page: "services" }],
+    ["#/service/svc-oil", { page: "service", id: "svc-oil" }],
+    ["#/service", { page: "notfound" }],
+    ["#/service/a/b", { page: "notfound" }],
     ["#/part/a/b", { page: "notfound" }],
     ["#/wiring/x", { page: "notfound" }],
     ["#/nope", { page: "notfound" }],
@@ -21,5 +25,9 @@ describe("parseHash", () => {
 
   it("round-trips part ids through href", () => {
     expect(parseHash(href.part("a b/c"))).toEqual({ page: "part", id: "a b/c" });
+  });
+
+  it("round-trips walkthrough ids through href", () => {
+    expect(parseHash(href.service("svc a/b"))).toEqual({ page: "service", id: "svc a/b" });
   });
 });

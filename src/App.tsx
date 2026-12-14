@@ -6,19 +6,22 @@ import { PartDetail } from "./pages/PartDetail";
 import { Viewer3D } from "./pages/Viewer3D";
 import { Editor } from "./pages/Editor";
 import { Kb } from "./pages/Kb";
+import { Services } from "./pages/Services";
+import { ServiceDetail } from "./pages/ServiceDetail";
 import { vehicle } from "./data";
 
 const NAV: [string, string, Route["page"][]][] = [
   ["Parts", href.parts, ["parts", "part"]],
   ["3D", href.viewer3d, ["3d"]],
   ["Editor", href.editor, ["edit"]],
+  ["Services", href.services, ["services", "service"]],
   ["Knowledge", href.kb, ["kb"]],
 ];
 
 const APP_NAME = "1954 Ford Restoration Notes";
 const SITE = "https://sschroeder.dev";
 const TITLES: Record<Route["page"], string> = {
-  wiring: "Wiring", parts: "Parts", part: "Part", "3d": "3D", edit: "Editor", kb: "Knowledge", notfound: "Page not found",
+  wiring: "Wiring", parts: "Parts", part: "Part", "3d": "3D", edit: "Editor", kb: "Knowledge", services: "Service walkthroughs", service: "Walkthrough", notfound: "Page not found",
 };
 
 // The wiring page stays hidden until real wires are entered.
@@ -33,6 +36,8 @@ function Page({ route }: { route: Route }) {
     case "3d": return <Viewer3D />;
     case "edit": return <Editor />;
     case "kb": return <Kb />;
+    case "services": return <Services />;
+    case "service": return <ServiceDetail key={route.id} id={route.id} />;
     case "notfound": return <main className="page"><h1>Page not found</h1><p><a href={href.parts}>Browse all parts</a></p></main>;
   }
 }
@@ -46,7 +51,10 @@ export function App() {
     document.querySelector("main")?.scrollTo(0, 0);
   }, [current]);
   useEffect(() => {
-    const page = route.page === "part" ? vehicle.parts.find((p) => p.id === route.id)?.name ?? TITLES.part : TITLES[route.page];
+    const page =
+      route.page === "part" ? vehicle.parts.find((p) => p.id === route.id)?.name ?? TITLES.part
+      : route.page === "service" ? vehicle.walkthroughs.find((w) => w.id === route.id)?.title ?? TITLES.service
+      : TITLES[route.page];
     document.title = `${page} | ${APP_NAME}`;
   }, [route]);
   return (

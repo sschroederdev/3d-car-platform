@@ -1,0 +1,303 @@
+{
+  "id": "svc-drum-brake-inspect-adjust",
+  "title": "Drum brakes: inspect and adjust",
+  "system_id": "brakes",
+  "summary": "Pull the drums, check linings, drums and wheel cylinders against Ford's limits, then adjust the shoes. The 1954 front brakes have their own adjustment, different from the rear.",
+  "applies_to": "Passenger car, 10 in brakes. Station wagon and Courier use 11 in brakes with different values on the same page.",
+  "difficulty": "moderate",
+  "tools": [
+    "Jack and jack stands",
+    "Wheel chocks",
+    "Lug wrench",
+    "Torque wrench (ft-lb)",
+    "Torque wrench (inch-pounds), for the eccentric lock nut",
+    "Brake adjusting spoon or screwdriver",
+    "Flat feeler gauges",
+    "Ruler or caliper",
+    "Flashlight",
+    "Brake cleaner and drip pan"
+  ],
+  "supplies": [
+    "Brake fluid, if the level is low",
+    "Shop rags",
+    "Lubriplate or similar brake grease, for the shoe contact points"
+  ],
+  "specs": [
+    {
+      "label": "Drum inside diameter",
+      "value": "10 in",
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Drum maximum boring limit",
+      "value": "10.060 in",
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Lining wear limit",
+      "value": "1/32 in from lining surface to rivet heads",
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
+      "confidence": "unverified",
+      "notes": "The fraction is blurred in the scan. Check it against the printed page before relying on it."
+    },
+    {
+      "label": "Lining to drum clearance",
+      "value": "0.010 in",
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Brake pedal free travel",
+      "value": "1/4 to 7/16 in",
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Lining width",
+      "value": "Front 2-1/4 in, rear 1-3/4 in",
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Wheel cylinder bore",
+      "value": "Front 1-1/8 in, rear 7/8 in",
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Master cylinder bore",
+      "value": "1.00 in",
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Wheel nut torque",
+      "value": "65 to 75 ft-lb",
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Front adjustment: feeler gauge",
+      "value": "0.010 in",
+      "source_ref": "Ford 7098-54 p.100 (scan PDF p.35)",
+      "confidence": "unverified",
+      "notes": "Used at the lower end of the secondary shoe and at the lower end of the primary shoe."
+    },
+    {
+      "label": "Front adjustment: upper end of the secondary shoe",
+      "value": "0.010 to 0.013 in",
+      "source_ref": "Ford 7098-54 p.100 (scan PDF p.35)",
+      "confidence": "unverified",
+      "notes": "Less or more than this means the front brake needs the major adjustment on p.100."
+    },
+    {
+      "label": "Eccentric lock nut: how far to loosen it",
+      "value": "1 turn",
+      "source_ref": "Ford 7098-54 p.100 (scan PDF p.35)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Eccentric lock nut torque",
+      "value": "130 to 230 inch-pounds",
+      "source_ref": "Ford 7098-54 p.100 (scan PDF p.35)",
+      "confidence": "unverified",
+      "notes": "Inch-pounds, not foot-pounds. The manual describes it as tight enough to flatten the lockwasher."
+    },
+    {
+      "label": "Front approximate method: back off the adjusting screw",
+      "value": "10 or 12 notches",
+      "source_ref": "Ford 7098-54 p.100 (scan PDF p.35)",
+      "confidence": "unverified",
+      "notes": "Ford offers this method for worn front linings."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Secure the car",
+      "text": "Park on level ground, chock the wheels that stay down, loosen the lug nuts, raise the car and set it on jack stands.",
+      "caution": "Never work under a car held only by a jack."
+    },
+    {
+      "title": "Remove the wheel and drum",
+      "text": "Take off the wheel. Back off the adjuster if the drum will not slide past the shoes. On the front, the drum comes off with the hub, so the wheel bearings come with it; keep them clean.",
+      "part_ids": [
+        "brake_front_drum",
+        "brake_front_hub",
+        "brake_front_wheel_bearings",
+        "brake_rear_drum"
+      ],
+      "caution": "Brake dust on old cars may contain asbestos, and Ford's original linings were made with it. Do not blow it off with compressed air; wet it and wipe it up. This departs from the 1954 manual, which says to blow the dust out (p.100)."
+    },
+    {
+      "title": "Measure the linings",
+      "text": "Check how much lining is left above the rivet heads. Replace the shoes on both sides of the axle if any lining is at the wear limit, soaked with fluid or grease, or cracked.",
+      "part_ids": [
+        "brake_front_shoe_primary",
+        "brake_front_shoe_secondary"
+      ],
+      "spec_refs": [
+        2,
+        5
+      ],
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)"
+    },
+    {
+      "title": "Measure the drums",
+      "text": "Measure the drum inside diameter. A drum past the maximum boring limit must be replaced, not turned. Look for scoring, cracks and a bell-mouthed or out-of-round wear pattern.",
+      "part_ids": [
+        "brake_front_drum",
+        "brake_rear_drum"
+      ],
+      "spec_refs": [
+        0,
+        1
+      ],
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)"
+    },
+    {
+      "title": "Check the wheel cylinders",
+      "text": "Peel back each dust boot. Any fluid behind it means the cylinder needs a rebuild kit or replacement. Check the hose for cracks and bulges while you are there.",
+      "part_ids": [
+        "brake_front_wheel_cylinder",
+        "brake_front_wheel_cylinder_kit",
+        "brake_front_hose"
+      ],
+      "spec_refs": [
+        6
+      ]
+    },
+    {
+      "title": "Check the hardware",
+      "text": "Look for weak or stretched return springs, a seized adjusting screw and worn hold-downs. Clean and lightly lubricate the adjusting screw threads so it turns freely.",
+      "part_ids": [
+        "brake_front_retracting_spring",
+        "brake_front_adjusting_screw",
+        "brake_front_adjusting_screw_spring",
+        "brake_front_hold_down_kit",
+        "brake_front_anchor_pin"
+      ]
+    },
+    {
+      "title": "Refit the drum",
+      "text": "Reinstall the drum, and on the front adjust the wheel bearings before going on.",
+      "part_ids": [
+        "brake_front_drum",
+        "brake_front_wheel_bearings"
+      ]
+    },
+    {
+      "title": "Know which checks are missing",
+      "text": "Before any adjustment, Ford asks for preliminary inspection steps plus brake pedal and parking brake checks. They are in the 1952 Ford Passenger Car Shop Manual, which we do not have, so they are not in this guide. Find them in that book if you can.",
+      "source_ref": "Ford 7098-54 p.100 (scan PDF p.35)"
+    },
+    {
+      "title": "Front: set the lower end of the secondary shoe",
+      "text": "Work with the front wheel off and the drum on. The secondary shoe is the rear one of the pair, and an eccentric behind it sets its position.\n- Turn the drum until its adjusting slot faces the lower end of the secondary shoe.\n- Slide the feeler gauge through the slot.\n- Loosen the eccentric lock nut by the amount in the specs.\n- Turn the eccentric in the direction the wheel rolls forward until the gauge is snug between the drum and the shoe.\n- Tighten the lock nut to spec and pull the gauge out.",
+      "part_ids": [
+        "brake_front_drum",
+        "brake_front_shoe_secondary"
+      ],
+      "spec_refs": [
+        9,
+        11,
+        12
+      ],
+      "source_ref": "Ford 7098-54 p.99 (scan PDF p.34) Ford 7098-54 p.100 (scan PDF p.35)",
+      "caution": "Do not let the eccentric move while you tighten its lock nut. If it moves, set the gap again."
+    },
+    {
+      "title": "Front: check the upper end of the secondary shoe",
+      "text": "Turn the drum until the slot faces the upper end of the same shoe. Measure the gap there with feeler gauges. If it is inside the range in the specs, go on. If it is smaller or larger, stop: this brake needs the major adjustment, which also moves the anchor pin. Follow \"(3) Major Adjustment\" on page 100 of the manual for that.",
+      "part_ids": [
+        "brake_front_drum",
+        "brake_front_shoe_secondary",
+        "brake_front_anchor_pin"
+      ],
+      "spec_refs": [
+        10
+      ],
+      "source_ref": "Ford 7098-54 p.100 (scan PDF p.35)"
+    },
+    {
+      "title": "Front: set the primary shoe",
+      "text": "- Remove the adjusting hole cover from the backing plate.\n- Turn the drum until the slot faces the lower end of the primary shoe, the front one of the pair.\n- Slide the feeler gauge through the slot.\n- Turn the adjusting screw to spread the shoes until the gap matches the gauge.\n- Check the gaps at both ends of both shoes.\n- Check that the anchor pin nut and the eccentric lock nut are tight.\n- Spin the drum and feel for lining drag.\n- Refit the hole cover, then do the other front brake the same way.",
+      "part_ids": [
+        "brake_front_shoe_primary",
+        "brake_front_adjusting_screw",
+        "brake_front_adjusting_hole_cover",
+        "brake_front_backing_plate",
+        "brake_front_anchor_pin"
+      ],
+      "spec_refs": [
+        9,
+        10,
+        12
+      ],
+      "source_ref": "Ford 7098-54 p.100 (scan PDF p.35)"
+    },
+    {
+      "title": "Front, worn linings only: the approximate method",
+      "text": "Ford gives this as a rougher alternative for worn front linings. Use it instead of the three front steps above, not after them.\n- Remove the adjusting hole cover.\n- Turn the adjusting screw until the shoes touch the drum.\n- Back the screw off by the notches in the specs.\n- Loosen the eccentric lock nut, then turn the eccentric until the drum spins with no drag.\n- Tighten the lock nut to spec.\n\nIf the wheel still does not turn freely, take the drum off, clean out the dust, put Lubriplate where the shoes touch the backing plate, refit the drum and adjust again. Finish by checking that the anchor pin nut and the eccentric lock nut are tight, and refit the hole cover. Do the other front brake the same way.",
+      "part_ids": [
+        "brake_front_adjusting_screw",
+        "brake_front_adjusting_hole_cover",
+        "brake_front_backing_plate",
+        "brake_front_anchor_pin"
+      ],
+      "spec_refs": [
+        13,
+        11,
+        12
+      ],
+      "source_ref": "Ford 7098-54 p.99 (scan PDF p.34) Ford 7098-54 p.100 (scan PDF p.35)",
+      "caution": "Do not let the eccentric move while you tighten its lock nut. If it moves, set the gap again. The manual says to blow the dust out. Do not: wet it and wipe it up, because it may contain asbestos."
+    },
+    {
+      "title": "Rear: where Ford's procedure is",
+      "text": "The front procedure does not apply to the rear brakes. Page 99 sends you to the 1952 Ford Passenger Car Shop Manual for the rear minor and major adjustments. We do not have that book. The next step is general advice in its place. The clearance in the specs is the one the 1954 manual lists.",
+      "part_ids": [
+        "brake_rear_drum"
+      ],
+      "spec_refs": [
+        3
+      ],
+      "source_ref": "Ford 7098-54 p.99 (scan PDF p.34) Ford 7098-54 p.151 (scan PDF p.48)"
+    },
+    {
+      "title": "Rear: adjust the shoes",
+      "text": "Remove the adjusting hole cover. With the spoon, turn the adjusting screw to spread the shoes until the drum drags hard, then back it off until the wheel just turns freely with no drag. Do both rear wheels the same way and refit the covers.",
+      "part_ids": [
+        "brake_rear_drum"
+      ],
+      "caution": "Release the parking brake first, and keep the front wheels chocked."
+    },
+    {
+      "title": "Check the master cylinder and pedal",
+      "text": "Top up the master cylinder with fresh fluid and look for leaks. Check pedal free travel before the pushrod contacts the piston, and that the pedal stays high and firm when pressed hard.",
+      "part_ids": [
+        "brake_master_cylinder"
+      ],
+      "spec_refs": [
+        4,
+        7
+      ],
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)"
+    },
+    {
+      "title": "Refit wheels and torque",
+      "text": "Mount the wheels, lower the car, and tighten the wheel nuts in a cross pattern to spec.",
+      "spec_refs": [
+        8
+      ],
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)"
+    },
+    {
+      "title": "Road test",
+      "text": "Test at low speed first. The car should stop straight with no pull, grab or noise. A pull to one side usually means one wheel is adjusted tighter than its partner or a lining is contaminated."
+    }
+  ],
+  "source_ref": "Ford 7098-54 p.99 (scan PDF p.34) Ford 7098-54 p.100 (scan PDF p.35) Ford 7098-54 p.151 (scan PDF p.48)",
+  "status": "draft"
+}
