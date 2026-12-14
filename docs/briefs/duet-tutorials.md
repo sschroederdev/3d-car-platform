@@ -65,11 +65,11 @@ Source: page 151 (PDF 48), and `kb-alignment-tires`. Cover cold pressure, lookin
 | Car | Tire | Front | Rear |
 |---|---|---|---|
 | Victoria with automatic transmission | 7.10 x 15, 4 ply | 24 psi | 21 psi |
-| Other passenger cars, 4 ply | 6.70 x 15, 4 ply | 26 psi | 23 psi |
+| Other passenger cars, 4 ply. This row includes a Victoria without the automatic | 6.70 x 15, 4 ply | 26 psi | 23 psi |
 
 - Wheel nut torque reads 65 to 75 ft-lb.
 - Say that these pressures are for the original tire sizes, and that a different tire should follow its maker.
-- Use `system_id` `suspension`. There is no wheels system.
+- Use `system_id` `suspension`. There is no wheels system, but there is a `wheel` part: link it in the wheel nut steps.
 
 ### `svc-bulbs-fuses`: bulbs, fuses and circuit breakers
 
@@ -89,10 +89,10 @@ Source: pages 48 and 49 (PDF 9), section 4, "Carburetor Adjustments". Cover idle
 | First mixture setting | Screws in until they lightly touch, then out 1-1/2 turns |
 | Most the two screws should differ | 1/2 turn |
 | Idle, standard or overdrive | 475 to 500 rpm |
-| Idle, Fordomatic, in neutral | 450 rpm |
+| Idle, Fordomatic, in neutral | 450 rpm. Page 60 gives it as a range, 445 to 455 rpm |
 
 - Include the manual's caution about not forcing the mixture screws into their seats.
-- Page 48 says adjustments for the carburetor used with Fordomatic are in the Fordomatic section (pages 60 to 63, PDF 13 and 14). Read it and say which steps differ.
+- Page 48 says adjustments for the carburetor used with Fordomatic are in the Fordomatic section (pages 60 to 63, PDF 13 and 14). Read it and say which steps differ. Page 60 has its own idle steps: its note covers an anti-stall dashpot that holds the throttle open and keeps the idle from being set, and it asks for a dashpot adjustment afterward. Include both. If the scan does not explain that adjustment, say so.
 - `kb-tuneup-reference` gives 475 to 500 rpm in neutral for both engines. Show that next to the manual's Fordomatic figure as a disagreement.
 - Page 159 lists a different idle speed under "Interceptor Carburetor". That is another carburetor. Do not use it.
 - Leave out float level and overhaul. Those mean taking the carburetor apart.
@@ -104,7 +104,7 @@ Source: pages 48 and 49 (PDF 9), section 4, "Carburetor Adjustments". Cover idle
 - Every number lives in `specs`, and steps point to it with `spec_refs`. Do not repeat numbers in step text.
 - Every value you read from the scan is `unverified`. Use `factory` only for a value copied unchanged from a knowledge entry that cites Ford's specification sheet. Never use `verified`.
 - A step with no `source_ref` shows as general shop practice. Use that for things like chocking the wheels, never for a Ford value.
-- `part_ids` must be real ids from `data/1954-ford/parts/`. The list has no wheels, tires, fuses, parking lamps or dome lamp. Mention those in the text and report them. Do not add parts.
+- `part_ids` must be real ids from `data/1954-ford/parts/`. The list has `wheel`, but no tires, fuses, parking lamps or dome lamp. Mention those in the text and report them. Do not add parts.
 - All five files you touch are `"status": "draft"` until I have checked them, including the two corrected ones.
 - Write for someone doing the job for the first time: short commands, one action at a time, in your own words. Do not copy Ford's wording or illustrations, or crop pictures from the scan.
 - No em dashes anywhere. No Claude or AI attribution in commits or the pull request.
