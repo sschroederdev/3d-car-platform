@@ -1,7 +1,7 @@
 // SolidCraft designs for the body shell. Every panel is sheet metal with real thickness, lofted through stations of the master surface in
 // ../body.ts and cut along the panel gaps read off photos. Sizes without a source there are estimates.
 import { C } from "../kit";
-import { BELT, DARK, DOOR_BOTTOM, FRONT_OPENING, HEADLAMP, NOSE_R, NOSE_X, PAINT_MARK as PAINT, REAR_OPENING, ROOF_MARK as ROOF, TAILLAMP, TAILLAMP_R, TAIL_R, between, curve, doorFront, doorRear, firewallX, floorAt, glassEdge, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, lower, mix, noseX, railY, railZ, range, rearBase, rearGlassAt, rearTop, roofEnd, roofOver, section, sideZ, windowRear, windshieldBase } from "../body";
+import { BELT, DARK, DOOR_BOTTOM, FRONT_OPENING, HEADLAMP, INNER_MARK, NOSE_R, NOSE_X, PAINT_MARK as PAINT, REAR_OPENING, ROOF_MARK as ROOF, TAILLAMP, TAILLAMP_R, TAIL_R, between, curve, doorFront, doorRear, firewallX, floorAt, glassEdge, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, lower, mix, noseX, railY, railZ, range, rearBase, rearGlassAt, rearTop, roofEnd, roofOver, section, sideZ, windowRear, windshieldBase } from "../body";
 import { WHEEL_Y, XF, XR } from "../layout";
 import { Design, arc, at, mm, type P2, type P3 } from "./sc";
 
@@ -133,7 +133,7 @@ function doorPanel() {
   const ys = range(12.8, 41, 10), f = ys.map((y): P2 => [doorFront(y) - GAP - 0.02, y]), b = ys.map((y): P2 => [doorRear(y) + GAP + 0.02, y]);
   d.outline(Z(DOOR_IN), [f, [f[10], b[10]], [...b].reverse(), [b[0], f[0]]]);
   d.run("solid.extrude", { distance: -mm(SHEET), operation: "new", body_name: "Inner" });
-  d.tint(PAINT, "Inner");
+  d.tint(INNER_MARK, "Inner");
   for (const [x, y, w, h] of [[-6, 22, 13, 9], [8.5, 21, 8, 10], [20, 23, 9, 11], [3, 34.5, 16, 4.5]]) d.cut("Inner", Z(DOOR_IN - 1), rounded(x, y, w, h, 1.2), 0, 2);
   return d;
 }
@@ -180,6 +180,16 @@ function rows(d: Body, name: string, color: number, f: (v: number, t: number) =>
   d.sheet(name, color, vs.map((v) => { const a = f(Math.max(0, v - 0.01), 0), b = f(Math.min(1, v + 0.01), 0); return row((q) => f(v, q), ts, unit(cross(sub(b, a), [0, 0, 1]))); }), t);
 }
 const WIDE = range(-1, 1, 30);
+/** Pressed brace, a hat in section, along a path on the inside of a surface. Two flanges lie on the skin. */
+function brace(d: Body, name: string, f: (v: number, t: number) => P3, path: P2[], wide: number, deep: number) {
+  const at = path.map(([v, t]) => f(v, t));
+  d.folded(name, PAINT, path.map(([v, t], i) => {
+    const e = 0.004, n = unit(cross(sub(f(Math.min(1, v + e), t), f(Math.max(0, v - e), t)), sub(f(v, Math.min(1, t + e)), f(v, Math.max(-1, t - e))))), inside: P3 = n[1] > 0 ? [-n[0], -n[1], -n[2]] : n;
+    const along = unit(sub(at[Math.min(at.length - 1, i + 1)], at[Math.max(0, i - 1)])), u = unit(cross(inside, along)), v2 = unit(cross(along, u));
+    const o: P3 = [0, 1, 2].map((k) => at[i][k] + v2[k] * 0.12) as unknown as P3, w = wide / 2;
+    return [{ o, u, v: v2 }, [[-w - 0.5, 0], [-w, 0], [-w + 0.25, deep], [w - 0.25, deep], [w, 0], [w + 0.5, 0]]];
+  }), SHEET);
+}
 
 function hood() {
   const d = new Body();
@@ -187,6 +197,9 @@ function hood() {
   for (const k of [-1, 1]) d.strip(`Side${k}`, PAINT, range(0.02, 0.94, 18).map((u) => hoodAt(u, k * 0.999)), DOWN, 0.8);
   d.strip("Nose", PAINT, range(-1, 1, 20).map((t) => { const p = hoodAt(1, t); return [p[0] - 0.02, p[1], p[2]]; }), () => [-1, 0, 0], 0.8);
   d.strip("Back", PAINT, range(-1, 1, 20).map((t) => hoodAt(0, t)), DOWN, 0.6);
+  for (const k of [-1, 1]) brace(d, `Rail${k}`, hoodAt, range(0.04, 0.9, 16).map((u): P2 => [u, k * 0.86]), 1.6, 0.5);
+  brace(d, "Cross", hoodAt, range(-0.8, 0.8, 14).map((t): P2 => [0.64, t]), 1.8, 0.45);
+  brace(d, "Front", hoodAt, range(-0.8, 0.8, 14).map((t): P2 => [0.9, t]), 1.8, 0.45);
   return d;
 }
 
@@ -254,6 +267,8 @@ function trunkLid() {
   const d = new Body(), f = (v: number, t: number) => lidAt(v, t * lidWidth(v)), V = [0, 0.01, 0.03, 0.06, 0.09, 0.12, ...range(0.18, 0.84, 14), 0.88, 0.92, 0.95, 0.975, 0.992, 1];
   rows(d, "Lid", PAINT, f, V, WIDE);
   for (const k of [-1, 1]) d.strip(`Side${k}`, PAINT, V.slice(2, -2).map((v) => f(v, k)), () => [0.45, -0.6, -k * 0.5], 0.7);
+  for (const k of [-1, 1]) { brace(d, `Rail${k}`, f, range(0.14, 0.84, 16).map((v): P2 => [v, k * 0.88]), 1.8, 0.6); brace(d, `Rib${k}`, f, range(0.16, 0.8, 14).map((v): P2 => [v, k * 0.36]), 1.6, 0.6); }
+  for (const v of [0.1, 0.86]) brace(d, `Cross${v}`, f, range(-0.8, 0.8, 16).map((t): P2 => [v, t]), 1.8, 0.6);
   return d;
 }
 /** Outline of the lid seen from behind and above, grown by the gap. */
@@ -278,12 +293,12 @@ function rearPanel() {
     return [Y(y), [...half, [0, xc(y)], ...[...half].reverse().map(([z, x]): P2 => [-z, x])]];
   }), -SHEET);
   // Beside the tail lamp housings: between the lid and the housing, and the small corner out to the side.
-  d.sheet("PanTop", PAINT, [30.75, 31, 31.4, 32, 32.8, 33.6, 34.4, 35.2, 35.8].map((y) => { const e = lz - ring(Math.min(y, ly)), half: P2[] = [[e, mix(ridge(y), edge(y), (e - 25.6) / 4)], [25.6, edge(y)], ...[22, 18, 13, 7].map((z): P2 => [z, across(y, z)])]; half[0] = [Math.max(e, 25.9), half[0][1]]; return [Y(y), [...half, [0, xc(y)], ...[...half].reverse().map(([z, x]): P2 => [-z, x])]]; }), -SHEET);
-  for (const k of [-1, 1]) d.sheet(`Corner${k}`, PAINT, [30.75, 31, 31.4, 32, 32.6, 33.2].map((y) => { const zs = sideZ(END, y), e = Math.min(zs - 0.15, lz + ring(y)), x = mix(ridge(30.8), END - 0.6, (y - 30.8) / 2.4); return [Y(y), [0, 30, 60, 90].map((a): P2 => { const t = (a * Math.PI) / 180; return [k * (zs - (zs - e) * (1 - Math.cos(t))), mix(END, x, Math.sin(t))]; })]; }), k * -SHEET);
+  d.sheet("PanTop", PAINT, [30.3, 30.7, 31.2, 32, 32.8, 33.6, 34.4, 35.2, 35.8].map((y) => { const e = lz - ring(Math.min(y, ly)), half: P2[] = [[e, mix(ridge(y), edge(y), (e - 25.6) / 4)], [25.6, edge(y)], ...[22, 18, 13, 7].map((z): P2 => [z, across(y, z)])]; half[0] = [Math.max(e, 25.9), half[0][1]]; const all = [...half, [0, xc(y)] as P2].map(([z, x]): P2 => [z, x + 0.06]); return [Y(y), [...all, ...all.slice(0, -1).reverse().map(([z, x]): P2 => [-z, x])]]; }), -SHEET);
+  for (const k of [-1, 1]) d.sheet(`Corner${k}`, PAINT, [30.3, 30.7, 31.2, 31.9, 32.5, 33.2].map((y) => { const zs = sideZ(END, y), e = Math.min(zs - 0.15, lz + ring(y)), x = mix(ridge(30.8) + 0.06, END - 0.6, (y - 30.3) / 2.9); return [Y(y), [0, 30, 60, 90].map((a): P2 => { const t = (a * Math.PI) / 180; return [k * (zs - (zs - e) * (1 - Math.cos(t))), mix(END, x, Math.sin(t))]; })]; }), k * -SHEET);
   for (const b of ["Pan", "PanTop"]) d.cut(b, plane, hole, -14, 28);
   // Room for the end of the frame, hidden by the bumper.
-  d.cut("Pan", X(0), join([-22.6, 5], [22.6, 5], [22.6, 16.1], [-22.6, 16.1], [-22.6, 5]), 85, 25);
-  d.strip("PanEdge", PAINT, range(-22.6, 22.6, 14).map((z): P3 => [across(16.1, Math.abs(z)), 16.1, z]), () => [1, 0, 0], 1);
+  d.cut("Pan", X(0), join([-22.6, 5], [22.6, 5], [22.6, 16.7], [-22.6, 16.7], [-22.6, 5]), 85, 25);
+  d.strip("PanEdge", PAINT, range(-22.6, 22.6, 14).map((z): P3 => [across(16.7, Math.abs(z)), 16.7, z]), () => [1, 0, 0], 1);
   return d;
 }
 
@@ -311,6 +326,7 @@ function firewall() {
   d.cut("Firewall", X(0), [...join([-9.4, 21], [-9.4, 15], [9.4, 15], [9.4, 21]), [[9.4, 21], [8.8, 24], [6.8, 26.6], [4, 27.7], [0, 28], [-4, 27.7], [-6.8, 26.6], [-8.8, 24], [-9.4, 21]]], -50, 25);
   d.cut("Firewall", X(0), rounded(-13.7, 25.5, 4, 4.4, 1.9), -50, 25); // steering column
   d.cut("Firewall", X(0), rounded(4.4, 38.4, 3.4, 5.6, 0.5), -50, 25); // heater duct
+  d.cut("Firewall", X(0), rounded(-13.1, 32.4, 5.2, 2.6, 0.5), -50, 25); // brake master cylinder
   return d;
 }
 /** Apron between the engine and the front wheel: a flange under the fender edge, a pressed rib, and an arch over the tire. */
