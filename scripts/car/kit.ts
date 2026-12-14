@@ -16,17 +16,35 @@ const UP = new THREE.Vector3(0, 1, 0);
 
 // ---- finishes: one material per finish, named after it; the color comes from the vertices ----
 // The car is shown freshly restored: new paint under a clear coat, new chrome, clean rubber and cloth.
+// Which surface gets which finish: the call that makes a part names the main one, finishes.ts sorts out the rest by color.
 // The viewer adds fine surface detail (casting grain, weave, pile) by material name, from src/three/detail.ts.
 export const FINISH = {
-  iron: { metalness: 0.3, roughness: 0.55 },
-  steel: { metalness: 0.75, roughness: 0.32 },
-  rubber: { metalness: 0, roughness: 0.88, specularIntensity: 0.5 },
-  paint: { metalness: 0, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.03 },
+  // paint
+  paint: { metalness: 0, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.03 }, // outside of the body, and the wheels
+  interior: { metalness: 0, roughness: 0.3 }, // painted metal in the cabin, no clear coat
+  enamel: { metalness: 0, roughness: 0.28 }, // glossy paint on small parts: air cleaner, oil pan, generator, rocker covers
+  chassis: { metalness: 0, roughness: 0.5 }, // satin paint on the frame, axle, suspension arms and the body's inner sheet metal
+  engine: { metalness: 0, roughness: 0.36 }, // paint over a rough casting: block, heads, intake manifold
+  // bare metal
+  iron: { metalness: 0.55, roughness: 0.6 }, // castings: drums, exhaust manifold, gearbox
+  sheet: { metalness: 0.6, roughness: 0.5 }, // dull sheet steel: gas tank, muffler, exhaust pipes
+  steel: { metalness: 0.75, roughness: 0.32 }, // machined and plated
+  aluminum: { metalness: 0.7, roughness: 0.46 }, // and die-cast zinc, as on the carburetor
   chrome: { metalness: 1, roughness: 0.05 },
-  cloth: { metalness: 0, roughness: 0.85, sheen: 1, sheenRoughness: 0.6, sheenColor: 0x3a3a3a },
-  vinyl: { metalness: 0, roughness: 0.5 },
-  carpet: { metalness: 0, roughness: 0.95, sheen: 1, sheenRoughness: 0.8, sheenColor: 0x4a4a4a },
+  // glass and plastic
   glass: { metalness: 0, roughness: 0.02, ior: 1.52, transparent: true, opacity: 0.32 },
+  lens: { metalness: 0, roughness: 0.06, ior: 1.52 }, // colored lamp lenses, drawn solid
+  plastic: { metalness: 0, roughness: 0.22 }, // steering wheel, knobs, switch bodies, battery case, distributor cap, porcelain
+  dial: { metalness: 0, roughness: 0.75, specularIntensity: 0.5 }, // printed instrument faces
+  // rubber and soft trim
+  tire: { metalness: 0, roughness: 0.92, specularIntensity: 0.4 },
+  rubber: { metalness: 0, roughness: 0.75, specularIntensity: 0.5 }, // seals, hoses, bushings, mats
+  vinyl: { metalness: 0, roughness: 0.5 },
+  cloth: { metalness: 0, roughness: 0.85, sheen: 1, sheenRoughness: 0.6, sheenColor: 0x3a3a3a },
+  headliner: { metalness: 0, roughness: 0.95, sheen: 1, sheenRoughness: 0.8, sheenColor: 0x1c1c1c }, // and the sun visors and package shelf
+  carpet: { metalness: 0, roughness: 0.95, sheen: 1, sheenRoughness: 0.8, sheenColor: 0x4a4a4a },
+  felt: { metalness: 0, roughness: 1, specularIntensity: 0.3 }, // glass channels, hood lace, filter paper, cork and fiber gaskets
+  lining: { metalness: 0, roughness: 0.9, specularIntensity: 0.5 }, // brake shoes and clutch disc
 } satisfies Record<string, THREE.MeshPhysicalMaterialParameters>;
 export type Finish = keyof typeof FINISH;
 

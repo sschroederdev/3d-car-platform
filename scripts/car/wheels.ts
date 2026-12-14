@@ -20,7 +20,7 @@ export function wheels() {
   const tire = wholeTire(solid("tire")), rim = soft(solid("steelWheel")), cover = soft(solid("wheelCover"));
   for (const [end, x, track] of [["front", XF, TRACK_F], ["rear", XR, TRACK_R]] as const) {
     const c: P3 = [x, WHEEL_Y, track / 2], on = (g: Geo) => g.clone().translate(...c);
-    bothSides("suspension", `standin_tire_${end}`, "rubber", [0, 0, 46], on(tire), { sourced: "6.70-15 tire at the radius that gives 753 turns per mile. Whitewall as wide as on a photo of a 1954 Victoria.", need: "Brand and tread of the tires on the car, and the width of the whitewall.", value: 3 });
+    bothSides("suspension", `standin_tire_${end}`, "tire", [0, 0, 46], on(tire), { sourced: "6.70-15 tire at the radius that gives 753 turns per mile. Whitewall as wide as on a photo of a 1954 Victoria.", need: "Brand and tread of the tires on the car, and the width of the whitewall.", value: 3 });
     bothSides("suspension", `standin_wheel_${end}`, "paint", [0, 0, 56], on(rim), { sourced: "15 x 5K rim with a 0.062 in offset, five studs on a 4.5 in circle: shop manual supplement, p. 151.", need: "Photo of a wheel with its cover off, from the front and from the back.", value: 2 });
     // Turned around, not mirrored, so the crest reads right on both sides of the car.
     const name = `standin_wheel_cover_${end}`;

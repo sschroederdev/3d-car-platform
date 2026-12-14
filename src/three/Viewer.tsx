@@ -3,13 +3,13 @@ import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { Box3, DirectionalLight, Group, MathUtils, Mesh, MeshStandardMaterial, NeutralToneMapping, Object3D, PerspectiveCamera, PMREMGenerator, Sphere, Vector3 } from "three";
+import { Box3, DirectionalLight, Group, MathUtils, Mesh, MeshStandardMaterial, NeutralToneMapping, Object3D, PerspectiveCamera, PMREMGenerator, Sphere, Vector3, type Texture } from "three";
 import { vehicle } from "../data";
 import { href } from "../lib/router";
 import { addDetail, hasDetail } from "./detail";
 import { disposeStudio, studioScene } from "./studio";
 import { boxUv } from "./uv";
-import { baseNode, explodeBySystem, groupBySystem, isBody, modelForNode, partForNode, type Vec3 } from "./logic";
+import { baseNode, explodeBySystem, groupBySystem, inCabin, isBody, modelForNode, partForNode, type Vec3 } from "./logic";
 import MODEL_DATA from "./models.json";
 import "./viewer.css";
 
@@ -27,20 +27,47 @@ const SEE_THROUGH = 0.12;
 const HOME: Vec3 = [4, 1.5, 4.2], FOV = 32;
 // Interior view: eye height in the front seat, looking at the dash. Meters in the model's axes, placed by eye.
 const EYE: Vec3 = [-0.2, 1.22, 0], LOOK: Vec3 = [0.66, 0.97, -0.07];
+// The roof keeps most of the studio's light off the seats and the panel. Reflections know nothing of it, so they are turned down in there.
+const CABIN_LIGHT = 0.65;
 // These sit on the body shell, so the exploded view moves them with it.
 const ON_SHELL = ["trim", "glass", "headlamps", "seats", "underbody", "soft_top", "fittings", "lamp_glass", "interior"].map((n) => `standin_body_${n}`);
+
+/** How a mesh is drawn right now: as it is, faded, or picked. */
+interface Look { opacity: number; transparent: boolean; depthWrite: boolean; emissive: number }
+// Meshes with the same finish and look share one material. Changing materials costs more than drawing a mesh, and the car has hundreds of meshes in some twenty finishes.
+const looks = new Map<string, { mat: MeshStandardMaterial; cabin: boolean }>();
+function lookOf(finish: MeshStandardMaterial, cabin: boolean, env: Texture | null, look: Look): MeshStandardMaterial {
+  const key = [finish.uuid, cabin, ...Object.values(look)].join();
+  let l = looks.get(key);
+  if (!l) {
+    const { emissive, ...rest } = look, mat = finish.clone();
+    Object.assign(mat, rest);
+    mat.emissive.setHex(emissive);
+    looks.set(key, l = { mat, cabin });
+    if (cabin) lightCabin(mat, env);
+  }
+  return l.mat;
+}
+/** A material's own intensity only counts for its own map, so the cabin gets the studio as a map of its own. */
+function lightCabin(mat: MeshStandardMaterial, env: Texture | null) {
+  mat.envMap = env;
+  mat.envMapIntensity = CABIN_LIGHT;
+  mat.needsUpdate = true;
+}
 
 function Model({ scene, meshes, shown, offsets, selected, exploded, seeThrough, bodyOnly, onSelect }: {
   scene: Object3D; meshes: Mesh[]; shown: Mesh[]; offsets: Record<string, Vec3>; selected: string | null; exploded: boolean; seeThrough: boolean; bodyOnly: boolean; onSelect: (n: string | null) => void;
 }) {
+  const get = useThree((s) => s.get);
   useEffect(() => {
     const on = new Set(shown);
     // Hidden meshes are still hit by the raycaster, so that goes too.
     meshes.forEach((m) => { if (!on.has(m)) { m.visible = false; m.raycast = () => {}; } });
   }, [meshes, shown]);
-  useEffect(() => shown.forEach((m) => {
-    const mat = m.material as MeshStandardMaterial;
-    const own = (m.userData.opacity ??= mat.opacity) as number;
+  // The shadows hold still with the car, so they are drawn again only when a part moves, fades or appears.
+  useEffect(() => { const { shadowMap } = get().gl; shadowMap.autoUpdate = false; return () => { shadowMap.autoUpdate = true; }; }, [get]);
+  useEffect(() => { shown.forEach((m) => {
+    const finish = m.userData.finish as MeshStandardMaterial, own = finish.opacity;
     const on = !selected || baseNode(m.name) === baseNode(selected);
     const faded = seeThrough && isBody(m.name) && !(selected && on);
     const base = faded ? Math.min(own, SEE_THROUGH) : selected && on ? Math.max(own, 0.7) : own; // glass too, or a picked window stays invisible
@@ -48,20 +75,23 @@ function Model({ scene, meshes, shown, offsets, selected, exploded, seeThrough, 
     m.visible = !m.userData.inside || seeThrough || exploded || !!selected;
     // A faded body lets taps reach the parts inside. Hidden meshes are still hit by the raycaster too.
     m.raycast = m.visible && !(isBody(m.name) && (seeThrough || (selected && !bodyOnly))) ? Mesh.prototype.raycast : () => {};
-    mat.transparent = !on || base < 1;
-    mat.opacity = on ? base : Math.min(base, isBody(m.name) && !bodyOnly ? 0.05 : 0.15);
-    mat.depthWrite = on && base === 1;
-    mat.needsUpdate = true;
+    m.material = lookOf(finish, inCabin(m.name), get().scene.environment, {
+      transparent: !on || base < 1,
+      opacity: on ? base : Math.min(base, isBody(m.name) && !bodyOnly ? 0.05 : 0.15),
+      depthWrite: on && base === 1,
+      emissive: on && selected ? 0x882222 : 0,
+    });
     m.castShadow = on && base === 1;
     m.receiveShadow = true;
-    mat.emissive.setHex(on && selected ? 0x882222 : 0);
-  }), [shown, selected, exploded, seeThrough, bodyOnly]);
+  }); get().gl.shadowMap.needsUpdate = true; }, [get, shown, selected, exploded, seeThrough, bodyOnly]);
 
   const target = new Vector3();
   useFrame((_, dt) => shown.forEach((m) => {
     target.copy(m.userData.base);
     if (exploded) target.add(new Vector3(...offsets[m.name]));
+    if (m.position.distanceToSquared(target) < 1e-8) return;
     m.position.lerp(target, Math.min(1, dt * 8));
+    get().gl.shadowMap.needsUpdate = true;
   }));
 
   return (
@@ -135,7 +165,9 @@ function Studio({ scene, floor }: { scene: Object3D; floor: boolean }) {
     disposeStudio(studio);
     root.environment = env.texture;
     root.environmentIntensity = 1;
-    return () => { root.environment = null; env.dispose(); pmrem.dispose(); };
+    const cabin = (map: Texture | null) => { for (const l of looks.values()) if (l.cabin) lightCabin(l.mat, map); };
+    cabin(env.texture); // materials kept from an earlier visit
+    return () => { cabin(null); root.environment = null; env.dispose(); pmrem.dispose(); };
   }, [get]);
   const { center, radius, bottom } = useMemo(() => {
     const box = new Box3().setFromObject(scene);
@@ -189,16 +221,15 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
         else m.userData.inside = true;
       }
       for (const m of found) {
-        // Optimized files share materials between meshes; highlighting and fading need one per mesh.
+        // The file's material stays as it is, for the copies lookOf makes of it.
         // Surface detail (detail.ts) sits on UVs in meters, made here from the positions (uv.ts).
-        if (!m.userData.ownMaterial) {
-          const mat = m.material = (m.material as MeshStandardMaterial).clone();
+        if (!m.userData.finish) {
+          const mat = m.userData.finish = m.material as MeshStandardMaterial;
           if (hasDetail(mat.name)) {
             if (!m.geometry.getAttribute("uv")) { const g = boxUv(m.geometry, m.scale); m.geometry.dispose(); m.geometry = g; }
-            addDetail(mat);
+            if (!mat.roughnessMap) addDetail(mat);
           }
         }
-        m.userData.ownMaterial = true;
         kept.set(m.name, m);
       }
     });

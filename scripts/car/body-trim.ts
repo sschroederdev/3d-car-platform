@@ -139,7 +139,7 @@ function brightwork() {
     if (n.x < 0) n.negate();
     return [p[0] + 0.7 * Math.sin(Math.PI * Math.max(0, v)) + n.x * (y + 0.2), p[1] + n.y * (y + 0.2), p[2] + n.z * (y + 0.2)];
   };
-  bothSides(s, "standin_body_wiper", "steel", [14, 24, 4], wrap(solid("wiper"), onGlass), { need: "Length of the wiper arm and blade.", value: 3 });
+  bothSides(s, "standin_body_wiper", "chrome", [14, 24, 4], wrap(solid("wiper"), onGlass), { need: "Length of the wiper arm and blade.", value: 3 });
 }
 
 function grille() {
@@ -193,7 +193,7 @@ function seals() {
   const rope = (p: P3[], r: number, n = p.length * 3) => ink(C.rubber, pipe(p, r, n, 7));
   const inAt = (p: P3, d: number): P3 => [p[0] - d, p[1] - d * 0.2, p[2] * (1 - d * 0.006)];
   part(s, "body_windshield_seal_hardtop", "rubber", [12, 24, 0], rope([...range(-1, 1, 48).map((t) => inAt(windshieldBase(t), 0.5)), ...range(1, -1, 48).map((t) => inAt(header(t), 0.5)), inAt(windshieldBase(-1), 0.5)], 0.3, 240), { sourced: "Fits the 56.0 in wide glass.", need: "Length around the windshield opening.", value: 2 });
-  part(s, "body_cowl_lace", "cloth", [4, 26, 0], ink(0x2b2621, pipe(range(-0.95, 0.95, 18).map((t): P3 => { const [x, y, z] = hoodAt(0, t); return [x + 0.4, y - 0.42, z]; }), 0.2, 60, 6)), { need: "Width of the lace.", value: 3 });
+  part(s, "body_cowl_lace", "felt", [4, 26, 0], ink(0x2b2621, pipe(range(-0.95, 0.95, 18).map((t): P3 => { const [x, y, z] = hoodAt(0, t); return [x + 0.4, y - 0.42, z]; }), 0.2, 60, 6)), { need: "Width of the lace.", value: 3 });
   bothSides(s, "body_roof_rail_seal_hardtop", "rubber", [0, 20, 22], rope([...range(18, windowRear(0)[0] + 0.5, 10).map((x): P3 => [x, railY(x) - 0.5, railZ(x) - 0.5]), ...range(0.1, 0.96, 8).map((v): P3 => { const p = windowRear(v); return [p[0] + 0.4, p[1] - 0.4, p[2] - 0.5]; })], 0.4, 60), { need: "Length from the windshield post to the end of the quarter window.", value: 2 });
   // Door seal: it lies in the recess of the hinge post and the lock post and along the raised edge of the sill, against the inner panel of the door.
   const front = (y: number): P3 => [doorFront(y) + 0.17, y, 31.42], rear = (y: number): P3 => [doorRear(y) - 0.17, y, 31.42];
@@ -203,13 +203,13 @@ function seals() {
   bothSides(s, "body_vent_window_back_edge_seals", "rubber", [4, 0, 36], ink(C.rubber, beam(range(42.4, 55.9, 4).map((y): P3 => [10.9, y, glassZ(y) - 0.1]), 0.5, 0.45)), { need: "Height of the vent window post.", value: 3 });
   const channel = ink(0x4a4c4e, ...[[-0.34, 0, 0.08, 0.95], [0.1, 0.43, 0.8, 0.09], [0.1, -0.43, 0.8, 0.09]].map(([dx, dz, w, d]) => box([-15.6 + dx, 29.5, 31.1 + dz], [w, 23, d], 0.03))), felt = ink(0x2b2621, box([-15.75, 29.5, 31.1], [0.2, 22.8, 0.7], 0.05));
   part(s, "body_door_glass_channel_lh", "steel", [0, 0, -18], mirror(fuse([channel, felt])), { need: "Length of the channel.", value: 3 });
-  bothSides(s, "body_quarter_window_front_seals", "cloth", [-6, 0, 34], ink(0x2b2621, beam(range(42.4, 55.7, 4).map((y): P3 => [mix(-16.7, -15.6, (y - 42) / 14), y, glassZ(y) - 0.1]), 0.45, 0.4)), { need: "Height of the front edge of the quarter window.", value: 3 });
+  bothSides(s, "body_quarter_window_front_seals", "felt", [-6, 0, 34], ink(0x2b2621, beam(range(42.4, 55.7, 4).map((y): P3 => [mix(-16.7, -15.6, (y - 42) / 14), y, glassZ(y) - 0.1]), 0.45, 0.4)), { need: "Height of the front edge of the quarter window.", value: 3 });
   bothSides(s, "body_quarter_window_lower_pad", "rubber", [-6, -8, 30], ink(C.rubber, box([-17.8, 41.0, 30.8], [1.6, 1.1, 0.7], 0.15)), { need: "Photo of the lower front corner of the quarter window.", value: 3 });
-  bothSides(s, "body_quarter_window_anti_rattlers", "cloth", [-10, -10, 26], ink(0x2b2621, ...[-23, -33].map((x) => box([x, 40.7, 30.5], [1.8, 0.8, 0.35], 0.08))), { need: "Photo showing where the pads sit.", value: 3 });
+  bothSides(s, "body_quarter_window_anti_rattlers", "felt", [-10, -10, 26], ink(0x2b2621, ...[-23, -33].map((x) => box([x, 40.7, 30.5], [1.8, 0.8, 0.35], 0.08))), { need: "Photo showing where the pads sit.", value: 3 });
 
   // Hood hardware.
   const hook = (a: P3, b: P3) => [spring(a, b, 0.5, 0.1, 16, 10, 5), pipe([a, [a[0] - 0.5, a[1] - 0.2, a[2]], [a[0] - 0.9, a[1], a[2]]], 0.1, 6, 5), pipe([b, [b[0] + 0.5, b[1] + 0.2, b[2]], [b[0] + 0.9, b[1], b[2]]], 0.1, 6, 5)];
-  bothSides(s, "standin_body_hood_hinge", "iron", [0, 22, 8], ink(DARK, beam([[38.4, 38.2, 25.0], [43.4, 40.8, 25.0], [50, 40.4, 24.6]], 0.2, 1.3), beam([[38.8, 36.6, 25.4], [44.6, 38.8, 25.4], [47.6, 40.2, 25]], 0.2, 1.0), box([38.6, 37.2, 25.2], [0.4, 4.0, 2.2], 0.1)));
+  bothSides(s, "standin_body_hood_hinge", "chassis", [0, 22, 8], ink(DARK, beam([[38.4, 38.2, 25.0], [43.4, 40.8, 25.0], [50, 40.4, 24.6]], 0.2, 1.3), beam([[38.8, 36.6, 25.4], [44.6, 38.8, 25.4], [47.6, 40.2, 25]], 0.2, 1.0), box([38.6, 37.2, 25.2], [0.4, 4.0, 2.2], 0.1)));
   bothSides(s, "body_hood_hinge_spring", "steel", [0, 30, 10], ink(C.steel, ...hook([39.4, 37.4, 24.2], [45.6, 39.6, 24.2])), { need: "Length of the spring with the hood open.", value: 3 });
   // The pads lie flat against the underside of the hood, on the ends of the hinge arms.
   bothSides(s, "body_hood_hinge_pads", "rubber", [0, 26, 10], seat(ink(C.rubber, box([0, 0, 0], [3.4, 0.22, 1.4], 0.08)), on("standin_body_hood", [50.6, 90, 24.95], [0, -1, 0]), "y", -0.21, [1, 0, 0]), { need: "Photo of the hinge with the hood open.", value: 3 });

@@ -33,7 +33,10 @@ export function explodeBySystem(centers: Record<string, Vec3>, systemOf: Record<
 /** Body panels and the cabin wrap everything. See-through mode fades them and lets taps reach the parts inside. */
 export const isBody = (node: string) => /^standin_(body|cabin)_/.test(node);
 
-/** Node name without an instance suffix: "brake_front_drum__rh" is the RH twin of "brake_front_drum". */
+/** What sits under the roof: the cabin, and the steering wheel with its column and horn ring. */
+export const inCabin = (node: string) => /^standin_(cabin|steering_(wheel|column)|horn_ring)/.test(node);
+
+/** Node name without its suffixes: "brake_front_drum__rh" is the RH twin of "brake_front_drum", "coil__plastic" the plastic of "coil". */
 export const baseNode = (node: string) => node.split("__")[0];
 
 /** Part for a 3D node: explicit geometry_node wins, else a part whose id equals the node name. */
