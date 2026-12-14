@@ -43,8 +43,9 @@ Five sets of photos settle the most:
 | Front fender (not in the parts list) | Height of the wheel opening above the ground, and its width at hub height. |
 | Roof (not in the parts list) | Photo straight from the side, taken from far away. |
 | Grille (not in the parts list) | Photo straight from the front, the height of the bar, and the outside diameter of the center ring. |
-| Instrument panel (not in the parts list) | Photo of the instrument panel straight on. |
-| Gauges (not in the parts list) | Photo of the instrument panel straight on. |
+| Front seat (not in the parts list) | Width of the cushion, height of the seat back above it, and a photo of the seat covers: their greens are only matched to the Skyhaze Green paint. |
+| Instrument panel (not in the parts list) | Width between the doors at the strip, and the height of the strip above the floor. |
+| Panel trim (not in the parts list) | Length and height of the bright strip. |
 
 ## Next
 | Part | What would make it exact |
@@ -77,9 +78,9 @@ Five sets of photos settle the most:
 | Rear leaf spring (not in the parts list) | Distance from the front eye to the axle, and the thickness of one leaf. |
 | Rear shock (not in the parts list) | Closed and open length, and tube diameter. |
 | Steering box worm and shaft | Overall length of the shaft, and the angle of the column. |
-| Steering column (not in the parts list) | Photo of the column from the driver's door. |
+| Steering column (not in the parts list) | Photo of the column from the driver's door. Black to match your car. The levers and the bowl still follow photos of two other 1954 Victorias. |
 | Steering wheel (not in the parts list) | Photo straight on, and the thickness of the rim. |
-| Horn ring (not in the parts list) | Photo straight on. |
+| Horn ring (not in the parts list) | Photo straight on. Taken from photos of two 1954 Victorias: check the bell and the half ring on your car. |
 | Pitman arm (not in the parts list) | Length of the arm between centers. |
 | Idler arm kit, manual steering | Length of the arm between centers. |
 | Outer tie rod end | Length from the center of the stud to the end of the thread. |
@@ -105,9 +106,10 @@ Five sets of photos settle the most:
 | Crest emblem, door, quarter and back seat | Which of those places carry one on your car, and its height. |
 | Windshield seal, hardtop and convertible | Length around the windshield opening. |
 | Roof rail seal, hardtop | Length from the windshield post to the end of the quarter window. |
-| Front seat (not in the parts list) | Photo of the seat with its pattern, and the height of the seat back. |
-| Speedometer (not in the parts list) | Diameter of the dial. |
-| Door trim (not in the parts list) | Photo of a door panel. |
+| Rear seat (not in the parts list) | Width of the cushion, height of the seat back, and a photo of the covers for their color. |
+| Speedometer (not in the parts list) | Width of the dial, and how far the hood stands above the panel. |
+| Gauges (not in the parts list) | Width of the chrome frame around both gauges. |
+| Door trim (not in the parts list) | Height of the chrome strip and of the arm rest above the sill, and a photo of the door panel for its cloth and colors. |
 
 ## Small things, when a part is off the car anyway
 | Part | What would make it exact |
@@ -189,13 +191,28 @@ Five sets of photos settle the most:
 | Hood bumper kit | How many there are, and where. |
 | Trunk lid seal | Length around the lid. |
 | Fender skirt rubber seal | Whether your car has fender skirts. The seal sits where one would close the opening. |
-| Rear seat (not in the parts list) | Photo of the rear seat. |
-| Radio (not in the parts list) | Photo of the radio. |
-| Clock (not in the parts list) | Photo of the clock. |
+| Seat frame (not in the parts list) | Height of the painted skirt under the front seat, and its length. |
+| Panel knobs (not in the parts list) | Photo of the knobs with their lettering, and the distance between them. What each knob does was partly guessed. |
+| Radio (not in the parts list) | Distance between the two radio knobs. |
+| Clock (not in the parts list) | Width and height of the clock. |
 | Glove box (not in the parts list) | Width and height of the glove box door. |
-| Heater control (not in the parts list) | Photo of the controls below the radio. |
+| Ash tray (not in the parts list) | Width of the ash tray door. |
+| Heater control (not in the parts list) | Width of the heater control. |
+| Speaker grille (not in the parts list) | Width of the speaker grille. |
 | Parking brake (not in the parts list) | Distance from the steering column. |
-| Pedals (not in the parts list) | Distance between the pedals. |
+| Pedals (not in the parts list) | Distance between the pedals, and the size of each pad. |
+| Carpet (not in the parts list) | Photo of the carpet or mats, for their color. |
+| Firewall pad (not in the parts list) | Photo of the firewall under the panel, to see what covers it. |
+| Floor mats (not in the parts list) | Photo of the front floor. |
+| Sill plate (not in the parts list) | Length and width of the sill plate. |
+| Door hardware (not in the parts list) | Distance from the front edge of the door to the window crank and to the door handle. |
+| Quarter trim (not in the parts list) | Photo of the panel beside the rear seat, for its cloth and colors. |
+| Headliner (not in the parts list) | Photo of the headliner, for its color and the number of seams. |
+| Garnish (not in the parts list) | Photo of the trim around the windshield from inside. |
+| Rear post trim (not in the parts list) | Photo of the rear roof post from inside. |
+| Dome lamp (not in the parts list) | Diameter of the lamp on the rear roof post. |
+| Sun visors (not in the parts list) | Length and depth of a sun visor. |
+| Mirror (not in the parts list) | Width of the mirror, and how far it hangs below the header. |
 
 ## Parts without a shape
 | Part | Why |

@@ -333,6 +333,7 @@
       "body_fender_skirt_seal__rh",
       "body_fender_skirt_seal",
       "standin_cabin_front_seat",
+      "standin_cabin_seat_frame",
       "standin_cabin_rear_seat",
       "standin_cabin_package_shelf",
       "standin_cabin_instrument_panel",
@@ -340,15 +341,23 @@
       "standin_cabin_speedometer",
       "standin_cabin_speedometer_lens",
       "standin_cabin_gauges",
+      "standin_cabin_panel_knobs",
       "standin_cabin_radio",
       "standin_cabin_clock",
       "standin_cabin_glove_box",
+      "standin_cabin_ash_tray",
       "standin_cabin_heater_control",
       "standin_cabin_speaker_grille",
       "standin_cabin_parking_brake",
       "standin_cabin_pedals",
       "standin_cabin_dimmer_switch",
       "standin_cabin_carpet",
+      "standin_cabin_firewall_pad",
+      "standin_cabin_floor_mats",
+      "standin_cabin_sill_plate__rh",
+      "standin_cabin_sill_plate",
+      "standin_cabin_kick_panel__rh",
+      "standin_cabin_kick_panel",
       "standin_cabin_door_trim__rh",
       "standin_cabin_door_trim",
       "standin_cabin_door_hardware__rh",
@@ -357,9 +366,11 @@
       "standin_cabin_quarter_trim",
       "standin_cabin_headliner",
       "standin_cabin_garnish",
+      "standin_cabin_rear_post_trim__rh",
+      "standin_cabin_rear_post_trim",
+      "standin_cabin_dome_lamp",
       "standin_cabin_sun_visors",
-      "standin_cabin_mirror",
-      "standin_cabin_dome_lamp"
+      "standin_cabin_mirror"
     ],
     "parts": {
       "engine_block_239": {
@@ -856,7 +867,7 @@
       },
       "standin_steering_column": {
         "sourced": "Column shift.",
-        "need": "Photo of the column from the driver's door.",
+        "need": "Photo of the column from the driver's door. Black to match your car. The levers and the bowl still follow photos of two other 1954 Victorias.",
         "value": 2
       },
       "steering_upper_tube_bearing_kit": {
@@ -869,7 +880,7 @@
         "value": 2
       },
       "standin_horn_ring": {
-        "need": "Photo straight on.",
+        "need": "Photo straight on. Taken from photos of two 1954 Victorias: check the bell and the half ring on your car.",
         "value": 2
       },
       "steering_horn_ring_insulator": {
@@ -1190,41 +1201,62 @@
       },
       "standin_cabin_front_seat": {
         "sourced": "Cushion edge 13.0 in above the floor, cushion 18.2 in deep, seat back 13.8 in behind the wheel. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Photo of the seat with its pattern, and the height of the seat back.",
-        "value": 2
+        "need": "Width of the cushion, height of the seat back above it, and a photo of the seat covers: their greens are only matched to the Skyhaze Green paint.",
+        "value": 1
+      },
+      "standin_cabin_seat_frame": {
+        "need": "Height of the painted skirt under the front seat, and its length.",
+        "value": 3
       },
       "standin_cabin_rear_seat": {
         "sourced": "Cushion edge 13.5 in above the floor, cushion 19.0 in deep. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Photo of the rear seat.",
-        "value": 3
+        "need": "Width of the cushion, height of the seat back, and a photo of the covers for their color.",
+        "value": 2
       },
       "standin_cabin_instrument_panel": {
-        "need": "Photo of the instrument panel straight on.",
+        "need": "Width between the doors at the strip, and the height of the strip above the floor.",
+        "value": 1
+      },
+      "standin_cabin_panel_trim": {
+        "need": "Length and height of the bright strip.",
         "value": 1
       },
       "standin_cabin_speedometer": {
-        "need": "Diameter of the dial.",
+        "sourced": "Half-round dial under a hood with a clear top, as Ford pictured it for 1954. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Width of the dial, and how far the hood stands above the panel.",
         "value": 2
       },
       "standin_cabin_gauges": {
         "sourced": "Electric fuel and temperature gauges, and lamps for charge and oil. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Photo of the instrument panel straight on.",
-        "value": 1
+        "need": "Width of the chrome frame around both gauges.",
+        "value": 2
+      },
+      "standin_cabin_panel_knobs": {
+        "need": "Photo of the knobs with their lettering, and the distance between them. What each knob does was partly guessed.",
+        "value": 3
       },
       "standin_cabin_radio": {
-        "need": "Photo of the radio.",
+        "need": "Distance between the two radio knobs.",
         "value": 3
       },
       "standin_cabin_clock": {
-        "need": "Photo of the clock.",
+        "need": "Width and height of the clock.",
         "value": 3
       },
       "standin_cabin_glove_box": {
         "need": "Width and height of the glove box door.",
         "value": 3
       },
+      "standin_cabin_ash_tray": {
+        "need": "Width of the ash tray door.",
+        "value": 3
+      },
       "standin_cabin_heater_control": {
-        "need": "Photo of the controls below the radio.",
+        "need": "Width of the heater control.",
+        "value": 3
+      },
+      "standin_cabin_speaker_grille": {
+        "need": "Width of the speaker grille.",
         "value": 3
       },
       "standin_cabin_parking_brake": {
@@ -1234,16 +1266,64 @@
       },
       "standin_cabin_pedals": {
         "sourced": "6.5 in of pedal travel. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Distance between the pedals.",
+        "need": "Distance between the pedals, and the size of each pad.",
         "value": 3
       },
       "standin_cabin_dimmer_switch": {
         "sourced": "On the toe board. Ford gives this for the Customline sedan, so a Crestline may differ."
       },
+      "standin_cabin_carpet": {
+        "need": "Photo of the carpet or mats, for their color.",
+        "value": 3
+      },
+      "standin_cabin_firewall_pad": {
+        "need": "Photo of the firewall under the panel, to see what covers it.",
+        "value": 3
+      },
+      "standin_cabin_floor_mats": {
+        "need": "Photo of the front floor.",
+        "value": 3
+      },
+      "standin_cabin_sill_plate": {
+        "need": "Length and width of the sill plate.",
+        "value": 3
+      },
       "standin_cabin_door_trim": {
         "sourced": "Follows the published shoulder and hip room. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Photo of a door panel.",
+        "need": "Height of the chrome strip and of the arm rest above the sill, and a photo of the door panel for its cloth and colors.",
         "value": 2
+      },
+      "standin_cabin_door_hardware": {
+        "need": "Distance from the front edge of the door to the window crank and to the door handle.",
+        "value": 3
+      },
+      "standin_cabin_quarter_trim": {
+        "need": "Photo of the panel beside the rear seat, for its cloth and colors.",
+        "value": 3
+      },
+      "standin_cabin_headliner": {
+        "need": "Photo of the headliner, for its color and the number of seams.",
+        "value": 3
+      },
+      "standin_cabin_garnish": {
+        "need": "Photo of the trim around the windshield from inside.",
+        "value": 3
+      },
+      "standin_cabin_rear_post_trim": {
+        "need": "Photo of the rear roof post from inside.",
+        "value": 3
+      },
+      "standin_cabin_dome_lamp": {
+        "need": "Diameter of the lamp on the rear roof post.",
+        "value": 3
+      },
+      "standin_cabin_sun_visors": {
+        "need": "Length and depth of a sun visor.",
+        "value": 3
+      },
+      "standin_cabin_mirror": {
+        "need": "Width of the mirror, and how far it hangs below the header.",
+        "value": 3
       }
     },
     "notModeled": {
