@@ -86,7 +86,7 @@ function brightwork() {
   const gapF = doorFront(41.3), gapR = doorRear(41.3);
   const windows = range(0.02, 1, 18).map((v): P3 => { const p = windowRear(v); return [p[0], p[1], p[2] + 0.15]; });
   const drip = [...range(18.3, windowRear(0)[0] + 0.5, 26).map((x): P3 => [x, railY(x) - 0.1, railZ(x) + 0.2]), ...windows], gutter: P2[] = [[-0.42, -0.1], [-0.42, 0.2], [-0.34, 0.42], [-0.18, 0.5], [-0.02, 0.44], [0.04, 0.3], [0.02, 0.16], [0.14, 0.1], [0.34, 0.12], [0.42, -0.1]];
-  const post = range(0, 1, 10).map((v): P3 => { const p = between(windshieldBase(1), header(1), v); return [p[0] - 0.4, p[1], p[2] + 0.15]; });
+  const post = range(-0.05, 1, 10).map((v): P3 => { const p = between(windshieldBase(1), header(1), v); return [p[0] - 0.4, p[1], p[2] + 0.15]; });
   const upright = (low: number, high: number, w: number) => sweep(range(0, 1, 6).map((t): P3 => { const x = mix(low, high, t), y = mix(42, railY(high) - 0.4, t); return [x, y, glassZ(y)]; }), () => [0, 0.36, 1], [[-w / 2, -0.15], [-w / 2, 0.16], [-w / 2 + 0.1, 0.26], [w / 2 - 0.1, 0.26], [w / 2, 0.16], [w / 2, -0.15]]);
   const vent = ([[28.9, 42.4], [25.2, 46.9], [21.5, 51.4], [17.9, 55.8]] as P2[]).map(([x, y]): P3 => [x, y, glassZ(y)]);
   // Wide molding with three bands: from the quarter window up the end of the roof paint, then over the rear window to the middle of the car.
@@ -103,17 +103,17 @@ function brightwork() {
   for (let i = 0; i < up.count; i++) up.setXYZ(i, up.getX(i) + un.getX(i) * 0.05, up.getY(i) + un.getY(i) * 0.05, up.getZ(i) + un.getZ(i) * 0.05);
   // Small "Victoria" on the door belt.
   const tiny = (side: 1 | -1) => strokes(VICTORIA, (u, v) => { const x = side === 1 ? -2.4 + u : 0.2 - u; return [x, innerY(x) - 0.95 + v * 0.9, side * (innerZ(x) + 0.8 - v * 0.28)]; }, 0.035);
-  const frames = [belt(30.5, gapF + 0.15, 4), belt(gapF - 0.15, gapR + 0.15, 30), belt(gapR - 0.15, corner[0] - 0.5, 24), sweep(drip, (i) => [0, i > 26 ? 0.5 : 0.1, 1], gutter), sweep(post, () => [0.35, 0.3, 1], ribs([[-0.55, 0.05, 0.26], [0.05, 0.6, 0.32]])), upright(11.2, 11.2, 0.62), upright(-16.3, -15.2, 0.55), sweep(vent, () => [0, 0.36, 1], bead(0.5, 0.3)), wide, sheet];
+  const frames = [belt(33.4, gapF + 0.15, 8), belt(gapF - 0.15, gapR + 0.15, 30), belt(gapR - 0.15, corner[0] - 0.5, 24), sweep(drip, (i) => [0, i > 26 ? 0.5 : 0.1, 1], gutter), sweep(post, () => [0.35, 0.3, 1], ribs([[-0.55, 0.05, 0.26], [0.05, 0.6, 0.32]])), upright(11.2, 11.2, 0.62), upright(-16.3, -15.2, 0.55), sweep(vent, () => [0, 0.36, 1], bead(0.5, 0.3)), wide, sheet];
   bothSides(s, "standin_body_window_trim", "chrome", [0, 14, 30], ink(C.chrome, ...frames), { need: "Photo of the molding at the foot of the rear roof post, and the height of the belt molding.", value: 2 });
   part(s, "standin_body_belt_script", "chrome", [0, 14, -34], ink(C.chrome, ...tiny(-1)), { need: "Length of the small Victoria script on the door belt and its distance from the door edge.", value: 3 });
   part(s, "standin_body_belt_script__rh", "chrome", [0, 14, 34], ink(C.chrome, ...tiny(1)));
   // Reveal moldings around the windshield and the rear window, half on the glass and half on the body.
   const fine = range(-1, 1, 60), glass = (low: (t: number) => P3, high: (t: number) => P3, at: "low" | "high", profile: P2[], out: 1 | -1, a = fine) => sweep(a.map((t) => (at === "low" ? low : high)(t)), (i) => {
-    const t = a[i], up = v3(high(t)).sub(v3(low(t))), e = 0.02, line = at === "low" ? low : high, d = v3(line(Math.min(1, t + e))).sub(v3(line(Math.max(-1, t - e)))), n = d.cross(up).normalize();
+    const t = a[i], up = v3(high(t)).sub(v3(low(t))), e = 0.02, line = at === "low" ? low : high, d = v3(line(Math.min(1.05, t + e))).sub(v3(line(Math.max(-1.05, t - e)))), n = d.cross(up).normalize();
     return (n.x * out < 0 ? n.negate() : n).toArray() as unknown as P3;
   }, profile);
   const step: P2[] = [[-0.45, -0.1], [-0.45, 0.12], [-0.36, 0.24], [-0.2, 0.32], [0, 0.34], [0.2, 0.3], [0.36, 0.2], [0.45, 0.06], [0.45, -0.1]], twin = ribs([[-0.75, -0.08, 0.3], [0.02, 0.6, 0.22]]);
-  part(s, "standin_body_glass_trim", "chrome", [0, 26, 0], ink(C.chrome, glass(windshieldBase, header, "low", step, 1), glass(windshieldBase, header, "high", step, 1), glass(rearBase, rearTop, "low", twin, -1)));
+  part(s, "standin_body_glass_trim", "chrome", [0, 26, 0], ink(C.chrome, glass(windshieldBase, header, "low", step, 1, range(-1.035, 1.035, 60)), glass(windshieldBase, header, "high", step, 1), glass(rearBase, rearTop, "low", twin, -1)));
 
   grille();
   // Bumpers, with their guards. The rear ones are drawn facing forward and turned around.
