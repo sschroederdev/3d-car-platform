@@ -239,10 +239,14 @@
       "light_switch",
       "standin_headlamp__rh",
       "standin_headlamp",
+      "standin_headlamp_lens__rh",
+      "standin_headlamp_lens",
       "standin_headlamp_ring__rh",
       "standin_headlamp_ring",
       "tail_r",
       "tail_l",
+      "standin_tail_lamp_trim__rh",
+      "standin_tail_lamp_trim",
       "standin_body_front_fender__rh",
       "standin_body_front_fender",
       "standin_body_door__rh",
@@ -279,14 +283,21 @@
       "standin_body_side_trim",
       "standin_body_window_trim__rh",
       "standin_body_window_trim",
+      "standin_body_belt_script",
+      "standin_body_belt_script__rh",
       "standin_body_glass_trim",
       "standin_body_grille",
+      "standin_parking_lamp_lens__rh",
+      "standin_parking_lamp_lens",
       "standin_body_front_bumper",
       "standin_body_rear_bumper",
       "standin_body_plate",
       "standin_body_hood_ornament",
       "standin_body_door_handle__rh",
       "standin_body_door_handle",
+      "standin_body_mirror",
+      "standin_body_wiper__rh",
+      "standin_body_wiper",
       "body_crestline_script",
       "body_crestline_script__rh",
       "body_crest_emblem",
@@ -979,16 +990,22 @@
         "value": 1
       },
       "standin_headlamp": {
-        "sourced": "Two 4030 sealed beam lamps."
+        "sourced": "Two 4030 sealed beam lamps. Height and distance from the center line are Ford's, shop manual page 159.",
+        "need": "How far the front of the lamp sits behind the edge of the headlamp door.",
+        "value": 3
+      },
+      "standin_headlamp_ring": {
+        "need": "Outside diameter and depth of the painted headlamp door.",
+        "value": 2
       },
       "tail_r": {
         "sourced": "One 1154 bulb for tail, stop and turn.",
-        "need": "Outside diameter of the chrome ring and how far the lens stands out.",
+        "need": "Outside diameter of the chrome band and how far the lens stands out.",
         "value": 2
       },
       "tail_l": {
         "sourced": "One 1154 bulb for tail, stop and turn.",
-        "need": "Outside diameter of the chrome ring and how far the lens stands out.",
+        "need": "Outside diameter of the chrome band and how far the lens stands out.",
         "value": 2
       },
       "standin_body_front_fender": {
@@ -1038,22 +1055,53 @@
         "value": 3
       },
       "standin_body_side_trim": {
-        "sourced": "Follows the published width over the moldings. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Photo of the trim behind the door.",
+        "need": "Height of the molding on the door and at the tail lamp, and a straight-on photo of the wedge behind the door and of the stone shield.",
         "value": 2
       },
+      "standin_body_window_trim": {
+        "need": "Photo of the molding at the foot of the rear roof post, and the height of the belt molding.",
+        "value": 2
+      },
+      "standin_body_belt_script": {
+        "need": "Length of the small Victoria script on the door belt and its distance from the door edge.",
+        "value": 3
+      },
       "standin_body_grille": {
-        "need": "Photo straight from the front.",
+        "need": "Photo straight from the front, the height of the bar, and the outside diameter of the center ring.",
         "value": 1
+      },
+      "standin_parking_lamp_lens": {
+        "need": "Diameter of the parking lamp lens.",
+        "value": 3
       },
       "standin_body_front_bumper": {
         "sourced": "Lower edge 14.3 in above the road, guards 13.4 in, 35.1 in ahead of the front axle. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Height of the bumper face.",
-        "value": 3
+        "need": "Height of the bumper face and distance between the guards.",
+        "value": 2
       },
       "standin_body_rear_bumper": {
         "sourced": "Lower edge 12.8 in above the road, guards 12.0 in, 47.6 in behind the rear axle. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Height of the bumper face.",
+        "need": "Height of the bumper face and distance between the guards.",
+        "value": 2
+      },
+      "standin_body_plate": {
+        "need": "Photo of the plate bracket.",
+        "value": 3
+      },
+      "standin_body_hood_ornament": {
+        "need": "Length of the ornament and its distance from the front edge of the hood.",
+        "value": 3
+      },
+      "standin_body_door_handle": {
+        "need": "Distance from the handle to the rear edge of the door and to the belt molding.",
+        "value": 3
+      },
+      "standin_body_mirror": {
+        "need": "Whether your car has an outside mirror, on which side, and its diameter.",
+        "value": 3
+      },
+      "standin_body_wiper": {
+        "need": "Length of the wiper arm and blade.",
         "value": 3
       },
       "body_crestline_script": {
@@ -1067,7 +1115,7 @@
         "value": 2
       },
       "body_hood_emblem_bezel": {
-        "need": "Height and width of the bezel.",
+        "need": "Height and width of the crest and its distance from the front edge of the hood.",
         "value": 3
       },
       "body_fender_emblem_v8": {

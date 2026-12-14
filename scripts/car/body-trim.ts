@@ -1,98 +1,206 @@
-// Crestline Victoria hardtop (60B): chrome, grille, bumpers, lamps, emblems and seals. They sit on the surfaces exported by body.ts.
+// Crestline Victoria hardtop (60B): chrome, grille, bumpers, emblems and seals. Most are solids from solidcraft/trim-parts.ts; moldings that
+// have to follow the body are swept here along the surfaces body.ts exports, and loose pieces are set down on its panels, so they move with it.
 // Widths, bumper heights and overhangs are from Ford's 1954 sheet. The rest is estimated from photos. None of it comes from another 3D model.
-import { C, beam, bothSides, box, cyl, deg, fuse, ink, lathe, mirror, notModeled, part, pipe, rrect, skin, slab, spring, turn, type Geo, type P2, type P3 } from "./kit";
-import { DARK, T, arch, between, bottom, clamp, curve, flipZ, glassEdge, glassZ, header, innerY, innerZ, mix, onSide, railY, railZ, range, rearBase, rearTop, reverse, sideZ, windowRear, windshieldBase } from "./body";
-import { XR, X_FRONT, X_REAR } from "./layout";
+import * as THREE from "three";
+import { C, bothSides, box, cyl, beam, deg, entries, flip, fuse, ink, lathe, mirror, move, notModeled, part, pipe, skin, soft, solid, spring, turn, v3, type Geo, type P2, type P3 } from "./kit";
+import { DARK, FRONT_OPENING, REAR_OPENING, between, bottom, curve, doorFront, doorRear, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, mix, noseX, onSide, railY, railZ, range, rearBase, rearTop, roofEnd, sideZ, windowRear, windshieldBase } from "./body";
 
 const s = "body";
+/** Grille lamps, from photos: center of the right parking lamp at the front edge of its ring, and the front of the ring in the middle. */
+const PARKING: P3 = [84.6, 23.3, 29.8], RING: P3 = [90.4, 23.4, 0];
 
-function brightwork() {
-  const bar = (pts: P3[], h: number, w = 0.4) => skin([[-0.5, -0.1], [-0.42, 0.55], [-0.2, 0.92], [0.05, 1], [0.3, 0.8], [0.45, 0.4], [0.5, -0.1]].map(([v, d]) => pts.map(([x, y, z]): P3 => [x, y + v * h, z + d * w])));
-  // Side molding with the dip behind the door, sill strip, stone shields and gold panel.
-  const line = curve([75, 31.8], [30, 30.8], [0, 29.6], [-30, 28.6], [-85, 27.1], [-93, 26.9]);
-  const patch = (a: P2, b: P2, c: P2, d: P2, lift: number, n = 6) => skin(range(0, 1, n).map((v) => range(0, 1, 4).map((u): P3 => onSide(mix(mix(a[0], b[0], u), mix(d[0], c[0], u), v), mix(mix(a[1], b[1], u), mix(d[1], c[1], u), v), lift))));
-  const wedge: P2[] = [[-16.7, 0.3], [-18.6, 0.7], [-20.4, 1.5], [-22.0, 2.7], [-23.3, 4.0], [-24.2, 4.0], [-24.6, 2.9], [-25.4, 1.6], [-26.4, 0.8], [-28.0, 0.3]];
-  const ridge = (p: P2[], r = 0.2) => fuse(p.slice(1).map((b, i) => pipe(range(0, 1, 2).map((t) => onSide(mix(p[i][0], b[0], t), mix(p[i][1], b[1], t), 0.12)), r, 4, 8)));
-  const run = (a: number, b: number, n: number) => range(a, b, n).map((x) => onSide(x, line(x), 0.12));
-  bothSides(s, "standin_body_side_trim", "chrome", [0, 0, 44], [
-    ink(C.chrome, bar(run(75, -93, 60), 0.95), bar(range(43, -42, 18).map((x) => onSide(x, 10.7, 0.15)), 2.2, 0.5),
-      // Wedge behind the door, under the molding.
-      skin(range(0, 1, 4).map((v) => wedge.map(([x, drop]) => onSide(x, line(x) - drop * v, 0.08)))), ridge(wedge.map(([x, drop]): P2 => [x, line(x) - drop]), 0.14),
-      // Stone shield ahead of the rear wheel: a framed panel and three rounded bars.
-      patch([-27.5, 17.6], [-31.7, 17.4], [-35.1, 12.8], [-31.1, 12.9], 0.17, 8), ridge([[-31.1, 12.9], [-27.4, 17.65], [-31.2, 17.5], [-32.0, 17.1], [-35.2, 12.7], [-31.1, 12.9]]), ...[0, 1, 2].map((k) => ridge([[-32.5 - k * 1.4, 17.45], [-33.2 - k * 1.4, 17.1], [-36.6 - k * 1.4, 12.75]]))),
-  ], { sourced: "Follows the published width over the moldings.", need: "Photo of the trim behind the door.", value: 2 });
-  // Belt, drip rail, window frames and the panel under the rear roof post.
-  const belt = (a: number, b: number) => range(a, b, 12).map((x): P3 => [x, innerY(x) + 0.15, innerZ(x) + 0.1]), tube = (p: P3[], r: number, n = p.length * 3) => pipe(p, r, n, 6);
-  const post: P3[] = range(0, 1, 6).map((v) => { const p = between([31.2, 43.8, 30.3], [18.3, 57.5, 24.6], v); return [p[0] - 0.4, p[1], p[2] + 0.15]; });
-  bothSides(s, "standin_body_window_trim", "chrome", [0, 14, 30], ink(C.chrome, tube(belt(30.5, -38), 0.42, 30), tube(range(18.3, -16, 12).map((x): P3 => [x, railY(x) - 0.1, railZ(x) + 0.25]), 0.36, 24), tube(range(0.02, 1, 10).map((v) => { const p = windowRear(v); return [p[0], p[1], p[2] + 0.15]; }), 0.36, 24), tube(post, 0.5, 10),
-    tube(range(42.2, 56.9, 4).map((y): P3 => [11, y, glassZ(y) + 0.1]), 0.34, 8), tube(range(42.2, 57.1, 4).map((y): P3 => [-16.6, y, glassZ(y) + 0.1]), 0.3, 8), tube([[29.8, 42.7, 31], [24, 50.2, 28.2], [18, 56.6, 25.4]], 0.28, 8), tube(range(0, 1, 10).map((v) => { const p = glassEdge(v); return [p[0] + 0.3, p[1], p[2] + 0.3]; }), 0.42, 24)));
-  part(s, "standin_body_glass_trim", "chrome", [0, 26, 0], ink(C.chrome, tube(T.map((t) => { const p = windshieldBase(t); return [p[0] + 0.15, p[1] + 0.15, p[2]]; }), 0.4, 48), tube(T.map((t) => { const p = header(t); return [p[0] + 0.3, p[1] + 0.05, p[2]]; }), 0.4, 48), tube(T.map((t) => { const p = rearBase(t); return [p[0], p[1] + 0.1, p[2]]; }), 0.45, 60), tube(T.map((t) => { const p = rearTop(t); return [p[0] - 0.2, p[1] + 0.1, p[2]]; }), 0.4, 48)));
-
-  // Grille: one bar with a ringed center, two spinners, round parking lamps, ends wrapped around the fenders.
-  const barY = 25.4, barX = curve([0, 89], [14, 88], [24, 86.2], [30, 83.6], [34, 80.6], [35.4, 78]);
-  const half = [...range(0, 30, 10), 32, 34, 35.4].map((z): P3 => [barX(z) - 0.8, barY, z]), whole = [...reverse(half).map(flipZ), ...half.slice(1)];
-  const bullet = (z: number, r: number, l: number) => lathe([[r * 1.25, 0.3], [r * 1.32, 0.9], [r * 1.18, 1.3], [r * 0.95, 1.1], [r * 0.9, 1.2], [r * 0.72, l * 0.6], [r * 0.4, l * 0.9], [0, l]], [barX(Math.abs(z)) - 0.6, barY, z], "x", 32);
-  part(s, "standin_body_grille", "chrome", [30, 0, 0], [
-    ink(C.chrome, skin([[-1.7, -0.9], [-1.5, 0.5], [0, 1.1], [1.5, 0.5], [1.7, -0.9]].map(([y, d]) => whole.map(([x, yy, z]): P3 => { const k = clamp((Math.abs(z) - 24) / 10); return [x + d * (1 - k * 0.8), yy + y, z + Math.sign(z) * d * k * 0.9]; }))), bullet(0, 3.1, 4.4), bullet(11.5, 1.3, 2.6), bullet(-11.5, 1.3, 2.6),
-      ...[-1, 1].map((k) => lathe([[1.9, 0.6], [2.2, 1.3], [2.5, 0.9], [2.6, 0]], [barX(27) - 0.4, barY, k * 27], [0.9, 0, k * 0.42], 28)), pipe(range(-23, 23, 20).map((z): P3 => [88.4 - 3.4 * (z / 22.3) ** 2 - 1.2, 31.6, z]), 0.45, 40, 8), pipe(range(-23, 23, 20).map((z): P3 => [88.4 - 3.4 * (z / 22.3) ** 2 - 3.0, 20.5, z]), 0.4, 40, 8)),
-    ink(0xf3ecd8, ...[-1, 1].map((k) => lathe([[1.95, 0.6], [1.6, 1.15], [0.8, 1.45], [0, 1.5]], [barX(27) - 0.4, barY, k * 27], [0.9, 0, k * 0.42], 24))),
-  ], { need: "Photo straight from the front.", value: 1 });
-
-  // Bumpers: ends, guards and heights follow the published overhangs and ground clearances.
-  const bumper = (xs: [number, number][], y0: number, y1: number, dir: 1 | -1) => {
-    const p = [...xs.slice(1).reverse().map(([x, z]): P2 => [x, -z]), ...xs.map(([x, z]): P2 => [x, z])], n = p.map((_, i) => { const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [((b[1] - a[1]) / l) * dir, (-(b[0] - a[0]) / l) * dir]; });
-    return skin([[0, -1.6], [0.03, -0.5], [0.2, 0.55], [0.42, 0.9], [0.62, 0.62], [0.8, 0.95], [0.95, 0.3], [1, -1.2]].map(([v, d]) => p.map(([x, z], i): P3 => [x + n[i][0] * d * dir, mix(y0, y1, v), z + n[i][1] * d * dir])));
-  };
-  const guard = (x: number, y0: number, y1: number, z: number, d: 1 | -1) => skin(range(0, 1, 8).map((v) => range(-1, 1, 8).map((u): P3 => { const r = Math.sin(Math.PI * clamp(0.06 + v * 0.88)) ** 0.45; return [x - d * (3.4 - 3.4 * Math.sqrt(1 - (u * 0.97) ** 2) * r), mix(y0, y1, v), z + u * 1.55 * (0.75 + 0.25 * r)]; })));
-  part(s, "standin_body_front_bumper", "chrome", [44, -6, 0], ink(C.chrome, bumper([[90.6, 0], [90.4, 8], [89.8, 16], [88.6, 23], [86.4, 29], [82.8, 33.6], [78, 35.8], [73.5, 36.15]], 14.3, 20.4, 1), ...[-14, 14].map((z) => guard(X_FRONT, 13.4, 23.4, z, 1))), { sourced: "Lower edge 14.3 in above the road, guards 13.4 in, 35.1 in ahead of the front axle.", need: "Height of the bumper face.", value: 3 });
-  part(s, "standin_body_rear_bumper", "chrome", [-44, -6, 0], ink(C.chrome, bumper([[-103.2, 0], [-103, 8], [-102.5, 16], [-101.6, 24], [-99.8, 30], [-96.6, 34], [-92, 35.4], [-87.5, 35.5]], 12.8, 19, -1), ...[-17, 17].map((z) => guard(X_REAR, 12.0, 21.6, z, -1))), { sourced: "Lower edge 12.8 in above the road, guards 12.0 in, 47.6 in behind the rear axle.", need: "Height of the bumper face.", value: 3 });
-  part(s, "standin_body_plate", "paint", [-40, 4, 0], [ink(0xf0ead6, slab(rrect(12, 6, 0.4, 3, 0, 25.4), "x", -98.6, 0.06)), ink(C.chrome, pipe([...rrect(12.4, 6.4, 0.5, 3, 0, 25.4), [6.2, 28.1] as P2].map(([z, y]): P3 => [-98.5, y, z]), 0.14, 50, 6), box([-98.3, 29.2, 0], [1.0, 0.9, 3], 0.25))]);
-
-  // Hood ornament, door handles and locks.
-  part(s, "standin_body_hood_ornament", "chrome", [18, 44, 0], ink(C.chrome, lathe([[0, 0], [0.3, 0.4], [0.55, 1.8], [0.6, 4], [0.45, 7], [0.2, 9.5], [0, 10]], [88.9, 44.3, 0], [-1, 0.14, 0], 20), skin([[83, 45.3, 0.4], [80.5, 45.7, 3.6], [78.6, 46.0, 5.6]].map(([x, y, z]) => [0, 1].map((t): P3 => [x - t * 2.4, y, z]))), skin([[83, 45.3, -0.4], [80.5, 45.7, -3.6], [78.6, 46.0, -5.6]].map(([x, y, z]) => [0, 1].map((t): P3 => [x - t * 2.4, y, z]))), box([81.4, 44.3, 0], [4.8, 1.5, 0.8], 0.25)));
-  bothSides(s, "standin_body_door_handle", "chrome", [0, 0, 52], ink(C.chrome, beam([[-9.2, 37.6, sideZ(-9, 37.6) + 0.2], [-9.6, 37.6, sideZ(-9, 37.6) + 1.5], [-14.6, 37.5, sideZ(-14.6, 37.5) + 1.5]], 0.45, 0.8), lathe([[0.75, 0], [0.8, 0.4], [0.5, 0.9], [0, 1.0]], onSide(-14.4, 37.4), "z", 18), lathe([[0.5, 0], [0.48, 0.2], [0, 0.25]], onSide(-13.6, 34.4), "z", 16)));
+// ---- placing things on the body ----
+interface Spot { p: THREE.Vector3; n: THREE.Vector3 }
+/** Where a straight line first meets a panel that body.ts has already added, and the direction facing back out. */
+function spot(panel: string, from: P3, dir: P3): Spot | undefined {
+  const e = entries.find((q) => q.name === panel);
+  if (!e) throw new Error(`${panel} has to be built before the trim`);
+  const d = v3(dir).normalize(), hit = new THREE.Raycaster(v3(from), d).intersectObject(new THREE.Mesh(e.geometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })))[0];
+  if (!hit) return;
+  const n = hit.face!.normal.clone();
+  return { p: hit.point, n: n.dot(d) > 0 ? n.negate() : n };
+}
+function on(panel: string, from: P3, dir: P3): Spot {
+  const h = spot(panel, from, dir);
+  if (!h) throw new Error(`nothing of ${panel} in line with ${from}`);
+  return h;
+}
+/** Sets a shape down on a spot: its own `face` axis points off the panel, its y axis stays as upright (or as close to `up`) as it can. */
+function seat(g: Geo, { p, n }: Spot, face: "x" | "y" | "z", lift = 0, up: P3 = [0, 1, 0]): Geo {
+  const u = v3(up).addScaledVector(n, -n.dot(v3(up))).normalize(), side = u.clone().cross(n);
+  const m = face === "x" ? new THREE.Matrix4().makeBasis(n, u, side.clone().negate()) : face === "z" ? new THREE.Matrix4().makeBasis(side, u, n) : new THREE.Matrix4().makeBasis(u, n, u.clone().cross(n));
+  return g.applyMatrix4(m.setPosition(p.clone().addScaledVector(n, lift)));
+}
+/** Moves every point of a shape drawn flat onto a curved surface. */
+function wrap(g: Geo, to: (x: number, y: number, z: number) => P3): Geo {
+  const p = g.getAttribute("position");
+  for (let i = 0; i < p.count; i++) p.setXYZ(i, ...(to(p.getX(i), p.getY(i), p.getZ(i)) as [number, number, number]));
+  return soft(g);
 }
 
-/** Text strokes as [right, up] with lower-case letters one unit high. */
-const SCRIPT: P2[][] = [
-  [[1.5, 1.7], [1.1, 2.05], [0.5, 1.7], [0.2, 0.9], [0.5, 0.15], [1.1, 0.05], [1.6, 0.4], [1.95, 1.08], [2.1, 0.98], [2.38, 0.95], [2.35, 0.3], [2.55, 0.05], [2.85, 0.35], [3.2, 0.78], [3.12, 1.04], [2.9, 0.88], [2.88, 0.35], [3.15, 0.04], [3.5, 0.3],
-    [3.86, 1.05], [4.06, 0.5], [3.94, 0.06], [3.66, 0.12], [4.05, 0.1], [4.35, 0.4], [4.68, 1.2], [4.82, 1.95], [4.66, 1.0], [4.66, 0.2], [4.86, 0.04], [5.12, 0.35], [5.5, 1.4], [5.5, 2.12], [5.3, 1.95], [5.26, 0.6], [5.42, 0.06], [5.7, 0.35], [5.94, 1.0], [5.92, 0.3], [6.07, 0.05],
-    [6.3, 0.35], [6.46, 1.0], [6.46, 0.05], [6.68, 0.78], [6.95, 1.0], [7.06, 0.6], [7.02, 0.15], [7.2, 0.05], [7.48, 0.35], [7.85, 0.78], [7.78, 1.04], [7.56, 0.88], [7.54, 0.35], [7.85, 0.04], [8.5, 0.4]],
-  [[4.35, 1.4], [5.15, 1.45]], [[5.98, 1.42], [6.04, 1.52]],
+// ---- moldings ----
+const facing = (g: Geo, d: THREE.Vector3) => { const n = g.getAttribute("normal"), q = new THREE.Vector3(); for (let i = 0; i < n.count; i++) q.add(new THREE.Vector3(n.getX(i), n.getY(i), n.getZ(i))); return q.dot(d) < 0 ? flip(g) : g; };
+/** Skin over rows of points with both ends closed. `out` is roughly the side one sees. */
+function molding(rows: P3[][], out: P3): Geo {
+  const cap = (row: P3[], d: THREE.Vector3) => { const c = row.reduce((a, b) => a.add(v3(b)), new THREE.Vector3()).divideScalar(row.length).toArray() as unknown as P3; return facing(skin([row, row.map(() => c)]), d); };
+  const a = v3(rows[0][0]), b = v3(rows[rows.length - 1][0]), along = v3(rows[1][0]).sub(a), end = b.clone().sub(v3(rows[rows.length - 2][0]));
+  return soft(fuse([facing(skin(rows), v3(out)), cap(rows[0], along.negate()), cap(rows[rows.length - 1], end)]));
+}
+type Profile = readonly P2[] | ((i: number) => readonly P2[]);
+/** Profile of [across, off the surface] carried along a path; `off` is the direction away from the surface at each point. */
+function sweep(path: readonly P3[], off: (i: number) => P3, profile: Profile): Geo {
+  const rows = path.map((p, i) => {
+    const d = v3(path[Math.min(i + 1, path.length - 1)]).sub(v3(path[Math.max(i - 1, 0)])).normalize(), o = v3(off(i)), n = o.addScaledVector(d, -o.dot(d)).normalize(), u = n.clone().cross(d);
+    return (typeof profile === "function" ? profile(i) : profile).map(([a, b]) => v3(p).addScaledVector(u, a).addScaledVector(n, b).toArray() as unknown as P3);
+  });
+  return molding(rows, off(Math.floor(path.length / 2)));
+}
+/** Profile of ribs side by side, each as [from, to, height], resting on the surface. */
+const ribs = (list: readonly (readonly [number, number, number])[], n = 8, foot = -0.12): P2[] => [[list[0][0], foot], ...list.flatMap(([a, b, h]) => range(0, Math.PI, n).map((t): P2 => [(a + b) / 2 - (Math.cos(t) * (b - a)) / 2, 0.05 + h * Math.sin(t) ** 0.8])), [list[list.length - 1][1], foot]];
+/** Half round bead of a width and height. */
+const bead = (w: number, h: number) => ribs([[-w / 2, w / 2, h - 0.05]], 10);
+const offSide = (x: number, y: number): P3 => [(sideZ(x - 0.5, y) - sideZ(x + 0.5, y)), (sideZ(x, y - 0.5) - sideZ(x, y + 0.5)), 1];
+const length = (a: P3, b: P3) => v3(a).distanceTo(v3(b));
+
+function brightwork() {
+  // Side molding: two ribs with a groove between, 1.7 in tall at the front and slimmer toward the tail. Behind the door the skin steps out
+  // just below it, so there it stands on the step with a deeper upper edge.
+  const line = curve([75, 31.0], [30.6, 30.3], [0, 29.65], [-15.9, 29.35], [-27.3, 28.95], [-52.5, 28.45], [-89, 27.4]), tall = curve([72, 1.7], [-15, 1.65], [-40, 1.35], [-89, 1.1]);
+  const trim = (a: number, b: number, n: number) => { const X = range(a, b, n); return sweep(X.map((x) => [x, line(x), Math.max(...[-0.5, 0, 0.5].map((k) => sideZ(x, line(x) + k * tall(x))))]), (i) => [offSide(X[i], line(X[i]))[0], 0.03, 1], (i) => { const h = tall(X[i]); return ribs([[-0.5 * h, -0.05 * h, 0.22], [0.05 * h, 0.5 * h, 0.3]], 8, X[i] < -24 ? -0.9 : -0.2); }); };
+  // Pointed front end.
+  const tip = molding(range(0, 1, 5).map((t) => { const x = 72.6 + 2.6 * t, k = 1 - t ** 1.6; return ribs([[-0.85, -0.085, 0.22], [0.085, 0.85, 0.3]]).map(([u, d]): P3 => onSide(x, line(x) + 0.25 * t + u * Math.max(0.04, k), d * Math.max(0.2, k))); }), [0, 0, 1]);
+  const under = curve([-15.9, 0], [-18.4, 0.5], [-20.7, 1.35], [-22.1, 2.5], [-22.96, 3.35], [-23.8, 2.95], [-24.4, 1.9], [-24.95, 1.0], [-26.0, 0.45], [-27.3, 0.05]);
+  const X = range(-15.9, -27.3, 36), low = (x: number) => line(x) - tall(x) / 2 - under(x), edge = X.map((x) => onSide(x, low(x)));
+  const wedge = [molding(X.map((x) => range(0, 1, 6).map((v) => onSide(x, mix(line(x) - tall(x) * 0.4, low(x), v), 0.1 + 0.1 * (2 * v - 1) ** 2))), [0, 0, 1]), sweep(edge, (i) => offSide(X[i], low(X[i])), bead(0.3, 0.26))];
+  // Rocker molding under the door: a convex upper half over four fine ribs.
+  const sillY = bottom(0) + 0.45, rocker = ribs([[0.15, 1.15, 0.42], [-0.15, 0.15, 0.16], [-0.46, -0.15, 0.16], [-0.77, -0.46, 0.16], [-1.15, -0.77, 0.14]]), R = range(FRONT_OPENING[0][0] - 0.8, REAR_OPENING[13][0] + 0.4, 40);
+  bothSides(s, "standin_body_side_trim", "chrome", [0, 0, 44], ink(C.chrome, tip, trim(72.6, 30.95, 30), trim(30.65, -16.15, 36), trim(-16.45, -27.2, 10), trim(-27.3, -88.6, 48), ...wedge,
+    sweep(R.map((x) => onSide(x, sillY)), (i) => offSide(R[i], sillY), rocker), wrap(solid("stoneShield"), (x, y, z) => onSide(x, y, z))),
+  { need: "Height of the molding on the door and at the tail lamp, and a straight-on photo of the wedge behind the door and of the stone shield.", value: 2 });
+
+  // Belt cap, drip rail, window frames, and the molding and panel where the roof post meets the body.
+  const cap: P2[] = [[0.2, -1.2], [0.75, -1.15], [0.84, -0.98], [0.78, -0.75], [0.62, -0.45], [0.52, -0.2], [0.36, 0.1], [0.16, 0.27], [-0.1, 0.32], [-0.3, 0.2]];
+  // Past the side windows it rises to the lower corner of the rear window.
+  const corner = rearBase(1), rise = (x: number) => Math.max(0, Math.min(1, (x + 37) / (corner[0] + 37))) ** 1.6;
+  const belt = (a: number, b: number, n: number) => molding(range(a, b, n).map((x) => cap.map(([dz, dy]): P3 => [x, mix(innerY(x), corner[1] + 0.5, rise(x)) + dy, mix(innerZ(x), corner[2], rise(x)) + dz])), [0, 0.4, 1]);
+  const gapF = doorFront(41.3), gapR = doorRear(41.3);
+  const windows = range(0.02, 1, 18).map((v): P3 => { const p = windowRear(v); return [p[0], p[1], p[2] + 0.15]; });
+  const drip = [...range(18.3, windowRear(0)[0] + 0.5, 26).map((x): P3 => [x, railY(x) - 0.1, railZ(x) + 0.2]), ...windows], gutter: P2[] = [[-0.42, -0.1], [-0.42, 0.2], [-0.34, 0.42], [-0.18, 0.5], [-0.02, 0.44], [0.04, 0.3], [0.02, 0.16], [0.14, 0.1], [0.34, 0.12], [0.42, -0.1]];
+  const post = range(-0.05, 1, 10).map((v): P3 => { const p = between(windshieldBase(1), header(1), v); return [p[0] - 0.4, p[1], p[2] + 0.15]; });
+  const upright = (low: number, high: number, w: number) => sweep(range(0, 1, 6).map((t): P3 => { const x = mix(low, high, t), y = mix(42, railY(high) - 0.4, t); return [x, y, glassZ(y)]; }), () => [0, 0.36, 1], [[-w / 2, -0.15], [-w / 2, 0.16], [-w / 2 + 0.1, 0.26], [w / 2 - 0.1, 0.26], [w / 2, 0.16], [w / 2, -0.15]]);
+  const vent = ([[28.9, 42.4], [25.2, 46.9], [21.5, 51.4], [17.9, 55.8]] as P2[]).map(([x, y]): P3 => [x, y, glassZ(y)]);
+  // Wide molding with three bands: from the quarter window up the end of the roof paint, then over the rear window to the middle of the car.
+  const bands = ribs([[-0.15, 0.5, 0.26], [0.5, 1.08, 0.2], [1.08, 1.75, 0.26]]), end = [...range(1, 0, 26).map(roofEnd), ...range(0, 1, 34).slice(1).map((q) => rearTop(1 - q * q))];
+  const wide = molding(end.map((p, i) => {
+    const d = v3(end[Math.min(i + 1, end.length - 1)]).sub(v3(end[Math.max(i - 1, 0)])).normalize(), n = new THREE.Vector3(0, p[1] - 36, p[2]).normalize(), e = n.clone().cross(d).normalize();
+    if (e.x < 0) e.negate();
+    // How far the roof skin lies above or below a straight line out from the edge.
+    const rise = (u: number) => { const q = v3(p).addScaledVector(e, u), from = q.clone().addScaledVector(n, 6), h = spot("standin_body_roof", from.toArray() as unknown as P3, n.clone().negate().toArray() as unknown as P3); return h ? h.p.sub(q).dot(n) : 0; }, a = rise(0.5), b = rise(1.6);
+    return bands.map(([u, lift]) => v3(p).addScaledVector(e, u).addScaledVector(n, a + ((b - a) * (u - 0.5)) / 1.1 + lift).toArray() as unknown as P3);
+  }), [-0.3, 0.6, 0.8]);
+  // Chrome over the panel at the foot of the post.
+  const sheet = entries.find((e) => e.name === "standin_body_roof_post__rh")!.geometry.clone(), up = sheet.getAttribute("position"), un = sheet.getAttribute("normal");
+  for (let i = 0; i < up.count; i++) up.setXYZ(i, up.getX(i) + un.getX(i) * 0.05, up.getY(i) + un.getY(i) * 0.05, up.getZ(i) + un.getZ(i) * 0.05);
+  // Small "Victoria" on the door belt.
+  const tiny = (side: 1 | -1) => strokes(VICTORIA, (u, v) => { const x = side === 1 ? -2.4 + u : 0.2 - u; return [x, innerY(x) - 0.95 + v * 0.9, side * (innerZ(x) + 0.8 - v * 0.28)]; }, 0.035);
+  const frames = [belt(33.4, gapF + 0.15, 8), belt(gapF - 0.15, gapR + 0.15, 30), belt(gapR - 0.15, corner[0] - 0.5, 24), sweep(drip, (i) => [0, i > 26 ? 0.5 : 0.1, 1], gutter), sweep(post, () => [0.35, 0.3, 1], ribs([[-0.55, 0.05, 0.26], [0.05, 0.6, 0.32]])), upright(11.2, 11.2, 0.62), upright(-16.3, -15.2, 0.55), sweep(vent, () => [0, 0.36, 1], bead(0.5, 0.3)), wide, sheet];
+  bothSides(s, "standin_body_window_trim", "chrome", [0, 14, 30], ink(C.chrome, ...frames), { need: "Photo of the molding at the foot of the rear roof post, and the height of the belt molding.", value: 2 });
+  part(s, "standin_body_belt_script", "chrome", [0, 14, -34], ink(C.chrome, ...tiny(-1)), { need: "Length of the small Victoria script on the door belt and its distance from the door edge.", value: 3 });
+  part(s, "standin_body_belt_script__rh", "chrome", [0, 14, 34], ink(C.chrome, ...tiny(1)));
+  // Reveal moldings around the windshield and the rear window, half on the glass and half on the body.
+  const fine = range(-1, 1, 60), glass = (low: (t: number) => P3, high: (t: number) => P3, at: "low" | "high", profile: P2[], out: 1 | -1, a = fine) => sweep(a.map((t) => (at === "low" ? low : high)(t)), (i) => {
+    const t = a[i], up = v3(high(t)).sub(v3(low(t))), e = 0.02, line = at === "low" ? low : high, d = v3(line(Math.min(1.05, t + e))).sub(v3(line(Math.max(-1.05, t - e)))), n = d.cross(up).normalize();
+    return (n.x * out < 0 ? n.negate() : n).toArray() as unknown as P3;
+  }, profile);
+  const step: P2[] = [[-0.45, -0.1], [-0.45, 0.12], [-0.36, 0.24], [-0.2, 0.32], [0, 0.34], [0.2, 0.3], [0.36, 0.2], [0.45, 0.06], [0.45, -0.1]], twin = ribs([[-0.75, -0.08, 0.3], [0.02, 0.6, 0.22]]);
+  part(s, "standin_body_glass_trim", "chrome", [0, 26, 0], ink(C.chrome, glass(windshieldBase, header, "low", step, 1, range(-1.035, 1.035, 60)), glass(windshieldBase, header, "high", step, 1), glass(rearBase, rearTop, "low", twin, -1)));
+
+  grille();
+  // Bumpers, with their guards. The rear ones are drawn facing forward and turned around.
+  const pair = (name: string, z = 0) => { const g = move(solid(name), [0, 0, z]); return [g, mirror(g)]; }, around = (g: Geo) => turn(g, "y", Math.PI);
+  part(s, "standin_body_front_bumper", "chrome", [44, -6, 0], [...pair("frontBumper"), ...pair("frontGuard", 15.2)], { sourced: "Lower edge 14.3 in above the road, guards 13.4 in, 35.1 in ahead of the front axle.", need: "Height of the bumper face and distance between the guards.", value: 2 });
+  part(s, "standin_body_rear_bumper", "chrome", [-44, -6, 0], [...pair("rearBumper"), ...pair("rearGuard", 20)].map(around), { sourced: "Lower edge 12.8 in above the road, guards 12.0 in, 47.6 in behind the rear axle.", need: "Height of the bumper face and distance between the guards.", value: 2 });
+  part(s, "standin_body_plate", "steel", [-40, 4, 0], move(around(solid("plate")), [-98.3, 22.5, 0]), { need: "Photo of the plate bracket.", value: 3 });
+
+  // Hood ornament, door handles and locks, mirror, wipers.
+  const hood = on("standin_body_hood", [78, 80, 0], [0, -1, 0]);
+  part(s, "standin_body_hood_ornament", "chrome", [18, 44, 0], seat(solid("hoodRocket"), { p: hood.p, n: hood.n.setZ(0).normalize() }, "y", 0.3, [1, 0, 0]), { need: "Length of the ornament and its distance from the front edge of the hood.", value: 3 });
+  const door = (x: number, y: number) => on("standin_body_door__rh", [x, y, 80], [0, 0, -1]);
+  bothSides(s, "standin_body_door_handle", "chrome", [0, 0, 52], [seat(solid("doorHandle"), door(-14.4, 38.2), "z"), seat(solid("doorLock"), door(-13.7, 34.7), "z")], { need: "Distance from the handle to the rear edge of the door and to the belt molding.", value: 3 });
+  const ledge = on("standin_body_door", [25, 80, -(innerZ(25) + 1.4)], [0, -1, 0]);
+  part(s, "standin_body_mirror", "chrome", [6, 16, -40], solid("mirror").translate(ledge.p.x, ledge.p.y, ledge.p.z), { need: "Whether your car has an outside mirror, on which side, and its diameter.", value: 3 });
+  // Wipers lie along the lower edge of the glass: x runs along it, y off it, z across it.
+  const arc = range(0, 1, 200).reduce<number[]>((a, t) => [...a, a.length ? a[a.length - 1] + length(windshieldBase(t - 0.005), windshieldBase(t)) : 0], []), from = 0.65, tAt = (d: number) => { const want = arc[Math.round(from * 200)] - d, i = Math.max(1, arc.findIndex((l) => l >= want)); return (i - 1 + (want - arc[i - 1]) / (arc[i] - arc[i - 1])) / 200; };
+  const onGlass = (x: number, y: number, z: number): P3 => {
+    const t = tAt(x), a = windshieldBase(t), b = header(t), l = length(a, b), rise = -1.1 + 2.7 * Math.min(1, Math.max(0, x) / 5) + 0.12 * x, v = (rise - z) / l, p = between(a, b, v), up = v3(b).sub(v3(a)), n = v3(windshieldBase(t + 0.01)).sub(v3(windshieldBase(t - 0.01))).cross(up).normalize();
+    if (n.x < 0) n.negate();
+    return [p[0] + 0.7 * Math.sin(Math.PI * Math.max(0, v)) + n.x * (y + 0.2), p[1] + n.y * (y + 0.2), p[2] + n.z * (y + 0.2)];
+  };
+  bothSides(s, "standin_body_wiper", "steel", [14, 24, 4], wrap(solid("wiper"), onGlass), { need: "Length of the wiper arm and blade.", value: 3 });
+}
+
+function grille() {
+  const bar = solid("grilleBar"), end = solid("grilleEnd"), lamp = move(solid("parkingLamp"), PARKING);
+  // Molding around the upper edge of the opening, and the thin return along its lower edge.
+  const Z = range(-33.9, 33.9, 60);
+  const lip = sweep(Z.map((z): P3 => [noseX(Math.abs(z)) + 0.15, grilleTop(Math.abs(z)), z]), (i) => [1, 0.25, Z[i] / 90], [[-0.34, -0.5], [-0.36, 0], [-0.26, 0.2], [-0.05, 0.3], [0.14, 0.24], [0.26, 0.08], [0.3, -0.12], [0.3, -0.5]]);
+  part(s, "standin_body_grille", "chrome", [30, 0, 0], [move(solid("grilleCenter"), RING), bar, mirror(bar), end, mirror(end), lamp, mirror(lamp), ink(C.chrome, lip)], { need: "Photo straight from the front, the height of the bar, and the outside diameter of the center ring.", value: 1 });
+  bothSides(s, "standin_parking_lamp_lens", "glass", [36, 0, 0], move(solid("parkingLens"), PARKING), { need: "Diameter of the parking lamp lens.", value: 3 });
+}
+
+// ---- lettering ----
+/** Chrome in its own shadow. */
+const CAST = 0x4c4f52;
+/** Strokes of the Crestline script in inches from the start of the C and up from its foot, read off a photo. */
+const CRESTLINE: P2[][] = [
+  [[3.02, 0.89], [3.17, 1.17], [2.83, 1.26], [2.05, 1.2], [1.28, 1.01], [0.65, 0.73], [0.19, 0.39], [0, 0.11], [0.16, 0], [1.2, 0], [3.06, 0], [3.33, 0.45], [3.5, 0.4], [3.61, 0.34], [3.45, 0.03], [3.8, 0], [4.23, 0], [4.15, 0.11], [4.31, 0.34], [4.62, 0.42], [4.73, 0.3], [4.46, 0.16], [4.26, 0.11], [4.39, 0], [5.16, 0], [5.68, 0.5], [5.82, 0.19], [5.71, 0], [5.44, 0]],
+  [[5.71, 0], [6.6, 0], [8.2, 0], [9.4, 0], [10.1, 0], [11.31, 0.03]],
+  [[6.95, 0.65], [6.56, 0]], [[6.44, 0.39], [7.03, 0.39]], [[8.2, 1.09], [7.5, 0]], [[8.54, 0.42], [8.27, 0]],
+  [[9.05, 0.42], [8.82, 0]], [[8.9, 0.16], [9.2, 0.38], [9.45, 0.42], [9.4, 0.25], [9.24, 0]], [[9.98, 0.11], [10.11, 0.34], [10.45, 0.42], [10.53, 0.31], [10.14, 0.14], [10.11, 0]],
 ];
+const DOT: P2 = [8.56, 0.61];
+const VICTORIA: P2[][] = [[[0, 0.62], [0.12, 0.68], [0.2, 0.5], [0.24, 0], [0.4, 0.3], [0.62, 0.66], [0.78, 0.68]], [[0.66, 0.34], [0.6, 0.04], [0.72, 0.02]], [[1.06, 0.28], [0.96, 0.35], [0.84, 0.2], [0.88, 0.02], [1.06, 0.06]], [[1.3, 0.56], [1.18, 0.08], [1.32, 0.02]], [[1.12, 0.38], [1.42, 0.4]], [[1.6, 0.34], [1.46, 0.2], [1.52, 0.02], [1.68, 0.1], [1.66, 0.3], [1.6, 0.34]], [[1.8, 0.34], [1.78, 0.02], [1.84, 0.22], [1.98, 0.34]], [[2.1, 0.34], [2.06, 0.04], [2.16, 0.02]], [[2.5, 0.28], [2.38, 0.35], [2.26, 0.18], [2.32, 0.02], [2.46, 0.12], [2.52, 0.34], [2.5, 0.04], [2.62, 0.04]]];
+const strokes = (list: P2[][], at: (u: number, v: number) => P3, r: number): Geo[] => list.map((l) => pipe(l.map(([u, v]) => at(u, v)), r, l.length * 6, 8));
 
 function emblems() {
   // The script reads forward on both sides of the car, so the right one is not a mirror image.
-  const script = (side: 1 | -1) => ink(C.chrome, ...SCRIPT.map((stroke) => pipe(stroke.map(([u, v]): P3 => { const x = side === 1 ? -40.4 + u * 1.3 : -29.4 - u * 1.3, y = 24.7 + v * 1.25 + 0.028 * (x + 35); return [x, y, side * (sideZ(x, y) + 0.2)]; }), 0.13, stroke.length * 5, 6)));
+  const script = (side: 1 | -1) => {
+    const at = (lift: number) => (u: number, v: number): P3 => { const x = side === 1 ? -40.2 + u : -28.8 - u, y = 24.65 + v, h = on("standin_body_quarter_panel__rh", [x, y, 80], [0, 0, -1]); return [x, y, side * (h.p.z + lift)]; }, dot = (r: number, lift: number) => lathe([[0, 0.09], [r * 0.6, 0.08], [r, 0], [r, -0.14], [0, -0.14]], at(lift)(...DOT), [0, 0, side], 16);
+    // Bright face over the shaded foot of the casting, which keeps the thin strokes readable on light paint.
+    return [ink(CAST, ...strokes(CRESTLINE, at(0.04), 0.1), dot(0.12, 0.0)), ink(C.chrome, ...strokes(CRESTLINE, at(0.14), 0.066), dot(0.085, 0.1))];
+  };
   part(s, "body_crestline_script", "chrome", [-6, 0, -56], script(-1), { sourced: "Two, one on each rear quarter.", need: "Length of the script and its distance from the door.", value: 2 });
   part(s, "body_crestline_script__rh", "chrome", [-6, 0, 56], script(1));
 
-  /** Shield with three fields, facing +x and upright around the origin. */
-  const shield: P2[] = [[-0.8, 1], [0, 0.86], [0.8, 1], [0.95, 0.85], [0.86, 0], [0.55, -0.7], [0, -1.1], [-0.55, -0.7], [-0.86, 0], [-0.95, 0.85]];
-  const crest = (k: number) => [ink(C.chrome, slab(shield.map(([z, y]) => [z * k, y * k] as P2), "x", 0, 0.18 * k, { bevel: 0.05 * k })), ink(0x1c3f8c, slab([[0.08, 0.72], [0.78, 0.78], [0.72, 0.1], [0.08, 0.1]].map(([z, y]) => [z * k, y * k] as P2), "x", 0.18 * k, 0.02)), ink(C.red, slab([[-0.08, 0.72], [-0.78, 0.78], [-0.72, 0.1], [-0.08, 0.1]].map(([z, y]) => [z * k, y * k] as P2), "x", 0.18 * k, 0.02)), ink(C.black, slab([[-0.7, 0], [0.7, 0], [0.45, -0.6], [0, -0.9], [-0.45, -0.6]].map(([z, y]) => [z * k, y * k] as P2), "x", 0.18 * k, 0.02))];
-  const place = (g: Geo[], p: P3, yaw: number, pitch = 0) => fuse(g.map((h) => turn(turn(h, "z", pitch), "y", yaw).translate(p[0], p[1], p[2])));
-  // On the panel under each rear roof post, and in the middle of the rear seat back.
-  part(s, "body_crest_emblem", "chrome", [-4, 14, 0], [place(crest(0.95), [-41.2, 46.2, 29.0], deg(-90), deg(16)), place(crest(0.95), [-41.2, 46.2, -29.0], deg(90), deg(16)), place(crest(1.1), [-37.0, 33.2, 0], 0, deg(18))], { sourced: "Used on the doors, the quarters and the rear seat.", need: "Which of those places carry one on your car, and its height.", value: 2 });
-  part(s, "body_hood_emblem_bezel", "chrome", [26, 10, 0], place([ink(C.chrome, slab([[-2.3, 1.5], [0, 1.2], [2.3, 1.5], [2.5, 1.1], [1.9, -0.6], [0, -2.0], [-1.9, -0.6], [-2.5, 1.1]], "x", 0, 0.5, { bevel: 0.14, holes: [[[-1.8, 1.0], [0, 0.75], [1.8, 1.0], [1.4, -0.4], [0, -1.35], [-1.4, -0.4]]] })), ink(0x1c3f8c, slab([[-1.9, 1.05], [0, 0.8], [1.9, 1.05], [1.45, -0.45], [0, -1.45], [-1.45, -0.45]], "x", 0.02, 0.2)), ...crest(0.7).map((g) => g.translate(0.2, 0, 0))], [87.1, 40.2, 0], 0, deg(26)), { need: "Height and width of the bezel.", value: 3 });
-  const eight = ink(C.chrome, pipe(Array.from({ length: 25 }, (_, i): P3 => { const a = (i / 24) * Math.PI * 2; return [0.62 * Math.sin(2 * a), 0.95 * Math.cos(a), 0.3]; }), 0.14, 48, 6)), vee = ink(C.chrome, beam([[-1.9, 1.2, 0.12], [0, -1.5, 0.12]], 0.2, 0.42), beam([[1.9, 1.2, 0.12], [0, -1.5, 0.12]], 0.2, 0.42));
-  bothSides(s, "body_fender_emblem_v8", "chrome", [8, 0, 50], fuse([eight, vee]).translate(...(onSide(72, 35.0, 0.3) as [number, number, number])), { need: "Height of the emblem and its distance from the headlamp.", value: 3 });
-  const wing = (k: number) => skin([[0.8, 0.5, -0.3], [2.4, 0.75, 0.15], [4.0, 0.95, 0.6], [5.2, 1.1, 1.0]].map(([z, t, b]): P3[] => [[0.1, t, k * z], [0.28, (t + b) / 2, k * z], [0.1, b, k * z]]));
-  part(s, "body_trunk_emblem", "chrome", [-22, 30, 0], place([...crest(1.2), ink(C.chrome, wing(1), wing(-1))], [-93.6, 38.1, 0], Math.PI, deg(38)), { need: "Width across the emblem and its height above the plate.", value: 3 });
+  // Round medallion on the chrome panel under each rear roof post, and a crest in the middle of the rear seat back.
+  const foot = on("standin_body_roof_post__rh", [-40.5, 44.4, 80], [0, 0, -1]), badge = seat(solid("medallion"), foot, "z", 0.05), other = seat(solid("medallion"), { p: foot.p.clone().setZ(-foot.p.z), n: foot.n.clone().setZ(-foot.n.z) }, "z", 0.05);
+  part(s, "body_crest_emblem", "chrome", [-4, 14, 0], [badge, other, turn(solid("crest").scale(0.62, 0.62, 0.62), "z", deg(18)).translate(-37.0, 33.2, 0)], { sourced: "Used on the doors, the quarters and the rear seat.", need: "Which of those places carry one on your car, and its height.", value: 2 });
+
+  // Hood crest, 4 in up from the front edge of the hood.
+  const up: Spot[] = range(26, 46, 200).flatMap((y) => spot("standin_body_hood", [130, y, 0], [-1, 0, 0]) ?? []);
+  let k = 0;
+  for (let d = 0; k < up.length - 1 && d < 4; k++) d += up[k].p.distanceTo(up[k + 1].p);
+  part(s, "body_hood_emblem_bezel", "chrome", [26, 10, 0], seat(solid("crest"), { p: up[k].p, n: up[k].n.setZ(0).normalize() }, "x", -0.04), { need: "Height and width of the crest and its distance from the front edge of the hood.", value: 3 });
+  bothSides(s, "body_fender_emblem_v8", "chrome", [8, 0, 50], seat(solid("vEight"), on("standin_body_front_fender__rh", [72.6, 28.2, 80], [0, 0, -1]), "z", -0.03), { need: "Height of the emblem and its distance from the headlamp.", value: 3 });
+  const lid = (y: number) => { const h = on("standin_body_trunk_lid", [-140, y, 0], [1, 0, 0]); return { p: h.p, n: h.n.setZ(0).normalize() }; }, wing = solid("trunkWing");
+  part(s, "body_trunk_emblem", "chrome", [-22, 30, 0], [seat(solid("crest"), lid(32.4), "x", -0.04), seat(fuse([wing, mirror(wing)]), lid(29.4), "x")], { need: "Width across the emblem and its height above the plate.", value: 3 });
 }
 
 function seals() {
   const rope = (p: P3[], r: number, n = p.length * 3) => ink(C.rubber, pipe(p, r, n, 7));
   const inAt = (p: P3, d: number): P3 => [p[0] - d, p[1] - d * 0.2, p[2] * (1 - d * 0.006)];
-  part(s, "body_windshield_seal_hardtop", "rubber", [12, 24, 0], rope([...range(-1, 1, 24).map((t) => inAt(windshieldBase(t), 0.5)), ...range(1, -1, 24).map((t) => inAt(header(t), 0.5)), inAt(windshieldBase(-1), 0.5)], 0.42, 120), { sourced: "Fits the 56.0 in wide glass.", need: "Length around the windshield opening.", value: 2 });
-  part(s, "body_cowl_lace", "cloth", [4, 26, 0], ink(0x2b2621, pipe(range(-0.95, 0.95, 18).map((t): P3 => [44.0 - 4 * Math.abs(t) ** 2.4, 46.0 - 4.9 * Math.abs(t) ** 2.3, 26.6 * t]), 0.22, 60, 6)), { need: "Width of the lace.", value: 3 });
-  bothSides(s, "body_roof_rail_seal_hardtop", "rubber", [0, 20, 22], rope([...range(18, -15, 10).map((x): P3 => [x, railY(x) - 0.5, railZ(x) - 0.5]), ...range(0.1, 0.96, 8).map((v): P3 => { const p = windowRear(v); return [p[0] + 0.4, p[1] - 0.4, p[2] - 0.5]; })], 0.4, 60), { need: "Length from the windshield post to the end of the quarter window.", value: 2 });
-  bothSides(s, "body_door_seals_hardtop", "rubber", [0, 0, 22], rope([[30.6, 41.4, 30.6], [30.8, 34, 32.6], [30.6, 24, 33.2], [30.2, 14.4, 32.6], [28.6, 12.8, 32.2], [10, 12.6, 32.4], [-14.6, 12.6, 32.4], [-16.2, 14.2, 32.6], [-16.5, 24, 33.2], [-16.6, 34, 32.6], [-16.7, 41, 30.6]], 0.34, 80), { need: "Length around the door opening.", value: 3 });
+  part(s, "body_windshield_seal_hardtop", "rubber", [12, 24, 0], rope([...range(-1, 1, 48).map((t) => inAt(windshieldBase(t), 0.5)), ...range(1, -1, 48).map((t) => inAt(header(t), 0.5)), inAt(windshieldBase(-1), 0.5)], 0.3, 240), { sourced: "Fits the 56.0 in wide glass.", need: "Length around the windshield opening.", value: 2 });
+  part(s, "body_cowl_lace", "cloth", [4, 26, 0], ink(0x2b2621, pipe(range(-0.95, 0.95, 18).map((t): P3 => { const [x, y, z] = hoodAt(0, t); return [x + 0.4, y - 0.42, z]; }), 0.2, 60, 6)), { need: "Width of the lace.", value: 3 });
+  bothSides(s, "body_roof_rail_seal_hardtop", "rubber", [0, 20, 22], rope([...range(18, windowRear(0)[0] + 0.5, 10).map((x): P3 => [x, railY(x) - 0.5, railZ(x) - 0.5]), ...range(0.1, 0.96, 8).map((v): P3 => { const p = windowRear(v); return [p[0] + 0.4, p[1] - 0.4, p[2] - 0.5]; })], 0.4, 60), { need: "Length from the windshield post to the end of the quarter window.", value: 2 });
+  // Door seal: it lies in the recess of the hinge post and the lock post and along the raised edge of the sill, against the inner panel of the door.
+  const front = (y: number): P3 => [doorFront(y) + 0.25, y, 31.42], rear = (y: number): P3 => [doorRear(y) - 0.25, y, 31.42];
+  bothSides(s, "body_door_seals_hardtop", "rubber", [0, 0, 22], rope([...[41, 39.6, 38, 35, 31, 26, 21, 17, 14.6].map(front), ...range(28.9, -15.6, 10).map((x): P3 => [x, 13.54, 31.06]), ...[14.6, 17, 21, 26, 31, 35, 38, 39.6, 41].map(rear)], 0.34, 160), { need: "Length around the door opening.", value: 3 });
   const atGlass = (p: P2[], d = 0): P3[] => p.map(([x, y]) => [x, y, glassZ(y) - d]);
-  bothSides(s, "body_vent_window_seals_hardtop", "rubber", [8, 0, 34], rope(atGlass([[11.8, 42.6], [20, 42.6], [28.8, 43], [26.4, 46.6], [22, 52], [17.8, 56.4], [12.2, 56.9]]), 0.3, 50), { need: "Height and length of the vent window.", value: 3 });
-  bothSides(s, "body_vent_window_back_edge_seals", "rubber", [4, 0, 36], ink(C.rubber, beam(range(42.4, 56.9, 4).map((y): P3 => [10.5, y, glassZ(y)]), 0.5, 0.45)), { need: "Height of the vent window post.", value: 3 });
+  bothSides(s, "body_vent_window_seals_hardtop", "rubber", [8, 0, 34], rope(atGlass([[11.9, 42.5], [20, 42.5], [28, 42.7], [24.6, 46.9], [21, 51.2], [17.7, 55.2], [12, 55.8]], 0.1), 0.2, 50), { need: "Height and length of the vent window.", value: 3 });
+  bothSides(s, "body_vent_window_back_edge_seals", "rubber", [4, 0, 36], ink(C.rubber, beam(range(42.4, 55.9, 4).map((y): P3 => [10.9, y, glassZ(y) - 0.1]), 0.5, 0.45)), { need: "Height of the vent window post.", value: 3 });
   const channel = ink(0x4a4c4e, ...[[-0.34, 0, 0.08, 0.95], [0.1, 0.43, 0.8, 0.09], [0.1, -0.43, 0.8, 0.09]].map(([dx, dz, w, d]) => box([-15.6 + dx, 29.5, 31.1 + dz], [w, 23, d], 0.03))), felt = ink(0x2b2621, box([-15.75, 29.5, 31.1], [0.2, 22.8, 0.7], 0.05));
   part(s, "body_door_glass_channel_lh", "steel", [0, 0, -18], mirror(fuse([channel, felt])), { need: "Length of the channel.", value: 3 });
-  bothSides(s, "body_quarter_window_front_seals", "cloth", [-6, 0, 34], ink(0x2b2621, beam(range(42.4, 57, 4).map((y): P3 => [-17.0, y, glassZ(y)]), 0.45, 0.4)), { need: "Height of the front edge of the quarter window.", value: 3 });
+  bothSides(s, "body_quarter_window_front_seals", "cloth", [-6, 0, 34], ink(0x2b2621, beam(range(42.4, 55.7, 4).map((y): P3 => [mix(-16.7, -15.6, (y - 42) / 14), y, glassZ(y) - 0.1]), 0.45, 0.4)), { need: "Height of the front edge of the quarter window.", value: 3 });
   bothSides(s, "body_quarter_window_lower_pad", "rubber", [-6, -8, 30], ink(C.rubber, box([-17.8, 41.0, 30.8], [1.6, 1.1, 0.7], 0.15)), { need: "Photo of the lower front corner of the quarter window.", value: 3 });
   bothSides(s, "body_quarter_window_anti_rattlers", "cloth", [-10, -10, 26], ink(0x2b2621, ...[-23, -33].map((x) => box([x, 40.7, 30.5], [1.8, 0.8, 0.35], 0.08))), { need: "Photo showing where the pads sit.", value: 3 });
 
@@ -102,12 +210,12 @@ function seals() {
   bothSides(s, "body_hood_hinge_spring", "steel", [0, 30, 10], ink(C.steel, ...hook([39.4, 37.4, 24.2], [45.6, 39.6, 24.2])), { need: "Length of the spring with the hood open.", value: 3 });
   bothSides(s, "body_hood_hinge_pads", "rubber", [0, 26, 10], ink(C.rubber, box([50.6, 41.0, 24.6], [3.4, 0.22, 1.8], 0.08)), { need: "Photo of the hinge with the hood open.", value: 3 });
   const bump = (p: P3) => [ink(C.rubber, lathe([[0, 0], [0.5, 0], [0.52, 0.2], [0.4, 0.5], [0, 0.6]], p, "y", 16)), ink(C.steel, cyl([p[0], p[1] - 0.8, p[2]], p, 0.15, 0.15, 8))];
-  part(s, "body_hood_bumper_kit", "rubber", [4, 24, 0], [[82, 37.6, 20], [66, 39.6, 24], [50, 40.2, 25.8]].flatMap(([x, y, z]) => [...bump([x, y, z]), ...bump([x, y, -z])]), { need: "How many there are, and where.", value: 3 });
+  part(s, "body_hood_bumper_kit", "rubber", [4, 24, 0], [[78, 20.5], [66, 23.4], [50, 25.2]].flatMap(([x, z]) => [z, -z].flatMap((k) => bump([x, on("standin_body_hood", [x, 90, k], [0, -1, 0]).p.y - 1.1, k]))), { need: "How many there are, and where.", value: 3 });
 
   // Trunk and wheel opening.
-  const edge = [...range(-24, 24, 10).map((z): P3 => [-69.6, 42.9 - 2.1 * (Math.abs(z) / 24) ** 2.2, z]), [-80, 39.4, 24.4], [-90, 36.6, 24], [-93.6, 32, 23.2], [-94.9, 25, 22.2], [-95, 21.4, 21.4], [-96, 21, 12], [-96, 21, -12], [-95, 21.4, -21.4], [-94.9, 25, -22.2], [-93.6, 32, -23.2], [-90, 36.6, -24], [-80, 39.4, -24.4], [-69.6, 40.8, -24]] as P3[];
-  part(s, "body_trunk_lid_seal", "rubber", [-8, 18, 0], rope(edge, 0.4, 120), { sourced: "Follows the trunk opening, 50.1 in wide at the top and 44.0 in at the bottom.", need: "Length around the lid.", value: 3 });
-  bothSides(s, "body_fender_skirt_seal", "rubber", [0, -10, 30], rope(arch(XR, 14.8, 26).map((x): P3 => [x, bottom(x) + 0.25, sideZ(x, bottom(x)) - 0.55]), 0.24, 60), { need: "Whether your car has fender skirts. The seal sits where one would close the opening.", value: 3 });
+  const edge = [...range(-1, 1, 20).map((u) => lidAt(0, u * lidWidth(0))), ...range(0.02, 0.98, 30).map((v) => lidAt(v, lidWidth(v))), ...range(1, -1, 20).map((u) => lidAt(1, u * lidWidth(1))), ...range(0.98, 0.02, 30).map((v) => lidAt(v, -lidWidth(v)))].map(([x, y, z]): P3 => [x + 0.8, y - 0.9, z * 0.96]);
+  part(s, "body_trunk_lid_seal", "rubber", [-8, 18, 0], rope(edge, 0.4, 260), { sourced: "Follows the trunk opening, 50.1 in wide at the top and 44.0 in at the bottom.", need: "Length around the lid.", value: 3 });
+  bothSides(s, "body_fender_skirt_seal", "rubber", [0, -10, 30], rope(REAR_OPENING.map(([x, y]): P3 => [x, y + 0.25, sideZ(x, y + 0.25) - 0.55]), 0.24, 60), { need: "Whether your car has fender skirts. The seal sits where one would close the opening.", value: 3 });
   notModeled.body_door_quarter_anti_rattler_kit = "A kit of small pads with no published contents.";
   notModeled.body_interior_trim_screw_kit_victoria = "A kit of screws.";
 }
