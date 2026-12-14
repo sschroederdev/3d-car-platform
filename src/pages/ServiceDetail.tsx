@@ -74,6 +74,7 @@ export function ServiceDetail({ id }: { id: string }) {
     <main className="page svc">
       <p className="svc-crumb"><a href={href.services}>Service walkthroughs</a> / {system?.name ?? w.system_id}</p>
       <h1>{w.title}</h1>
+      {w.status === "draft" && <p className="svc-caution" role="note"><strong>Draft:</strong> this guide has not been checked against the manual yet.</p>}
       <p>{w.summary}</p>
       <dl className="svc-facts">
         <dt>Applies to</dt><dd>{w.applies_to}</dd>

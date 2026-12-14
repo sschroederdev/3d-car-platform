@@ -25,20 +25,20 @@
     {
       "label": "Spark plug",
       "value": "Ford 7RA-12405, type H-10, 14 mm",
-      "source_ref": "Ford 7098-54 p.159 (scan PDF p.52) Ford 7098-54 p.38 (scan PDF p.4)",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52) Ford 7098-54 p.38 (scan PDF p.4)",
       "confidence": "unverified"
     },
     {
       "label": "Spark plug gap (V8)",
       "value": "0.033 to 0.037 in",
-      "source_ref": "Ford 7098-54 p.159 (scan PDF p.52) Ford 7098-54 p.38 (scan PDF p.4)",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52) Ford 7098-54 p.38 (scan PDF p.4)",
       "confidence": "unverified",
-      "notes": "The six is 0.034 to 0.037 in on p.159 but 0.033 to 0.037 in on p.38."
+      "notes": "The six is 0.034 to 0.037 in on p.158 but 0.033 to 0.037 in on p.38."
     },
     {
       "label": "Spark plug torque",
       "value": "25 to 30 ft-lb",
-      "source_ref": "Ford 7098-54 p.159 (scan PDF p.52) Ford 7098-54 p.38 (scan PDF p.4)",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52) Ford 7098-54 p.38 (scan PDF p.4)",
       "confidence": "unverified"
     },
     {
@@ -62,27 +62,27 @@
     {
       "label": "Breaker point gap (V8, FAE-12127-A)",
       "value": "0.014 to 0.016 in",
-      "source_ref": "Ford 7098-54 p.159 (scan PDF p.52)",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)",
       "confidence": "unverified",
       "notes": "Ford's AMA sheet gives the same gap."
     },
     {
       "label": "Dwell at idle (V8)",
       "value": "58 to 63 percent",
-      "source_ref": "Ford 7098-54 p.159 (scan PDF p.52)",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)",
       "confidence": "unverified",
       "notes": "Ford's AMA sheet gives 26 to 28.5 degrees, which is the same range on a degree scale (45 degrees per lobe on a V8)."
     },
     {
       "label": "Breaker arm spring tension",
       "value": "17 to 20 oz",
-      "source_ref": "Ford 7098-54 p.159 (scan PDF p.52)",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)",
       "confidence": "unverified"
     },
     {
       "label": "Condenser capacity (V8, FAB-12300-A)",
       "value": "0.21 to 0.25 microfarad",
-      "source_ref": "Ford 7098-54 p.159 (scan PDF p.52)",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)",
       "confidence": "unverified"
     },
     {
@@ -101,7 +101,13 @@
     {
       "label": "Coil current draw",
       "value": "5.0 to 5.5 A engine stopped; 2.75 to 3.0 A at idle",
-      "source_ref": "Ford 7098-54 p.159 (scan PDF p.52)",
+      "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Initial timing limit (V8)",
+      "value": "6 degrees BTDC, with any fuel, transmission or driving conditions",
+      "source_ref": "Ford 7098-54 p.40 (scan PDF p.5) Ford 7098-54 p.158 (scan PDF p.52)",
       "confidence": "unverified"
     }
   ],
@@ -184,19 +190,8 @@
       "caution": "Keep the ignition off while the cap is off, except when bumping the engine."
     },
     {
-      "title": "Check dwell",
-      "text": "Refit the rotor and cap, start the engine, and read dwell at idle with a meter that works on a 6 V positive ground system. Dwell and gap move together: a wider gap gives less dwell.",
-      "part_ids": [
-        "distributor",
-        "coil"
-      ],
-      "spec_refs": [
-        7
-      ]
-    },
-    {
       "title": "Reconnect the plug wires",
-      "text": "Install the wires in firing order, counterclockwise around the cap starting at the socket marked 1. Push all weather seals into position.",
+      "text": "Refit the rotor and cap. Install the wires in firing order, counterclockwise around the cap starting at the socket marked 1. Push all weather seals into position.",
       "part_ids": [
         "distributor",
         "spark_plugs"
@@ -206,6 +201,17 @@
         5
       ],
       "source_ref": "Ford 7098-54 p.39 (scan PDF p.4)"
+    },
+    {
+      "title": "Check dwell",
+      "text": "Start the engine and read dwell at idle with a meter that works on a 6 V positive ground system. Dwell and gap move together: a wider gap gives less dwell.",
+      "part_ids": [
+        "distributor",
+        "coil"
+      ],
+      "spec_refs": [
+        7
+      ]
     },
     {
       "title": "Prepare to time the engine",
@@ -228,7 +234,8 @@
         "engine_crank_pulley_239"
       ],
       "spec_refs": [
-        10
+        10,
+        13
       ],
       "source_ref": "Ford 7098-54 p.40 (scan PDF p.5)"
     },
@@ -242,13 +249,14 @@
     },
     {
       "title": "Road test",
-      "text": "Drive the car under load. A light ping under heavy load in high gear is the limit when advancing timing for better fuel; back off if it pings more than that.",
+      "text": "Drive the car under load. If you advanced the timing for better fuel, a light ping under heavy load in high gear is as far as it should go. Back off if it pings more than that. Never set the timing past the limit in the specs, even if you hear no ping.",
       "spec_refs": [
-        10
+        10,
+        13
       ],
       "source_ref": "Ford 7098-54 p.40 (scan PDF p.5)"
     }
   ],
-  "source_ref": "Ford 7098-54 p.38 (scan PDF p.4) Ford 7098-54 p.39 (scan PDF p.4) Ford 7098-54 p.40 (scan PDF p.5) Ford 7098-54 p.153 (scan PDF p.49) Ford 7098-54 p.158 (scan PDF p.52) Ford 7098-54 p.159 (scan PDF p.52)",
+  "source_ref": "Ford 7098-54 p.38 (scan PDF p.4) Ford 7098-54 p.39 (scan PDF p.4) Ford 7098-54 p.40 (scan PDF p.5) Ford 7098-54 p.153 (scan PDF p.49) Ford 7098-54 p.158 (scan PDF p.52)",
   "status": "published"
 }
