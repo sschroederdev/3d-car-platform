@@ -203,7 +203,7 @@ function panels() {
   part(s, "standin_body_front_panel", "paint", [20, 0, 0], painted("bodyFrontPanel"), { need: "Height of the grille opening at the center and at the ends.", value: 2 });
   part(s, "standin_body_grille_opening", "chassis", [18, 0, 0], solid("bodyGrilleOpening"));
   part(s, "standin_body_cowl", "paint", [0, 20, 0], painted("bodyCowl", (_, y) => y < 0.4));
-  part(s, "standin_body_roof", "paint", [0, 40, 0], painted("bodyRoof"), { sourced: `Highest point ${HEIGHT} in above the road.`, need: "Photo straight from the side, taken from far away.", value: 1 });
+  part(s, "standin_body_roof", "paint", [0, 80, 0], painted("bodyRoof"), { sourced: `Highest point ${HEIGHT} in above the road.`, need: "Photo straight from the side, taken from far away.", value: 1 });
   bothSides(s, "standin_body_roof_post", "paint", [-6, 30, 16], painted("bodyRoofPost"));
   part(s, "standin_body_trunk_lid", "paint", [-14, 30, 0], painted("bodyTrunkLid"), { sourced: "The opening under it is 50.1 in wide at the top and 44.0 in at the bottom.", need: "Length of the lid over the curve, and its width at the widest point.", value: 3 });
   part(s, "standin_body_rear_panel", "paint", [-14, 6, 0], painted("bodyRearPanel"), { need: "Height of the lower edge of the trunk lid above the ground.", value: 3 });

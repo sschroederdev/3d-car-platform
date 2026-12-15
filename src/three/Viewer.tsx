@@ -18,6 +18,7 @@ type ModelId = string;
 const MODELS = MODEL_DATA as Record<ModelId, {
   label: string; url: string; note?: string; nodes: string[];
   /** What each shape is based on. A modeled part without `sourced` is an estimate. */
+  notModeled?: Record<string, string>;
   parts?: Record<string, { sourced?: string; need?: string }>;
   attribution?: { title: string; author: string; authorUrl?: string; source: string; license: string; licenseUrl: string };
 }>;
@@ -350,6 +351,12 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
             ))}
           </ul>
         </details>
+        {MODELS[model].notModeled && <details className="sys">
+          <summary>Why some catalog parts are absent</summary>
+          {Object.entries(MODELS[model].notModeled!).map(([id, reason]) => (
+            <p key={id}><a href={href.part(id)}>{vehicle.parts.find((p) => p.id === id)?.name ?? pretty(id)}</a> — {reason}</p>
+          ))}
+        </details>}
         <p className="v3d-note">{exact ? inside ? "This cabin has no gauges, radio or pedals." : "The parts inside are simple stand-ins. Their shapes and placement are approximate." : MODELS[model].note}</p>
       </section>
     </main>

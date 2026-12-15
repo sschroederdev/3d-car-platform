@@ -127,13 +127,13 @@ function brightwork() {
   grille();
   // Bumpers, with their guards. The rear ones are drawn facing forward and turned around.
   const pair = (name: string, z = 0) => { const g = move(solid(name), [0, 0, z]); return [g, mirror(g)]; }, around = (g: Geo) => turn(g, "y", Math.PI);
-  part(s, "standin_body_front_bumper", "chrome", [44, -6, 0], [...pair("frontBumper"), ...pair("frontGuard", 15.2)], { sourced: "Lower edge 14.3 in above the road, guards 13.4 in, 35.1 in ahead of the front axle.", need: "Height of the bumper face and distance between the guards.", value: 2 });
+  part(s, "standin_body_front_bumper", "chrome", [44, -36, 0], [...pair("frontBumper"), ...pair("frontGuard", 15.2)], { sourced: "Lower edge 14.3 in above the road, guards 13.4 in, 35.1 in ahead of the front axle.", need: "Height of the bumper face and distance between the guards.", value: 2 });
   part(s, "standin_body_rear_bumper", "chrome", [-44, -6, 0], [...pair("rearBumper"), ...pair("rearGuard", 20)].map(around), { sourced: "Lower edge 12.8 in above the road, guards 12.0 in, 47.6 in behind the rear axle.", need: "Height of the bumper face and distance between the guards.", value: 2 });
-  part(s, "standin_body_plate", "steel", [-40, 4, 0], move(around(solid("plate")), [-98.3, 22.5, 0]), { need: "Photo of the plate bracket.", value: 3 });
+  part(s, "standin_body_plate", "steel", [-69, 4, 0], move(around(solid("plate")), [-98.3, 22.5, 0]), { need: "Photo of the plate bracket.", value: 3 });
 
   // Hood ornament, door handles and locks, mirror, wipers.
   const hood = on("standin_body_hood", [78, 80, 0], [0, -1, 0]);
-  part(s, "standin_body_hood_ornament", "chrome", [18, 44, 0], seat(solid("hoodRocket"), { p: hood.p, n: hood.n.setZ(0).normalize() }, "y", 0.3, [1, 0, 0]), { need: "Length of the ornament and its distance from the front edge of the hood.", value: 3 });
+  part(s, "standin_body_hood_ornament", "chrome", [18, 54, 0], seat(solid("hoodRocket"), { p: hood.p, n: hood.n.setZ(0).normalize() }, "y", 0.3, [1, 0, 0]), { need: "Length of the ornament and its distance from the front edge of the hood.", value: 3 });
   const door = (x: number, y: number) => on("standin_body_door__rh", [x, y, 80], [0, 0, -1]);
   bothSides(s, "standin_body_door_handle", "chrome", [0, 0, 52], [seat(solid("doorHandle"), door(-14.4, 38.2), "z"), seat(solid("doorLock"), door(-13.7, 34.7), "z")], { need: "Distance from the handle to the rear edge of the door and to the belt molding.", value: 3 });
   const ledge = on("standin_body_door", [25, 80, -(innerZ(25) + 1.4)], [0, -1, 0]);
@@ -153,8 +153,8 @@ function grille() {
   // Molding around the upper edge of the opening, and the thin return along its lower edge.
   const Z = range(-33.9, 33.9, 60);
   const lip = sweep(Z.map((z): P3 => [noseX(Math.abs(z)) + 0.15, grilleTop(Math.abs(z)), z]), (i) => [1, 0.25, Z[i] / 90], [[-0.34, -0.5], [-0.36, 0], [-0.26, 0.2], [-0.05, 0.3], [0.14, 0.24], [0.26, 0.08], [0.3, -0.12], [0.3, -0.5]]);
-  part(s, "standin_body_grille", "chrome", [30, 0, 0], [move(solid("grilleCenter"), RING), bar, mirror(bar), end, mirror(end), lamp, mirror(lamp), ink(C.chrome, lip)], { need: "Photo straight from the front, the height of the bar, and the outside diameter of the center ring.", value: 1 });
-  bothSides(s, "standin_parking_lamp_lens", "glass", [36, 0, 0], move(solid("parkingLens"), PARKING), { need: "Diameter of the parking lamp lens.", value: 3 });
+  part(s, "standin_body_grille", "chrome", [64, 0, 0], [move(solid("grilleCenter"), RING), bar, mirror(bar), end, mirror(end), lamp, mirror(lamp), ink(C.chrome, lip)], { need: "Photo straight from the front, the height of the bar, and the outside diameter of the center ring.", value: 1 });
+  bothSides(s, "standin_parking_lamp_lens", "glass", [84, 0, 0], move(solid("parkingLens"), PARKING), { need: "Diameter of the parking lamp lens.", value: 3 });
 }
 
 // ---- lettering ----

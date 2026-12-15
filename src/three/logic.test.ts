@@ -91,3 +91,10 @@ it("groups finishes by side and preserves every physical mesh owner", () => {
   const names = new Set(models.car.nodes);
   for (const name of names) expect(names.has(physicalNode(name)), name).toBe(true);
 });
+
+it("accounts for every catalog part exactly once as modeled or explained", () => {
+  const shown = new Set(models.car.nodes.map((n) => partForNode(n, vehicle.parts)?.id));
+  const excluded = new Set(Object.keys(models.car.notModeled));
+  for (const { id } of vehicle.parts) expect(shown.has(id), id).toBe(!excluded.has(id));
+  for (const id of excluded) expect(vehicle.parts.some((p) => p.id === id), id).toBe(true);
+});

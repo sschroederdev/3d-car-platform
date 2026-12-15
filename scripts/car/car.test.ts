@@ -99,3 +99,15 @@ it("separates cabin layers even at the whole-car half travel", () => {
   expect(span("door_hardware__rh", "z")[1]).toBeLessThan(span("door_trim__rh", "z")[0]);
   expect(span("door_hardware", "z")[0]).toBeGreaterThan(span("door_trim", "z")[1]);
 });
+
+it("clears the headliner, plate, grille and lamps at half travel", () => {
+  function edge(name: string, axis: "x" | "y", end: "min" | "max") {
+    const e = entries.find((part) => part.name === "standin_" + name)!;
+    e.geometry.computeBoundingBox();
+    return e.geometry.boundingBox![end][axis] + e.out[axis === "x" ? 0 : 1] / 2;
+  }
+  for (const [behind, ahead] of [["body_front_panel", "body_grille"], ["body_grille", "parking_lamp_lens"], ["body_plate", "body_rear_bumper"]]) {
+    expect(edge(behind, "x", "max"), behind).toBeLessThan(edge(ahead, "x", "min"));
+  }
+  expect(edge("cabin_headliner", "y", "max")).toBeLessThan(edge("body_roof", "y", "min"));
+});
