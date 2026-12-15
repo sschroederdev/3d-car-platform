@@ -1,6 +1,6 @@
 // Electrical parts. Sourced: battery case (group 2), pinion teeth and gear mesh, belt length (which places the generator),
 // plug thread, bulb numbers. Locations of the regulator, relay and coil are estimated. No wires: none of their routes are sourced.
-import { C, ball, bothSides, box, crisp, cyl, deg, gear, hex, ink, inFrame, lathe, mirror, move, part, pipe, ring, slab, solid, spring, turn } from "./kit";
+import { C, ball, bothSides, box, crisp, cyl, deg, gear, hex, fuse, ink, inFrame, lathe, mirror, move, part, pipe, ring, slab, solid, spring, turn } from "./kit";
 import { HEADLAMP, TAILLAMP } from "./body";
 import { EXTERIOR } from "./colors";
 import { BELT_X, GEN_PULLEY, GEN_Y, GEN_Z } from "./engine";
@@ -10,16 +10,34 @@ const s = "electrical";
 /** Inner fender face the relay and regulator hang on. */
 const APRON = 26.4;
 
+// Estimated hold-down. The pad contacts the three cover panels at 8.71
+// without crossing the vent caps. Washers and nuts stay with the tray.
+export function batteryTray() {
+  return fuse([
+    box([0, -0.075, 0], [11, 0.15, 7.7], 0.05),
+    box([0, 8.81, 0], [11.55, 0.2, 0.7], 0.04),
+    ...[-1, 1].flatMap(side => {
+      const x = side * 5.45;
+      return [
+        box([0, 0.3, side * 3.8], [11, 0.9, 0.12], 0.04),
+        cyl([x, -0.2, 0], [x, 9.6, 0], 0.14, 0.14, 12),
+        ring([x, 8.95, 0], "y", 0.145, 0.31, 0.08),
+        hex([x, 8.99, 0], "y", 0.48, 0.29),
+      ];
+    }),
+  ]);
+}
+
 function engineBay() {
   // Group 2 case: 10 3/8 x 7 1/8 x 9 3/8 in over everything.
   inFrame([61.5, 26.6, 21.6], () => {
-    const cap = (x: number, z = 0.9) => lathe(crisp([[0, 0], [0.62, 0], [0.55, 0.35], [0, 0.35]]), [x, 8.6, z], "y", 16);
+    const cap = (x: number, z = 1.05) => lathe(crisp([[0, 0], [0.62, 0], [0.55, 0.35], [0, 0.35]]), [x, 8.6, z], "y", 16);
     part(s, "battery", "plastic", [0, 18, 12], [
       ink(0x1a1a1b, box([0, 4.15, 0], [10.1, 8.3, 6.9], 0.15), box([0, 8.15, 0], [10.375, 0.9, 7.125], 0.15), ...[-3.4, 0, 3.4].map((x) => box([x, 8.65, 0], [3.1, 0.12, 6.4], 0.05)), ...Array.from({ length: 9 }, (_, i) => box([-4.4 + i * 1.1, 3.8, 0], [0.18, 6.4, 7.0], 0.04))),
       ink(0x3a3a3c, ...[-3.4, 0, 3.4].map((x) => cap(x))),
       ink(0x9a9ea2, cyl([-4.3, 8.5, -2.3], [-4.3, 9.375, -2.3], 0.37, 0.33, 16), cyl([4.3, 8.5, -2.3], [4.3, 9.375, -2.3], 0.33, 0.29, 16), box([-1.7, 8.75, -1.8], [2.6, 0.25, 0.7], 0.08), box([1.7, 8.75, -1.8], [2.6, 0.25, 0.7], 0.08)),
     ], { sourced: "Group 2 case, 10 3/8 x 7 1/8 x 9 3/8 in, at the right front of the engine bay.", need: "Distance from the battery to the radiator and to the fender.", value: 3 });
-    part(s, "standin_battery_tray", "chassis", [0, -8, 12], ink(C.black, box([0, -0.12, 0], [11, 0.15, 7.7], 0.05), box([0, 0.3, 3.8], [11, 0.9, 0.12], 0.04), box([0, 0.3, -3.8], [11, 0.9, 0.12], 0.04), ...[-5.45, 5.45].map((x) => cyl([x, -0.2, 0], [x, 9.6, 0], 0.14, 0.14, 8)), box([0, 9.15, 0], [11.4, 0.14, 0.7], 0.04)));
+    part(s, "standin_battery_tray", "chassis", [0, -8, 12], ink(C.black, batteryTray()));
   });
 
   // Heater blower: behind the battery, with a ribbed duct to the firewall.
