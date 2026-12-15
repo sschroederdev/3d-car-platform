@@ -20,6 +20,7 @@ Web research, 2026-12-04, 2026-12-05 and 2026-12-11. Every fact links to a page 
 | [3d-models-dimensions-scanning.md](3d-models-dimensions-scanning.md) | Usable 3D models and licenses, dimensions, blueprints, scanning apps |
 | [2026-12-11-crestline-deep-research.md](2026-12-11-crestline-deep-research.md) | Third pass: production by body, Ford form numbers, Midwest Early Ford part numbers, 1954 tune-up table, copyright evidence, full conflict status table |
 | [2026-12-11-crestline-notes/](2026-12-11-crestline-notes/) | Raw cited notes behind that report; each finding tagged NEW or REPO |
+| [fix-your-ford-1962.md](fix-your-ford-1962.md) | Fix Your Ford (Toboldt, 1962), part 1: page index, 239 V8 procedures, cross-check against Ford's figures. Scan kept out of the repo (copyrighted) |
 | [sources/](sources/) | Primary source scans Stefan owns: 1954 shop manual supplement 7098-54 (page index in sources/README.md) |
 
 ## Resolved
@@ -37,6 +38,10 @@ Values and sources as of the third pass: [2026-12-11-crestline-deep-research.md]
 - Camber, generator current limit and V8 rod bearing clearance: Ford's sheet vs the supplement, see [shop-manual-supplement-1954.md](shop-manual-supplement-1954.md#where-it-disagrees-with-the-specification-sheet)
 - Paint codes E and Glacier Blue; stabilizer end link 1954 fitment
 - Regulator current limit: 34-38 A for FAC-10505-A (7098-54 p.158, re-read 2026-12-13 at 300 dpi) vs 34-36 A for FAC-10505-A1/A2 (Ford's AMA sheet p.8, model reading not re-checked). Walkthroughs use 34-38 A; parts data and KB still say 34-36 A. Settle by reading AMA p.8 by eye
+
+- Main bearing cap torque: 80-90 lb-ft (Ford 7098-54 p.155) vs 95-105 (Fix Your Ford p.17, covers 1954-62). Ford's value used
+- Idle mixture first setting: 1 1/2 turns out (Ford 7098-54 p.48) vs 1 turn (Fix Your Ford p.121). Ford's value used
+- Rocker adjuster on the 1954 239: screw with locknut (Ford lists an adjusting nut torque, p.155) or self-locking screw (Fix Your Ford p.13). Check the car
 
 Low priority, out of scope (no effect on the diagram or parts data): Sunliner production 33,685 vs 36,685.
 

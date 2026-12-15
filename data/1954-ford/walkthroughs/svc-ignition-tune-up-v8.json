@@ -109,6 +109,13 @@
       "value": "6 degrees BTDC, with any fuel, transmission or driving conditions",
       "source_ref": "Ford 7098-54 p.40 (scan PDF p.5) Ford 7098-54 p.158 (scan PDF p.52)",
       "confidence": "unverified"
+    },
+    {
+      "label": "Vacuum advance check points (V8, FAE-12127-A), for a distributor test stand",
+      "value": "4 1/4 degrees at 500 engine rpm and 0.72 in vacuum; 10 1/2 at 1000 rpm and 2.20 in; 13 at 1500 rpm and 3.46 in; 14 5/8 at 2000 rpm and 4.40 in (distributor degrees)",
+      "source_ref": "Toboldt, Fix Your Ford (1962) p.114",
+      "confidence": "unverified",
+      "notes": "From the book's Loadomatic test data table. The same row gives point gap 0.015 in, cam angle 26 to 28 degrees, spring tension 18 1/2 and initial advance 6 degrees BTDC with automatic, 3 with manual shift, all in line with Ford's figures above. Ford's 1954 pages scanned so far give no advance curve."
     }
   ],
   "steps": [

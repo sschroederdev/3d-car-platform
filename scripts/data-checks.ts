@@ -50,6 +50,30 @@ interface WalkthroughLike {
   steps?: { title?: string; part_ids?: string[]; spec_refs?: number[] }[];
 }
 
+type AssemblyLike = { id: string; system_id?: unknown; parent_id?: unknown; part_ids?: unknown; source_ref?: unknown; confidence?: unknown };
+
+/** Checks the assembly tree: known systems and parts, parents that exist and never loop, and each part in at most one assembly. */
+export function assemblyErrors(list: AssemblyLike[], systems: Set<string>, parts: Set<string>): string[] {
+  const errors: string[] = [], byId = new Map(list.map((a) => [a.id, a])), owner = new Map<string, string>();
+  for (const a of list) {
+    errors.push(...recordErrors(a, true));
+    if (!systems.has(a.system_id as string)) errors.push(`${a.id}: unknown system ${String(a.system_id)}`);
+    if (a.parent_id !== undefined && !byId.has(a.parent_id as string)) errors.push(`${a.id}: unknown parent ${String(a.parent_id)}`);
+    const seen = new Set([a.id]);
+    for (let p = byId.get(a.parent_id as string); p; p = byId.get(p.parent_id as string)) {
+      if (seen.has(p.id)) { errors.push(`${a.id}: parent loop through ${p.id}`); break; }
+      seen.add(p.id);
+    }
+    if (!Array.isArray(a.part_ids)) { errors.push(`${a.id}: part_ids must be a list`); continue; }
+    for (const id of a.part_ids as string[]) {
+      if (!parts.has(id)) errors.push(`${a.id}: unknown part ${id}`);
+      else if (owner.has(id)) errors.push(`${id}: in both ${owner.get(id)} and ${a.id}`);
+      else owner.set(id, a.id);
+    }
+  }
+  return errors;
+}
+
 /** Checks one walkthrough against the vehicle's systems and parts. */
 export function walkthroughErrors(w: WalkthroughLike, systems: Set<string>, parts: Set<string>): string[] {
   const errors = recordErrors(w, false);

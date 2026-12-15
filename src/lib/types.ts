@@ -125,6 +125,21 @@ export interface Walkthrough {
   status: "draft" | "published";
 }
 
+/**
+ * A named set of parts that come off the car together, e.g. a front brake or the valve train.
+ * Assemblies nest through parent_id, so the car reads as system, assembly, sub-assembly, part. A part belongs to at most one.
+ */
+export interface Assembly {
+  id: string;
+  name: string;
+  system_id: SystemId;
+  parent_id?: string;
+  part_ids: string[];
+  notes?: string;
+  source_ref: SourceRef;
+  confidence: Confidence;
+}
+
 export interface Vehicle {
   id: string;
   name: string;
@@ -137,6 +152,7 @@ export interface Vehicle {
   groups: Group[];
   kb: KbEntry[];
   walkthroughs: Walkthrough[];
+  assemblies: Assembly[];
 }
 
 export const COLOR_NAMES: Record<ColorCode, string> = {

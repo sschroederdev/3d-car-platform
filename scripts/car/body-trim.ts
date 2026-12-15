@@ -94,11 +94,17 @@ function brightwork() {
   const vent = ([[28.9, 42.4], [25.2, 46.9], [21.5, 51.4], [17.9, 55.8]] as P2[]).map(([x, y]): P3 => [x, y, glassZ(y)]);
   // Wide molding with three bands: from the quarter window up the end of the roof paint, then over the rear window to the middle of the car.
   const bands = ribs([[-0.15, 0.5, 0.26], [0.5, 1.08, 0.2], [1.08, 1.75, 0.26]]), end = [...range(1, 0, 26).map(roofEnd), ...range(0, 1, 34).slice(1).map((q) => rearTop(1 - q * q))];
-  const wide = molding(end.map((p, i) => {
+  const frame = end.map((p, i) => {
     const d = v3(end[Math.min(i + 1, end.length - 1)]).sub(v3(end[Math.max(i - 1, 0)])).normalize(), n = new THREE.Vector3(0, p[1] - 36, p[2]).normalize(), e = n.clone().cross(d).normalize();
     if (e.x < 0) e.negate();
     // How far the roof skin lies above or below a straight line out from the edge.
-    const rise = (u: number) => { const q = v3(p).addScaledVector(e, u), from = q.clone().addScaledVector(n, 6), h = spot("standin_body_roof", from.toArray() as unknown as P3, n.clone().negate().toArray() as unknown as P3); return h ? h.p.sub(q).dot(n) : 0; }, a = rise(0.5), b = rise(1.6);
+    const rise = (u: number) => { const q = v3(p).addScaledVector(e, u), from = q.clone().addScaledVector(n, 6), h = spot("standin_body_roof", from.toArray() as unknown as P3, n.clone().negate().toArray() as unknown as P3); return h ? h.p.sub(q).dot(n) : 0; };
+    return { p, n, e, a: rise(0.5), b: rise(1.6) };
+  });
+  // Averaged with the neighbors, so a crease in the skin under the molding does not put a kink in it.
+  const near = (i: number, k: "a" | "b") => { let s = 0, w = 0; for (let j = Math.max(0, i - 3); j <= Math.min(frame.length - 1, i + 3); j++) { const c = 4 - Math.abs(j - i); s += frame[j][k] * c; w += c; } return s / w; };
+  const wide = molding(frame.map(({ p, n, e }, i) => {
+    const a = near(i, "a"), b = near(i, "b");
     return bands.map(([u, lift]) => v3(p).addScaledVector(e, u).addScaledVector(n, a + ((b - a) * (u - 0.5)) / 1.1 + lift).toArray() as unknown as P3);
   }), [-0.3, 0.6, 0.8]);
   // Chrome over the panel at the foot of the post.

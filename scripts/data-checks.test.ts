@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SYSTEM_ID, UNSAFE_SVG, fordNumberIssues, recordErrors } from "./data-checks";
+import { SYSTEM_ID, UNSAFE_SVG, assemblyErrors, fordNumberIssues, recordErrors } from "./data-checks";
 
 describe("UNSAFE_SVG", () => {
   it.each(["<script>x</script>", '<rect onclick="x()"/>', "<g\nonload = 'x'>", '<a href="javascript:x">', "<foreignObject>"])("flags %s", (s) => {
@@ -42,5 +42,20 @@ describe("fordNumberIssues", () => {
   });
   it("only warns on unresearched forms", () => {
     expect(fordNumberIssues("a", ["58-3571", "8A-2001-154-K"])).toEqual({ errors: [], warnings: ["a: ford number 58-3571 not in a researched form", "a: ford number 8A-2001-154-K not in a researched form"] });
+  });
+});
+
+describe("assemblyErrors", () => {
+  const a = (id: string, part_ids: string[], parent_id?: string, system_id = "brakes") => ({ id, system_id, parent_id, part_ids, source_ref: "x", confidence: "unverified" });
+  const sys = new Set(["brakes"]), parts = new Set(["p1", "p2"]);
+
+  it("accepts a valid tree", () => {
+    expect(assemblyErrors([a("top", ["p1"]), a("sub", ["p2"], "top")], sys, parts)).toEqual([]);
+  });
+
+  it("flags unknown parts, systems and parents, loops, and a part in two assemblies", () => {
+    expect(assemblyErrors([a("x", ["nope"], undefined, "zzz"), a("y", [], "gone")], sys, parts)).toEqual(["x: unknown system zzz", "x: unknown part nope", "y: unknown parent gone"]);
+    expect(assemblyErrors([a("l1", [], "l2"), a("l2", [], "l1")], sys, parts)).toEqual(["l1: parent loop through l1", "l2: parent loop through l2"]);
+    expect(assemblyErrors([a("x", ["p1"]), a("y", ["p1"])], sys, parts)).toEqual(["p1: in both x and y"]);
   });
 });
