@@ -105,6 +105,10 @@ export interface ServiceStep {
   /** Indexes into the walkthrough's specs. */
   spec_refs?: number[];
   caution?: string;
+  /** Parts this step takes off the car (a subset of part_ids). In the 3D walk-through they lift out and stay off until a step refits them. */
+  removes?: string[];
+  /** Parts this step puts back (a subset of part_ids). */
+  refits?: string[];
   /** Absent means general shop practice, shown as such. */
   source_ref?: SourceRef;
 }

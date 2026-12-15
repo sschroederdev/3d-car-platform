@@ -87,6 +87,7 @@
       "title": "Warm the engine and remove the rocker covers",
       "text": "The clearance is a hot figure, so run the engine to normal temperature first. Shut it off, then remove both rocker covers. Work quickly or do a cold first pass and a hot final pass (last step).",
       "part_ids": ["engine_rocker_covers_239", "engine_rocker_cover_gaskets"],
+      "removes": ["engine_rocker_covers_239"],
       "spec_refs": [0],
       "source_ref": "Toboldt, Fix Your Ford (1962) p.13",
       "caution": "The exhaust manifolds and covers are hot enough to burn. Wear gloves and keep clear of the fan."
@@ -129,6 +130,7 @@
       "title": "Final check hot",
       "text": "Refit the covers loosely, run the engine about 30 minutes or drive it about as long, then recheck every valve at the clearance in the spec and correct any that moved. Fit the covers with good gaskets and tighten the nuts only to the torque in the spec; more crushes the gasket and the cover leaks.",
       "part_ids": ["engine_rocker_covers_239", "engine_rocker_cover_gaskets"],
+      "refits": ["engine_rocker_covers_239"],
       "spec_refs": [0, 9],
       "source_ref": "Toboldt, Fix Your Ford (1962) p.13-14 Ford 7098-54 p.155 (scan PDF p.50)"
     }

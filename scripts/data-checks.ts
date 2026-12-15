@@ -47,7 +47,7 @@ interface WalkthroughLike {
   status?: unknown;
   source_ref?: unknown;
   specs?: { label?: string; source_ref?: unknown; confidence?: unknown }[];
-  steps?: { title?: string; part_ids?: string[]; spec_refs?: number[] }[];
+  steps?: { title?: string; part_ids?: string[]; spec_refs?: number[]; removes?: string[]; refits?: string[] }[];
 }
 
 type QuantityLike = { part_id?: unknown; qty?: unknown; source_ref?: unknown; confidence?: unknown };
@@ -118,6 +118,8 @@ export function walkthroughErrors(w: WalkthroughLike, systems: Set<string>, part
   steps.forEach((s, i) => {
     for (const p of s.part_ids ?? []) if (!parts.has(p)) errors.push(`${w.id} step ${i + 1}: unknown part ${p}`);
     for (const r of s.spec_refs ?? []) if (!Number.isInteger(r) || r < 0 || r >= specs.length) errors.push(`${w.id} step ${i + 1}: spec_ref ${r} out of range`);
+    // What comes off or goes back on must be a part the step names, so the text and the 3D view agree.
+    for (const key of ["removes", "refits"] as const) for (const p of s[key] ?? []) if (!s.part_ids?.includes(p)) errors.push(`${w.id} step ${i + 1}: ${key} ${p} is not in part_ids`);
   });
   if (strings(w).some((t) => EM_DASH.test(t))) errors.push(`${w.id}: em dash in text`);
   return errors;

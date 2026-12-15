@@ -132,6 +132,14 @@
         "brake_front_drum",
         "brake_front_hub",
         "brake_front_wheel_bearings",
+        "brake_rear_drum",
+        "wheel"
+      ],
+      "removes": [
+        "wheel",
+        "brake_front_drum",
+        "brake_front_hub",
+        "brake_front_wheel_bearings",
         "brake_rear_drum"
       ],
       "caution": "Brake dust on old cars may contain asbestos, and Ford's original linings were made with it. Do not blow it off with compressed air; wet it and wipe it up. This departs from the 1954 manual, which says to blow the dust out (p.100)."
@@ -190,7 +198,15 @@
       "text": "Reinstall the drum, and on the front adjust the wheel bearings before going on.",
       "part_ids": [
         "brake_front_drum",
-        "brake_front_wheel_bearings"
+        "brake_front_wheel_bearings",
+        "brake_front_hub",
+        "brake_rear_drum"
+      ],
+      "refits": [
+        "brake_front_drum",
+        "brake_front_hub",
+        "brake_front_wheel_bearings",
+        "brake_rear_drum"
       ]
     },
     {
@@ -294,8 +310,15 @@
     {
       "title": "Refit wheels and torque",
       "text": "Mount the wheels, lower the car, and tighten the wheel nuts in a cross pattern to spec.",
+      "part_ids": [
+        "wheel",
+        "wheel_nut"
+      ],
       "spec_refs": [
         8
+      ],
+      "refits": [
+        "wheel"
       ],
       "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)"
     },

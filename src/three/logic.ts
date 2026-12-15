@@ -93,3 +93,27 @@ export function groupBySystem(nodes: { name: string; ancestors: string[] }[]): R
   }
   return out;
 }
+
+/** A twin and its materials share one piece: "drum__steel__rh" and "drum__rh" move together, apart from the LH "drum". */
+export const pieceOf = (node: string) => baseNode(node) + (node.endsWith("__rh") ? "__rh" : "");
+
+/**
+ * Where a part goes when a service step takes it off: out along its own exploded offset when the model gives one,
+ * else straight away from the middle of the car, so a head lifts up and out, an oil pan drops and a wheel comes off sideways.
+ * The distance grows with the part, so a small one clears its neighbors and a big one does not fly off the screen.
+ */
+export function removalOffset(center: Vec3, carCenter: Vec3, radius: number, own?: Vec3): Vec3 {
+  const dist = Math.min(0.9, Math.max(0.25, radius * 1.6));
+  let d: number[] = own && Math.hypot(...own) > 1e-6 ? own : center.map((v, i) => v - carCenter[i]);
+  if (Math.hypot(...d) < 1e-6) d = [0, 1, 0];
+  const len = Math.hypot(...d);
+  return d.map((v) => (v / len) * dist) as Vec3;
+}
+
+/** Shapes that come off with a part's own shape: a wheel brings its tire and hubcap. */
+export const MOVES_WITH: Record<string, string[]> = {
+  standin_wheel_front: ["standin_tire_front", "standin_wheel_cover_front"],
+  standin_wheel_rear: ["standin_tire_rear", "standin_wheel_cover_rear"],
+};
+/** A node and whatever comes off with it. */
+export const withCompanions = (nodes: string[]) => [...new Set(nodes.flatMap((n) => [n, ...(MOVES_WITH[n] ?? [])]))];
