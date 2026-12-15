@@ -64,7 +64,8 @@
       "title": "Drain the oil",
       "text": "Drain the crankcase.",
       "part_ids": [
-        "engine_block_239"
+        "engine_block_239",
+        "engine_oil_pan_239"
       ],
       "caution": "Hot oil burns. Let the engine cool first.",
       "source_ref": "Toboldt, Fix Your Ford (1962) p.14"
@@ -75,11 +76,18 @@
       "part_ids": [
         "starter"
       ],
+      "removes": [
+        "starter"
+      ],
       "source_ref": "Toboldt, Fix Your Ford (1962) p.14"
     },
     {
       "title": "Drop the steering idler arm support",
       "text": "Remove the two bolts that hold the steering idler arm support to the frame and pull the linkage down for clearance.",
+      "part_ids": [
+        "steering_idler_arm_kit",
+        "steering_idler_bracket_bolt"
+      ],
       "caution": "The book prints this for \"1953 models\". There was no overhead valve Ford V8 in 1953, so it is likely meant for 1954; check your car.",
       "source_ref": "Toboldt, Fix Your Ford (1962) p.14"
     },
@@ -87,7 +95,8 @@
       "title": "Free the oil pump inlet tube",
       "text": "The oil pump sits outside the crankcase and draws oil through a tube from the pan. Disconnect the tube at the pump, where it seals with an O-ring, and loosen it at the pan so the pan can come down. The book lists the inlet tube step only for later engines; look at how yours is fastened before forcing anything.",
       "part_ids": [
-        "engine_oil_pump_239"
+        "engine_oil_pump_239",
+        "engine_oil_pump_inlet_tube_239"
       ],
       "source_ref": "Toboldt, Fix Your Ford (1962) p.14"
     },
@@ -102,21 +111,37 @@
     {
       "title": "Remove the pan",
       "text": "Remove the pan bolts and lower the pan.",
+      "part_ids": [
+        "engine_oil_pan_239",
+        "engine_oil_pan_bolt_239"
+      ],
+      "removes": [
+        "engine_oil_pan_239"
+      ],
       "caution": "Support the pan as the last bolts come out; it still holds some oil.",
       "source_ref": "Toboldt, Fix Your Ford (1962) p.14"
     },
     {
       "title": "Clean and inspect",
-      "text": "Clean the pan, the pickup screen and both gasket surfaces. Look in the pan for metal flakes or bearing material before you wash it out."
+      "text": "Clean the pan, the pickup screen and both gasket surfaces. Look in the pan for metal flakes or bearing material before you wash it out.",
+      "part_ids": [
+        "engine_oil_pan_239",
+        "engine_oil_pump_inlet_tube_239"
+      ]
     },
     {
       "title": "Install the pan",
       "text": "Fit new pan gaskets and end seals, raise the pan into place and torque the bolts evenly.",
       "part_ids": [
-        "engine_block_239"
+        "engine_block_239",
+        "engine_oil_pan_239",
+        "engine_oil_pan_bolt_239"
       ],
       "spec_refs": [
         0
+      ],
+      "refits": [
+        "engine_oil_pan_239"
       ],
       "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)"
     },
@@ -124,7 +149,9 @@
       "title": "Reconnect the inlet tube",
       "text": "Use a new O-ring at the pump. Tighten the tube nut at the pan and any pump bolts you loosened.",
       "part_ids": [
-        "engine_oil_pump_239"
+        "engine_oil_pump_239",
+        "engine_oil_pump_inlet_tube_239",
+        "engine_oil_pump_tube_nut_239"
       ],
       "spec_refs": [
         1,
@@ -136,6 +163,11 @@
       "title": "Reassemble",
       "text": "Refit the idler arm support bolts, the flywheel housing cover, starter, converter housing cover if fitted, splash aprons and dipstick.",
       "part_ids": [
+        "starter",
+        "steering_idler_arm_kit",
+        "steering_idler_bracket_bolt"
+      ],
+      "refits": [
         "starter"
       ],
       "source_ref": "Toboldt, Fix Your Ford (1962) p.14"

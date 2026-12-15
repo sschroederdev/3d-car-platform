@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 714 parts in the list, 134 have a shape in the 3D model and 580 do not. 49 of the shapes are built to at least one published size. 32 follow a published description, with an estimated size. 53 are estimated from the parts around them. No shape is exact in every detail.
+Of 716 parts in the list, 143 have a shape in the 3D model and 573 do not. 49 of the shapes are built to at least one published size. 32 follow a published description, with an estimated size. 62 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -293,7 +293,6 @@ Five sets of photos settle the most:
 | Country Squire tail gate trim rail (fibre glass) | Listed from the shop manual or the parts tables, with no published size yet. |
 | Country Squire trim rail oval head screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Country Squire tail gate trim blind sleeve nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Rear brake shoes and linings, passenger car | Listed from the shop manual or the parts tables, with no published size yet. |
 | Rear wheel cylinder, passenger car | Listed from the shop manual or the parts tables, with no published size yet. |
 | Spindle to brake backing plate upper nuts | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Spindle to brake backing plate lower nuts | A fastener. It gets a shape once its size is read from the parts book or measured. |
@@ -560,7 +559,6 @@ Five sets of photos settle the most:
 | Starter field coil, left | Listed from the shop manual or the parts tables, with no published size yet. |
 | Starter field coil, right | Listed from the shop manual or the parts tables, with no published size yet. |
 | Voltage regulator, special (8BA-10505-A) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Headlight (each side) | Listed from the shop manual or the parts tables, with no published size yet. |
 | Road light (each side) | Listed from the shop manual or the parts tables, with no published size yet. |
 | Horn, high pitch (catalog numbers) | Listed from the shop manual or the parts tables, with no published size yet. |
 | Horn, low pitch (catalog numbers) | Listed from the shop manual or the parts tables, with no published size yet. |
@@ -586,7 +584,6 @@ Five sets of photos settle the most:
 | Valve pushrod chamber cover bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Flywheel, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Cylinder head gasket, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Valve push rods, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Rocker arm adjusting screw, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Rocker arm shaft end plugs, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Valve stem seals (O-rings), 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
@@ -755,7 +752,6 @@ Five sets of photos settle the most:
 | Body mounting bracket | Listed from the shop manual or the parts tables, with no published size yet. |
 | Frame capping strip, Victoria and Skyliner | Listed from the shop manual or the parts tables, with no published size yet. |
 | X type crossmember, Sunliner | Listed from the shop manual or the parts tables, with no published size yet. |
-| Upper suspension arm | Listed from the shop manual or the parts tables, with no published size yet. |
 | Upper arm inner shaft shim | Listed from the shop manual or the parts tables, with no published size yet. |
 | Upper arm inner shaft to frame bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Upper arm bushing washer, basic 3090 | Listed from the shop manual or the parts tables, with no published size yet. |
@@ -765,11 +761,9 @@ Five sets of photos settle the most:
 | Upper ball joint dust shield | Listed from the shop manual or the parts tables, with no published size yet. |
 | Upper ball joint seal | Listed from the shop manual or the parts tables, with no published size yet. |
 | Upper ball joint seal retainer | Listed from the shop manual or the parts tables, with no published size yet. |
-| Lower suspension arm | Listed from the shop manual or the parts tables, with no published size yet. |
 | Lower ball joint cover | Listed from the shop manual or the parts tables, with no published size yet. |
 | Lower ball joint seal | Listed from the shop manual or the parts tables, with no published size yet. |
 | Lower ball joint seal retainer | Listed from the shop manual or the parts tables, with no published size yet. |
-| Front wheel spindle assembly | Listed from the shop manual or the parts tables, with no published size yet. |
 | Spindle arm | Listed from the shop manual or the parts tables, with no published size yet. |
 | Front shock absorber lower mounting plate | Listed from the shop manual or the parts tables, with no published size yet. |
 | Shock mounting bolt, basic 3057 | A fastener. It gets a shape once its size is read from the parts book or measured. |
@@ -788,7 +782,6 @@ Five sets of photos settle the most:
 | Upper arm rubber bumper nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Upper arm inner shaft to frame nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Spindle arm to spindle nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Front stabilizer bar | Listed from the shop manual or the parts tables, with no published size yet. |
 | Stabilizer bar frame bracket | Listed from the shop manual or the parts tables, with no published size yet. |
 | Stabilizer bar reinforcing plate | Listed from the shop manual or the parts tables, with no published size yet. |
 | Stabilizer bar to frame bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |

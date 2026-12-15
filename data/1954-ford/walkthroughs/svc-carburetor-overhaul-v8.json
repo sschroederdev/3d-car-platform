@@ -90,6 +90,11 @@
         "carburetor",
         "carb_v8_spacer"
       ],
+      "removes": [
+        "fuel_air_cleaner",
+        "carburetor",
+        "carb_v8_spacer"
+      ],
       "caution": "Plug the manifold opening with a clean rag so nothing falls into the engine.",
       "source_ref": "Ford 7098-54 p.49 (scan PDF p.9)"
     },
@@ -295,6 +300,11 @@
         "carb_v8_spacer",
         "carburetor",
         "carb_v8_mounting_nuts",
+        "fuel_air_cleaner"
+      ],
+      "refits": [
+        "carb_v8_spacer",
+        "carburetor",
         "fuel_air_cleaner"
       ],
       "caution": "Ford prints no torque for the hold down nuts. Tighten them evenly and moderately; overtightening warps the throttle body flange.",

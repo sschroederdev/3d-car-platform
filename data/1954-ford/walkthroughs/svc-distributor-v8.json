@@ -144,6 +144,9 @@
       "spec_refs": [
         1
       ],
+      "removes": [
+        "distributor"
+      ],
       "source_ref": "Ford 7098-54 p.45 (scan PDF p.7) Toboldt, Fix Your Ford (1962) p.19"
     },
     {
@@ -199,6 +202,9 @@
       "part_ids": [
         "distributor",
         "engine_oil_pump_239"
+      ],
+      "refits": [
+        "distributor"
       ],
       "caution": "If the tang is not engaged, the distributor will not seat against the block, and tightening the clamp bolt can break its flange.",
       "source_ref": "Ford 7098-54 p.40 (scan PDF p.5) Ford 7098-54 p.44 (scan PDF p.7)"

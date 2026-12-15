@@ -125,6 +125,9 @@
         "brake_front_hose",
         "wheel"
       ],
+      "removes": [
+        "wheel"
+      ],
       "caution": "The jack under the lower arm holds the coil spring. Leave it in place until the job is done.",
       "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)"
     },
@@ -147,7 +150,14 @@
         "susp_upper_arm_shaft_frame_nut",
         "susp_upper_arm_shim",
         "susp_upper_arm",
-        "susp_upper_arm_shaft_bolt"
+        "susp_upper_arm_shaft_bolt",
+        "susp_upper_ball_joint",
+        "susp_upper_arm_bumper"
+      ],
+      "removes": [
+        "susp_upper_arm",
+        "susp_upper_ball_joint",
+        "susp_upper_arm_bumper"
       ],
       "caution": "Keep the front and rear shim stacks apart and labeled.",
       "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)"
@@ -192,10 +202,17 @@
         "susp_upper_arm",
         "susp_upper_arm_shim",
         "susp_upper_arm_shaft_frame_nut",
-        "susp_fender_apron_shield"
+        "susp_fender_apron_shield",
+        "susp_upper_ball_joint",
+        "susp_upper_arm_bumper"
       ],
       "spec_refs": [
         8
+      ],
+      "refits": [
+        "susp_upper_arm",
+        "susp_upper_ball_joint",
+        "susp_upper_arm_bumper"
       ],
       "source_ref": "Ford 7098-54 p.70 (scan PDF p.19)"
     },
@@ -211,6 +228,9 @@
         9,
         10
       ],
+      "refits": [
+        "wheel"
+      ],
       "caution": "Never back a castle nut off to line up the cotter pin hole. Go forward to the next hole.",
       "source_ref": "Ford 7098-54 p.70 (scan PDF p.19)"
     },
@@ -221,6 +241,9 @@
         "susp_lower_ball_joint_nut",
         "susp_lower_ball_joint",
         "susp_spindle",
+        "wheel"
+      ],
+      "removes": [
         "wheel"
       ],
       "source_ref": "Ford 7098-54 p.68 (scan PDF p.18)"
@@ -235,6 +258,11 @@
         "susp_coil_spring_insulator",
         "susp_coil_spring_retaining_ring"
       ],
+      "removes": [
+        "susp_front_shock",
+        "susp_front_coil_spring",
+        "susp_coil_spring_insulator"
+      ],
       "caution": "The spring is under heavy load until the arm is fully down. Lower the jack slowly and keep your hands and face out of the spring's path.",
       "source_ref": "Ford 7098-54 p.68 (scan PDF p.18) Ford 7098-54 p.69 (scan PDF p.18)"
     },
@@ -244,7 +272,14 @@
       "part_ids": [
         "susp_lower_arm",
         "susp_lower_arm_leg_bolt",
-        "susp_lower_arm_front_shim"
+        "susp_lower_arm_front_shim",
+        "susp_lower_ball_joint",
+        "susp_lower_arm_bumper"
+      ],
+      "removes": [
+        "susp_lower_arm",
+        "susp_lower_ball_joint",
+        "susp_lower_arm_bumper"
       ],
       "caution": "Keep the front bolt shims together; they go back in the same space.",
       "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)"
@@ -289,6 +324,15 @@
         "susp_lower_arm_leg_bolt",
         "susp_lower_arm_front_shim",
         "susp_front_coil_spring",
+        "susp_coil_spring_insulator",
+        "susp_lower_ball_joint",
+        "susp_lower_arm_bumper"
+      ],
+      "refits": [
+        "susp_lower_arm",
+        "susp_lower_ball_joint",
+        "susp_lower_arm_bumper",
+        "susp_front_coil_spring",
         "susp_coil_spring_insulator"
       ],
       "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)"
@@ -301,12 +345,17 @@
         "susp_front_shock",
         "susp_stabilizer_link_bolt",
         "susp_lower_arm_leg_bolt",
-        "wheel_nut"
+        "wheel_nut",
+        "wheel"
       ],
       "spec_refs": [
         4,
         5,
         10
+      ],
+      "refits": [
+        "susp_front_shock",
+        "wheel"
       ],
       "caution": "The leg bolt nuts clamp rubber bushings. Tightened with the arm hanging, they twist the bushings and shorten their life.",
       "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)"

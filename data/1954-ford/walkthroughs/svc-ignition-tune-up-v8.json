@@ -134,6 +134,9 @@
     {
       "title": "Pull the plug wires by the cap",
       "text": "Grasp the molded cap on the plug end, not the wire. Pulling on the wire can separate the connection inside the cap or damage the weather seal.",
+      "part_ids": [
+        "ign_wire_set_v8"
+      ],
       "source_ref": "Ford 7098-54 p.39 (scan PDF p.4)"
     },
     {
@@ -148,6 +151,9 @@
       "title": "Remove and read the old plugs",
       "text": "Remove the plugs and keep them in cylinder order. Look at each one for fouling, wear or a cracked insulator; a plug that looks very different from the rest points to a problem in that cylinder.",
       "part_ids": [
+        "spark_plugs"
+      ],
+      "removes": [
         "spark_plugs"
       ]
     },
@@ -171,6 +177,9 @@
       ],
       "spec_refs": [
         2
+      ],
+      "refits": [
+        "spark_plugs"
       ],
       "source_ref": "Ford 7098-54 p.38 (scan PDF p.4)"
     },

@@ -83,7 +83,8 @@
       "title": "Drain the oil",
       "text": "Raise and support the car, set the pan under the oil pan drain plug, and remove the plug. Let it drain until it drips slowly.",
       "part_ids": [
-        "engine_block_239"
+        "engine_block_239",
+        "engine_oil_pan_239"
       ],
       "caution": "Hot oil burns. Keep your arm clear as the plug comes out."
     },
@@ -107,6 +108,10 @@
     {
       "title": "Refit the drain plug",
       "text": "Clean the plug, use a new gasket if it has one, and tighten it snug. Do not overtighten into the pan. If any oil pan bolts are weeping, check them against the pan torque.",
+      "part_ids": [
+        "engine_oil_pan_239",
+        "engine_oil_pan_bolt_239"
+      ],
       "spec_refs": [
         3
       ],
