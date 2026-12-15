@@ -1,9 +1,7 @@
 // Extra shape helpers for the wheels and running gear, on top of sc.ts. Same terms: inches, x forward, y up, z to the right.
-import { at, mm, type Design, type P2, type P3 } from "./sc";
+import { at, dir, mm, type Design, type P2, type P3 } from "./sc";
 
 export type Body = { new: string; color: number };
-/** The same direction in SolidCraft's frame. */
-export const turned = ([x, y, z]: P3): P3 => [x, -z, y];
 /** Outline with every corner replaced by a short arc, so pressed steel and castings do not look cut with a knife. */
 export function rounded(p: readonly P2[], r: number, n = 3, closed = true): P2[] {
   const out: P2[] = [], un = (a: P2, b: P2): [number, number, number] => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / l, (b[1] - a[1]) / l, l]; };
@@ -18,17 +16,16 @@ export function rounded(p: readonly P2[], r: number, n = 3, closed = true): P2[]
 }
 /** Repeat features or bodies around an axis. */
 export const around = (m: Design, what: { features?: string[]; bodies?: string[]; name?: string }, count: number, origin: P3 = [0, 0, 0], axis: P3 = [0, 0, 1], more: object = {}) =>
-  m.run("solid.pattern.circular", { ...what, axis: { origin: at(origin), dir: turned(axis) }, count, ...more });
+  m.run("solid.pattern.circular", { ...what, axis: { origin: at(origin), dir: dir(axis) }, count, ...more });
 /** Name the feature made last, so a pattern or mirror can repeat it. */
 export const label = (m: Design, name: string) => { const c = m.commands[m.commands.length - 1]; c.params = { ...c.params, name }; return name; };
 /** Turn bodies about a line, in degrees (right hand rule around `axis`). */
-export const tip = (m: Design, bodies: string[], axis: P3, angle: number, origin: P3 = [0, 0, 0]) => m.run("solid.move", { bodies, axis: turned(axis), angle: `${angle} deg`, origin: at(origin) });
-export const shift = (m: Design, bodies: string[], by: P3) => m.run("solid.move", { bodies, translate: at(by) });
+export const tip = (m: Design, bodies: string[], axis: P3, angle: number, origin: P3 = [0, 0, 0]) => m.run("solid.move", { bodies, axis: dir(axis), angle: `${angle} deg`, origin: at(origin) });
 /** Bevel or round edges picked by a point on each. */
 export const bevel = (m: Design, body: string, d: number, ...edges: P3[]) => m.run("solid.chamfer", { body, distance: mm(d), edges: edges.map(at) });
 export const mids = (p: readonly P2[], to: (q: P2) => P3): P3[] => p.map((a, i) => { const b = p[(i + 1) % p.length]; return to([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]); });
 /** Twin of bodies across a plane: "XZ" is left to right, "YZ" front to back, "XY" top to bottom. */
 export const twin = (m: Design, bodies: string[], plane: "XZ" | "YZ" | "XY" | { origin: P3; normal: P3 }) =>
-  m.run("solid.mirror", { bodies, plane: typeof plane === "string" ? plane : { origin: at(plane.origin), normal: turned(plane.normal) } });
+  m.run("solid.mirror", { bodies, plane: typeof plane === "string" ? plane : { origin: at(plane.origin), normal: dir(plane.normal) } });
 /** Turns the cut made last into its opposite: only what lies inside the outline stays. */
 export const keepInside = (m: Design) => { const c = m.commands[m.commands.length - 1]; c.params = { ...c.params, operation: "intersect" }; };
