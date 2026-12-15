@@ -1,0 +1,400 @@
+[
+  {
+    "id": "asm_front_brake",
+    "name": "Front brake, each side",
+    "system_id": "brakes",
+    "part_ids": [
+      "brake_front_backing_plate",
+      "brake_front_anchor_pin",
+      "brake_front_shoe_primary",
+      "brake_front_shoe_secondary",
+      "brake_front_retracting_spring",
+      "brake_front_adjusting_screw",
+      "brake_front_adjusting_screw_spring",
+      "brake_front_hold_down_kit",
+      "brake_front_adjusting_hole_cover",
+      "brake_front_baffle_gasket",
+      "brake_front_drum"
+    ],
+    "notes": "Same parts on the left and right; the 3D model marks the right one with __rh.",
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/brakes.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_front_wheel_cylinder",
+    "name": "Front wheel cylinder",
+    "system_id": "brakes",
+    "parent_id": "asm_front_brake",
+    "part_ids": [
+      "brake_front_wheel_cylinder",
+      "brake_front_wheel_cylinder_kit",
+      "brake_front_wheel_cylinder_hardware"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/brakes.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_front_brake_hose",
+    "name": "Front brake hose",
+    "system_id": "brakes",
+    "part_ids": [
+      "brake_front_hose",
+      "brake_front_hose_gasket",
+      "brake_front_hose_bolt",
+      "brake_front_hose_clip"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/brakes.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_front_hub",
+    "name": "Front hub and bearings",
+    "system_id": "brakes",
+    "part_ids": [
+      "brake_front_hub",
+      "brake_front_wheel_bearings"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/brakes.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_front_suspension",
+    "name": "Front suspension, each side",
+    "system_id": "suspension",
+    "part_ids": [
+      "susp_front_coil_spring",
+      "susp_coil_spring_insulator",
+      "susp_front_shock",
+      "susp_ball_joint_washer_kit",
+      "susp_control_arm_bushing_kit"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/suspension.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_upper_control_arm",
+    "name": "Upper control arm",
+    "system_id": "suspension",
+    "parent_id": "asm_front_suspension",
+    "part_ids": [
+      "susp_upper_ball_joint",
+      "susp_upper_arm_shaft_kit",
+      "susp_upper_arm_bushing_front",
+      "susp_upper_arm_bushing_rear",
+      "susp_upper_arm_bumper"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/suspension.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_lower_control_arm",
+    "name": "Lower control arm",
+    "system_id": "suspension",
+    "parent_id": "asm_front_suspension",
+    "part_ids": [
+      "susp_lower_ball_joint",
+      "susp_lower_arm_inner_bushing",
+      "susp_lower_arm_bumper"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/suspension.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_stabilizer_bar",
+    "name": "Front stabilizer bar",
+    "system_id": "suspension",
+    "part_ids": [
+      "susp_stabilizer_end_link_kit",
+      "susp_stabilizer_frame_bushing"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/suspension.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_steering_gear",
+    "name": "Steering gear",
+    "system_id": "steering",
+    "part_ids": [
+      "steering_worm_shaft",
+      "steering_worm_gear",
+      "steering_worm_bearing",
+      "steering_worm_bearing_race",
+      "steering_box_rebuild_kit",
+      "steering_upper_tube_bearing_kit"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/steering.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_steering_linkage",
+    "name": "Steering linkage",
+    "system_id": "steering",
+    "part_ids": [
+      "steering_idler_arm_kit",
+      "steering_idler_arm_power",
+      "steering_tie_rod_end",
+      "steering_tie_rod_sleeve",
+      "steering_drag_link_seals"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/steering.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_horn_ring",
+    "name": "Horn ring",
+    "system_id": "steering",
+    "part_ids": [
+      "steering_horn_ring_insulator",
+      "steering_horn_ring_spring"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/steering.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_engine_239",
+    "name": "Engine, 239 V8",
+    "system_id": "engine",
+    "part_ids": [
+      "engine_block_239",
+      "engine_mount_front_v8"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_cylinder_heads_239",
+    "name": "Cylinder heads and covers",
+    "system_id": "engine",
+    "parent_id": "asm_engine_239",
+    "part_ids": [
+      "engine_heads_239",
+      "engine_rocker_covers_239",
+      "engine_rocker_cover_gaskets",
+      "engine_intake_manifold_239"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_valve_train_239",
+    "name": "Valve train",
+    "system_id": "engine",
+    "parent_id": "asm_engine_239",
+    "part_ids": [
+      "engine_cam_239",
+      "engine_cam_sprocket",
+      "engine_timing_chain",
+      "engine_tappets_239",
+      "engine_rocker_arms_239",
+      "engine_valves_intake_239",
+      "engine_valves_exhaust_239",
+      "engine_valve_springs_239"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_rotating_assembly_239",
+    "name": "Crankshaft, rods and pistons",
+    "system_id": "engine",
+    "parent_id": "asm_engine_239",
+    "part_ids": [
+      "engine_crankshaft_239",
+      "engine_main_bearings_239",
+      "engine_connecting_rods_239",
+      "engine_rod_bearings_239",
+      "engine_pistons_239",
+      "engine_piston_rings_239",
+      "engine_piston_pins_239",
+      "engine_crank_pulley_239"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_lubrication_239",
+    "name": "Lubrication",
+    "system_id": "engine",
+    "parent_id": "asm_engine_239",
+    "part_ids": [
+      "engine_oil_pump_239",
+      "engine_oil_filter_239",
+      "engine_oil_filter_adapter",
+      "engine_oil_pressure_sender",
+      "engine_breather_screen"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_exhaust_v8",
+    "name": "Exhaust",
+    "system_id": "engine",
+    "part_ids": [
+      "engine_exhaust_crossover_v8",
+      "engine_muffler"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_radiator",
+    "name": "Radiator and hoses",
+    "system_id": "cooling",
+    "part_ids": [
+      "cooling_radiator",
+      "cooling_upper_hose",
+      "cooling_lower_hose"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/cooling.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_thermostat",
+    "name": "Thermostat",
+    "system_id": "cooling",
+    "part_ids": [
+      "cooling_thermostat_housing",
+      "cooling_thermostat"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/cooling.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_fan_drive_v8",
+    "name": "Water pump and fan, 239 V8",
+    "system_id": "cooling",
+    "part_ids": [
+      "cooling_water_pump_v8",
+      "cooling_fan_v8",
+      "cooling_fan_belt_v8"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/cooling.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_fuel_tank",
+    "name": "Gas tank",
+    "system_id": "fuel",
+    "part_ids": [
+      "fuel_tank",
+      "fuel_cap",
+      "fuel_filler_neck_grommet",
+      "fuel_tank_straps"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/fuel.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_fuel_sending_unit",
+    "name": "Gas tank sending unit",
+    "system_id": "fuel",
+    "parent_id": "asm_fuel_tank",
+    "part_ids": [
+      "fuel_sending_unit",
+      "fuel_sending_unit_float"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/fuel.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_fuel_supply_v8",
+    "name": "Fuel pump to carburetor, 239 V8",
+    "system_id": "fuel",
+    "part_ids": [
+      "fuel_pump_v8",
+      "fuel_filter",
+      "carburetor",
+      "fuel_air_cleaner"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/fuel.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_clutch_v8",
+    "name": "Clutch, 239 V8",
+    "system_id": "drivetrain",
+    "part_ids": [
+      "clutch_disc_v8",
+      "clutch_pressure_plate_v8"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/drivetrain.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_charging",
+    "name": "Charging",
+    "system_id": "electrical",
+    "part_ids": [
+      "generator",
+      "regulator",
+      "battery"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/electrical.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_starting",
+    "name": "Starting",
+    "system_id": "electrical",
+    "part_ids": [
+      "starter",
+      "starter_relay"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/electrical.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_ignition",
+    "name": "Ignition",
+    "system_id": "electrical",
+    "part_ids": [
+      "ign_switch",
+      "coil",
+      "distributor",
+      "spark_plugs"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/electrical.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_hood",
+    "name": "Hood",
+    "system_id": "body",
+    "part_ids": [
+      "body_hood_hinge_spring",
+      "body_hood_hinge_pads",
+      "body_hood_bumper_kit",
+      "body_cowl_lace",
+      "body_hood_emblem_bezel"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/body.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_front_door",
+    "name": "Front door, hardtop",
+    "system_id": "body",
+    "part_ids": [
+      "body_door_seals_hardtop",
+      "body_door_glass_channel_lh",
+      "body_vent_window_seals_hardtop",
+      "body_vent_window_back_edge_seals"
+    ],
+    "notes": "The glass channel on record is the left one; the right one is not entered yet.",
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/body.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_quarter_window",
+    "name": "Rear quarter window, hardtop",
+    "system_id": "body",
+    "part_ids": [
+      "body_quarter_window_front_seals",
+      "body_quarter_window_lower_pad",
+      "body_quarter_window_anti_rattlers"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/body.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  }
+]

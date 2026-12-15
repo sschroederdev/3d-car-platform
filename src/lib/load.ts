@@ -1,4 +1,4 @@
-import type { Connection, Group, KbEntry, Part, System, Vehicle, Walkthrough } from "./types";
+import type { Assembly, Connection, Group, KbEntry, Part, System, Vehicle, Walkthrough } from "./types";
 
 export type Meta = Pick<Vehicle, "id" | "name" | "system_voltage" | "ground_polarity">;
 
@@ -15,6 +15,7 @@ export interface VehicleFiles {
   kb: KbEntry[];
   /** One file per walkthrough under walkthroughs/, keyed by path. */
   walkthroughs: Record<string, Walkthrough>;
+  assemblies: Assembly[];
 }
 
 export const systemOfPath = (path: string) => path.split("/").pop()!.replace(/\.json$/, "");
@@ -25,5 +26,5 @@ export const flatten = <T>(files: Files<T>): T[] =>
 
 export function loadVehicle(f: VehicleFiles): Vehicle {
   const walkthroughs = Object.keys(f.walkthroughs).sort((a, b) => systemOfPath(a).localeCompare(systemOfPath(b))).map((k) => f.walkthroughs[k]);
-  return { ...f.meta, systems: f.systems, groups: f.groups, parts: flatten(f.parts), connections: flatten(f.connections), kb: f.kb, walkthroughs };
+  return { ...f.meta, systems: f.systems, groups: f.groups, parts: flatten(f.parts), connections: flatten(f.connections), kb: f.kb, walkthroughs, assemblies: f.assemblies };
 }
