@@ -23,3 +23,7 @@
   .v3d-canvas { flex: 1; height: auto; }
   .v3d-panel { width: 340px; padding: 20px; max-height: none; border-top: 0; border-left: 1px solid var(--rule-strong); }
 }
+
+.v3d-spread { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.v3d-spread input { flex: 1; min-width: 80px; touch-action: pan-y; }
+.v3d-spread output { font-variant-numeric: tabular-nums; min-width: 4ch; }

@@ -85,10 +85,10 @@ function Model({ scene, meshes, shown, offsets, selected, exploded, seeThrough, 
     m.receiveShadow = true;
   }); get().gl.shadowMap.needsUpdate = true; }, [get, shown, selected, exploded, seeThrough, bodyOnly]);
 
-  const target = new Vector3();
+  const target = new Vector3(), shift = new Vector3();
   useFrame((_, dt) => shown.forEach((m) => {
     target.copy(m.userData.base);
-    if (exploded) target.add(new Vector3(...offsets[m.name]));
+    if (exploded) target.add(shift.fromArray(offsets[m.name]));
     if (m.position.distanceToSquared(target) < 1e-8) return;
     m.position.lerp(target, Math.min(1, dt * 8));
     get().gl.shadowMap.needsUpdate = true;
@@ -248,7 +248,7 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
     const names = new Set(bySystem[system]);
     return system ? meshes.filter((m) => names.has(m.name)) : meshes;
   }, [meshes, bySystem, system]);
-  const offsets = useMemo(() => {
+  const fullOffsets = useMemo(() => {
     const systemOf = Object.fromEntries(Object.entries(bySystem).flatMap(([id, ns]) => ns.map((n) => [n, id])));
     // The loader caches the meshes, so they may still sit where an earlier exploded view left them.
     meshes.forEach((m) => { m.position.copy(m.userData.base ??= m.position.clone()); });
@@ -259,6 +259,10 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
     for (const n of ON_SHELL) if (n in out) out[n] = out.standin_body_shell;
     return out;
   }, [meshes, shown, bySystem, scene]);
+
+  const [spread, setSpread] = useState(100);
+  const offsets = useMemo(() => Object.fromEntries(Object.entries(fullOffsets).map(([name, offset]) =>
+    [name, offset.map((v) => v * spread / 100) as Vec3])), [fullOffsets, spread]);
 
   const [exploded, setExploded] = useState(false);
   const [seeThrough, setSeeThrough] = useState(false);
@@ -329,6 +333,13 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
           {hasBody && <button type="button" aria-pressed={seeThrough} onClick={() => { setInside(false); setSeeThrough(!seeThrough); }}>See-through</button>}
           <button type="button" aria-pressed={exploded} onClick={() => { setInside(false); setExploded(!exploded); }}>Exploded</button>
         </div>
+        {exploded && <div className="v3d-spread">
+          <label htmlFor="v3d-spacing">Spacing</label>
+          <input id="v3d-spacing" type="range" min="10" max="250" step="5" value={spread}
+            aria-valuetext={spread + "%"} onChange={(e) => setSpread(e.currentTarget.valueAsNumber)} />
+          <output>{spread}%</output>
+          <button type="button" onClick={() => setSpread(100)}>Reset spacing</button>
+        </div>}
         <details className="sys">
           <summary>Parts in this model</summary>
           <ul className="v3d-nodes">
