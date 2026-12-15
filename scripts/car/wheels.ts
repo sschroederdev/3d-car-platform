@@ -18,13 +18,14 @@ function wholeTire(g: Geo): Geo {
 
 export function wheels() {
   const tire = wholeTire(solid("tire")), rim = soft(solid("steelWheel")), cover = soft(solid("wheelCover"));
+  // Leave eight inches between layers even at the half travel used in whole-car view.
   for (const [end, x, track] of [["front", XF, TRACK_F], ["rear", XR, TRACK_R]] as const) {
     const c: P3 = [x, WHEEL_Y, track / 2], on = (g: Geo) => g.clone().translate(...c);
     bothSides("suspension", `standin_tire_${end}`, "tire", [0, 0, 46], on(tire), { sourced: "6.70-15 tire at the radius that gives 753 turns per mile. Whitewall as wide as on a photo of a 1954 Victoria.", need: "Brand and tread of the tires on the car, and the width of the whitewall.", value: 3 });
-    bothSides("suspension", `standin_wheel_${end}`, "paint", [0, 0, 56], on(rim), { sourced: "15 x 5K rim with a 0.062 in offset, five studs on a 4.5 in circle: shop manual supplement, p. 151.", need: "Photo of a wheel with its cover off, from the front and from the back.", value: 2 });
+    bothSides("suspension", `standin_wheel_${end}`, "paint", [0, 0, 62], on(rim), { sourced: "15 x 5K rim with a 0.062 in offset, five studs on a 4.5 in circle: shop manual supplement, p. 151.", need: "Photo of a wheel with its cover off, from the front and from the back.", value: 2 });
     // Turned around, not mirrored, so the crest reads right on both sides of the car.
     const name = `standin_wheel_cover_${end}`;
-    part("suspension", `${name}__rh`, "chrome", [0, 0, 66], on(cover));
-    part("suspension", name, "chrome", [0, 0, -66], turn(on(cover), "y", Math.PI, [x, 0, 0]), { sourced: "Full cover with a ribbed step and the crest on red, read off photos of two 1954 Victorias.", need: "Diameter of a cover, and how far its center stands out.", value: 3 });
+    part("suspension", `${name}__rh`, "chrome", [0, 0, 78], on(cover));
+    part("suspension", name, "chrome", [0, 0, -78], turn(on(cover), "y", Math.PI, [x, 0, 0]), { sourced: "Full cover with a ribbed step and the crest on red, read off photos of two 1954 Victorias.", need: "Diameter of a cover, and how far its center stands out.", value: 3 });
   }
 }
