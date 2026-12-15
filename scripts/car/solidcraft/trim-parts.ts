@@ -1,10 +1,10 @@
 // SolidCraft designs for the outside trim and lamps. Frames are the ones ../body-trim.ts and lamps() in ../electrical.ts place them in.
 // Bumper heights and overhangs are Ford's (research/factory-spec-sheet-1954.md). Every other size is an estimate, read off photos of
 // two 1954 Crestline Victorias (credits in public/models/README.md) by matching the camera to the wheels.
-import { arc, at, both as mirrored, Design, mm, rect, type P2, type P3 } from "./sc";
+import { arc, at, both as mirrored, Design, dir, mm, rect, type P2, type P3 } from "./sc";
 
 const CHROME = 0xe4e6e8, GROOVE = 0xb4b7ba, BLACK = 0x17171a, RED = 0xa81414, BLUE = 0x1c3f8c, WHITE = 0xe9e6da, STEEL = 0xa9adb1, RUBBER = 0x232325, CLEAR = 0xdfe6e6, MIRROR = 0xc4d2d8;
-const dir = ([x, y, z]: P3) => [x, -z, y], range = (n: number) => Array.from({ length: n }, (_, i) => i);
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 /** Outline from its right half, without doubling points on the center line. */
 const both = (half: P2[]) => { const p = mirrored(half); return p.filter((q, i) => { const b = p[(i + 1) % p.length]; return Math.hypot(q[0] - b[0], q[1] - b[1]) > 1e-6; }); };
 

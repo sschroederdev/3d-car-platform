@@ -15,7 +15,7 @@ const sheet = (a: P2[], b: P2[]): P2[] => [...a, ...[...b].reverse()];
 /** Rolling radius from Ford's 753 turns per mile, half the section width, and the edge of the whitewall. */
 export const TIRE = { radius: 13.39, half: 3.4, white: [8.3, 10.87], pitches: 56 } as const;
 /** One pitch of the tire, centered on top. ../wheels.ts repeats it all the way around. */
-export function tire() {
+function tire() {
   const m = new Design(0.12), R = TIRE.radius, W = TIRE.half, N = TIRE.pitches;
   const side: P2[] = [[7.55, 2.2], [7.75, 2.46], [8.2, 2.56], [8.45, 2.82], [8.9, 3.1], [9.6, 3.33], [10.3, W], [10.85, W - 0.01], [10.9, W - 0.07], [11.15, W - 0.09], [11.2, W - 0.02], [11.32, W - 0.04], [11.36, W - 0.13], [11.55, W - 0.17], [11.6, W - 0.1], [11.72, W - 0.13], [11.76, W - 0.23], [12.3, 2.98], [12.8, 2.68], [13.14, 2.38], [R - 0.12, 2.1], [R - 0.03, 1.1]];
   m.lathe([...side, ...side.map(([r, z]): P2 => [r, -z]).reverse()], O, OUT, { new: "Tire", color: RUBBER });
@@ -37,7 +37,7 @@ export function tire() {
 
 /** Face the wheel bolts against: 0.062 in outside the middle of the rim. */
 export const MOUNT = 0.062;
-export function steelWheel() {
+function steelWheel() {
   const m = new Design(0.22);
   const half: P2[] = [[8.2, 2.97], [8.22, 2.8], [8.06, 2.6], [7.62, 2.5], [7.47, 2.34], [7.4, 1.5], [6.62, 0.9]];
   const inner: P2[] = [[8.09, 2.97], [8.08, 2.86], [7.96, 2.72], [7.52, 2.61], [7.34, 2.36], [7.28, 1.56], [6.5, 0.97]];
@@ -69,7 +69,7 @@ export function steelWheel() {
 }
 
 /** 1954 full wheel cover: smooth outer band, a ribbed step, a shallow pan and a raised center with Ford's crest on red. */
-export function wheelCover() {
+function wheelCover() {
   const m = new Design(0.2), RED = 0x7a1d18, BLUE = 0x1c2f6c, BLACK = 0x17171a;
   const face: P2[] = [[7.3, 2.46], [7.42, 2.5], [7.44, 2.72], [7.3, 2.9], [7.0, 3.0], [6.7, 2.99], [6.45, 2.88], [6.38, 2.87], [5.66, 3.34], [5.6, 3.46], [5.46, 3.5], [5.34, 3.44], [5.28, 3.32], [4.4, 3.47], [3.4, 3.59], [2.62, 3.64], [2.5, 3.6], [2.44, 3.78], [2.3, 3.98], [2.08, 4.06], [1.88, 4.02], [1.8, 3.92], [0, 3.92]];
   const back: P2[] = [[0, 3.86], [1.86, 3.86], [2.1, 3.96], [2.38, 3.7], [2.46, 3.54], [3.4, 3.53], [4.4, 3.41], [5.3, 3.26], [5.46, 3.42], [5.6, 3.28], [6.36, 2.81], [6.7, 2.92], [7.0, 2.94], [7.3, 2.8]];

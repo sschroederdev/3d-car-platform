@@ -8,7 +8,7 @@ const corners = (x: number, y: number, z: number, w: number, d: number): P3[] =>
 const ringAt = (r: number, n: number, a0 = 0): P2[] => arc(0, 0, r, a0, a0 + 360 - 360 / n, n - 1);
 
 /** Two-barrel Holley-Ford AA-1. Origin in the middle of its base, bowl to the front, fuel inlet on the left. */
-export function carburetor() {
+function carburetor() {
   const m = new Design(0.6), B = -0.3; // center between the bores
   // Outline from above: two bores side by side, with the round float bowl in front of them.
   const plan = (g: number): P2[] => [...arc(B, 0.9, 0.95 + g, 90, 180, 8), ...arc(B, -0.9, 0.95 + g, 180, 270, 8), [0.7, -1.55 - g], ...arc(1.75, 0, 1.45 + g, -70, 70, 16), [0.7, 1.55 + g]];
@@ -47,7 +47,7 @@ export function carburetor() {
 }
 
 /** Water pump casting on the front of the timing cover: round chamber, lug on top, inlet running down the left side. Engine frame. */
-export function waterPump() {
+function waterPump() {
   const m = new Design(0.6), Y = 6.3, X = 12.1, o = { new: "Pump", color: BLOCK }, join = { join: "Pump" };
   m.lathe([[0, 0], [2.75, 0], [2.75, 0.55], [2.6, 0.75], [0, 0.75]], [X, Y, 0], [1, 0, 0], o);
   const lugs: P2[] = [[2.45, 8.35], [-2.45, 8.35], [3.2, 5.6], [2.1, 3.7], [-2.1, 3.7]];
@@ -69,7 +69,7 @@ export function waterPump() {
 }
 
 /** 1954 pump, upside down: flange and arm below, valve body and bowl seat above. Origin on its flange, body to the left (-z). */
-export function fuelPump() {
+function fuelPump() {
   const m = new Design(), Z = -2.3;
   m.extrude("z", [...arc(1.3, 0, 0.5, -90, 90, 8), ...arc(-1.3, 0, 0.5, 90, 270, 8)], -0.32, 0.32, { new: "Flange", color: ZINC });
   m.box([0, -0.05, -1.1], [1.5, 1.1, 1.8], { new: "Arm", color: ZINC });
@@ -87,7 +87,7 @@ export function fuelPump() {
 }
 
 /** Upper and lower radiator tanks. Origin below the cap at the bottom of the upper tank, x through the core. */
-export function radiatorTanks() {
+function radiatorTanks() {
   const m = new Design(0.6), H = 4.15, R = 2.2, top = (g: number): P2[] => [[R + g, 0], ...arc(0, H - R, R + g, 0, 180, 20), [-R - g, 0]]; // (x, y)
   m.cyl([0, H - R, -12], [0, 0, 1], R, 24, { new: "Top", color: BLACK });
   m.box([0, (H - R) / 2, 0], [2 * R, H - R, 24], { join: "Top" });
@@ -114,7 +114,7 @@ export function radiatorTanks() {
 }
 
 /** Generator without its pulley, fan and shaft. Origin on the drive end face, body to the rear. */
-export function generator() {
+function generator() {
   const m = new Design(0.6), o = (name: string) => ({ new: name, color: GENERATOR }), L = 8.7;
   m.cyl([-1.05, 0, 0], [-1, 0, 0], 2.15, 6.2, o("Frame"));
   m.lathe([[0.36, 0], [0.8, 0.12], [1.0, 0], [1.9, 0], [2.2, -0.3], [2.2, -1.1], [0.36, -1.1]], [0, 0, 0], [1, 0, 0], o("DriveEnd"));
@@ -146,7 +146,7 @@ const drum = (w: number) => () => {
 };
 
 /** Front backing plate. Same frame as the drum. */
-export function backingPlate() {
+function backingPlate() {
   const m = new Design(0.8), P = -2.75, cut = { cut: "Plate" };
   m.lathe([[1.6, -0.36], [2.55, -0.36], [2.85, -0.08], [5.72, -0.08], [5.72, 0.28], [5.86, 0.28], [5.86, -0.2], [2.9, -0.2], [2.6, -0.48], [1.6, -0.48]], [0, 0, P], [0, 0, 1], { new: "Plate", color: BLACK });
   for (const a of [45, 135, 225, 315]) { const [[x, y]] = arc(0, 0, 2.2, a, a, 1); m.cyl([x, y, P], [0, 0, -1], 0.2, 0.8, cut); }
@@ -157,7 +157,7 @@ export function backingPlate() {
 }
 
 /** Front wheel cylinder, 1.125 in bore. Origin on the bore. */
-export function wheelCylinder() {
+function wheelCylinder() {
   const m = new Design(), join = { join: "Cylinder" };
   m.lathe([[0.5625, -1.05], [0.82, -1.05], [0.82, -0.8], [0.74, -0.72], [0.74, 0.72], [0.82, 0.8], [0.82, 1.05], [0.5625, 1.05]], [0, 0, 0], [1, 0, 0], { new: "Cylinder", color: CAST });
   m.box([0, 0, -0.95], [1.9, 1.05, 0.66], { new: "Pad", color: CAST });
@@ -168,7 +168,7 @@ export function wheelCylinder() {
 }
 
 /** Master cylinder, 1.00 in bore, reservoir cast on top. Origin on the bore at the firewall flange, +x to the front. */
-export function masterCylinder() {
+function masterCylinder() {
   const m = new Design(0.6), c = (name: string) => ({ new: name, color: CAST });
   m.lathe([[0, 0], [0.86, 0], [0.86, 6.0], [0.62, 6.45], [0, 6.45]], [0, 0, 0], [1, 0, 0], c("Barrel"));
   m.cyl([-0.1, 0, 0], [1, 0, 0], 0.5, 5.9, { cut: "Barrel" });
