@@ -1,6 +1,6 @@
 # Service walkthroughs
 
-Step by step guides for common jobs (tune-up, brake adjustment, oil change, charging system, cooling system) and engine repairs (head gasket, timing chain, oil pan, distributor), shown at `#/services` and `#/service/<id>`. Each guide is for doing the job yourself and for teaching someone else.
+Step by step guides for common jobs (tune-up, brake adjustment, oil change, charging system, cooling system), engine repairs (head gasket, timing chain, oil pan, distributor) and chassis and fuel work (front ball joints, wheel alignment, carburetor overhaul, fuel pump, power steering, power brake booster), shown at `#/services` and `#/service/<id>`. Each guide is for doing the job yourself and for teaching someone else.
 
 ## Where they live
 

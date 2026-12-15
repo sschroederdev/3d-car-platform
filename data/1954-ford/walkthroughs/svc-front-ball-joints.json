@@ -1,0 +1,322 @@
+{
+  "id": "svc-front-ball-joints",
+  "title": "Front ball joints: check and replace",
+  "system_id": "suspension",
+  "summary": "1954 was the first Ford with ball joint front suspension. Check the joints on the car, then replace the upper or lower joint with Ford's wear limits and torques.",
+  "applies_to": "1954 passenger cars, ball joint front suspension (both sides are the same).",
+  "interval": "Check at every alignment and whenever the front end feels loose. Replace only when a joint fails the check.",
+  "difficulty": "involved",
+  "tools": [
+    "Floor jack and jack stands",
+    "Wheel chocks",
+    "Lug wrench",
+    "Socket set and box wrenches",
+    "Torque wrench (ft-lb)",
+    "Torque wrench (inch-pounds), for the upper joint check",
+    "Spring scale (0 to 20 lb), for the lower joint check",
+    "Ball joint stud loosening tool (Ford T54P-3006-A or a similar spreader)",
+    "Wire, to hang the spindle",
+    "Pry bar"
+  ],
+  "supplies": [
+    "New ball joint assembly with cover, seal and retainer",
+    "New cotter pins",
+    "Chassis grease"
+  ],
+  "specs": [
+    {
+      "label": "Upper ball joint wear limit",
+      "value": "Replace if the torque to turn the stud is not within 25 to 40 lb-in",
+      "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Lower ball joint wear limit",
+      "value": "Replace if less than 8 lb pull on a spring scale hooked at the cotter pin hole moves the stud",
+      "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Lower ball joint to lower arm nuts",
+      "value": "65 to 90 ft-lb",
+      "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Lower arm bumper nut",
+      "value": "20 to 35 ft-lb",
+      "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Lower ball joint stud nut",
+      "value": "100 ft-lb, then on to the next cotter pin hole",
+      "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Lower arm front and rear leg bolt nuts",
+      "value": "55 to 75 ft-lb, with the arms at normal load position",
+      "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Upper ball joint to upper arm nuts",
+      "value": "28 to 45 ft-lb",
+      "source_ref": "Ford 7098-54 p.70 (scan PDF p.19)",
+      "confidence": "unverified",
+      "notes": "The torque table on p.152 prints 28 to 43 ft-lb. Staying within 28 to 43 satisfies both readings."
+    },
+    {
+      "label": "Upper arm bumper nut",
+      "value": "20 to 35 ft-lb",
+      "source_ref": "Ford 7098-54 p.70 (scan PDF p.19)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Upper arm inner shaft to frame nuts",
+      "value": "65 to 90 ft-lb",
+      "source_ref": "Ford 7098-54 p.70 (scan PDF p.19)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Upper ball joint stud nut",
+      "value": "80 ft-lb, then on to the next cotter pin hole",
+      "source_ref": "Ford 7098-54 p.70 (scan PDF p.19)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Wheel nut torque",
+      "value": "65 to 75 ft-lb",
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
+      "confidence": "unverified"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Shake check on the car",
+      "text": "Raise the front wheels off the floor. Grasp the tire at the top and the bottom and shake it, while someone watches the brake carrier plate. Movement there that is not wheel bearing play points to worn ball joints. Rule out the wheel bearings first: push and pull the wheel at each side, and adjust the bearings if there is free play.",
+      "part_ids": [
+        "susp_upper_ball_joint",
+        "susp_lower_ball_joint",
+        "brake_front_wheel_bearings"
+      ],
+      "source_ref": "Ford 7098-54 p.72 (scan PDF p.20)"
+    },
+    {
+      "title": "Decide which joint",
+      "text": "The shake check does not tell upper from lower. Ford's real limits are measured with the joint off the car: a turning torque for the upper joint and a spring scale pull for the lower one. Replace only the joint that fails.",
+      "part_ids": [
+        "susp_upper_ball_joint",
+        "susp_lower_ball_joint"
+      ],
+      "spec_refs": [
+        0,
+        1
+      ],
+      "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)"
+    },
+    {
+      "title": "Upper joint: support the car and hang the spindle",
+      "text": "Put a jack under the lower suspension arm and raise the car until the wheel clears the ground. Set a stand under the frame and remove the wheel. Wire the spindle to the frame so the brake hose is not stretched.",
+      "part_ids": [
+        "susp_lower_arm",
+        "susp_spindle",
+        "brake_front_hose",
+        "wheel"
+      ],
+      "caution": "The jack under the lower arm holds the coil spring. Leave it in place until the job is done.",
+      "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)"
+    },
+    {
+      "title": "Upper joint: break the stud loose",
+      "text": "Remove the cotter pin from the upper ball joint nut and back the nut off one or two turns. Loosen the stud from the spindle with the stud loosening tool, then take the nut off.",
+      "part_ids": [
+        "susp_upper_ball_joint_nut",
+        "susp_upper_ball_joint",
+        "susp_spindle"
+      ],
+      "caution": "Leave the nut on a few threads while you break the taper, so the parts cannot fly apart.",
+      "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)"
+    },
+    {
+      "title": "Upper joint: remove the upper arm",
+      "text": "Remove the shield from the front fender apron. Remove the inner shaft to frame nuts, washers and shims, then the upper arm and its attaching bolts.\n\nMeasure and write down the shim thickness behind the inner shaft at each bolt. They set caster and camber.",
+      "part_ids": [
+        "susp_fender_apron_shield",
+        "susp_upper_arm_shaft_frame_nut",
+        "susp_upper_arm_shim",
+        "susp_upper_arm",
+        "susp_upper_arm_shaft_bolt"
+      ],
+      "caution": "Keep the front and rear shim stacks apart and labeled.",
+      "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)"
+    },
+    {
+      "title": "Upper joint: check the old joint",
+      "text": "Remove the upper ball joint and the rubber bumper from the arm. Take off the retainer, seal and covers. Turn the stud with an inch-pound torque wrench. If the effort is not within the limit, replace the joint. Look the arm over for cracks or bends, and replace a worn bumper.",
+      "part_ids": [
+        "susp_upper_ball_joint",
+        "susp_upper_arm_bumper",
+        "susp_upper_ball_joint_retainer",
+        "susp_upper_ball_joint_seal",
+        "susp_upper_ball_joint_cover",
+        "susp_upper_arm"
+      ],
+      "spec_refs": [
+        0
+      ],
+      "caution": "Do not wash a ball joint in solvent. Ford warns it may then be hard to regrease properly.",
+      "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)"
+    },
+    {
+      "title": "Upper joint: fit the new joint",
+      "text": "Put a new rubber seal in the retainer and fit the covers, retainer and seal on the stud. Bolt the joint and the rubber bumper to the upper arm.",
+      "part_ids": [
+        "susp_upper_ball_joint",
+        "susp_upper_ball_joint_attach_nut",
+        "susp_upper_arm_bumper",
+        "susp_upper_arm_bumper_nut",
+        "susp_upper_ball_joint_seal"
+      ],
+      "spec_refs": [
+        6,
+        7
+      ],
+      "source_ref": "Ford 7098-54 p.70 (scan PDF p.19)"
+    },
+    {
+      "title": "Upper joint: refit the arm",
+      "text": "Put the arm and its bolts on the frame and set the ball joint stud in the spindle. Put back the same number and thickness of shims behind the inner shaft at each bolt as came out. Fit the washers and nuts and torque them. Refit the fender apron shield.",
+      "part_ids": [
+        "susp_upper_arm",
+        "susp_upper_arm_shim",
+        "susp_upper_arm_shaft_frame_nut",
+        "susp_fender_apron_shield"
+      ],
+      "spec_refs": [
+        8
+      ],
+      "source_ref": "Ford 7098-54 p.70 (scan PDF p.19)"
+    },
+    {
+      "title": "Upper joint: torque the stud nut",
+      "text": "Fit the nut on the upper ball joint stud, torque it, then keep tightening to the next cotter pin hole. Fit a new cotter pin. Remove the wire, refit the wheel and lower the car.",
+      "part_ids": [
+        "susp_upper_ball_joint_nut",
+        "wheel",
+        "wheel_nut"
+      ],
+      "spec_refs": [
+        9,
+        10
+      ],
+      "caution": "Never back a castle nut off to line up the cotter pin hole. Go forward to the next hole.",
+      "source_ref": "Ford 7098-54 p.70 (scan PDF p.19)"
+    },
+    {
+      "title": "Lower joint: support the frame and free the stud",
+      "text": "Raise the front until the wheel clears the ground and set a stand under the frame behind the lower arm. Remove the wheel. Remove the cotter pin from the lower ball joint nut and back the nut off one or two turns. Seat the loosening tool against the ends of both studs and loosen the lower stud from the spindle.",
+      "part_ids": [
+        "susp_lower_ball_joint_nut",
+        "susp_lower_ball_joint",
+        "susp_spindle",
+        "wheel"
+      ],
+      "source_ref": "Ford 7098-54 p.68 (scan PDF p.18)"
+    },
+    {
+      "title": "Lower joint: let the spring down",
+      "text": "Disconnect the stabilizer bar from the lower arm and remove the shock absorber. Put a jack under the lower arm, then remove the lower ball joint nut. Lower the jack slowly until the coil spring can be lifted out of its seat. Remove the spring, its rubber insulator and the retaining ring.",
+      "part_ids": [
+        "susp_stabilizer_link_bolt",
+        "susp_front_shock",
+        "susp_front_coil_spring",
+        "susp_coil_spring_insulator",
+        "susp_coil_spring_retaining_ring"
+      ],
+      "caution": "The spring is under heavy load until the arm is fully down. Lower the jack slowly and keep your hands and face out of the spring's path.",
+      "source_ref": "Ford 7098-54 p.68 (scan PDF p.18) Ford 7098-54 p.69 (scan PDF p.18)"
+    },
+    {
+      "title": "Lower joint: remove the lower arm",
+      "text": "Remove the nuts and bolts that hold the lower arm to the frame crossmembers and the shims from the front bolt, then remove the arm.",
+      "part_ids": [
+        "susp_lower_arm",
+        "susp_lower_arm_leg_bolt",
+        "susp_lower_arm_front_shim"
+      ],
+      "caution": "Keep the front bolt shims together; they go back in the same space.",
+      "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)"
+    },
+    {
+      "title": "Lower joint: check the old joint",
+      "text": "Remove the ball joint and the rubber bumper from the arm. Take the retainer, seal and cover off the stud. Hook a spring scale in the cotter pin hole and pull. If the stud moves at less than the limit, replace the joint. Check the arm for cracks and the bumper, spring insulator and inner bushings for wear.",
+      "part_ids": [
+        "susp_lower_ball_joint",
+        "susp_lower_arm_bumper",
+        "susp_lower_ball_joint_retainer",
+        "susp_lower_ball_joint_seal",
+        "susp_lower_ball_joint_cover",
+        "susp_lower_arm_inner_bushing"
+      ],
+      "spec_refs": [
+        1
+      ],
+      "caution": "Do not wash a ball joint in solvent. If the inner bushings are worn, replace both as a pair.",
+      "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)"
+    },
+    {
+      "title": "Lower joint: fit the new joint",
+      "text": "Put a new rubber seal in the retainer and fit the cover, retainer and seal on the stud. Bolt the joint and the bumper to the lower arm.",
+      "part_ids": [
+        "susp_lower_ball_joint",
+        "susp_lower_ball_joint_attach_nut",
+        "susp_lower_arm_bumper",
+        "susp_lower_arm_bumper_nut"
+      ],
+      "spec_refs": [
+        2,
+        3
+      ],
+      "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)"
+    },
+    {
+      "title": "Lower joint: refit the arm and spring",
+      "text": "Put the rear leg bolt through the frame crossmember and set the rear leg on it. Fit the front leg bolt through the forward crossmember with enough shims to fill the space, and run both nuts finger tight. Seat the coil spring, flat end up, with the rubber insulator on top. Jack the arm up until the stud enters the spindle.",
+      "part_ids": [
+        "susp_lower_arm",
+        "susp_lower_arm_leg_bolt",
+        "susp_lower_arm_front_shim",
+        "susp_front_coil_spring",
+        "susp_coil_spring_insulator"
+      ],
+      "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)"
+    },
+    {
+      "title": "Lower joint: torque the stud nut and finish",
+      "text": "Fit the stud nut, torque it, then go on to the next cotter pin hole and fit a new cotter pin. Refit the shock absorber and the stabilizer link, then the wheel. Lower the car. Torque the lower arm leg bolt nuts only now, with the car on its wheels.",
+      "part_ids": [
+        "susp_lower_ball_joint_nut",
+        "susp_front_shock",
+        "susp_stabilizer_link_bolt",
+        "susp_lower_arm_leg_bolt",
+        "wheel_nut"
+      ],
+      "spec_refs": [
+        4,
+        5,
+        10
+      ],
+      "caution": "The leg bolt nuts clamp rubber bushings. Tightened with the arm hanging, they twist the bushings and shorten their life.",
+      "source_ref": "Ford 7098-54 p.69 (scan PDF p.18)"
+    },
+    {
+      "title": "Check the alignment",
+      "text": "Ford says to check and adjust caster and camber whenever any front suspension part has been replaced. See the wheel alignment walkthrough.",
+      "source_ref": "Ford 7098-54 p.68 (scan PDF p.18)"
+    }
+  ],
+  "source_ref": "Ford 7098-54 p.68 (scan PDF p.18) Ford 7098-54 p.69 (scan PDF p.18) Ford 7098-54 p.70 (scan PDF p.19) Ford 7098-54 p.72 (scan PDF p.20) Ford 7098-54 p.151 (scan PDF p.48) Ford 7098-54 p.152 (scan PDF p.49)",
+  "status": "draft"
+}
