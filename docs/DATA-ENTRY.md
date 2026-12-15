@@ -59,6 +59,8 @@ Never fill a color, gauge or terminal you cannot read on the page. Leave it blan
 
 If the book and the car disagree, enter what the book says as `factory` and put the difference in `notes`.
 
+`npm run checklist` rebuilds [VERIFY-CHECKLIST.md](VERIFY-CHECKLIST.md): every `unverified` value, grouped by the source page it was read from, to print and check against the scans. Run it after changing data.
+
 ## 4. How the importer behaves
 
 - Rows are merged into `data/1954-ford/<parts|connections>/<system>.json` by `id`: existing ids are replaced by the CSV row, new ids are added, nothing is deleted. To remove a record, edit the JSON by hand.
