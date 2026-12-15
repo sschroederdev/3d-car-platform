@@ -6,7 +6,7 @@
 // that has to follow the body shell are surfaces built here, because they take their shape from the functions in body.ts.
 import * as THREE from "three";
 import { C, ball, bothSides, box, crisp, cyl, deg, ink, lathe, mirror, part, pipe, skin, slab, solid, turn, type Geo, type P2, type P3 } from "./kit";
-import { GOLD, curve, doorFront, doorRear, firewallX, flat, glassEdge, glassZ, header, rearBase, rearGlassAt, rearTop, railY, railZ, ridge, roofAt, sideZ, windowRear, windshieldBase } from "./body";
+import { GOLD, curve, mix, doorFront, doorRear, firewallX, flat, glassEdge, glassZ, header, rearBase, rearGlassAt, rearTop, railY, railZ, ridge, roofAt, sideZ, windowRear, windshieldBase } from "./body";
 import { INTERIOR } from "./colors";
 import { DASH_X } from "./layout";
 import { tone } from "./solidcraft/interior-parts";
@@ -256,11 +256,16 @@ function roof() {
   const lap = range(-0.07, 0.96, 6).map((v) => { const a = windshieldBase(0.95), b = header(0.95); return [a[0] + (b[0] - a[0]) * v - 0.75, a[1] + (b[1] - a[1]) * v, a[2] + (b[2] - a[2]) * v] as P3; });
   const section = (p: P3, i: number): P3[] => { const w = 1.9 - i * 0.1; return [lap[i], [p[0] + 0.2, p[1], p[2] - 0.75], [p[0] - 0.5, p[1], p[2] - 0.8], [p[0] - w, p[1], p[2] - 0.35], [p[0] - w - 0.1, p[1], p[2] + 0.5]]; };
   const a = skin(post.map(section)), over = (line: (t: number) => P3, dx: number, dy: number, k: number, r: number, t1 = 0.96) => pipe(range(-t1, t1, 14).map((t): P3 => { const p = line(t); return [p[0] + dx, p[1] + dy, p[2] * k]; }), r, 28, 6);
-  const rail = pipe(range(17.6, -47.6, 12).map((x): P3 => [x, railY(x) - 1.0, railZ(x) - 1.35]), 0.5, 24, 6), edge = pipe(range(0.04, 0.96, 8).map((v): P3 => { const p = glassEdge(v); return [p[0] + 0.9, p[1] - 0.1, p[2] - 1.0]; }), 0.45, 16, 6);
+  const rail = pipe(range(17.6, -47.6, 12).map((x): P3 => [x, railY(x) - 1.0, railZ(x) - 1.35]), 0.5, 24, 6), side = range(0, 0.96, 8).map((v): P3 => { const p = glassEdge(v); return [p[0] + 0.9, p[1] - 0.1, p[2] - 1.0]; });
+  // One bead over the top of the rear window and down both sides, so it follows the round corners without a joint.
+  const top = range(-1, 1, 41).slice(1, -1).map((t): P3 => { const p = rearTop(t), w = Math.abs(t) ** 4; return [p[0] + mix(1.1, 0.9, w), p[1] + mix(-0.9, -0.1, w), mix(p[2] * 0.95, p[2] - Math.sign(t), w)]; });
+  const bead = pipe([...side.map(([x, y, z]): P3 => [x, y, -z]).reverse(), ...top, ...side], 0.45, 96, 6);
   // Flange from the bead to just inside the edge of the rear glass.
   const flange = skin(range(0.02, 0.98, 12).map((v) => { const p = glassEdge(v), q = rearGlassAt(v, 0.972); return [[p[0] + 0.9, p[1] - 0.1, p[2] - 1.0], [q[0] + 0.55, q[1], q[2]]] as P3[]; }));
-  part(s, "standin_cabin_garnish", "interior", [0, 14, 0], [ink(INTERIOR, a, mirror(a)), ink(INTERIOR, over(header, -1.3, -0.75, 0.96, 0.6, 1), rail, mirror(rail), over(rearTop, 1.1, -0.9, 0.95, 0.5, 1), edge, mirror(edge), flange, mirror(flange)), ink(INTERIOR, over(rearBase, 1.2, -0.35, 0.975, 0.5, 1))], { need: "Photo of the trim around the windshield from inside.", value: 3 });
+  part(s, "standin_cabin_garnish", "interior", [0, 14, 0], [ink(INTERIOR, a, mirror(a)), ink(INTERIOR, over(header, -1.3, -0.75, 0.96, 0.6, 1), rail, mirror(rail), bead, flange, mirror(flange)), ink(INTERIOR, over(rearBase, 1.2, -0.35, 0.975, 0.5, 1))], { need: "Photo of the trim around the windshield from inside.", value: 3 });
   const sail = [0.03, 0.2, 0.4, 0.6, 0.8, 0.98].map((v) => range(-0.05, 1, 6).map((w): P3 => { const p = windowRear(v), q = glassEdge(v); return [p[0] + (q[0] - p[0]) * w, p[1] + (q[1] - p[1]) * w, p[2] + (q[2] - p[2]) * w - 0.95]; }));
+  // Up into the round corner of the rear window, so no bare roof shows between the headliner and the trim.
+  sail.unshift(range(-0.05, 1, 6).map((w): P3 => { const p = windowRear(0.03), q = glassEdge(0.03), c = rearTop(0.86), k = Math.max(0, w) ** 4; return [p[0] + (q[0] - p[0]) * w + (c[0] - q[0]) * k, p[1] + (q[1] - p[1]) * w + (c[1] - 0.6 - q[1]) * k, p[2] + (q[2] - p[2]) * w + (c[2] - q[2]) * k - 0.95]; }));
   sail.push(sail[sail.length - 1].map(([x, y, z]): P3 => [x, y - 2.6, z + 1.2])); // down behind the seat, over the bare metal
   bothSides(s, "standin_cabin_rear_post_trim", "cloth", [-8, 10, 12], ink(TRIM, skin(sail)), { need: "Photo of the rear roof post from inside.", value: 3 });
   // One lamp on each rear post.
