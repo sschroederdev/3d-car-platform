@@ -6,7 +6,7 @@ import { keepInside, rounded, tip, twin } from "./tools";
 
 const FRAME = 0x2a2a2c;
 /** Front end of the frame, in front of the middle of the car. Ford's drawing counts distances back from here. */
-const X0 = 80.25;
+export const X0 = 80.25;
 
 /**
  * Victoria and Skyliner frame. x is the car's own, y is measured from the top of the rails amidships, like the drawing does.
@@ -68,7 +68,7 @@ export function carFrame() {
     m.extrude("z", [...arc(ex, ey, 0.95, 180, 360, 12), [ex + 1.9, -1.2], [ex + 1.6, -0.4], [ex - 2.2, 0.6], [ex - 2.2, -0.6]], ez + k * 1.22 - 0.1, 0.2, { new: `Hanger${k}`, color: FRAME });
     m.cyl([ex, ey, ez - 2], [0, 0, 1], 0.3, 4, { cut: `Hanger${k}` });
   }
-  m.cyl([-85, 3.6, 19], [0, 0, 1], 0.62, 4, { cut: "Rail (1)" }); // upper pivot of the rear shackle
+  m.cyl([-57.75 + REAR_SPRING.rear[0] + 2.3, 3.6, 19], [0, 0, 1], 0.62, 4, { cut: "Rail (1)" }); // upper pivot of the rear shackle, over the rear eye
   // Pad for the axle bumper, ears inside the rail ahead of the kick, and braces at both ends.
   m.box([-57.75, 6.75, 19.95], [3.2, 0.3, 1.9], { new: "BumperPad", color: FRAME });
   m.extrude("y", [[X0 - 119, 17.6], [X0 - 122, 17.6], [X0 - 120.6, 14.4], [X0 - 119.6, 14.4]], 1.6, 0.18, { new: "Ear", color: FRAME });
@@ -145,7 +145,8 @@ export function rearAxle() {
 }
 
 /** Where the rear spring sits, measured from the axle line: eyes, the middle of the main leaf and the line of the spring across the car. */
-export const REAR_SPRING = { front: [23.1, -4.515], rear: [-29.55, -1.09], mid: -3.36, z: 20.9, leaf: 0.24, width: 2 } as const;
+/** Eyes 53 in apart (p. 153), the line between them 0.34 in above the middle of the main leaf at the axle, near the 0.38 in load opening Ford prints. */
+export const REAR_SPRING = { front: [23.1, -4.515], rear: [-29.79, -1.09], mid: -3.36, z: 20.9, leaf: 0.24, width: 2 } as const;
 /** Five leaves, 53 x 2 in, with fabric between their ends, drawn around z = 0. */
 export function rearSpring() {
   const m = new Design(0.2), { front: F, rear: B, mid, leaf: T, width: W } = REAR_SPRING, DARK = 0x3b3d40, STEEL = 0x606468, CLOTH = 0x8a7a5c;

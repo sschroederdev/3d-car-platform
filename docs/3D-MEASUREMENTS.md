@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 716 parts in the list, 143 have a shape in the 3D model and 573 do not. 49 of the shapes are built to at least one published size. 32 follow a published description, with an estimated size. 62 are estimated from the parts around them. No shape is exact in every detail.
+Of 717 parts in the list, 144 have a shape in the 3D model and 573 do not. 49 of the shapes are built to at least one published size. 32 follow a published description, with an estimated size. 63 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
