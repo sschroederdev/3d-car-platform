@@ -59,7 +59,7 @@ describe("partsTree", () => {
     systems: [{ id: "brakes", name: "Brakes" }, { id: "fuel", name: "Fuel" }] as const,
     parts: [part("drum", "brakes", ["B4A-1126-A"]), part("hose", "brakes", ["B4A-2078-A"]), part("odd", "brakes"), part("tank", "fuel", [], "fuel_tank")],
   };
-  const tree = partsTree({ systems: [...v.systems], parts: v.parts }, ["drum", "drum__rh", "fuel_tank", "standin_x"]);
+  const tree = partsTree({ systems: [...v.systems], parts: v.parts, assemblies: [] }, ["drum", "drum__rh", "fuel_tank", "standin_x"]);
 
   it("groups parts by system and basic-number assembly, unknown last", () => {
     expect(tree[0].assemblies.map((a) => a.parts.map((p) => p.part.id))).toEqual([["drum"], ["hose"], ["odd"]]);
@@ -70,6 +70,19 @@ describe("partsTree", () => {
     expect(tree[0].assemblies[0].parts[0].nodes).toEqual(["drum", "drum__rh"]);
     expect(tree[1].assemblies[0].parts[0].nodes).toEqual(["fuel_tank"]);
     expect([tree[0].linked, tree[0].total, tree[1].linked]).toEqual([1, 3, 1]);
+  });
+});
+
+describe("partsTree with assemblies", () => {
+  const asm = (id: string, part_ids: string[], parent_id?: string) => ({ id, name: id.toUpperCase(), system_id: "brakes" as const, parent_id, part_ids, source_ref: "x", confidence: "unverified" as const });
+  const tree = partsTree({
+    systems: [{ id: "brakes", name: "Brakes" }],
+    parts: [part("drum", "brakes", ["B4A-1126-A"]), part("cyl", "brakes"), part("hose", "brakes", ["B4A-2078-A"])],
+    assemblies: [asm("cylinder", ["cyl"], "brake"), asm("brake", ["drum"])],
+  }, []);
+
+  it("lists assemblies depth first with their path, then the parts left over by basic number", () => {
+    expect(tree[0].assemblies.map((a) => [a.label, a.parts.map((p) => p.part.id)])).toEqual([["BRAKE", ["drum"]], ["BRAKE / CYLINDER", ["cyl"]], ["2000s brakes", ["hose"]]]);
   });
 });
 

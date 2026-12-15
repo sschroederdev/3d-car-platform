@@ -22,5 +22,6 @@ export function readVehicleFiles(dir: string): VehicleFiles {
     connections: readDir(dir, "connections"),
     kb: read(join(dir, "kb.json")),
     walkthroughs: readDir<Walkthrough>(dir, "walkthroughs"),
+    assemblies: read(join(dir, "assemblies.json")),
   };
 }
