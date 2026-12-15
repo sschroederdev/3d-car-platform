@@ -50,7 +50,27 @@ interface WalkthroughLike {
   steps?: { title?: string; part_ids?: string[]; spec_refs?: number[] }[];
 }
 
-type AssemblyLike = { id: string; system_id?: unknown; parent_id?: unknown; part_ids?: unknown; source_ref?: unknown; confidence?: unknown };
+type QuantityLike = { part_id?: unknown; qty?: unknown; source_ref?: unknown; confidence?: unknown };
+type AssemblyLike = { id: string; system_id?: unknown; parent_id?: unknown; part_ids?: unknown; quantities?: unknown; source_ref?: unknown; confidence?: unknown };
+type SpecLike = { label?: unknown; value?: unknown; source_ref?: unknown; confidence?: unknown };
+
+/** Checks a part's own specs: each needs a label, a value, a source and a confidence, and no label twice with the same value. Also no em dashes anywhere in the part. */
+export function partErrors(p: { id: string; specs?: unknown }): string[] {
+  const errors: string[] = [];
+  if (p.specs !== undefined && !Array.isArray(p.specs)) return [`${p.id}: specs must be a list`];
+  const seen = new Set<string>();
+  ((p.specs ?? []) as SpecLike[]).forEach((s, i) => {
+    const id = `${p.id} spec ${i} (${typeof s.label === "string" ? s.label : "?"})`;
+    if (typeof s.label !== "string" || !s.label.trim()) errors.push(`${id}: empty label`);
+    if (typeof s.value !== "string" || !s.value.trim()) errors.push(`${id}: empty value`);
+    errors.push(...recordErrors({ id, ...s }, true));
+    const key = `${String(s.label)}\u0000${String(s.value)}`;
+    if (seen.has(key)) errors.push(`${id}: duplicate spec`);
+    seen.add(key);
+  });
+  if (strings(p).some((t) => EM_DASH.test(t))) errors.push(`${p.id}: em dash in text`);
+  return errors;
+}
 
 /** Checks the assembly tree: known systems and parts, parents that exist and never loop, and each part in at most one assembly. */
 export function assemblyErrors(list: AssemblyLike[], systems: Set<string>, parts: Set<string>): string[] {
@@ -69,6 +89,17 @@ export function assemblyErrors(list: AssemblyLike[], systems: Set<string>, parts
       if (!parts.has(id)) errors.push(`${a.id}: unknown part ${id}`);
       else if (owner.has(id)) errors.push(`${id}: in both ${owner.get(id)} and ${a.id}`);
       else owner.set(id, a.id);
+    }
+    if (a.quantities === undefined) continue;
+    if (!Array.isArray(a.quantities)) { errors.push(`${a.id}: quantities must be a list`); continue; }
+    const counted = new Set<string>();
+    for (const q of a.quantities as QuantityLike[]) {
+      const pid = String(q.part_id);
+      errors.push(...recordErrors({ id: `${a.id} quantity ${pid}`, ...q }, true));
+      if (!(a.part_ids as string[]).includes(pid)) errors.push(`${a.id}: quantity for ${pid}, which is not in its part_ids`);
+      if (!Number.isInteger(q.qty) || (q.qty as number) < 1) errors.push(`${a.id}: quantity for ${pid} must be a whole number of at least 1`);
+      if (counted.has(pid)) errors.push(`${a.id}: two quantities for ${pid}`);
+      counted.add(pid);
     }
   }
   return errors;
