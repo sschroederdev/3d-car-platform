@@ -86,3 +86,16 @@ it("shows no daylight and no outside paint beside the seats, from the sill up to
     expect(Math.hypot(c.getX(i) - paint.r, c.getY(i) - paint.g, c.getZ(i) - paint.b), `${h.object.name} ${at}`).toBeGreaterThan(0.1);
   }
 }, 60_000);
+
+it("separates cabin layers even at the whole-car half travel", () => {
+  function span(name: string, axis: "y" | "z") {
+    const e = entries.find((part) => part.name === "standin_cabin_" + name)!;
+    e.geometry.computeBoundingBox();
+    const bounds = e.geometry.boundingBox!;
+    const shift = e.out[axis === "y" ? 1 : 2] / 2;
+    return [bounds.min[axis] + shift, bounds.max[axis] + shift];
+  }
+  expect(span("dome_lamp", "y")[1]).toBeLessThan(span("headliner", "y")[0]);
+  expect(span("door_hardware__rh", "z")[1]).toBeLessThan(span("door_trim__rh", "z")[0]);
+  expect(span("door_hardware", "z")[0]).toBeGreaterThan(span("door_trim", "z")[1]);
+});
