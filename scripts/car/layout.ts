@@ -12,3 +12,10 @@ export const ENGINE = [47, 19.5, 0] as const;
 export const REAR_JOINT = [XR + 11, WHEEL_Y + 0.4, 0] as const;
 /** Face of the instrument panel and front of the cabin. Estimated. */
 export const DASH_X = 26, FIREWALL_X = 35;
+/**
+ * Front wheel alignment, the middle of Ford's ranges (shop manual supplement 7098-54, p. 72 and p. 151): camber 1/4 to 1 1/4 degree,
+ * caster 0 to 1 degree, toe-in 1/16 to 1/8 in. Camber tips the top of the wheel out, caster leans the steering axis back at the top.
+ */
+export const CAMBER = 0.75, CASTER = 0.5, TOE_IN = 3 / 32;
+/** Static loaded radius: 13.4 in on the 7.10-15 tires of a Victoria with automatic, 13.10 on 6.70-15 (p. 151). WHEEL_Y is between. */
+export const LOADED_RADIUS = { victoriaAutomatic: 13.4, passenger: 13.1 } as const;
