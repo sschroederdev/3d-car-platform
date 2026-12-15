@@ -7,7 +7,7 @@
       "id": "serial",
       "label": "Serial number",
       "decoder": "serial",
-      "where": "Warranty plate on a door hinge pillar. Ford moved it to the driver's door hinge pillar in 1953; no source names the 1954 spot.",
+      "where": "Warranty plate on the driver's door hinge pillar. Old Cars Weekly says Ford moved it there in 1953, and a JEGS guide lists the driver's door pillar for 1952-54; no 1954 factory source found.",
       "photo": "The whole warranty plate, straight on, in daylight or with a flash at an angle so the stamping casts a shadow.",
       "value": null,
       "affects": [
@@ -188,6 +188,22 @@
           ],
           "why": "Victoria and convertible with Fordomatic take 7.10 x 15 tires.",
           "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)"
+        },
+        {
+          "part_ids": [
+            "trans_fordomatic_flywheel",
+            "trans_torque_converter",
+            "trans_fordomatic_fluid"
+          ],
+          "why": "Fordomatic cars only: new for 1954 a flywheel assembly drives the converter, and the transmission takes Type A fluid.",
+          "source_ref": "Ford 7098-54 p.59 (scan PDF p.12) Ford 7098-54 p.62 (scan PDF p.14) Ford 7098-54 p.63 (scan PDF p.14)"
+        },
+        {
+          "part_ids": [
+            "trans_speedo_drive_gear_snap_ring"
+          ],
+          "why": "Overdrive cars only: the main shaft speedometer drive gear snap ring comes in four thicknesses.",
+          "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)"
         }
       ]
     },
@@ -195,7 +211,7 @@
       "id": "engine_casting_number",
       "label": "Engine block casting number",
       "decoder": "casting_number",
-      "where": "Cast into the block. Cleveland blocks: side of the block above the oil filter. Dearborn blocks: near the distributor, above the generator.",
+      "where": "Cast into the block. Cleveland blocks: side of the block above the oil filter. Dearborn blocks: near the distributor, above the generator. A forum post says a car 239 reads EBU on the left side of the block.",
       "photo": "The casting number, with a flashlight held low so the raised letters cast shadows. Wire brush first if it is greasy.",
       "value": null,
       "affects": [
@@ -204,7 +220,9 @@
             "engine_block_239",
             "engine_cam_239",
             "distributor",
-            "engine_heads_239"
+            "engine_heads_239",
+            "dist_v8_gear",
+            "engine_head_gasket_239"
           ],
           "why": "EBU is the 1954 car 239. An EBV, EBY or later block is a replacement engine and takes different cams, cam bearings and head gaskets.",
           "source_ref": "https://www.jalopyjournal.com/forum/threads/y-block-engine-id-casting-numbers-fyi.789702/ https://en.wikipedia.org/wiki/Ford_Y-block_engine https://www.ford-trucks.com/forums/384545-1955-239-a-54-or-a-55-a.html"
@@ -240,7 +258,9 @@
           "part_ids": [
             "engine_cam_239",
             "distributor",
-            "engine_heads_239"
+            "engine_heads_239",
+            "dist_v8_gear",
+            "engine_head_gasket_239"
           ],
           "why": "Dearborn 239s have a 13-tooth distributor gear and larger cam journals; Cleveland blocks take the later cam and 14-tooth gear. Head gaskets differ too.",
           "source_ref": "https://www.ford-trucks.com/forums/384545-1955-239-a-54-or-a-55-a.html https://www.ford-trucks.com/forums/1102430-1954-239-ohv-engine-specs.html"
@@ -268,8 +288,8 @@
       "id": "carburetor_id",
       "label": "Carburetor ID",
       "decoder": "carburetor",
-      "where": "EBU is cast into the float chamber; a letter may follow on a tag or stamping.",
-      "photo": "The side of the float bowl and any tag under a carburetor screw.",
+      "where": "EBU is cast into the float chamber; the venturi size (1 in on the EBU) is on the back of the carburetor. A letter may follow on a tag or stamping.",
+      "photo": "Both sides of the float bowl, the back of the carburetor, and any tag under a carburetor screw.",
       "value": null,
       "affects": [
         {
@@ -292,9 +312,9 @@
       "affects": [
         {
           "part_ids": [
-            "driveshaft_rear_ujoint"
+            "axle_ring_gear_pinion"
           ],
-          "why": "Ratio says whether the axle is original for the engine and transmission. Ring gear, pinion and speedometer gear are not in the parts data yet.",
+          "why": "The ratio is set by the driving gear and pinion. It says whether the axle is original for the engine and transmission. The speedometer driven gear is not in the parts data yet.",
           "source_ref": "https://over-drive-magazine.com/2025/10/06/1954-ford-cars-fact-sheet/"
         }
       ]

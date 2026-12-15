@@ -35,12 +35,20 @@ The decoder marks any month letter not yet seen on a 1954 plate, and every casti
 | Distributor | FAE-12127-A (V8), FAA-12127-C (six) | Ford 7098-54 p.158; AMA sheet p.9 | factory | H |
 | Distributor | B4A-12127-A, 14-tooth, also listed for the 1954 239 | https://www.ford-trucks.com/forums/1102430-1954-239-ohv-engine-specs.html | forum | L |
 | Carburetor | EBU is cast into the float chamber; Holley's manuals list several versions by transmission | https://www.jalopyjournal.com/forum/posts/12721095/ | forum | M (several posters agree) |
+| Carburetor | EBU was introduced for the 1954 239 and carried into early 1955. Venturi size is on the back: 1 in on the EBU, 1 1/16 in on the ECG | https://www.fordbarn.com/forum/showthread.php?p=1931031 | forum | L |
 | Carburetor | EBU-F with standard transmission, EBU-E with Fordomatic. Overdrive not stated | https://over-drive-magazine.com/2025/10/06/1954-ford-cars-fact-sheet/ | magazine | M |
 | Rear axle | A tag is held by a cover bolt and shows the ratio or tooth counts; often lost | https://www.ford-trucks.com/forums/55565-what-rearends-are-stock-for-1954-a.html | forum (1954 truck) | L for cars |
 | Rear axle | 1954 car ratios by engine and transmission: see engines-specs.md 3. Ford's sheet disagrees with itself on the V8 Fordomatic standard ratio (3.31 p.1, 3.54 p.15) | Over-Drive; AMA sheet | magazine, factory | M |
 
+## Plate and block, second pass (2026-12-15)
+
+| Fact | Source | Type | Cert. |
+|---|---|---|---|
+| 1952-54 serial plate: driver's side door pillar (also lists door jamb and firewall plate as places to look) | https://www.jegs.com/tech-articles/decoding-ford-vin-numbers-a-complete-guide-for-cars-and-trucks-from-1946-to-today/ | vendor article | L (Old Cars Weekly puts 1952 on the right pillar) |
+| A car 239 reads EBU on the left side of the block; truck 239s (from 1955) read EBV | https://www.ford-trucks.com/forums/1128836-engine-number.html | forum | L |
+
 ## Still open
-- 1954 warranty plate location (1953 was the driver's door hinge pillar).
+- A 1954 factory source for the warranty plate location (two secondary sources say the driver's door pillar).
 - Engine serial stamping location and whether it matches the car serial.
 - A Ford source for the axle tag format on 1954 cars.
 - Which carburetor letter overdrive cars used.

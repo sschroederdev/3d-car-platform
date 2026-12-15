@@ -29,6 +29,7 @@ export const sources = {
   distributorStamp: "https://www.ford-trucks.com/forums/814217-help-with-y-block-dist-identification.html",
   distributorTeeth: "https://www.ford-trucks.com/forums/1102430-1954-239-ohv-engine-specs.html",
   carbBowl: "https://www.jalopyjournal.com/forum/posts/12721095/",
+  carbVenturi: "https://www.fordbarn.com/forum/showthread.php?p=1931031",
   intakeEcz: "https://www.ford-trucks.com/forums/1643396-y-block-year-identification.html",
   waterPumpCasting: "https://marvelousparts.com/products/1954-ford-and-mercury-239ci-256ci-v8-ebu-8505a-rebuilt-water-pump-4-impeller-1",
   axleTagTruck: "https://www.ford-trucks.com/forums/55565-what-rearends-are-stock-for-1954-a.html",
@@ -243,7 +244,7 @@ export function decodeCarburetor(input: string): Field[] | null {
   if (!m) return null;
   const engine: Field =
     m[1] === "EBU"
-      ? { label: "Engine", code: "EBU", value: "239 V8 (Holley-Ford AA-1 two-barrel, EBU-9510)", certainty: "sourced", source: sources.shopSupplement157, note: "Forum: EBU is cast into the float chamber." }
+      ? { label: "Engine", code: "EBU", value: "239 V8 (Holley-Ford AA-1 two-barrel, EBU-9510)", certainty: "sourced", source: sources.shopSupplement157, note: "Forum: EBU is cast into the float chamber, and the 1 in venturi size is on the back. The ECG carburetor (272, 1955) has 1 1/16 in venturis." }
       : { label: "Engine", code: "EBP", value: "223 six (Holley 1904-F one-barrel, EBP-9510)", certainty: "sourced", source: sources.shopSupplement157 };
   const fields = [engine];
   if (m[2]) {
