@@ -18,7 +18,7 @@ The model is a Victoria, so fig. 4 is the one used. Fig. 1 (coupe, Tudor, Fordor
 | 111 45/64 | Body brackets, holes 53 3/8 apart |
 | 125 23/32 | Holes, 40 1/4 apart |
 | 152 7/32 | Holes, 39 11/16 apart (fig. 1 reads 152 7/8 (?)) |
-| 175 57/64 | Holes, 42 3/4 apart |
+| 175 37/64 (?) | Holes, 42 3/4 apart |
 | 178 51/64 | Rear end of the frame; outside width 44 1/4 |
 
 | Across | Value |
@@ -29,7 +29,7 @@ The model is a Victoria, so fig. 4 is the one used. Fig. 1 (coupe, Tudor, Fordor
 
 | Heights (side view) | Value |
 |---|---|
-| Front end below the main top of the frame | 4 7/8 and 5 1/8 |
+| Front end, raised above the main top of the frame | 4 7/8 and 5 1/8 |
 | Upper arm shaft holes | 10 7/16 and 10 9/16 above, with 1 3/64 and 59/64 offsets |
 | Lower arm holes, lengthwise | 7 23/32 and 7 27/32 |
 | Front of the frame, bottom | 3 1/2 (?) |

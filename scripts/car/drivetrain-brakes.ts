@@ -4,6 +4,7 @@ import { C, arc, ball, beam, bothSides, box, circle, crisp, cyl, deg, fuse, gear
 import { ENGINE, REAR_JOINT, TRACK_F, TRACK_R, WHEEL_Y, XF, XR } from "./layout";
 import { BRAKE, BRAKE_TILT } from "./solidcraft/running-gear-parts";
 import { MOUNT } from "./solidcraft/wheel-parts";
+import { aligned } from "./wheels";
 
 const CY = ENGINE[1], SHAFT = 53.06;
 const DROP = Math.atan2(CY - REAR_JOINT[1], Math.sqrt(SHAFT ** 2 - (CY - REAR_JOINT[1]) ** 2));
@@ -41,8 +42,10 @@ function drivetrain() {
 }
 
 /** Shapes drawn around the right wheel center, +z pointing away from the car. */
-const corner = (name: string, finish: Finish, x: number, track: number, out: P3, shapes: Geo | Geo[], about?: Info) =>
-  bothSides("brakes", name, finish, out, fuse([shapes].flat()).translate(x, WHEEL_Y, track / 2), about);
+const corner = (name: string, finish: Finish, x: number, track: number, out: P3, shapes: Geo | Geo[], about?: Info) => {
+  const g = fuse([shapes].flat()).translate(x, WHEEL_Y, track / 2);
+  bothSides("brakes", name, finish, out, x === XF ? aligned(g) : g, about); // the front brakes sit on the spindle, so they take its camber and toe
+};
 
 function brakes() {
   const f = (name: string, finish: Finish, out: number, shapes: Geo | Geo[], about?: Info, dx = 0, dy = 0) => corner(name, finish, XF, TRACK_F, [dx, dy, out], shapes, about);
