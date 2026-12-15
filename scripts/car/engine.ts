@@ -1,7 +1,7 @@
 // The 239 Y-block. Frame: crankshaft centerline at the middle main bearing, +x to the front, +y up, +z to the car's right.
 // Bore, stroke, bore spacing, rod length, journals, pins, valves, springs, rings, chain, belt length and fan size are sourced.
 // Casting shapes are estimated from photos of Y-blocks. The big ones are built in SolidCraft, see solidcraft/engine-parts.ts. Cylinder numbers: right bank 1-4, left bank 5-8, front to rear.
-import { C, arc, beam, box, circle, crisp, cyl, deg, fuse, gear, hex, ink, inFrame, lathe, mirror, move, part, pipe, plain, ring, rod, rrect, skin, slab, solid, spring, turn, type Finish, type Geo, type Info, type P2 } from "./kit";
+import { C, arc, beam, box, circle, crisp, cyl, deg, fuse, gear, hex, ink, inFrame, lathe, mirror, move, part, pipe, plain, ring, rod, rrect, skin, slab, solid, spring, turn, type Finish, type Geo, type Info, type P2, type P3 } from "./kit";
 import { ENGINE } from "./layout";
 import { PLUG, PLUG_TILT } from "./solidcraft/engine-parts";
 
@@ -66,6 +66,36 @@ function block() {
   });
 }
 
+// Estimated skirt and pin bosses. The two windows replace sectors of the
+// skirt so the sourced 0.912-inch pin actually passes through both walls.
+export function pistonSkirt() {
+  const R = BORE / 2 - 0.006, inner = R - 0.22, half = Math.PI / 4;
+  const top = -COMP + 0.68, bottom = -COMP - 0.68;
+  const skirt = [lathe(crisp([[R, bottom], [R, top]]), [0, 0, 0], "y", 8, -half, 2 * half),
+    lathe([[inner, top], [inner, bottom]], [0, 0, 0], "y", 8, -half, 2 * half)];
+  const circleAt = (r: number, x: number): P3[] => Array.from({ length: 24 }, (_, i) => {
+    const a = (i - 4) * Math.PI / 12;
+    return [x, -COMP + r * Math.cos(a), r * Math.sin(a)];
+  });
+  // Match the 32 segments of the crown and hem at both window edges.
+  const edge = (r: number): P3[] => Array.from({ length: 24 }, (_, i) => {
+    const j = i % 12, sign = i < 12 ? 1 : -1;
+    const a = sign * (Math.min(j, 8) - 4) * Math.PI / 16;
+    return [r * Math.cos(a), -COMP + sign * 0.68 * (1 - Math.max(0, j - 8) / 2), r * Math.sin(a)];
+  });
+  const lip = (r: number, wall: number): P3[] => circleAt(r, 0).map(([, y, z]) => [Math.sqrt(wall ** 2 - z ** 2), y, z]);
+  const bore = circleAt(0.465, 0.96), boss = circleAt(0.615, 0.96);
+  skirt.push(
+    skin([lip(0.465, R), edge(R)], true),
+    skin([edge(inner), lip(0.615, inner)], true),
+    skin([bore, lip(0.465, R)], true),
+    skin([lip(0.615, inner), boss], true),
+    skin([boss, bore], true),
+  );
+  const side = fuse(skirt);
+  return fuse([side, side.clone().rotateY(Math.PI)]);
+}
+
 function crankAndRods() {
   const mains = [8.76, 4.38, 0, -4.38, -8.76];
   const throws: Geo[] = [];
@@ -116,8 +146,11 @@ function crankAndRods() {
   banks("engine_pistons_239", "aluminum", 12, (s, cs) => cs.map((c, i) => {
     const top = tops(s, i) + COMP, R = BORE / 2 - 0.006, p: P2[] = [[0, 0], [R - 0.08, 0], [R, -0.08]];
     for (const [g, w] of grooves) p.push([R, -g], [R - 0.17, -g], [R - 0.17, -g - w], [R, -g - w]);
-    p.push([R, -3.35], [R - 0.22, -3.35], [R - 0.22, -1.6], [0, -1.3]);
-    return ink(C.alu, lathe(crisp([...p].reverse()), [c, top, 0], "y", 32), ...[-1, 1].map((e) => ring([c + e * 1.42, tops(s, i), 0], "x", 0.46, 0.72, 0.66, 18)));
+    p.push([R, -COMP + 0.68]);
+    const inside: P2[] = [[R - 0.22, -COMP + 0.68], [0, -1.08]];
+    const hem: P2[] = [[R, -COMP - 0.68], [R, -3.35], [R - 0.22, -3.35], [R - 0.22, -COMP - 0.68]];
+    return ink(C.alu, pistonSkirt().translate(c, top, 0),
+      ...[p, inside, hem].map((profile) => lathe(crisp(profile.reverse()), [c, top, 0], "y", 32)));
   }), { sourced: "3.50 in bore, flat top, three rings above the pin.", need: "Height of a piston and pin center to top, only if the engine is ever apart.", value: 3 });
   banks("engine_piston_rings_239", "steel", 15.5, (s, cs) => cs.flatMap((c, i) => grooves.map(([g, w], k) => {
     const gap = 0.02, R = BORE / 2, p: P2[] = [[R - 0.16, -w / 2], [R, -w / 2], [R, w / 2], [R - 0.16, w / 2], [R - 0.16, -w / 2]];
