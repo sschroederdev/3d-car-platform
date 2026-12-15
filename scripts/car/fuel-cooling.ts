@@ -1,9 +1,22 @@
 // Fuel, cooling and exhaust. Tank outline, hose sizes, fan diameter and pipe diameter are sourced; see each part.
-import { C, arc, box, circle, crisp, cyl, deg, hex, hose, ink, inFrame, lathe, notModeled, part, pipe, plain, ring, rod, skin, slab, solid, spring, turn, v3, type P2, type P3 } from "./kit";
+import { C, arc, box, circle, crisp, cyl, deg, flip, fuse, hex, hose, ink, inFrame, lathe, notModeled, part, pipe, plain, ring, rod, skin, slab, solid, spring, turn, v3, type P2, type P3 } from "./kit";
 import * as THREE from "three";
 import { BELT_X, FAN_Y } from "./engine";
 import { ENGINE, XR } from "./layout";
 import { MUFFLER } from "./solidcraft/running-gear-parts";
+
+// Reuse each tube's edge vertices so the cut faces meet the curved walls
+// exactly. The bore is sourced, the outside diameter remains estimated.
+export function radiatorHose(points: P3[]) {
+  const segments = 30, sides = 24;
+  const outer = pipe(points, 0.92, segments, sides, false);
+  const inner = flip(pipe(points, 0.75, segments, sides, false));
+  const rim = (tube: THREE.BufferGeometry, row: number): P3[] =>
+    Array.from({ length: sides }, (_, i) =>
+      new THREE.Vector3().fromBufferAttribute(tube.getAttribute("position"), row * (sides + 1) + i).toArray());
+  return fuse([outer, inner, skin([rim(inner, 0), rim(outer, 0)], true),
+    skin([rim(outer, segments), rim(inner, segments)], true)]);
+}
 
 const onEngine = (p: P3): P3 => [p[0] + ENGINE[0], p[1] + ENGINE[1], p[2] + ENGINE[2]];
 
@@ -73,8 +86,8 @@ function cooling() {
   ], { sourced: "Tube and fin, with a pressure cap. Rounded upper tank with pressed bands, read off a photo of a 1954 Victoria. The size is estimated.", need: "Height, width and thickness of the core, and the distance from core to fan.", value: 1 });
   const clamps = (pts: P3[], R: number) => [1, pts.length - 2].flatMap((i) => { const d = v3(pts[i + 1]).sub(v3(pts[i - 1])).toArray() as unknown as P3; return [ring(pts[i], d, R, R + 0.07, 0.45, 24)]; });
   const upper = hose(outlet, topNeck, [0.75, 0.66, 0], [-1, 0, 0], 11.8), lower = hose(inlet, lowNeck, [0, -1, -0.17], [-1, 0.05, 0.2], 10.6);
-  part("cooling", "cooling_upper_hose", "rubber", [10, 12, 0], [ink(C.rubber, pipe(upper, 0.92, 30, 18)), ink(C.steel, ...clamps(upper, 0.93))], { sourced: "1.50 in inside, 11.8 in long, molded L shape." });
-  part("cooling", "cooling_lower_hose", "rubber", [10, -10, -4], [ink(C.rubber, pipe(lower, 0.92, 30, 18)), ink(C.steel, ...clamps(lower, 0.93))], { sourced: "1.50 in inside, 10.6 in long, molded S shape." });
+  part("cooling", "cooling_upper_hose", "rubber", [10, 12, 0], [ink(C.rubber, radiatorHose(upper)), ink(C.steel, ...clamps(upper, 0.93))], { sourced: "1.50 in inside, 11.8 in long, molded L shape." });
+  part("cooling", "cooling_lower_hose", "rubber", [10, -10, -4], [ink(C.rubber, radiatorHose(lower)), ink(C.steel, ...clamps(lower, 0.93))], { sourced: "1.50 in inside, 10.6 in long, molded S shape." });
 
   inFrame(ENGINE, () => {
     part("cooling", "cooling_thermostat_housing", "engine", [3, 14, 0], [
