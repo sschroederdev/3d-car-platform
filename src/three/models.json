@@ -485,6 +485,7 @@
       "body_fender_emblem_v8__rh",
       "body_fender_emblem_v8",
       "body_trunk_emblem",
+      "standin_body_rear_window_seal",
       "body_windshield_seal_hardtop",
       "body_cowl_lace",
       "body_roof_rail_seal_hardtop__rh",
@@ -1357,6 +1358,10 @@
       "body_trunk_emblem": {
         "need": "Width across the emblem and its height above the plate.",
         "value": 3
+      },
+      "standin_body_rear_window_seal": {
+        "need": "Cross section of the rear window seal.",
+        "value": 2
       },
       "body_windshield_seal_hardtop": {
         "sourced": "Fits the 56.0 in wide glass. Ford gives this for the Customline sedan, so a Crestline may differ.",

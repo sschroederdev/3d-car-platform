@@ -146,17 +146,33 @@ const T0 = 0.6, V0 = 0.35, A0 = squareTop(T0), A = onCabin(A0[0], A0[2]), B0 = s
 const unit = (p: P3, q: P3): P3 => { const d = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]); return [(q[0] - p[0]) / d, (q[1] - p[1]) / d, (q[2] - p[2]) / d]; };
 /** Side edge of the rear window glass, from the end of the round corner (0) down to the belt (1). */
 export const glassEdge = (v: number): P3 => { const p = squareEdge(mix(V0, 1, v)), k = (1 - v) ** 2; return [p[0], p[1] + (B[1] - B0[1]) * k, p[2]]; };
+/** Where the roof paint would end before its start is turned to follow the corner. */
+const endLine = (s: number): P3 => { const p = squareEnd(s), e = squareEnd(0), k = (1 - s) ** 2; return [p[0] + (B[0] - e[0]) * k, p[1] + (B[1] - e[1]) * k, p[2] + (B[2] - e[2]) * k]; };
+/** Way the corner runs where it reaches the side: halfway between the glass edge and the end of the paint, so the molding over the corner and
+ * down the paint edge turns without a step, and the glass edge, hidden under it, bends only a little. */
+const sideWay = (() => { const g = unit(B, glassEdge(0.01)), r = unit(B, endLine(0.01)); return unit([0, 0, 0], [g[0] + r[0], g[1] + r[1], g[2] + r[2]]); })();
 const sweepDown = (() => {
-  const a1 = squareTop(T0 + 0.01), ta = unit(A, onCabin(a1[0], a1[2])), tb = unit(B, glassEdge(0.01)), c = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]), k = 0.7 * c, kb = 0.6 * c;
+  const a1 = squareTop(T0 + 0.01), ta = unit(A, onCabin(a1[0], a1[2])), tb = sideWay, c = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]), k = 0.7 * c, kb = 0.6 * c;
   const P: P3[] = [A, [A[0] + ta[0] * k, A[1] + ta[1] * k, A[2] + ta[2] * k], [B[0] - tb[0] * kb, B[1] - tb[1] * kb, B[2] - tb[2] * kb], B];
   return (s: number): P3 => { const w = [(1 - s) ** 3, 3 * s * (1 - s) ** 2, 3 * s * s * (1 - s), s ** 3], f = (i: number) => w.reduce((n, b, j) => n + b * P[j][i], 0); return [f(0), f(1), f(2)]; };
 })();
 /** Top edge of the rear window, where the roof paint ends: t from the center (0) to the right side (1). */
 export const rearTop = (t: number): P3 => { const a = Math.abs(t); if (a <= T0) { const q = squareTop(t); return onCabin(q[0], q[2]); } const p = sweepDown((a - T0) / (1 - T0)); return [p[0], p[1], Math.sign(t) * p[2]]; };
-/** The painted roof ends on this line, from the end of the round corner (0) down to the quarter window (1). Below it sits the chrome panel with the medallion. */
-export const roofEnd = (s: number): P3 => { const p = squareEnd(s), e = squareEnd(0), k = (1 - s) ** 2; return [p[0] + (B[0] - e[0]) * k, p[1] + (B[1] - e[1]) * k, p[2] + (B[2] - e[2]) * k]; };
+/** The painted roof ends on this line, from the end of the round corner (0) down to the quarter window (1). Below it sits the chrome panel with the medallion.
+ * It leaves the corner the way the corner runs, then settles onto its own line. */
+export const roofEnd = (s: number): P3 => {
+  const p = endLine(s), h = 0.01, q = endLine(h), v = Math.hypot(q[0] - B[0], q[1] - B[1], q[2] - B[2]) / h, f = s * (1 - s) ** 2;
+  return [p[0] + (sideWay[0] * v - (q[0] - B[0]) / h) * f, p[1] + (sideWay[1] * v - (q[1] - B[1]) / h) * f, p[2] + (sideWay[2] * v - (q[2] - B[2]) / h) * f];
+};
 /** Side glass leans in toward the roof. */
 export const glassZ = (y: number) => 31 - ((y - 42) / 14.6) * 5.5;
+/** Vent glass perimeter from the bottom of the divider around to its top. */
+export const ventOutline: P2[] = [[11.6, 42.2], [28.6, 42.4], [17.6, 55.8], [11.6, railY(11.6) - 0.7]];
+/** Common edge of the quarter pane and its roof rail seal. */
+export const quarterGlassEdge = (v: number): P2 => {
+  const [x, y] = windowRear(v);
+  return [x + 0.35, y - 0.3];
+};
 export const T = range(-1, 1, 24), between = (a: P3, b: P3, t: number): P3 => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
 export const flipZ = ([x, y, z]: P3): P3 => [x, y, -z];
 export const reverse = (p: P3[]) => [...p].reverse();
@@ -191,6 +207,9 @@ export const lidWidth = (v: number) => {
   return v < 0.12 ? 1 - 0.26 * turn((0.12 - v) / 0.12) : v > 0.86 ? 1 - 0.3 * turn((v - 0.86) / 0.14) : 1;
 };
 const glassBlend = (v: number, t: number): P3 => { const c = between(rearTop(0), rearBase(0), v), e = glassEdge(v), a = Math.abs(t) ** mix(2.6, 3.8, v); return [mix(c[0] - 0.9 * Math.sin(Math.PI * v), e[0], a), mix(c[1] + 0.5 * Math.sin(Math.PI * v), e[1], a), e[2] * t]; };
+/** Inset pane from base to header. */
+export const windshieldAt = (v: number, t: number): P3 => { const p = between(windshieldBase(t * 0.975), header(t * 0.975), mix(0.02, 0.98, v)), b = 0.7 * Math.sin(Math.PI * v); return [p[0] + b * 0.7, p[1] + b * 0.7, p[2]]; };
+
 /** Rear window glass: v from the top (0) to the base (1), t across. The top row lies on rearTop, so the glass follows the round corners. */
 export const rearGlassAt = (v: number, t: number): P3 => { const p = glassBlend(v, t), top = rearTop(t), q = glassBlend(0, t), k = (1 - v) ** 3; return [p[0] + (top[0] - q[0]) * k, p[1] + (top[1] - q[1]) * k, p[2] + (top[2] - q[2]) * k]; };
 
