@@ -101,8 +101,8 @@ function brightwork() {
     const rise = (u: number) => { const q = v3(p).addScaledVector(e, u), from = q.clone().addScaledVector(n, 6), h = spot("standin_body_roof", from.toArray() as unknown as P3, n.clone().negate().toArray() as unknown as P3); return h ? h.p.sub(q).dot(n) : 0; };
     return { p, n, e, a: rise(0.5), b: rise(1.6) };
   });
-  // Averaged with the neighbors, so a crease in the skin under the molding does not put a kink in it.
-  const near = (i: number, k: "a" | "b") => { let s = 0, w = 0; for (let j = Math.max(0, i - 3); j <= Math.min(frame.length - 1, i + 3); j++) { const c = 4 - Math.abs(j - i); s += frame[j][k] * c; w += c; } return s / w; };
+  // Averaged over the few inches around each point, so a crease in the skin under the molding, or the seam where the roof sheets meet, does not put a step in it.
+  const near = (i: number, k: "a" | "b") => { let s = 0, w = 0; for (const f of frame) { const q = frame[i].p, c = Math.max(0, 1 - Math.hypot(f.p[0] - q[0], f.p[1] - q[1], f.p[2] - q[2]) / 2); s += f[k] * c; w += c; } return s / w; };
   const wide = molding(frame.map(({ p, n, e }, i) => {
     const a = near(i, "a"), b = near(i, "b");
     return bands.map(([u, lift]) => v3(p).addScaledVector(e, u).addScaledVector(n, a + ((b - a) * (u - 0.5)) / 1.1 + lift).toArray() as unknown as P3);
