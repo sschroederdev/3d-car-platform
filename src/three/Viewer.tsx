@@ -9,7 +9,7 @@ import { href } from "../lib/router";
 import { addDetail, hasDetail } from "./detail";
 import { disposeStudio, studioScene } from "./studio";
 import { boxUv } from "./uv";
-import { baseNode, explodeBySystem, groupBySystem, inCabin, isBody, modelForNode, partForNode, type Vec3 } from "./logic";
+import { baseNode, explodeBySystem, explodeCar, groupBySystem, inCabin, isBody, modelForNode, partForNode, type Vec3 } from "./logic";
 import MODEL_DATA from "./models.json";
 import "./viewer.css";
 
@@ -268,11 +268,12 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
     meshes.forEach((m) => { m.position.copy(m.userData.base ??= m.position.clone()); });
     const centers = Object.fromEntries(shown.map((m) => [m.name, new Box3().setFromObject(m).getCenter(new Vector3()).toArray()]));
     const own = Object.fromEntries(shown.filter((m) => m.userData.out).map((m) => [m.name, m.userData.out as Vec3]));
-    const radius = new Box3().setFromObject(scene).getBoundingSphere(new Sphere()).radius;
-    const out = explodeBySystem(centers, systemOf, radius * 0.5, own);
+    // The whole car comes apart in layers (body, engine, chassis); one system on its own spreads out part by part.
+    const out = system ? explodeBySystem(centers, systemOf, new Box3().setFromObject(scene).getBoundingSphere(new Sphere()).radius * 0.5, own)
+      : explodeCar(Object.keys(centers), systemOf, own);
     for (const n of ON_SHELL) if (n in out) out[n] = out.standin_body_shell;
     return out;
-  }, [meshes, shown, bySystem, scene]);
+  }, [meshes, shown, bySystem, scene, system]);
 
   const [exploded, setExploded] = useState(false);
   const [seeThrough, setSeeThrough] = useState(false);

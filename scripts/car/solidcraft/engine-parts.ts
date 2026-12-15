@@ -14,7 +14,7 @@ export const PLUG: P3 = [0, DECK + 0.95, 3.55], PLUG_AXIS: P3 = [0, Math.cos(til
 /** Bank coordinates: t up the bore, o away from the valley. Returns [z, y]. */
 const u = (t: number, o: number): P2 => [(t + o) * d, (t - o) * d];
 
-export function block() {
+function block() {
   const m = new Design(0.65), bank = (s: number, x: number, t: number, o: number): P3 => [x, u(t, o)[1], s * u(t, o)[0]];
   const cut = { cut: "Block" }, join = { join: "Block" }, down = (s: number): P3 => [0, -d, -s * d], outward = (s: number): P3 => [0, -d, s * d], inward = (s: number): P3 => [0, d, -s * d];
   m.extrude("x", both([[5.3, -3.3], [5.3, -2.9], [4.9, -2.65], [4.9, 0.4], u(4.4, 2.9), u(DECK, 2.9), u(DECK, -2.8), [2.3, 6.55]]), REAR, FRONT - REAR, { new: "Block", color: BLOCK });
@@ -56,7 +56,7 @@ export function block() {
 }
 
 /** One head in bank coordinates: y up the bore, z away from the valley, no stagger. */
-export function head() {
+function head() {
   const m = new Design(0.6), L = 18.8, cut = { cut: "Head" }, join = { join: "Head" }, top = DECK + 3.7;
   m.extrude("x", [[-3.0, DECK + 0.04], [3.1, DECK + 0.04], [3.1, DECK + 3.2], [2.6, top], [-2.9, top], [-3.5, DECK + 3.0], [-3.5, DECK + 0.7]], -L / 2, L, { new: "Head", color: BLOCK });
   m.fillet("Head", 0.2, [0, DECK + 3.2, 3.1], [0, DECK + 3.0, -3.5]);
@@ -82,7 +82,7 @@ export function head() {
 }
 
 /** One rocker cover in bank coordinates. */
-export function rockerCover() {
+function rockerCover() {
   const m = new Design(), L = 17.8, base = DECK + 3.82, o = -0.35, corners = (w: number, h: number, y: number) => [-1, 1].flatMap((a) => [-1, 1].map((b): P3 => [(a * w) / 2, y, o + (b * h) / 2]));
   m.extrude("y", rect(L - 0.3, 4.9, 0, o), base, 2.9, { new: "Cover", color: COVER });
   m.fillet("Cover", 1.1, ...corners(L - 0.3, 4.9, base + 1));
@@ -106,7 +106,7 @@ export function rockerCover() {
   return m;
 }
 
-export function intakeManifold() {
+function intakeManifold() {
   const m = new Design(0.65);
   m.box([0, 11.6, 0], [9.4, 2.3, 3.5], { new: "Plenum", color: BLOCK });
   m.fillet("Plenum", 0.7, ...[-1, 1].flatMap((a) => [-1, 1].map((b): P3 => [a * 4.7, 11.6, b * 1.75])));
@@ -160,10 +160,10 @@ const manifold = (right: boolean) => () => {
   }
   return m;
 };
-export const exhaustManifoldLeft = manifold(false), exhaustManifoldRight = manifold(true);
+const exhaustManifoldLeft = manifold(false), exhaustManifoldRight = manifold(true);
 
 /** Deep at the front, sloping up to a shallow rear. */
-export function oilPan() {
+function oilPan() {
   const m = new Design(0.45), ends = (w: number, x: number, h: number, y: number) => [-1, 1].flatMap((a) => [-1, 1].map((b): P3 => [x + (a * w) / 2, y, (b * h) / 2]));
   m.extrude("z", [[9.1, -3.4], [9.1, -8.3], [8.2, -9.2], [1.7, -9.2], [0.3, -8.5], [-1.4, -6.5], [-9.6, -5.0], [-9.6, -3.4]], -4.3, 8.6, { new: "Pan", color: BLACK });
   m.fillet("Pan", 0.35, ...([[9.1, -6], [8.65, -8.75], [4.5, -9.2], [1.0, -8.85], [-0.55, -7.5], [-5.5, -5.75]] as P2[]).flatMap(([x, y]): P3[] => [[x, y, 4.3], [x, y, -4.3]]));
@@ -177,7 +177,7 @@ export function oilPan() {
   return m;
 }
 
-export function timingCover() {
+function timingCover() {
   const m = new Design(0.6), x = FRONT + 0.4, side: P2[] = [[3.6, -3.0], [3.9, 0], [3.6, 5.2], [2.6, 7.6]], o = both(side);
   m.extrude("x", o, x, 2.0, { new: "Cover", color: BLOCK });
   m.fillet("Cover", 0.7, ...side.slice(1).flatMap(([z, y]): P3[] => [[x + 1, y, z], [x + 1, y, -z]]));
@@ -192,7 +192,7 @@ export function timingCover() {
 }
 
 /** Gas tank, 28.5 x 23 in over the flange and 7.5 in deep. Origin at the middle of its top. */
-export function gasTank() {
+function gasTank() {
   const m = new Design(0.65), sides = (w: number, h: number, y: number) => [-1, 1].flatMap((a) => [-1, 1].map((b): P3 => [(a * w) / 2, y, (b * h) / 2]));
   for (const [name, from, height, edge, r] of [["Top", -3.68, 3.68, 0, 1.1], ["Bottom", -7.5, 3.82, -7.5, 1.4]] as const) {
     m.extrude("y", rect(21, 26.5), from, height, { new: name, color: TANK });
