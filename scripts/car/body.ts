@@ -121,24 +121,46 @@ const along = (pts: P3[]): ((t: number) => P3) => { const f = [0, 1, 2].map((k) 
 export const windowRear = along([[-15, 56.2, 25.6], [-20, 55.7, 25.8], [-25, 54.5, 26.5], [-29.3, 51.8, 27.7], [-33, 48, 29], [-35.7, 44.6, 30.2], [-37.6, 41.9, 31]]);
 const squareEdge = along([[-48.8, 56.2, 22.5], [-46.6, 54.5, 24.2], [-44.2, 52.2, 26], [-41.9, 49.8, 27.6], [-41.2, 47.6, 28.7], [-43, 44.8, 29.7], [-47.4, 41.9, 30.4]]);
 const squareEnd = along([[-48.8, 56.2, 22.5], [-45.6, 53.7, 25], [-42.4, 51, 27.1], [-39.2, 48.4, 28.7], [-35.6, 45.2, 30]]);
-// The top corners of the rear window are round: the top edge leaves its level line at T0 and sweeps down into the side edge at V0,
-// on a curve that would have met the square corner. Radius by eye from photos, not measured.
-const T0 = 0.82, V0 = 0.2, CORNER = squareTop(1), A = squareTop(T0), B = squareEdge(V0);
-const sweepDown = (s: number): P3 => { const f = (k: number) => (1 - s) ** 2 * A[k] + 2 * s * (1 - s) * CORNER[k] + s * s * B[k]; return [f(0), f(1), f(2)]; };
-/** Top edge of the rear window, where the roof paint ends: t from the center (0) to the right side (1). */
-export const rearTop = (t: number): P3 => { const a = Math.abs(t); if (a <= T0) return squareTop(t); const p = sweepDown((a - T0) / (1 - T0)); return [p[0], p[1], Math.sign(t) * p[2]]; };
+// The roof rolls over into the rear window. Over the last ROLL inches it comes down to the window's level top edge (EDGE_Y, as drawn before),
+// and across the middle its fall steepens to about the glass's own slope, so roof and glass read as one curve. Shape by eye from photos, not measured.
+const ROLL = 14, EDGE_Y = 56.2, ROLL_SLOPE = 0.42;
+/** Where the rear window's top edge would cross a line along the car, before its corners are rounded. */
+const edgeX = (z: number) => -54 + 5.2 * Math.min(1, Math.abs(z) / 22.5) ** 2.6;
+const roofBase = (x: number, z: number) => railY(x) + (roofY(x) - railY(x)) * (1 - Math.min(1, Math.abs(z) / railZ(x)) ** 2.5) ** 0.72;
+const rollOver = (x: number, z: number) => {
+  const e = edgeX(z), u = clamp((x - e) / ROLL), w = 1 - ease((Math.abs(z) - 9) / 9), drop = roofBase(e, z) - EDGE_Y;
+  return -drop * (2 * u ** 3 - 3 * u ** 2 + 1) + w * ROLL * ROLL_SLOPE * (u ** 3 - 2 * u ** 2 + u);
+};
+/** Roof height at a place, between the drip rails. */
+export const roofOver = (x: number, z: number) => roofBase(x, z) + rollOver(x, z);
+/** Height of the cabin's outer surface at (x, z): the roof out to the drip rail, then the side leaning down to the belt. Same shape as the roof panel's cross section. */
+export const cabinY = (x: number, z: number) => {
+  const zr = railZ(x), yr = railY(x), a = Math.abs(z);
+  return a <= zr ? roofOver(x, z) : mix(yr, 41.5, Math.min(1, (a - zr) / (31.2 - zr)) ** (1 / 0.92));
+};
+// The top corners of the rear window are round: the top edge leaves its line at T0 and turns down into the side edge at V0 on one smooth curve,
+// heading the way each line runs where it meets them. Both ends lie on the cabin surface, so the roof ends on the edge without a lip.
+// Radius by eye from photos, not measured.
+const onCabin = (x: number, z: number): P3 => [x, cabinY(x, z), z];
+const T0 = 0.6, V0 = 0.35, A0 = squareTop(T0), A = onCabin(A0[0], A0[2]), B0 = squareEdge(V0), B = onCabin(B0[0], B0[2]);
+const unit = (p: P3, q: P3): P3 => { const d = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]); return [(q[0] - p[0]) / d, (q[1] - p[1]) / d, (q[2] - p[2]) / d]; };
 /** Side edge of the rear window glass, from the end of the round corner (0) down to the belt (1). */
-export const glassEdge = (v: number) => squareEdge(mix(V0, 1, v));
+export const glassEdge = (v: number): P3 => { const p = squareEdge(mix(V0, 1, v)), k = (1 - v) ** 2; return [p[0], p[1] + (B[1] - B0[1]) * k, p[2]]; };
+const sweepDown = (() => {
+  const a1 = squareTop(T0 + 0.01), ta = unit(A, onCabin(a1[0], a1[2])), tb = unit(B, glassEdge(0.01)), c = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]), k = 0.7 * c, kb = 0.6 * c;
+  const P: P3[] = [A, [A[0] + ta[0] * k, A[1] + ta[1] * k, A[2] + ta[2] * k], [B[0] - tb[0] * kb, B[1] - tb[1] * kb, B[2] - tb[2] * kb], B];
+  return (s: number): P3 => { const w = [(1 - s) ** 3, 3 * s * (1 - s) ** 2, 3 * s * s * (1 - s), s ** 3], f = (i: number) => w.reduce((n, b, j) => n + b * P[j][i], 0); return [f(0), f(1), f(2)]; };
+})();
+/** Top edge of the rear window, where the roof paint ends: t from the center (0) to the right side (1). */
+export const rearTop = (t: number): P3 => { const a = Math.abs(t); if (a <= T0) { const q = squareTop(t); return onCabin(q[0], q[2]); } const p = sweepDown((a - T0) / (1 - T0)); return [p[0], p[1], Math.sign(t) * p[2]]; };
 /** The painted roof ends on this line, from the end of the round corner (0) down to the quarter window (1). Below it sits the chrome panel with the medallion. */
-export const roofEnd = (s: number): P3 => { const p = squareEnd(s), k = (1 - s) ** 2; return [p[0] + (B[0] - CORNER[0]) * k, p[1] + (B[1] - CORNER[1]) * k, p[2] + (B[2] - CORNER[2]) * k]; };
+export const roofEnd = (s: number): P3 => { const p = squareEnd(s), e = squareEnd(0), k = (1 - s) ** 2; return [p[0] + (B[0] - e[0]) * k, p[1] + (B[1] - e[1]) * k, p[2] + (B[2] - e[2]) * k]; };
 /** Side glass leans in toward the roof. */
 export const glassZ = (y: number) => 31 - ((y - 42) / 14.6) * 5.5;
 export const T = range(-1, 1, 24), between = (a: P3, b: P3, t: number): P3 => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
 export const flipZ = ([x, y, z]: P3): P3 => [x, y, -z];
 export const reverse = (p: P3[]) => [...p].reverse();
 
-/** Roof height at a place, between the drip rails. */
-export const roofOver = (x: number, z: number) => railY(x) + (roofY(x) - railY(x)) * (1 - Math.min(1, Math.abs(z) / railZ(x)) ** 2.5) ** 0.72;
 /** Roof surface: u from the windshield (0) to the rear window (1), t across. */
 export const roofAt = (u: number, t: number): P3 => { const f = header(t), r = rearTop(t), x = mix(f[0], r[0], u), z = railZ(mix(18.3, -48.8, u)) * t; return [x, roofOver(x, z), z]; };
 

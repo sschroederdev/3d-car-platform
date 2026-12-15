@@ -405,7 +405,17 @@ function windshield() {
 }
 function rearWindow() {
   const d = new Body(0.4);
-  rows(d, "Glass", C.glass, (v, t) => rearGlassAt(v, t * 0.99), range(0, 1, 14), WIDE, -GLASS);
+  // Stations stand on lines out from the roof's axis, like the roof's own, so the round top corners keep their shape: a flat row across
+  // the glass would have to squash them into its plane.
+  const g = (v: number, t: number) => rearGlassAt(v, t * 0.99), of = (p: P3) => angle(p[2], p[1]), end = (v: number) => of(g(v, 1));
+  const tAt = (v: number, a: number) => { let lo = 0, hi = 1; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (of(g(v, m)) < a) lo = m; else hi = m; } return (lo + hi) / 2; };
+  const vFrom = (a: number) => { if (a <= end(0)) return 0; let lo = 0, hi = 1; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (end(m) < a) lo = m; else hi = m; } return hi; };
+  const station = (a: number): [Plane, P2[]] => {
+    const r = (a * Math.PI) / 180, k = Math.abs(a), v0 = vFrom(k);
+    return [{ o: [0, AXIS, 0], u: [1, 0, 0], v: [0, Math.cos(r), Math.sin(r)] }, range(v0, 1, 16).map((v): P2 => { const p = g(v, tAt(v, k)); return [p[0], Math.hypot(p[2], p[1] - AXIS)]; })];
+  };
+  const A = [...range(0, 40, 5), ...range(42.5, end(1) - 1.5, 17)], all = [...A.slice(1).reverse().map((a) => -a), ...A];
+  d.sheet("Glass", C.glass, all.map(station), GLASS);
   return d;
 }
 /** Flat side glass in its leaning plane. Points are (x, height). */
