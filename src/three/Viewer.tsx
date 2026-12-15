@@ -9,7 +9,7 @@ import { href } from "../lib/router";
 import { addDetail, hasDetail } from "./detail";
 import { disposeStudio, studioScene } from "./studio";
 import { boxUv } from "./uv";
-import { baseNode, explodeBySystem, groupBySystem, inCabin, isBody, modelForNode, partForNode, type Vec3 } from "./logic";
+import { baseNode, explodeBySystem, groupBySystem, inCabin, isBody, modelForNode, partForNode, physicalNode, type Vec3 } from "./logic";
 import MODEL_DATA from "./models.json";
 import "./viewer.css";
 
@@ -68,13 +68,13 @@ function Model({ scene, meshes, shown, offsets, selected, exploded, seeThrough, 
   useEffect(() => { const { shadowMap } = get().gl; shadowMap.autoUpdate = false; return () => { shadowMap.autoUpdate = true; }; }, [get]);
   useEffect(() => { shown.forEach((m) => {
     const finish = m.userData.finish as MeshStandardMaterial, own = finish.opacity;
-    const on = !selected || baseNode(m.name) === baseNode(selected);
+    const on = !selected || physicalNode(m.name) === physicalNode(selected);
     const faded = seeThrough && isBody(m.name) && !(selected && on);
     const base = faded ? Math.min(own, SEE_THROUGH) : selected && on ? Math.max(own, 0.7) : own; // glass too, or a picked window stays invisible
     // The simple parts inside were not shaped for the exact car, so they stay out of sight until it is opened up.
     m.visible = !m.userData.inside || seeThrough || exploded || !!selected;
     // A faded body lets taps reach the parts inside. Hidden meshes are still hit by the raycaster too.
-    m.raycast = m.visible && !(isBody(m.name) && (seeThrough || (selected && !bodyOnly))) ? Mesh.prototype.raycast : () => {};
+    m.raycast = m.visible && !(isBody(m.name) && (seeThrough || (selected && !bodyOnly && !exploded))) ? Mesh.prototype.raycast : () => {};
     m.material = lookOf(finish, inCabin(m.name), get().scene.environment, {
       transparent: !on || base < 1,
       opacity: on ? base : Math.min(base, isBody(m.name) && !bodyOnly ? 0.05 : 0.15),
@@ -100,7 +100,7 @@ function Model({ scene, meshes, shown, offsets, selected, exploded, seeThrough, 
       onClick={(e: { delta: number; object: Mesh; stopPropagation: () => void }) => {
         if (e.delta > 6) return; // a drag to orbit, not a tap
         e.stopPropagation();
-        onSelect(isBody(e.object.name) && !bodyOnly ? null : e.object.name);
+        onSelect(isBody(e.object.name) && !bodyOnly && !exploded ? null : physicalNode(e.object.name));
       }}
     />
   );
@@ -269,7 +269,7 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
   const [inside, setInside] = useState(false);
   const goInside = () => { setInside(!inside); setSystem(""); setSelected(null); setExploded(false); setSeeThrough(false); };
   const pickSystem = (id: string) => { setSystem(id); setInside(false); setSelected(null); setSeeThrough(false); };
-  const frame = useMemo(() => (selected ? shown.filter((m) => baseNode(m.name) === baseNode(selected)) : shown), [shown, selected]);
+  const frame = useMemo(() => (selected ? shown.filter((m) => physicalNode(m.name) === physicalNode(selected)) : shown), [shown, selected]);
   const part = selected ? partForNode(selected, vehicle.parts) : undefined;
   const { parts: basisOf } = MODELS[model], basis = selected ? basisOf?.[baseNode(selected)] : undefined;
   const hasBody = shown.some((m) => isBody(m.name)), hasCabin = !!exact || meshes.some((m) => m.name.startsWith("standin_cabin_"));
@@ -343,9 +343,9 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
         <details className="sys">
           <summary>Parts in this model</summary>
           <ul className="v3d-nodes">
-            {shown.filter((m) => inData(m.name) && baseNode(m.name) === m.name).map((m) => (
+            {shown.filter((m) => inData(m.name) && physicalNode(m.name) === m.name).map((m) => (
               <li key={m.name}>
-                <button type="button" aria-pressed={m.name === selected} onClick={() => { setInside(false); setSelected(m.name); }}>{label(m.name)}</button>
+                <button type="button" aria-pressed={!!selected && m.name === physicalNode(selected)} onClick={() => { setInside(false); setSelected(m.name); }}>{label(m.name)}</button>
               </li>
             ))}
           </ul>

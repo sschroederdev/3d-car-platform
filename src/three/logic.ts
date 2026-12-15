@@ -59,3 +59,6 @@ export function groupBySystem(nodes: { name: string; ancestors: string[] }[]): R
   }
   return out;
 }
+
+/** Keep a part's finish meshes together, but distinguish opposite sides of the car. */
+export const physicalNode = (name: string) => baseNode(name) + (name.endsWith("__rh") ? "__rh" : "");
