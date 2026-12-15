@@ -20,6 +20,7 @@ Web research, 2026-12-04, 2026-12-05 and 2026-12-11. Every fact links to a page 
 | [2026-12-11-crestline-deep-research.md](2026-12-11-crestline-deep-research.md) | Third pass: production by body, Ford form numbers, Midwest Early Ford part numbers, 1954 tune-up table, copyright evidence, full conflict status table |
 | [2026-12-11-crestline-notes/](2026-12-11-crestline-notes/) | Raw cited notes behind that report; each finding tagged NEW or REPO |
 | [fix-your-ford-1962.md](fix-your-ford-1962.md) | Fix Your Ford (Toboldt, 1962), part 1: page index, 239 V8 procedures, cross-check against Ford's figures. Scan kept out of the repo (copyrighted) |
+| [geometry-7098-54.md](geometry-7098-54.md) | Frame stations, alignment, spring and tire geometry read from 7098-54 (pp.64-73, 151, 153) for the 3D model, 2026-12-15 |
 | [sources/](sources/) | Primary source scans Stefan owns: 1954 shop manual supplement 7098-54 (page index in sources/README.md) |
 
 ## Resolved
@@ -40,6 +41,8 @@ Values and sources as of the third pass: [2026-12-11-crestline-deep-research.md]
 
 - Main bearing cap torque: 80-90 lb-ft (Ford 7098-54 p.155) vs 95-105 (Fix Your Ford p.17, covers 1954-62). Ford's value used
 - Idle mixture first setting: 1 1/2 turns out (Ford 7098-54 p.48) vs 1 turn (Fix Your Ford p.121). Ford's value used
+- Front coil height at normal load: 9.59 in (7098-54 p.153) vs 9.9 in (AMA sheet p.16). The 3D model uses 9.59
+- Steering axis inclination: 6 to 7 degrees (7098-54 p.151) vs 7 degrees 7 minutes used in the 3D model from an earlier note. Measure on the car
 - Rocker adjuster on the 1954 239: screw with locknut (Ford lists an adjusting nut torque, p.155) or self-locking screw (Fix Your Ford p.13). Check the car
 
 Low priority, out of scope (no effect on the diagram or parts data): Sunliner production 33,685 vs 36,685.

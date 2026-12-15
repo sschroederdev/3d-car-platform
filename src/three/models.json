@@ -1028,7 +1028,7 @@
         "value": 3
       },
       "standin_frame": {
-        "sourced": "Victoria and Skyliner frame, 178.8 in long: widths, hole positions, body brackets, spring eye and rail heights as printed in the shop manual supplement, p. 66. The curves between those points are scaled off the drawing.",
+        "sourced": "Victoria and Skyliner frame, 178.8 in long: widths, hole positions, body brackets, spring eye and rail heights as printed in the shop manual supplement, p. 66. The curves between those points are scaled off the drawing. It rides 12 in up: the rear spring's front eye hangs 3 1/8 in under the main top of the frame (p. 66), the spring lies nearly flat under the axle (0.38 in load opening, p. 153) and the wheels stand at their static loaded radius (p. 151). Only the drop from the axle to the spring is estimated.",
         "need": "Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground.",
         "value": 1
       },
@@ -1140,7 +1140,7 @@
         "sourced": "Bent near its inner joint, which sits ahead of the cross rod: shop manual supplement, p. 97."
       },
       "standin_tire_front": {
-        "sourced": "6.70-15 tire at the radius that gives 753 turns per mile. Whitewall as wide as on a photo of a 1954 Victoria.",
+        "sourced": "6.70-15 tire at the radius that gives 753 turns per mile, which is also the 13.4 in static loaded radius Ford gives for a Victoria with automatic (shop manual supplement, p. 151; 13.10 in with 6.70-15 tires). Front wheels set to the middle of Ford's alignment: 3/4 degree camber, 3/32 in toe-in (p. 72, p. 151). Whitewall as wide as on a photo of a 1954 Victoria.",
         "need": "Brand and tread of the tires on the car, and the width of the whitewall.",
         "value": 3
       },
@@ -1155,7 +1155,7 @@
         "value": 3
       },
       "standin_tire_rear": {
-        "sourced": "6.70-15 tire at the radius that gives 753 turns per mile. Whitewall as wide as on a photo of a 1954 Victoria.",
+        "sourced": "6.70-15 tire at the radius that gives 753 turns per mile, which is also the 13.4 in static loaded radius Ford gives for a Victoria with automatic (shop manual supplement, p. 151; 13.10 in with 6.70-15 tires). Front wheels set to the middle of Ford's alignment: 3/4 degree camber, 3/32 in toe-in (p. 72, p. 151). Whitewall as wide as on a photo of a 1954 Victoria.",
         "need": "Brand and tread of the tires on the car, and the width of the whitewall.",
         "value": 3
       },
