@@ -104,6 +104,27 @@ function frameAndRear() {
 
 /** Center of the steering wheel: 15 in left of the car's center line. */
 export const WHEEL: P3 = [15, 40, -15];
+const shaftRadius = 0.36;
+
+/** Estimated hourglass profile. Separate skins keep the end faces sharp when the shaft moves away. */
+export function wormSurfaces() {
+  const half = 1.35, pitch = 0.48;
+  const row = (h: number, bore = false) => Array.from({ length: 32 }, (_, j): P3 => {
+    const a = j * Math.PI / 16;
+    const crest = Math.max(-0.6, Math.sin(a + (h / pitch) * Math.PI * 2));
+    const r = bore ? shaftRadius : 0.72 + 0.2 * (h / half) ** 2 + 0.15 * crest;
+    return [r * Math.cos(a), h, r * Math.sin(a)];
+  });
+  const thread = Array.from({ length: 97 }, (_, i) => row(half * (i / 48 - 1)));
+  const lower = row(-half, true), upper = row(half, true);
+  return [
+    skin(thread, true),
+    skin([lower, thread[0]], true),
+    skin([thread[thread.length - 1], upper], true),
+    skin([upper, lower], true),
+  ];
+}
+
 function steering() {
   const s = "steering", box0: P3 = [48, 16.7, -12.8], dir = v3(WHEEL).sub(v3(box0)), len = dir.length();
   dir.normalize();
@@ -118,10 +139,9 @@ function steering() {
   const aimed = (g: Geo, p: P3) => g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir)).translate(p[0], p[1], p[2]);
   const balls = (n: number, t: number) => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2; return aimed(ball([0.68 * Math.cos(a), 0, 0.68 * Math.sin(a)], 0.15, [1, 1, 1], 10), at(t)); });
 
-  part(s, "steering_worm_shaft", "steel", [0, 13, 0], [ink(C.steel, cyl(at(-2.2), at(len - 0.6), 0.36, 0.36, 16), cyl(at(len - 0.6), at(len + 0.5), 0.34, 0.28, 16)), ink(C.bright, hex(at(len + 0.3), D, 1.0, 0.4))], { sourced: "Runs to the center of the wheel, 15.0 in from the center of the car.", need: "Overall length of the shaft, and the angle of the column.", value: 2 });
+  part(s, "steering_worm_shaft", "steel", [0, 13, 0], [ink(C.steel, cyl(at(-2.2), at(len - 0.6), shaftRadius, shaftRadius, 16), cyl(at(len - 0.6), at(len + 0.5), 0.34, 0.28, 16)), ink(C.bright, hex(at(len + 0.3), D, 1.0, 0.4))], { sourced: "Runs to the center of the wheel, 15.0 in from the center of the car.", need: "Overall length of the shaft, and the angle of the column.", value: 2 });
   // Hourglass worm, turned by the wheel; a two-tooth roller on the sector rides in it.
-  const worm = Array.from({ length: 40 }, (_, i) => { const h = -1.35 + (i / 39) * 2.7, r = 0.72 + 0.2 * (h / 1.35) ** 2; return Array.from({ length: 25 }, (_, j): P3 => { const a = (j / 24) * Math.PI * 2, rr = r + 0.15 * Math.max(-0.6, Math.sin(a + (h / 0.48) * Math.PI * 2)); return [rr * Math.cos(a), h, rr * Math.sin(a)]; }); });
-  part(s, "steering_worm_gear", "steel", [-3, 20, 0], ink(C.alu, aimed(skin(worm), at(0))), { sourced: "Made for a two-tooth roller, 20.1 to 1.", need: "Number stamped on the gear.", value: 3 });
+  part(s, "steering_worm_gear", "steel", [-3, 20, 0], ink(C.alu, ...wormSurfaces().map((g) => aimed(g, at(0)))), { sourced: "Made for a two-tooth roller, 20.1 to 1.", need: "Number stamped on the gear.", value: 3 });
   // Tapered rollers at both ends of the worm, the small ends toward it.
   const rollers = (k: 1 | -1) => Array.from({ length: 14 }, (_, i) => { const a = (i / 14) * Math.PI * 2, p = (r: number, h: number): P3 => [r * Math.cos(a), k * h, r * Math.sin(a)]; return aimed(cyl(p(0.66, 1.66), p(0.78, 2.14), 0.115, 0.145, 10), at(0)); });
   part(s, "steering_worm_bearing", "steel", [4, 26, 0], ([1, -1] as const).flatMap((k) => [ink(C.steel, lathe(crisp([[0.36, k * 1.6], [0.6, k * 1.6], [0.53, k * 1.66], [0.62, k * 2.16], [0.74, k * 2.22], [0.36, k * 2.22], [0.36, k * 1.6]]), at(0), D, 28)), ink(C.bright, ...rollers(k))]), { sourced: "Tapered roller bearings at both ends of the worm: shop manual supplement, p. 152.", need: "Number stamped on the bearing.", value: 3 });
