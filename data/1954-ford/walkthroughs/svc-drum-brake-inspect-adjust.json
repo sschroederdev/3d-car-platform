@@ -111,6 +111,12 @@
       "source_ref": "Ford 7098-54 p.100 (scan PDF p.35)",
       "confidence": "unverified",
       "notes": "Ford offers this method for worn front linings."
+    },
+    {
+      "label": "Lubricant at shoe to carrier plate contact points",
+      "value": "Lubriplate (apply if wheel does not turn freely, after blowing dust out of linings)",
+      "source_ref": "Ford 7098-54 p.100 (scan PDF p.35)",
+      "confidence": "unverified"
     }
   ],
   "steps": [
