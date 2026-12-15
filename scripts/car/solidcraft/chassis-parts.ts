@@ -8,7 +8,7 @@ const CAST = 0x77797b, STEEL = 0xa9adb1, BLACK = 0x1c1c1e, BROWN = 0x5d2a1a, ALU
 const around = (r: number, n: number, a0 = 0): P2[] => arc(0, 0, r, a0, a0 + 360 - 360 / n, n - 1);
 
 /** Axis upright, drive end down. The vacuum can points to +z. */
-export function distributor() {
+function distributor() {
   const m = new Design(0.6);
   m.lathe([[0, -4.3], [0.47, -4.3], [0.55, -1.3], [0.95, -1.15], [0.95, -0.75], [0.8, -0.6], [0.85, 0.35], [1.9, 1.05], [2.0, 1.3], [2.0, 2.2], [0, 2.2]], [0, 0, 0], [0, 1, 0], { new: "Body", color: CAST });
   m.box([1.3, -0.95, 0], [1.9, 0.14, 0.8], { new: "Clamp", color: STEEL });
@@ -28,7 +28,7 @@ export function distributor() {
 }
 
 /** Along +x, the pinion at the origin. */
-export function starter() {
+function starter() {
   const m = new Design(0.6);
   m.cyl([1.15, 0, 0], [1, 0, 0], 2.2, 7.4, { new: "Case", color: BLACK });
   m.fillet("Case", 0.12, [1.15, 2.2, 0]);
@@ -50,7 +50,7 @@ export function starter() {
 }
 
 /** Shaft upright, cover plate down. The block is toward +z, the pickup tube leaves toward +x. */
-export function oilPump() {
+function oilPump() {
   const m = new Design(0.4);
   m.box([0, 0.35, 1.15], [2.9, 2.5, 0.5], { new: "Flange", color: CAST });
   m.fillet("Flange", 0.45, ...[-1, 1].flatMap((a) => [-1, 1].map((b): P3 => [a * 1.45, 0.35 + b * 1.25, 1.15])));
@@ -68,7 +68,7 @@ export function oilPump() {
 }
 
 /** Crankcase ventilation outlet on the side of the block (toward +z) with the road draft tube hanging from it. */
-export function draftTube() {
+function draftTube() {
   const m = new Design(0.4);
   m.extrude("z", [...arc(0, 0.75, 1.5, 0, 180, 16), ...arc(0, -0.75, 1.5, 180, 360, 16)], -1.1, 1.1, { new: "Cover", color: BLACK });
   m.fillet("Cover", 0.4, [1.5, 0, -1.1]);
@@ -80,7 +80,7 @@ export function draftTube() {
 }
 
 /** Heater blower: drum with its axis along +x, motor on the front face, outlet toward -z. Origin at the middle of the back of the drum. */
-export function heaterBlower() {
+function heaterBlower() {
   const m = new Design(0.5);
   m.lathe([[0, 0], [4.0, 0], [4.3, 0.3], [4.3, 2.1], [4.5, 2.15], [4.5, 2.4], [4.3, 2.45], [4.3, 4.0], [3.9, 4.4], [2.1, 4.5], [2.0, 4.7], [0, 4.7]], [0, 0, 0], [1, 0, 0], { new: "Drum", color: BLACK });
   m.lathe([[0, 4.6], [1.45, 4.6], [1.5, 4.75], [1.5, 7.2], [1.3, 7.5], [0.45, 7.55], [0.4, 7.75], [0, 7.75]], [0, 0, 0], [1, 0, 0], { new: "Motor", color: 0x2a2a2c });
@@ -99,7 +99,7 @@ export function heaterBlower() {
 
 /** Upper arm lying flat: the shaft along x through the origin, the ball joint `reach` outboard and `back` behind its middle. */
 export const UPPER = { reach: 10.15, back: 1.15, eyes: 4.95 };
-export function upperArm() {
+function upperArm() {
   const m = new Design(0.45), D = UPPER.reach, sweep = (p: P2[]): P2[] => p.map(([x, z]) => [x - (UPPER.back * Math.max(0, z)) / D, z]);
   const half: P2[] = [[5.75, 0.2], [5.55, 2.4], [3.6, 6.4], [2.3, D - 1.2], [1.9, D + 1.25]];
   m.extrude("y", sweep([...half, ...[...half].reverse().map(([x, z]) => [-x, z] as P2)]), -0.85, 1.6, { new: "Arm", color: ARM });
@@ -119,7 +119,7 @@ export function upperArm() {
  * second crossmember; the long leg runs forward to the front one. The pivots are 20.7 in apart, from the frame drawing.
  */
 export const LOWER = { reach: 17.8, rear: -3.9, front: 16.8, seat: 10.2 };
-export function lowerArm() {
+function lowerArm() {
   const m = new Design(0.5), D = LOWER.reach;
   m.extrude("y", [[-5.1, 0.3], [-4.6, 5.5], [-3.6, 9.5], [-3.1, 12.8], [-1.9, D - 1.6], [-1.6, D + 1.4], [1.6, D + 1.4], [1.9, D - 1.6], [3.3, 13.0], [3.5, 9.5], [1.6, 6.6], [-1.6, 4.6], [-2.7, 0.3]], -2.0, 2.4, { new: "Beam", color: ARM });
   m.fillet("Beam", 0.25, [-4.85, 0.4, 2.9], [-4.1, 0.4, 7.5], [-3.35, 0.4, 11.15], [-2.5, 0.4, 14.5]);
@@ -138,8 +138,8 @@ export function lowerArm() {
 }
 
 /** Forged spindle around the wheel center: +z outboard, ball joint eyes at `low` and `high` as [height, outboard]. */
-export const SPINDLE = { low: [-4.39, -4.2], high: [6.21, -5.52] } as const;
-export function spindle() {
+const SPINDLE = { low: [-4.39, -4.2], high: [6.21, -5.52] } as const;
+function spindle() {
   const m = new Design(0.4), [ly, lz] = SPINDLE.low, [hy, hz] = SPINDLE.high;
   const lean: P3 = [0, Math.cos(0.1243), -Math.sin(0.1243)];
   // Upright, seen from the front as (z, y), bowed outboard of the ball joints.

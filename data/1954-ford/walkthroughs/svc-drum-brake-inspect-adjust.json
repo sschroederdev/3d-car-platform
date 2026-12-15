@@ -111,6 +111,12 @@
       "source_ref": "Ford 7098-54 p.100 (scan PDF p.35)",
       "confidence": "unverified",
       "notes": "Ford offers this method for worn front linings."
+    },
+    {
+      "label": "Lubricant at shoe to carrier plate contact points",
+      "value": "Lubriplate (apply if wheel does not turn freely, after blowing dust out of linings)",
+      "source_ref": "Ford 7098-54 p.100 (scan PDF p.35)",
+      "confidence": "unverified"
     }
   ],
   "steps": [
@@ -123,6 +129,14 @@
       "title": "Remove the wheel and drum",
       "text": "Take off the wheel. Back off the adjuster if the drum will not slide past the shoes. On the front, the drum comes off with the hub, so the wheel bearings come with it; keep them clean.",
       "part_ids": [
+        "brake_front_drum",
+        "brake_front_hub",
+        "brake_front_wheel_bearings",
+        "brake_rear_drum",
+        "wheel"
+      ],
+      "removes": [
+        "wheel",
         "brake_front_drum",
         "brake_front_hub",
         "brake_front_wheel_bearings",
@@ -184,7 +198,15 @@
       "text": "Reinstall the drum, and on the front adjust the wheel bearings before going on.",
       "part_ids": [
         "brake_front_drum",
-        "brake_front_wheel_bearings"
+        "brake_front_wheel_bearings",
+        "brake_front_hub",
+        "brake_rear_drum"
+      ],
+      "refits": [
+        "brake_front_drum",
+        "brake_front_hub",
+        "brake_front_wheel_bearings",
+        "brake_rear_drum"
       ]
     },
     {
@@ -288,8 +310,15 @@
     {
       "title": "Refit wheels and torque",
       "text": "Mount the wheels, lower the car, and tighten the wheel nuts in a cross pattern to spec.",
+      "part_ids": [
+        "wheel",
+        "wheel_nut"
+      ],
       "spec_refs": [
         8
+      ],
+      "refits": [
+        "wheel"
       ],
       "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)"
     },

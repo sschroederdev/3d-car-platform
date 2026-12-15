@@ -1,0 +1,215 @@
+{
+  "id": "svc-fuel-pump-v8",
+  "title": "Fuel pump: test, remove and rebuild, 239 V8",
+  "system_id": "fuel",
+  "summary": "Test the V8 fuel pump on the car for pressure, vacuum and volume, then remove it and rebuild or replace it. Includes the vacuum booster test for the combination pump.",
+  "applies_to": "239 V8 fuel pump on the left side of the front cylinder cover. The combination fuel and vacuum pump was standard with overdrive or Fordomatic.",
+  "interval": "When the engine starves for fuel at speed or will not start after standing, or the pump leaks.",
+  "difficulty": "moderate",
+  "tools": [
+    "Fuel pressure gauge with a tee",
+    "Vacuum gauge",
+    "Tachometer",
+    "Pint measure and a short length of fuel-proof rubber hose",
+    "Wrenches for the fuel lines and two mounting bolts",
+    "Scriber",
+    "Long drift and a small hammer, for the rocker arm pin"
+  ],
+  "supplies": [
+    "Fuel pump repair kit (valves, diaphragm, gaskets)",
+    "Mounting gasket",
+    "Sediment bowl gasket",
+    "Shop rags"
+  ],
+  "specs": [
+    {
+      "label": "Pressure test",
+      "value": "4 to 5 psi at the carburetor, engine at 1000 rpm running on the fuel in the carburetor, gauge in the pump to carburetor line",
+      "source_ref": "Ford 7098-54 p.52 (scan PDF p.11)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Vacuum test",
+      "value": "Gauge on the pump inlet, engine at idle: the reading should rise to 6 in Hg",
+      "source_ref": "Ford 7098-54 p.52 (scan PDF p.11)",
+      "confidence": "unverified",
+      "notes": "The specification table on p.157 gives 10 1/2 in Hg for this pump. The two may be measured differently. Listed as an open conflict."
+    },
+    {
+      "label": "Pump vacuum, specification table",
+      "value": "10 1/2 in Hg",
+      "source_ref": "Ford 7098-54 p.157 (scan PDF p.51)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Capacity test",
+      "value": "One pint in 45 seconds or less at idle, measure held at carburetor height. Only after the pressure test passes",
+      "source_ref": "Ford 7098-54 p.52 (scan PDF p.11)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Vacuum booster test (combination pump)",
+      "value": "At least 10 to 14 in Hg at about 2000 rpm, gauge on the windshield wiper connection, fuel lines off",
+      "source_ref": "Ford 7098-54 p.53 (scan PDF p.11)",
+      "confidence": "unverified"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Pressure test",
+      "text": "Disconnect the pump to carburetor line at the carburetor and connect a pressure gauge to it. Run the engine at 1000 rpm on the fuel left in the carburetor bowl and read the gauge.",
+      "part_ids": [
+        "fuel_pump_v8"
+      ],
+      "spec_refs": [
+        0
+      ],
+      "caution": "Fuel will spill when you open the line. Work with the engine cool, have rags and a fire extinguisher ready, and no sparks or smoking.",
+      "source_ref": "Ford 7098-54 p.52 (scan PDF p.11)"
+    },
+    {
+      "title": "Vacuum test",
+      "text": "Connect a vacuum gauge to the inlet side of the pump. Run the engine at idle and watch the gauge rise.",
+      "part_ids": [
+        "fuel_pump_v8"
+      ],
+      "spec_refs": [
+        1,
+        2
+      ],
+      "source_ref": "Ford 7098-54 p.52 (scan PDF p.11) Ford 7098-54 p.157 (scan PDF p.51)"
+    },
+    {
+      "title": "Capacity test",
+      "text": "Only if the pressure test passed: run a rubber tube from the pump outlet into a pint measure held at carburetor height. Run the engine at idle and time how long it takes to fill the pint.",
+      "part_ids": [
+        "fuel_pump_v8"
+      ],
+      "spec_refs": [
+        3
+      ],
+      "source_ref": "Ford 7098-54 p.52 (scan PDF p.11)"
+    },
+    {
+      "title": "Vacuum booster test (combination pump only)",
+      "text": "Disconnect the inlet and outlet lines at the pump. Connect a vacuum gauge to the windshield wiper connection of the pump, run the engine at about 2000 rpm and read the gauge.",
+      "part_ids": [
+        "fuel_pump_combination_v8",
+        "fuel_booster_v8_diaphragm"
+      ],
+      "spec_refs": [
+        4
+      ],
+      "source_ref": "Ford 7098-54 p.52 (scan PDF p.11) Ford 7098-54 p.53 (scan PDF p.11)"
+    },
+    {
+      "title": "Remove the pump",
+      "text": "Disconnect the fuel lines at the pump, and on a combination pump the vacuum lines at the booster. Remove the two retaining screws and take off the pump and gasket.",
+      "part_ids": [
+        "fuel_pump_v8",
+        "fuel_pump_v8_mounting_bolts",
+        "fuel_pump_v8_mounting_gasket"
+      ],
+      "removes": [
+        "fuel_pump_v8"
+      ],
+      "source_ref": "Ford 7098-54 p.52 (scan PDF p.11) Ford 7098-54 p.53 (scan PDF p.11)"
+    },
+    {
+      "title": "Mark and open the pump",
+      "text": "Remove the glass sediment bowl, gasket and filter. Scratch a line across the pump cover and the body so the inlet and outlet line up again. Grind or file off the upset on the end of the rocker arm pin and drive the pin out with a long drift. Hold the cover down while you remove its screws, then lift it off.",
+      "part_ids": [
+        "fuel_pump_v8_sediment_bowl",
+        "fuel_pump_v8_cover",
+        "fuel_pump_v8_body",
+        "fuel_pump_v8_rocker_arm_pin",
+        "fuel_pump_v8_cover_screws"
+      ],
+      "source_ref": "Ford 7098-54 p.52 (scan PDF p.11)"
+    },
+    {
+      "title": "Remove the diaphragm and valves",
+      "text": "Turn the diaphragm slightly to unhook the pull rod eye from the rocker arm and lift out the diaphragm and spring. Take out the rocker arm and its spring. Remove the valve plate and lift the inlet and outlet valves out of the cover, noting which way each faces.",
+      "part_ids": [
+        "fuel_pump_v8_diaphragm",
+        "fuel_pump_v8_diaphragm_spring",
+        "fuel_pump_v8_rocker_arm",
+        "fuel_pump_v8_rocker_arm_spring",
+        "fuel_pump_v8_valves"
+      ],
+      "source_ref": "Ford 7098-54 p.52 (scan PDF p.11) Ford 7098-54 p.53 (scan PDF p.11)"
+    },
+    {
+      "title": "Clean and inspect",
+      "text": "Clean the bowl, filter, cover and body, and blow out every passage in the cover. Look for cracks in the body, cover and bowl. Ford advises fitting all the parts in the repair kit.",
+      "part_ids": [
+        "fuel_pump_v8_body",
+        "fuel_pump_v8_cover",
+        "fuel_pump_v8_sediment_bowl"
+      ],
+      "source_ref": "Ford 7098-54 p.52 (scan PDF p.11)"
+    },
+    {
+      "title": "Reassemble",
+      "text": "Set the link, rocker arm bushing and rocker arm in the body and fit the rocker arm pin. Put in the diaphragm spring and diaphragm and hook the pull rod on the lower link. Fit the rocker arm spring. Put the valve gaskets, valves and plate in the cover. Hold the rocker arm up, line up your scribe marks, and set the cover on the body with the diaphragm even all round. Tighten the screws evenly, then let the rocker arm go. Fit the bowl gasket, filter and bowl.",
+      "part_ids": [
+        "fuel_pump_v8_link_bushing",
+        "fuel_pump_v8_rocker_arm",
+        "fuel_pump_v8_rocker_arm_pin",
+        "fuel_pump_v8_diaphragm",
+        "fuel_pump_v8_diaphragm_spring",
+        "fuel_pump_v8_rocker_arm_spring",
+        "fuel_pump_v8_valves",
+        "fuel_pump_v8_valve_plate_screws",
+        "fuel_pump_v8_cover",
+        "fuel_pump_v8_cover_screws",
+        "fuel_pump_v8_sediment_bowl"
+      ],
+      "caution": "Tighten the cover screws with the rocker arm held up, so the diaphragm is not stretched and torn.",
+      "source_ref": "Ford 7098-54 p.52 (scan PDF p.11)"
+    },
+    {
+      "title": "Combination pump: booster section",
+      "text": "On a combination pump, also hold the booster cover against its spring while you remove its screws. Note how the booster valves sit before removing them; they are staked in. On assembly, stake the new oil seals and valves in place, and assemble the short fuel pump link and its spacer with the spacer projection toward the open hook, the long links on each side and all hooks pointing up.",
+      "part_ids": [
+        "fuel_booster_v8_cover",
+        "fuel_booster_v8_cover_screws",
+        "fuel_booster_v8_spring",
+        "fuel_booster_v8_valves",
+        "fuel_booster_v8_oil_seals",
+        "fuel_booster_v8_links",
+        "fuel_booster_v8_diaphragm"
+      ],
+      "caution": "The booster spring pushes the cover off. Hold it down as the last screws come out.",
+      "source_ref": "Ford 7098-54 p.53 (scan PDF p.11)"
+    },
+    {
+      "title": "Install the pump",
+      "text": "Put the pump on its mounting flange with a new gasket. Hold it against the flange to compress the pump spring, then fit and tighten the mounting bolts. Connect the fuel lines, and the vacuum lines on a combination pump.",
+      "part_ids": [
+        "fuel_pump_v8",
+        "fuel_pump_v8_mounting_gasket",
+        "fuel_pump_v8_mounting_bolts",
+        "engine_fuel_pump_eccentric_239"
+      ],
+      "refits": [
+        "fuel_pump_v8"
+      ],
+      "caution": "Ford prints no torque for the mounting bolts. Tighten them evenly.",
+      "source_ref": "Ford 7098-54 p.52 (scan PDF p.11)"
+    },
+    {
+      "title": "Retest",
+      "text": "Start the engine, check for leaks at the bowl, cover and lines, and repeat the pressure test.",
+      "part_ids": [
+        "fuel_pump_v8"
+      ],
+      "spec_refs": [
+        0
+      ],
+      "source_ref": "Ford 7098-54 p.52 (scan PDF p.11)"
+    }
+  ],
+  "source_ref": "Ford 7098-54 p.52 (scan PDF p.11) Ford 7098-54 p.53 (scan PDF p.11) Ford 7098-54 p.157 (scan PDF p.51)",
+  "status": "draft"
+}

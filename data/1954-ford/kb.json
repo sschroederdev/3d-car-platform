@@ -169,5 +169,149 @@
     "source_type": "web",
     "source_ref": "Ford 7098-54 p.151 (scan PDF p.48) Ford 7098-54 p.154 (scan PDF p.50) Ford 7098-54 p.155 (scan PDF p.50) Ford 7098-54 p.158 (scan PDF p.52) https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=1 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=6 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=9 https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=15 https://classiccars.com/listings/view/1677906/1954-ford-customline-for-sale-in-morgantown-pennsylvania-19543 https://classiccars.com/listings/view/1374805/1954-ford-crestline-for-sale-in-morgantown-pennsylvania-19543 https://cgfordparts.com/front-wheel-cylinder-49-56-pass-other-models-left-hand-ad-2062.html https://econoline.org/part.php?id=297 https://www.ford-trucks.com/forums/1102430-1954-239-ohv-engine-specs.html https://cgfordparts.com/stabilizer-bar-end-link-kit-54-56-passenger-55-57-t-bird-b4az-5a486-a.html https://www.paintscratch.com/touch_up_paint/Ford/1954.html https://www.automotivetouchup.com/touch-up-paint/ford/1954/all-models https://cgfordparts.com/rear-brake-drum-49-54-pass-excluding-wagon-sdn-dly-10-ab-1126.html",
     "status": "published"
+  },
+  {
+    "id": "kb-brakes-wagon-1954",
+    "title": "Brakes, station wagon and Courier",
+    "body": "Ford's 1954 shop manual supplement lists different brakes for the station wagons and the Courier.\n\n- complete front brake MA-2010-11A, rear MA-2209-10C\n- drums 11 in inside diameter, bored to 11.060 in at most\n- lining 9.28 in long (primary) and 11.94 in (secondary)\n- lining width 2 in front, 1 3/4 in rear; thickness 7/32 in\n- lining area 84.87 sq in front, 74.26 rear, 159.13 total\n- wheel cylinders 1 1/8 in front, 15/16 in rear; master cylinder 1.00 in",
+    "related_ids": ["brake_front_drum", "brake_rear_drum", "brake_master_cylinder"],
+    "source_type": "factory",
+    "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
+    "status": "draft"
+  },
+  {
+    "id": "kb-transmission-1954",
+    "title": "Transmission: gear ratios and checks",
+    "body": "From Ford's 1954 shop manual supplement.\n\nGear ratios (1st, 2nd, 3rd, reverse):\n- 3-speed standard, all helical: 2.779, 1.614, 1.0, 3.635\n- Fordomatic, planetary train: 2.44, 1.48, 1.0, 2.0 (ratio through the converter varies from 2.1 to 1 down to 1 to 1)\n- Interceptor, all helical: 2.637, 1.634, 1.0, 3.245\n- Overdrive with a 0.70 ratio was optional on the standard transmission.\n\nStandard transmission checks:\n- low and reverse sliding gear to main shaft clearance: 0.002 in max\n- flywheel housing parallel runout: 0.007 in max\n- flywheel housing bore alignment: 0.010 in max runout\n- intermediate gear end play: 0.002-0.011 in\n- countershaft cluster gear end play: 0.0045-0.0185 in\n- synchronizer hub to sleeve backlash: 0.001 in\n- clutch to flywheel cap screws: 17-20 lb-ft",
+    "related_ids": ["clutch_pressure_plate_v8", "trans_mainshaft_bearing_snap_ring"],
+    "source_type": "factory",
+    "source_ref": "Ford 7098-54 p.156 (scan PDF p.51)",
+    "status": "draft"
+  },
+  {
+    "id": "kb-spark-control-valve-v8",
+    "title": "Spark control valve and Loadomatic advance, 239 V8",
+    "body": "The Loadomatic distributor has no centrifugal weights; spark advance comes only from carburetor vacuum, set by two breaker plate springs working against the vacuum diaphragm. On the V8 a vacuum operated spark control valve on the carburetor throttle body sits between manifold vacuum and the distributor. Its spring is calibrated so the valve operates at 6 1/2 to 7 1/2 in Hg. At steady part throttle manifold vacuum is above that and the valve is open, so manifold vacuum controls advance. When the throttle is opened suddenly, vacuum drops below about 7 in Hg, the valve closes and advance falls back to what venturi vacuum gives, which retards the spark quickly and prevents ping. At idle and near full throttle the valve is also closed, and venturi vacuum alone sets advance. The six carburetor instead has a nylon check ball in its distributor vacuum passage that stops venturi vacuum bleeding back into the manifold at high speed.",
+    "related_ids": ["carb_v8_spark_control_valve", "distributor", "carburetor"],
+    "source_type": "factory",
+    "source_ref": "Ford 7098-54 p.41 (scan PDF p.5)",
+    "status": "draft"
+  },
+  {
+    "id": "kb-carburetor-v8-overhaul",
+    "title": "Holley-Ford AA-1 (239 V8) carburetor overhaul notes",
+    "body": "Ford's 1954 supplement covers only the V8 carburetor here. Use new gaskets every time; a gasket kit and a repair kit were sold. Clean everything in solvent except the power valve and spark control valve, whose diaphragms solvent can damage. Idle feed holes above the throttle plates are cleaned with number 60 and 65 drills, the lower idle discharge holes and the distributor vacuum hole with a number 56 drill, and the spark control valve bore passages with a number 31 drill. Float level is 1.275 to 1.305 in. Main jets are number 56 at sea level, 54 from 5,000 to 10,000 ft and 52 above that. The two nozzle bars go in on four new gaskets with the high end toward the fuel bowl; the two long clamp screws go on the pump discharge side. Idle needles start 1 1/2 turns out from lightly seated. The throttle body goes on with three screws and lockwashers. On the manifold, fit the spacer (new if needed) and tighten the nuts evenly, then set idle mixture and idle speed.",
+    "related_ids": ["carburetor", "carb_v8_float", "carb_v8_main_jets", "carb_v8_idle_needles", "carb_v8_throttle_body"],
+    "source_type": "factory",
+    "source_ref": "Ford 7098-54 p.50 (scan PDF p.10) Ford 7098-54 p.51 (scan PDF p.10)",
+    "status": "draft"
+  },
+  {
+    "id": "kb-fordomatic-removal-1954",
+    "title": "Fordomatic removal and installation, 1954 changes",
+    "body": "Ford changed the Fordomatic removal and installation for 1954 because of a new flywheel assembly. The steps apply to the six and the V8 unless noted.\n\nRemoval, in short:\n- fold the floor mat back, take out the two rubber plugs and the two top converter housing bolts\n- V8: remove the starter and the converter housing lower cover; six: remove the access plate\n- drain the converter through its two drain plugs, turning it 180 degrees with tool T52L-7950-A\n- six: remove the lower housing bolts except the one over the starter and the one over the exhaust pipe, the linkage splash shield and the converter air duct, then the control rods, starter and drive shaft\n- V8: disconnect the fluid filler tube at the pan, drain, remove the housing upper cover and the six converter to drive plate bolts, and set the engine support bar so the engine can drop 3/4 in below normal\n- remove the engine rear support to transmission bolts and the cross member, then the remaining housing bolts\n- V8: move the unit back to clear the converter pilot and remove the six flywheel bolts and the flywheel; six: remove the flywheel for clearance, then lower the unit\n- keep the converter from slipping out of the housing\n\nInstallation torques (lb-ft):\n- flywheel to crankshaft: 75 to 85\n- converter housing to engine, lower four then top two: 40 to 45\n- drive plate to converter cover, three at a time: 25 to 28\n\nGrease the converter bearing surface with white grease M-4648-A, but keep extra grease out of the pilot bore, or the converter is pushed back and scores the front pump. Coat the universal joint knuckle with Type A fluid before fitting the drive shaft. Fill with Automatic Transmission Fluid Type A, check for leaks, then adjust the manual and throttle linkages.",
+    "related_ids": ["trans_torque_converter", "trans_fordomatic_flywheel", "trans_converter_housing_bolt", "trans_drive_plate_bolt"],
+    "source_type": "factory",
+    "source_ref": "Ford 7098-54 p.62 (scan PDF p.14) Ford 7098-54 p.63 (scan PDF p.14)",
+    "status": "draft"
+  },
+  {
+    "id": "kb-ball-joint-check-1954",
+    "title": "Front ball joints: wear check and service",
+    "body": "Each front ball joint has a wear test in the 1954 shop manual supplement. Take the retainer, seal and cover off the stud first.\n\n- Lower ball joint: hook a spring scale in the cotter pin hole of the stud. If less than 8 lb moves the stud, replace the joint.\n- Upper ball joint: turn the stud with a torque wrench. If the effort is not within 25 to 40 lb-in, replace the joint.\n\nDo not wash a ball joint in solvent; it is hard to regrease afterwards. Each side has only two grease points, one on each ball joint. The rubber arm bushings must not be greased.\n\nTorques (lb-ft):\n- lower ball joint to arm: 65 to 90\n- lower ball joint stud nut: 100, then on to the next cotter pin hole\n- lower arm bumper nut: 20 to 35\n- lower arm leg bolt nuts: 55 to 75, only with the car at normal load\n- upper arm inner shaft end nuts: 60 to 75\n\nFord tools: T54P-3006-A loosens the ball studs from the spindle, T54P-3044-A presses the arm bushings. Replace arm bushings in pairs. After any front suspension part is replaced, check and set camber and caster.",
+    "related_ids": ["susp_upper_ball_joint", "susp_lower_ball_joint", "susp_lower_arm_inner_bushing", "susp_upper_arm_bushing_front"],
+    "source_type": "factory",
+    "source_ref": "Ford 7098-54 p.68 (scan PDF p.18) Ford 7098-54 p.69 (scan PDF p.18)",
+    "status": "draft"
+  },
+  {
+    "id": "kb-wheel-alignment-1954",
+    "title": "Front wheel alignment: checks and shim adjustment",
+    "body": "Ford's 1954 shop manual supplement sets the order: level floor, tire pressures, straight ahead position (chalk marks on the steering wheel hub and column tube flange), wheel bearing play, ball joints (shake the wheel and watch the brake carrier plate), tie rod ends, steering gear and idler arm bracket bolts, wheel balance, then caster, camber and toe.\n\nSpecifications:\n- caster: 0 to 1 degree, no more than 1/2 degree difference side to side\n- camber: 1/4 to 1-1/4 degree, no more than 1/4 degree difference side to side\n- toe-in: 1/16 to 1/8 in, measured after pushing the car back about six feet and forward about three\n- king pin inclination is built in; if it is off, look for bent parts\n\nCaster and camber are both set with shims between the upper arm inner shaft and the frame. Loosen the two inner shaft bolts.\n- Caster: 1/16 in more at the front bolt, or 1/16 in less at the rear bolt, gives 1/2 degree more positive caster; the reverse gives 1/2 degree less.\n- Camber: each 1/16 in added at both bolts gives 1/4 degree more positive camber; removed at both, 1/4 degree less.\n- Shims come in 1/32 in and 1/8 in. The two stacks may differ by no more than 1/8 in, and a stack may not exceed 9/16 in in total.\n- Tighten the inner shaft bolts to 65 to 90 lb-ft.\n\nFord does not recommend bending suspension parts to correct alignment.\n\nToe: with the wheels straight ahead and the steering wheel spokes horizontal, lengthen or shorten both tie rods equally by turning the two sleeves the same number of turns in opposite directions. If the spokes sit clockwise from horizontal, lengthen the left rod or shorten the right to increase toe-in (fig. 18 top); if counterclockwise, shorten the left or lengthen the right to decrease toe-in (fig. 18 bottom). With power steering, run the engine while setting toe so the control valve centers.",
+    "related_ids": ["susp_upper_arm_shim", "susp_upper_arm", "steering_tie_rod_sleeve", "steering_tie_rod_end"],
+    "source_type": "factory",
+    "source_ref": "Ford 7098-54 p.72 (scan PDF p.20) Ford 7098-54 p.73 (scan PDF p.20)",
+    "status": "draft"
+  },
+  {
+    "id": "kb-power-steering-maintenance",
+    "title": "Power steering: checks, maintenance and pressure test",
+    "body": "The 1954 option is a linkage type booster: a belt driven rotor pump with its own reservoir, a control valve on the left end of the steering arm to idler arm rod, and a power cylinder between that rod and the idler arm bracket. The cylinder does about 75 percent of the work. Without pump pressure the car still steers by hand.\n\nFluid: Automatic Transmission Fluid Type A. Check the level at the dipstick on the reservoir filler cap every 1000 miles, after running the engine and turning the wheel both ways. The oil is changed only when the system is drained for repairs. Replace the filter element every 25,000 miles (new cover gasket and a new seal on the cover bolt).\n\nBelt: 1/4 in deflection at the middle under 5-7 lb thumb pressure. Adjusting bolt 30-35 lb-ft, adjusting bracket to support bolt 20-25 lb-ft.\n\nQuick checks: with the wheels on the stops and the engine running, a working relief valve buzzes. Never hold the wheels on the stops for more than 30 seconds. On dry concrete at idle, the pull at the rim should not pass 12 lb and should be the same both ways.\n\nPressure test: gauge with shut off valve (Tool T53P-33610-A) between pump outlet and pressure hose. Wheels on the stops: 700-900 psi. If low, slowly close the valve (no more than 15 seconds): reaching 700-900 means the pump is fine and the fault is in the valve, hoses or cylinder; no rise means a pump overhaul; a rise below 700 means overhaul pump, valve and cylinder.\n\nTorque check at delivery: piston rod nut 40-50 lb-ft with the locknut off, then locknut 40-50 in-lb (finger tight plus 1/3 turn); cylinder stud nut 60-70 lb-ft (50-60 if the nut is reused).\n\nAfter any repair, fill and bleed: idle about two minutes, check level and leaks, then at about 1000 rpm turn the wheel left and right several times, stop, check for leaks and top up.",
+    "related_ids": ["steering_ps_pump_belt", "steering_ps_filter_element", "steering_ps_reservoir_body"],
+    "source_type": "factory",
+    "source_ref": "Ford 7098-54 p.74 (scan PDF p.21) Ford 7098-54 p.77 (scan PDF p.22) Ford 7098-54 p.81 (scan PDF p.24) Ford 7098-54 p.82 (scan PDF p.25) Ford 7098-54 p.83 (scan PDF p.25) Ford 7098-54 p.89 (scan PDF p.28) Ford 7098-54 p.95 (scan PDF p.32)",
+    "status": "draft"
+  },
+  {
+    "id": "kb-power-brake-booster-service-1954",
+    "title": "1954 power brake booster: removal, overhaul and tests",
+    "body": "Removal: pump the pedal several times to remove all vacuum, disconnect hydraulic lines, booster hose and stop light switch wires, remove the booster to bracket bolts and lockwashers. Disassembly: remove the control valve by-pass tube, the four control valve body bolts, then lift off the control valve body, diaphragm spring and valve piston and diaphragm assembly. Mark both chamber bodies and punch mark the control valve and slave cylinder flanges before taking apart. Remove clamp ring, front body, diaphragm and pressure plate with return spring, then push rod bushing and rear body. Inspection: wash metal parts in brake fluid, dry with compressed air; replace the slave cylinder body if the plunger or slave bores are worn or corroded; the push rod must be perfectly smooth; renew the control valve diaphragm, all rubber cups, seals and springs; replace the control valve body if its seat is damaged. Kits are available from Ford. Assembly is the reverse; fit a new gasket on the power chamber rear cover and a new seal in the push rod bushing, bleed the brakes after installation. System performance test: with engine stopped and vacuum pumped out, hold the pedal half way and start the engine; less foot pressure should be needed. With engine stopped, a pedal that sinks under steady pressure means a hydraulic leak. Vacuum test: gauge between check valve and booster should read 18 to 21 in. at idle; after stopping, a drop of more than 1 in. in 15 seconds means a leaking check valve; below 18 in. or unsteady means the engine needs a tune-up. With engine running hold the pedal down one minute: sinking means a fluid leak, kick-back means a vacuum leak.",
+    "related_ids": ["brake_booster", "brake_master_cylinder"],
+    "source_type": "factory",
+    "source_ref": "Ford 7098-54 p.102 (scan PDF p.36); Ford 7098-54 p.103 (scan PDF p.36)",
+    "status": "draft"
+  },
+  {
+    "id": "kb-headlight-aim-1954",
+    "title": "1954 headlight and road light wall screen dimensions",
+    "body": "Aim by the procedure in the 1953 Ford Passenger Car Shop Manual Supplement, but the 1954 dimensions changed slightly. Headlight wall screen (Fig. 10, high beam diagram, headlights 25 feet from the wall): dimension A, between the vertical centerlines of the two headlights, is 58 11/16 in; dimension B, height of the horizontal headlight centerline above the floor line, is 14 9/16 in. The screen shows a 20 in line and a line of adjustment 3 in below the horizontal centerline. Road light wall screen (Fig. 11, road lights 25 feet from the wall): dimension A 37 1/2 in, dimension B 3 1/4 in; center the high intensity zone on the vertical centerline of each road light.",
+    "related_ids": [],
+    "source_type": "factory",
+    "source_ref": "Ford 7098-54 p.108 (scan PDF p.39)",
+    "status": "draft"
+  },
+  {
+    "id": "kb-indicator-light-tests-1954",
+    "title": "1954 charge and oil pressure indicator light tests",
+    "body": "Charge indicator (red, all models): wired between the regulator armature terminal and the coil terminal of the ignition switch, across the cut-out contacts. If it does not light with the ignition first turned on: check the bulb. If the bulb is good, remove it, ignition on, engine not running, and put a voltmeter from the socket center contact (black wire with green tracer) to ground: it should read 6 volts. No voltage: check the gauge terminal of the ignition switch to ground; voltage there means the switch to socket wire is bad, none means the switch or its feed is bad. If the socket has voltage but the lamp still does not work, check continuity with a dwell meter from the socket (yellow wire with black tracer) to the regulator armature terminal; no reading means a bad wire. Oil pressure indicator (red, all models): between the oil pressure switch unit and the gauge terminal of the ignition switch; on with ignition on, out when the engine is up to speed. If it does not light: check the bulb; with ignition on and engine stopped ground the switch unit terminal: if it lights the switch unit is bad. If not, ground the white with red tracer wire terminal at the socket: if it lights the socket to switch wire is bad. If still dark, check voltage at the ignition switch gauge terminal: voltage there means the switch to socket wire is bad, none means the switch or its wiring is bad.",
+    "related_ids": ["charge_indicator_light", "oil_pressure_indicator_light", "regulator", "ign_switch", "engine_oil_pressure_sender"],
+    "source_type": "factory",
+    "source_ref": "Ford 7098-54 p.111 (scan PDF p.41)",
+    "status": "draft"
+  },
+  {
+    "id": "kb-instrument-cluster-circuit-1954",
+    "title": "1954 instrument cluster circuit (Fig. 1) and panel wiring (Fig. 5), as text",
+    "body": "Text transcription only, not entered as connections. Fig. 1 Instrument Cluster Circuit (p.109): #16 green with black tracer to beam control switch; #16 blue with red tracer to the dimmer control (instrument lights); #16 red with white tracer to the temperature sender unit; #16 white with red tracer to the oil sender unit; #16 yellow with black tracer to the voltage regulator armature terminal; #16 yellow to the fuel level sender unit; #14 blue with white tracer and blue with black tracer to the electric clock (electric clock only); black with green tracer at the ignition switch; #10 yellow battery to circuit breaker; #12 yellow circuit breaker to ignition switch. Cluster positions left to right: TEMP, GEN, OIL, FUEL. Fig. 5 Instrument Panel Wiring (p.110) key: R-Gr red-green, Bl-R blue-red, Y yellow, R-Bl red-blue, Gr-B green-black, R-W red-white, Bl-W blue-white, B-Gr black-green, B-Bl black-blue, Gr-Y green-yellow, Y-B yellow-black, W-Bl white-blue, Gr-W green-white, W-R white-red (all tracer colors). Connect replacement gauges as Fig. 5 shows.",
+    "related_ids": ["fuel_gauge", "temp_gauge", "speedometer_unit", "circuit_breaker", "ign_switch"],
+    "source_type": "factory",
+    "source_ref": "Ford 7098-54 p.109 (scan PDF p.39); Ford 7098-54 p.110 (scan PDF p.41)",
+    "status": "draft"
+  },
+  {
+    "id": "kb-power-window-trouble-shooting-1954",
+    "title": "1954 power window trouble shooting",
+    "body": "Assumes a fully charged battery and a good charging system. All windows dead: suspect the safety relay on the engine compartment dash panel; turn the key to accessory and listen for a click. No click but voltage at its red wire terminal: replace the relay. If it clicks, check wiring from the starter relay battery terminal to the safety relay and from the safety relay to the bus bar on the window regulator circuit breaker assembly. One window dead: key at accessory, check voltage at that window's circuit breaker terminal (none: replace breaker), then at terminal 3 of the motor relay assembly (none: bad wire from breaker). Switch test: ground relay terminals 1 and 2 in turn with a clip lead; if the window then works, the switch wires or switches are bad. Relay and motor test: with 1 and 2 grounded the relays should click (no click: replace relay assembly) and 4, 5 and 6 should show voltage (none: replace relay assembly). With clip leads off, terminals 5 and 6 should each show ground (100% dwell on a dwell meter); if not, the relay assembly or its ground wire is bad; if they do and the window still fails, the motor or its wiring is bad. Window works one way only: check the door switch and the driver's master switch; if both fail the same way, do the switch test then the relay and motor test. Sluggish: binding regulator (type B: turn the motor drive shaft by hand; type A shaft is enclosed, inspect visually), broken wires or paint under body ground terminals, or worn brushes: motor no-load draw should be about 15 to 20 A at 6 V with an ammeter in the ground lead; low current means worn or dirty brushes.",
+    "related_ids": ["body_pw_safety_relay", "body_pw_relay", "body_pw_motor", "body_pw_circuit_breaker"],
+    "source_type": "factory",
+    "source_ref": "Ford 7098-54 p.127 (scan PDF p.45); Ford 7098-54 p.128 (scan PDF p.46)",
+    "status": "draft"
+  },
+  {
+    "id": "kb-power-seat-1954",
+    "title": "1954 power seat: how it works and what comes off",
+    "body": "The 1954 power seat is an electric screw and jack type, optional equipment. Two motor driven regulators move both seat tracks together.\n\n- Fore and aft: the horizontal regulator under the left side of the seat, run by a two way switch on the control panel on the left side of the front seat riser. A horizontal equalizer bar with an arm and link at each end keeps the left and right tracks moving equally.\n- Up and down: the vertical regulator on the right side seat frame bracket pushes the vertical operating cam link, whose levers join the upper and lower tracks. A vertical assist spring helps.\n\nTwo relays on a mounting plate under the seat. Fig. 19 shows a circuit breaker on the left hand side cowl fed from the battery terminal of the starter relay. Its key lists the wire codes B (black), B-W (black, white tracer), G-Y (green, yellow tracer), R (red), Y (yellow) and Y-G (yellow, green tracer). The per terminal routing is not recorded here.\n\nService (disconnect the battery ground cable first):\n- Seat and track together: remove the two front seat shields, the four track stud bolts from under the floor pan, and with the seat forward the clevis pin at the floor pan; tilt the seat back and unplug the breaker lead at the relay.\n- Seat frame: four nuts to the track, one each side front and rear.\n- Horizontal regulator: seat full forward, key and pin at the floor bracket, loosen the four stud bolts, tilt the seat, disconnect motor field and ground wires at the relay, then the pin at the seat frame bracket. Install with the motor to the front, wires to the relay nearest the motor.\n- Vertical regulator and assist spring: raise the seat first, remove the seat, unhook the spring from the regulator flange, pull the clevis pins. On assembly the metal bushing goes outboard of the regulator clevis, and the spring hooks to the cam link first.\n- Replace worn or bent attaching pins.\n\nNo torques or part numbers are printed in this section.",
+    "related_ids": ["body_ps_horizontal_regulator", "body_ps_vertical_regulator", "body_ps_vertical_assist_spring", "body_ps_vertical_cam_link", "body_ps_horizontal_equalizer_bar", "body_ps_vertical_equalizer_bar", "body_ps_seat_track_rh", "body_ps_seat_track_lh", "body_ps_seat_frame", "body_ps_seat_frame_nut", "body_ps_track_stud_bolt", "body_ps_regulator_pin_and_key", "body_ps_floor_bracket", "body_ps_relay", "body_ps_control_switch", "body_ps_circuit_breaker", "body_ps_seat_shield"],
+    "source_type": "factory",
+    "source_ref": "Ford 7098-54 p.128 (scan PDF p.46); Ford 7098-54 p.129 (scan PDF p.46); Ford 7098-54 p.130 (scan PDF p.47); Ford 7098-54 p.131 (scan PDF p.47)",
+    "status": "draft"
+  },
+  {
+    "id": "kb-country-squire-trim-1954",
+    "title": "1954 Country Squire fibre glass trim rails",
+    "body": "On the 1954 Country Squire the trim rails are fibre glass. Ford says the Country Squire service procedures in the 1952 and 1953 passenger car shop manuals apply to the 1954 car as well.\n\nBody side rails: take off the interior side trim, pry off the cap over each oval head screw, remove the screws. Some rails are in more than one piece, so get every screw for that piece. On installation put sealer M-5398-B around each mounting hole, then the seal, retainer, oval head screw and cap.\n\nTail gate rails come as one assembly, held by cap screws from the inner and outer sides. The blind sleeve nuts stay unless the trim is being replaced; to get one out, thread the cap screw in and tap its head gently.",
+    "related_ids": ["body_squire_side_trim_rail", "body_squire_tailgate_trim_rail", "body_squire_trim_rail_screw", "body_squire_tailgate_blind_sleeve_nut"],
+    "source_type": "factory",
+    "source_ref": "Ford 7098-54 p.131 (scan PDF p.47)",
+    "status": "draft"
+  },
+  {
+    "id": "kb-special-tools-1954",
+    "title": "Special tools listed in the 1954 shop manual supplement",
+    "body": "Ford lists these special tools for the 1954 passenger cars. Some were truck tools before 1954; together with most of the tools in the 1952 passenger car shop manual they make the full set. Some also fit 1953 cars.\n\n- T53L-200-A: handle adapter\n- T54P-3006-A: spindle ball joint assembly remover press\n- T54P-3044-A: front suspension upper and lower arms overhaul tool kit\n- T53P-3355-B: idler arm bushing remove and replace adapter kit\n- T53T-4621-B: pinion bearing cone replacer, front and rear (station wagon)\n- T52T-6000-AFD: engine lifting sling\n- T52T-6005-CJD: engine to repair stand engine mount (splined shaft)\n- T52T-6005-KJD: engine to repair stand engine mount (keyed shaft)\n- T54L-6005-C: engine assembly to repair stand mount adapter\n- T54L-6005-D: engine to repair stand mount and spindle (splined shaft)\n\nThe table prints the numbers with a space after the prefix (T53L 200-A). Its illustration page column is skewed in the scan, so pages are not matched to tools here.",
+    "related_ids": [],
+    "source_type": "factory",
+    "source_ref": "Ford 7098-54 p.159 (scan PDF p.52)",
+    "status": "draft"
   }
 ]

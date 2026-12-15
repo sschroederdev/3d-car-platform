@@ -112,12 +112,20 @@
         "cooling_upper_hose",
         "cooling_lower_hose"
       ],
+      "removes": [
+        "cooling_radiator",
+        "cooling_upper_hose",
+        "cooling_lower_hose"
+      ],
       "source_ref": "Toboldt, Fix Your Ford (1962) p.15"
     },
     {
       "title": "Remove the fuel pump",
       "text": "The fuel pump bolts to the left side of the front cover. Disconnect the fuel lines, and the vacuum lines too if it is the combination fuel and vacuum pump, then unbolt the pump.",
       "part_ids": [
+        "fuel_pump_v8"
+      ],
+      "removes": [
         "fuel_pump_v8"
       ],
       "source_ref": "Toboldt, Fix Your Ford (1962) p.15 Toboldt, Fix Your Ford (1962) p.20"
@@ -129,12 +137,19 @@
         "cooling_fan_belt_v8",
         "cooling_fan_v8"
       ],
+      "removes": [
+        "cooling_fan_belt_v8",
+        "cooling_fan_v8"
+      ],
       "source_ref": "Toboldt, Fix Your Ford (1962) p.15"
     },
     {
       "title": "Remove the crankshaft damper",
       "text": "Remove the damper retaining bolt and pull the damper off the crankshaft with a puller that bolts to the hub.",
       "part_ids": [
+        "engine_crank_pulley_239"
+      ],
+      "removes": [
         "engine_crank_pulley_239"
       ],
       "caution": "Do not pull on the outer ring of the damper; it can separate from the hub.",
@@ -144,7 +159,13 @@
       "title": "Remove the stabilizer bar and oil pan",
       "text": "Unbolt the front stabilizer bar, then remove the oil pan as in the Oil pan removal walkthrough.",
       "part_ids": [
-        "engine_oil_pump_239"
+        "engine_oil_pump_239",
+        "susp_stabilizer_bar",
+        "engine_oil_pan_239"
+      ],
+      "removes": [
+        "susp_stabilizer_bar",
+        "engine_oil_pan_239"
       ],
       "source_ref": "Toboldt, Fix Your Ford (1962) p.15"
     },
@@ -157,6 +178,12 @@
       "title": "Remove the front cover",
       "text": "Remove the cylinder front cover bolts and take off the cover.",
       "part_ids": [
+        "cooling_water_pump_v8",
+        "engine_front_cover_239",
+        "engine_front_cover_bolt_239"
+      ],
+      "removes": [
+        "engine_front_cover_239",
         "cooling_water_pump_v8"
       ],
       "source_ref": "Toboldt, Fix Your Ford (1962) p.15"
@@ -166,7 +193,8 @@
       "text": "Remove the oil slinger from the crankshaft. Turn the engine until the timing marks on both sprockets are on the same side (the book says the right side), and count 12 chain pins between the two marks. Write down or photograph how it looks.",
       "part_ids": [
         "engine_timing_chain",
-        "engine_cam_sprocket"
+        "engine_cam_sprocket",
+        "engine_crank_oil_slinger_239"
       ],
       "spec_refs": [
         0
@@ -180,7 +208,12 @@
         "engine_timing_chain",
         "engine_cam_sprocket",
         "engine_cam_239",
-        "engine_crankshaft_239"
+        "engine_crankshaft_239",
+        "engine_fuel_pump_eccentric_239"
+      ],
+      "removes": [
+        "engine_timing_chain",
+        "engine_cam_sprocket"
       ],
       "source_ref": "Toboldt, Fix Your Ford (1962) p.15"
     },
@@ -202,13 +235,18 @@
       "spec_refs": [
         0
       ],
+      "refits": [
+        "engine_timing_chain",
+        "engine_cam_sprocket"
+      ],
       "source_ref": "Toboldt, Fix Your Ford (1962) p.16"
     },
     {
       "title": "Fit the eccentric and camshaft bolt",
       "text": "Install the fuel pump eccentric, spacer, washer and bolt, and torque the bolt. Recount the 12 pins.",
       "part_ids": [
-        "engine_cam_sprocket"
+        "engine_cam_sprocket",
+        "engine_fuel_pump_eccentric_239"
       ],
       "spec_refs": [
         0,
@@ -220,10 +258,18 @@
       "title": "Refit the slinger and front cover",
       "text": "Refit the oil slinger. Fit the front cover with a new gasket and a new crankshaft seal, and torque the bolts.",
       "part_ids": [
-        "engine_crankshaft_239"
+        "engine_crankshaft_239",
+        "engine_crank_oil_slinger_239",
+        "engine_front_cover_239",
+        "engine_front_cover_bolt_239",
+        "cooling_water_pump_v8"
       ],
       "spec_refs": [
         4
+      ],
+      "refits": [
+        "engine_front_cover_239",
+        "cooling_water_pump_v8"
       ],
       "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)"
     },
@@ -236,6 +282,9 @@
       "spec_refs": [
         3
       ],
+      "refits": [
+        "engine_crank_pulley_239"
+      ],
       "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)"
     },
     {
@@ -245,12 +294,26 @@
         "fuel_pump_v8",
         "cooling_fan_v8",
         "cooling_fan_belt_v8",
-        "cooling_radiator"
+        "cooling_radiator",
+        "engine_oil_pan_239",
+        "susp_stabilizer_bar",
+        "cooling_upper_hose",
+        "cooling_lower_hose"
       ],
       "spec_refs": [
         5,
         6,
         7
+      ],
+      "refits": [
+        "engine_oil_pan_239",
+        "susp_stabilizer_bar",
+        "fuel_pump_v8",
+        "cooling_fan_v8",
+        "cooling_fan_belt_v8",
+        "cooling_radiator",
+        "cooling_upper_hose",
+        "cooling_lower_hose"
       ],
       "source_ref": "Ford 7098-54 p.155 (scan PDF p.50) Ford 7098-54 p.157 (scan PDF p.51)"
     },

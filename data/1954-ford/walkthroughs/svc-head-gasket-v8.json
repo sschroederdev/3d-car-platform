@@ -130,6 +130,13 @@
         "coil",
         "cooling_thermostat_housing"
       ],
+      "removes": [
+        "fuel_air_cleaner",
+        "carburetor",
+        "engine_intake_manifold_239",
+        "coil",
+        "cooling_thermostat_housing"
+      ],
       "source_ref": "Toboldt, Fix Your Ford (1962) p.9"
     },
     {
@@ -138,6 +145,12 @@
       "part_ids": [
         "engine_rocker_covers_239",
         "engine_exhaust_crossover_v8",
+        "spark_plugs",
+        "engine_exhaust_manifolds_239"
+      ],
+      "removes": [
+        "engine_rocker_covers_239",
+        "engine_exhaust_manifolds_239",
         "spark_plugs"
       ],
       "source_ref": "Toboldt, Fix Your Ford (1962) p.9"
@@ -147,6 +160,9 @@
       "text": "Unbolt the dipstick tube bracket. Loosen the generator mounting bolts and the adjusting arm bolt, swing the generator in and take off the drive belt. Remove the generator front mounting bolts and move it out of the way. Unbolt the ignition wire bracket from the head, and the carburetor choke heat tube if your engine has one.",
       "part_ids": [
         "generator",
+        "cooling_fan_belt_v8"
+      ],
+      "removes": [
         "cooling_fan_belt_v8"
       ],
       "source_ref": "Toboldt, Fix Your Ford (1962) p.9"
@@ -165,18 +181,30 @@
       "part_ids": [
         "engine_rocker_arms_239"
       ],
+      "removes": [
+        "engine_rocker_arms_239"
+      ],
       "caution": "Loosening one support bolt all the way while the others hold the shaft can bend it.",
       "source_ref": "Toboldt, Fix Your Ford (1962) p.10"
     },
     {
       "title": "Remove the push rods in order",
       "text": "Lift out the push rods and keep them in order, for example in a board with numbered holes, so each goes back where it came from.",
+      "part_ids": [
+        "engine_push_rods_239"
+      ],
+      "removes": [
+        "engine_push_rods_239"
+      ],
       "source_ref": "Toboldt, Fix Your Ford (1962) p.10"
     },
     {
       "title": "Remove the head",
       "text": "Remove the cylinder head bolts and lift the head off. It is heavy; get help or a hoist.",
       "part_ids": [
+        "engine_heads_239"
+      ],
+      "removes": [
         "engine_heads_239"
       ],
       "caution": "Do not pry between the head and the block; the gasket surfaces are easily gouged.",
@@ -213,6 +241,9 @@
         0,
         1
       ],
+      "refits": [
+        "engine_heads_239"
+      ],
       "source_ref": "Ford 7098-54 p.155 (scan PDF p.50) Toboldt, Fix Your Ford (1962) p.12 Toboldt, Fix Your Ford (1962) p.13"
     },
     {
@@ -220,10 +251,15 @@
       "text": "Put each push rod back in its own hole. Install the rocker shaft assembly and oil tube, then draw the support bolts down evenly to the torque in the specs.",
       "part_ids": [
         "engine_rocker_arms_239",
-        "engine_tappets_239"
+        "engine_tappets_239",
+        "engine_push_rods_239"
       ],
       "spec_refs": [
         4
+      ],
+      "refits": [
+        "engine_rocker_arms_239",
+        "engine_push_rods_239"
       ],
       "source_ref": "Ford 7098-54 p.155 (scan PDF p.50) Toboldt, Fix Your Ford (1962) p.13"
     },
@@ -248,13 +284,26 @@
         "coil",
         "spark_plugs",
         "generator",
-        "cooling_fan_belt_v8"
+        "cooling_fan_belt_v8",
+        "engine_exhaust_manifolds_239",
+        "fuel_air_cleaner",
+        "cooling_thermostat_housing"
       ],
       "spec_refs": [
         2,
         3,
         6,
         10
+      ],
+      "refits": [
+        "engine_exhaust_manifolds_239",
+        "engine_intake_manifold_239",
+        "cooling_thermostat_housing",
+        "carburetor",
+        "fuel_air_cleaner",
+        "coil",
+        "spark_plugs",
+        "cooling_fan_belt_v8"
       ],
       "source_ref": "Ford 7098-54 p.155 (scan PDF p.50) Ford 7098-54 p.158 (scan PDF p.52)"
     },
@@ -267,6 +316,9 @@
       ],
       "spec_refs": [
         5
+      ],
+      "refits": [
+        "engine_rocker_covers_239"
       ],
       "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)"
     },

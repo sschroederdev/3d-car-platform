@@ -55,3 +55,12 @@
   main.page { overflow: visible; padding: 0; }
   .svc-step { break-inside: avoid; }
 }
+
+/* 3D walk-through: the step's parts in the model beside the step text, or above it on a phone */
+.svc-show3d { margin: 0 0 8px; font-size: 14px; }
+.svc-walk { display: grid; gap: 16px; }
+@media (min-width: 900px) {
+  .svc-walk { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+  .svc-walk > .v3d-step { position: sticky; top: 8px; }
+}
+@media print { .svc-show3d, .svc-walk > .v3d-step { display: none !important; } }

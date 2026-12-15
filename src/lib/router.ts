@@ -37,6 +37,8 @@ export const href = {
   kbEntry: (id: string) => `#/kb?entry=${encodeURIComponent(id)}`,
   services: "#/services",
   service: (id: string) => `#/service/${encodeURIComponent(id)}`,
+  /** A walkthrough opened at one step (1-based), in the 3D walk-through when `in3d`. */
+  serviceStep: (id: string, step: number, in3d: boolean) => `#/service/${encodeURIComponent(id)}?step=${step}${in3d ? "&view=3d" : ""}`,
   /** 3D view focused on a model node. */
   viewer3dPart: (node: string) => `#/3d?part=${encodeURIComponent(node)}`,
 };

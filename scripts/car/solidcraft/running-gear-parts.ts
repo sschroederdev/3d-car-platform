@@ -6,13 +6,13 @@ import { keepInside, rounded, tip, twin } from "./tools";
 
 const FRAME = 0x2a2a2c;
 /** Front end of the frame, in front of the middle of the car. Ford's drawing counts distances back from here. */
-const X0 = 80.25;
+export const X0 = 80.25;
 
 /**
  * Victoria and Skyliner frame. x is the car's own, y is measured from the top of the rails amidships, like the drawing does.
  * Each rail is its side view and its top view pushed through each other. Corners in those outlines are [inches behind the front end, height or width].
  */
-export function carFrame() {
+function carFrame() {
   const m = new Design(0.35), at = (p: P2[]): P2[] => p.map(([d, v]) => [X0 - d, v]);
   const TOP: P2[] = [[0, 5], [7, 5.2], [13, 6.4], [17, 7.9], [26, 7.9], [49, 0.3], [53, 0], [108, 0], [111.2, 0.5], [125.7, 7.5], [133.8, 9.9], [137.5, 10.5], [141, 10.5], [149.3, 8.4], [172, 4.375], [178.8, 4.375]];
   const LOW: P2[] = [[0, 1.72], [5.7, 1.65], [10.6, 2.0], [15.2, 2.5], [18, 3.2], [25.7, 2.95], [43.9, -3.5], [48.3, -4.25], [108, -4.25], [112.2, -3.6], [114.9, -2.4], [125.7, 2.1], [128.7, 3.6], [135, 6.4], [138.5, 6.9], [149.3, 5.4], [170, 1.9], [178.8, 1.4]];
@@ -68,7 +68,7 @@ export function carFrame() {
     m.extrude("z", [...arc(ex, ey, 0.95, 180, 360, 12), [ex + 1.9, -1.2], [ex + 1.6, -0.4], [ex - 2.2, 0.6], [ex - 2.2, -0.6]], ez + k * 1.22 - 0.1, 0.2, { new: `Hanger${k}`, color: FRAME });
     m.cyl([ex, ey, ez - 2], [0, 0, 1], 0.3, 4, { cut: `Hanger${k}` });
   }
-  m.cyl([-85, 3.6, 19], [0, 0, 1], 0.62, 4, { cut: "Rail (1)" }); // upper pivot of the rear shackle
+  m.cyl([-57.75 + REAR_SPRING.rear[0] + 2.3, 3.6, 19], [0, 0, 1], 0.62, 4, { cut: "Rail (1)" }); // upper pivot of the rear shackle, over the rear eye
   // Pad for the axle bumper, ears inside the rail ahead of the kick, and braces at both ends.
   m.box([-57.75, 6.75, 19.95], [3.2, 0.3, 1.9], { new: "BumperPad", color: FRAME });
   m.extrude("y", [[X0 - 119, 17.6], [X0 - 122, 17.6], [X0 - 120.6, 14.4], [X0 - 119.6, 14.4]], 1.6, 0.18, { new: "Ear", color: FRAME });
@@ -113,7 +113,7 @@ export function carFrame() {
 }
 
 /** Rear axle, origin on the axle line in the middle of the car. A fixed carrier with a cover at the back is an inference: the manual lists carrier nuts for wagons only. */
-export function rearAxle() {
+function rearAxle() {
   const m = new Design(0.3), IRON = 0x303234, STEEL = 0xa9adb1, N = 10;
   m.lathe(rounded([[0, -1.9], [5.2, -1.9], [5.2, -1.45], [4.95, -1.4], [4.9, 0.5], [4.3, 2.2], [3.2, 3.5], [2.45, 4.3], [2.05, 5.6], [2.0, 7.2], [2.3, 7.3], [2.3, 7.95], [1.5, 8.1], [0, 8.1]], 0.35, 3), [0, 0.1, 0], [1, 0, 0], { new: "Carrier", color: IRON });
   m.lathe(rounded([[0, -3.95], [2.2, -3.9], [3.6, -3.5], [4.25, -2.5], [4.35, -2.05], [5.15, -2.03], [5.15, -1.93], [0, -1.93]], 0.3, 3), [0, 0.1, 0], [1, 0, 0], { new: "Cover", color: IRON });
@@ -145,9 +145,10 @@ export function rearAxle() {
 }
 
 /** Where the rear spring sits, measured from the axle line: eyes, the middle of the main leaf and the line of the spring across the car. */
-export const REAR_SPRING = { front: [23.1, -4.515], rear: [-29.55, -1.09], mid: -3.36, z: 20.9, leaf: 0.24, width: 2 } as const;
+/** Eyes 53 in apart (p. 153), the line between them 0.34 in above the middle of the main leaf at the axle, near the 0.38 in load opening Ford prints. */
+export const REAR_SPRING = { front: [23.1, -4.515], rear: [-29.79, -1.09], mid: -3.36, z: 20.9, leaf: 0.24, width: 2 } as const;
 /** Five leaves, 53 x 2 in, with fabric between their ends, drawn around z = 0. */
-export function rearSpring() {
+function rearSpring() {
   const m = new Design(0.2), { front: F, rear: B, mid, leaf: T, width: W } = REAR_SPRING, DARK = 0x3b3d40, STEEL = 0x606468, CLOTH = 0x8a7a5c;
   const e0 = F[1] - 0.39 - T / 2, e1 = B[1] - 0.39 - T / 2, y = (x: number) => { const line = x > 0 ? mid + (e0 - mid) * (x / F[0]) : mid + (e1 - mid) * (x / B[0]), u = x / (x > 0 ? F[0] : B[0]); return line - 0.25 * u * (1 - u); };
   const strip = (x0: number, x1: number, top: number, t: number): P2[] => { const xs = Array.from({ length: 25 }, (_, i) => x0 + ((x1 - x0) * i) / 24); return [...xs.map((x): P2 => [x, y(x) + top]), ...xs.reverse().map((x): P2 => [x, y(x) + top - t])]; };
@@ -171,7 +172,7 @@ export function rearSpring() {
   return m;
 }
 /** The stack that clamps the spring under the axle, around the axle line at z = 0: pads in their retainers, the plate with the shock's stud, two U clips. */
-export function springClamp() {
+function springClamp() {
   const m = new Design(0.2), STEEL = 0xa9adb1, RUB = 0x232325, PLATE = 0x2f3133, { mid, leaf: T } = REAR_SPRING, top = mid + T / 2, low = top - 5 * T;
   for (const [i, [a, s]] of ([[top, 1], [low, -1]] as const).entries()) {
     m.box([0, a + s * 0.07, 0], [4.6, 0.14, 2.2], { new: `Pad${i}`, color: RUB });
@@ -188,7 +189,7 @@ export function springClamp() {
 
 /** Rear shock standing on its lower stem, `length` in to the upper eye, whose bolt runs along x. */
 export const REAR_SHOCK = 15.45;
-export function rearShock() {
+function rearShock() {
   const m = new Design(0.2), BODY = 0x4a5a66, STEEL = 0xa9adb1, RUB = 0x232325, L = REAR_SHOCK, UP: P3 = [0, 1, 0];
   m.lathe(rounded([[0, 0.7], [0.85, 0.75], [0.95, 1.0], [0.95, 8.4], [0, 8.4]], 0.12, 3), [0, 0, 0], UP, { new: "Body", color: BODY });
   m.lathe(rounded([[0.98, 5.4], [1.12, 5.4], [1.12, L - 1.35], [0.9, L - 1.1], [0, L - 1.05], [0, L - 1.2], [0.85, L - 1.25], [0.98, L - 1.45]], 0.08, 3), [0, 0, 0], UP, { new: "Dust", color: BODY });
@@ -204,7 +205,7 @@ export function rearShock() {
   return m;
 }
 /** Rear shackle around the spring's rear eye at the origin; its upper pivot runs through the rail. Includes the bolt of the front eye, drawn at `front`. */
-export function rearShackle() {
+function rearShackle() {
   const m = new Design(0.2), STEEL = 0x55585a, RUB = 0x232325, NUT = 0xa9adb1, up: P2 = [2.3, 3.3], a = (Math.atan2(up[1], up[0]) * 180) / Math.PI, [fx, fy] = [REAR_SPRING.front[0] - REAR_SPRING.rear[0], REAR_SPRING.front[1] - REAR_SPRING.rear[1]];
   const pin = (n: string, x: number, y: number, z0: number, z1: number) => {
     m.cyl([x, y, z0], [0, 0, 1], 0.27, z1 - z0, { new: `${n}Pin`, color: NUT });
@@ -229,7 +230,7 @@ const bolt = (m: Design, name: string, axis: "x" | "y" | "z", [x, y, z]: P3, s: 
   m.extrude(axis, hexagon(af, ...p), s > 0 ? v + 0.07 : v - 0.07 - h, h, { new: name, color: BARE });
 };
 /** Clutch housing with the release fork. Origin on the crankshaft line at the face of the crank flange, +x toward the engine. */
-export function clutchHousing() {
+function clutchHousing() {
   const m = new Design(0.3), AX: P3 = [1, 0, 0];
   const skin = (e: number): P2[] => [[8.2 - e, 0.6], [8.2 - e, 0.1], [7.75 - e, -0.1], [7.6 - e, -2.6], [6.35 - e, -5.4], [4.9 - e, -6.9 + e], [4.75 - e, -7.65]];
   m.lathe([...rounded(skin(0), 0.4, 4, false), [0, -7.65], [0, 0.6]], [0, 0, 0], AX, { new: "Housing", color: CAST });
@@ -257,8 +258,8 @@ export function clutchHousing() {
   return m;
 }
 /** Three speed transmission for the column shift. Origin on the shaft line at its front face, +x forward. `TAIL` is the end of the extension. */
-export const TRANS = { case: 9.6, tail: 20.15 } as const;
-export function transmission() {
+const TRANS = { case: 9.6, tail: 20.15 } as const;
+function transmission() {
   const m = new Design(0.3), AX: P3 = [1, 0, 0], E = -TRANS.case, T = -TRANS.tail;
   const shell = (a: number, b: number): P2[] => [...arc(0, 0, a, -18, 198, 22), ...arc(0, -3.0, b, 205, 335, 12)];
   m.extrude("x", shell(3.55, 2.55), E, TRANS.case, { new: "Case", color: CAST });
@@ -308,8 +309,8 @@ const yoke = (m: Design, name: string, x: number, s: 1 | -1, axis: "y" | "z", co
   m.lathe(rounded([[0, 1.35], [1.62, 1.35], [1.66, 1.8], [1.45, 2.2], [0, 2.2]], 0.15, 3), [x, 0, 0], [s, 0, 0], { new: `${name}Base`, color });
 };
 /** Drive shaft level along x, its rear joint at the origin. */
-export const SHAFT_LENGTH = 53.06;
-export function driveShaft() {
+const SHAFT_LENGTH = 53.06;
+function driveShaft() {
   const m = new Design(0.2), L = SHAFT_LENGTH, TUBE = 0x56585b;
   m.cyl([2.2, 0, 0], [1, 0, 0], 1.375, L - 4.4, { new: "Tube", color: TUBE });
   yoke(m, "Rear", 0, 1, "y", CAST); yoke(m, "Front", L, -1, "y", CAST);
@@ -337,7 +338,7 @@ const joint = (wings: boolean) => () => {
   return m;
 };
 /** Fork that slides on the transmission's output shaft. Origin at the front joint, ears on z. */
-export function slipYoke() {
+function slipYoke() {
   const m = new Design(0.2);
   yoke(m, "Slip", 0, 1, "z", CAST);
   m.lathe(rounded([[0, 2], [1.05, 2], [0.95, 2.6], [0.95, 5.2], [0, 5.2]], 0.1, 3), [0, 0, 0], [1, 0, 0], { new: "Sleeve", color: 0xb9bcbe });
@@ -383,7 +384,7 @@ const brakeShoe = (thick: number, width: number, parking = false) => () => {
   return m;
 };
 /** Star wheel adjuster along x at the bottom of the shoes, its star toward +x. */
-export function brakeAdjuster() {
+function brakeAdjuster() {
   const m = new Design(0.15), AX: P3 = [1, 0, 0], o: P3 = [0, BRAKE.screw, BRAKE.shoe], cut = (b: string, x: number) => m.box([x, BRAKE.screw, BRAKE.shoe], [0.5, 0.7, 0.22], { cut: b });
   m.lathe(rounded([[0, -1.72], [0.22, -1.72], [0.27, -1.4], [0.3, -1.3], [0.3, 0.35], [0.24, 0.4], [0, 0.4]], 0.04, 2), o, AX, { new: "Tube", color: BARE });
   m.lathe([[0, 0.3], [0.19, 0.3], [0.19, 1.15], [0.26, 1.15], [0.26, 1.35], [0.2, 1.4], [0.2, 1.72], [0, 1.72]], o, AX, { new: "Screw", color: 0xd2d5d8 });
@@ -393,7 +394,7 @@ export function brakeAdjuster() {
   return m;
 }
 /** Pin, spring seat and cup that hold a shoe against the plate, along z at the origin of the shoe's web. */
-export function brakeHoldDown() {
+function brakeHoldDown() {
   const m = new Design(0.12), Z: P3 = [0, 0, 1], back = BRAKE.plate - BRAKE.shoe;
   m.lathe([[0, back - 0.26], [0.2, back - 0.24], [0.2, back - 0.18], [0.075, back - 0.16], [0.075, 0.78], [0.12, 0.8], [0.12, 0.86], [0, 0.88]], [0, 0, 0], Z, { new: "Pin", color: BARE });
   m.lathe(rounded([[0.09, 0.66], [0.22, 0.66], [0.3, 0.78], [0.42, 0.78], [0.42, 0.72], [0.34, 0.72], [0.25, 0.6], [0.09, 0.6]], 0.02, 2), [0, 0, 0], Z, { new: "Cup", color: BARE });
@@ -401,8 +402,8 @@ export function brakeHoldDown() {
   return m;
 }
 /** Front hub with its five studs and the grease cap. `face` is where the drum and wheel sit. */
-export const HUB_FACE = 0.112;
-export function frontHub() {
+const HUB_FACE = 0.112;
+function frontHub() {
   const m = new Design(0.2), Z: P3 = [0, 0, 1], f = HUB_FACE;
   m.lathe(rounded([[1.0, -2.55], [1.5, -2.55], [1.5, -1.35], [1.3, -1.0], [1.3, f - 0.7], [1.5, f - 0.5], [2.85, f - 0.46], [2.95, f - 0.4], [2.95, f - 0.17], [1.45, f - 0.17], [1.36, f - 0.05], [1.36, 1.5], [1.22, 1.9], [0.8, 1.9], [0.8, 1.1], [0.65, 1.1], [0.65, -1.7], [1.0, -1.75]], 0.07, 3), [0, 0, 0], Z, { new: "Hub", color: CAST });
   for (let i = 0; i < 5; i++) { const [[x, y]] = arc(0, 0, 2.25, i * 72, i * 72, 1); m.lathe(rounded([[0, f - 0.62], [0.42, f - 0.62], [0.42, f - 0.45], [0.25, f - 0.43], [0.25, f + 0.85], [0.19, f + 0.93], [0, f + 0.93]], 0.03, 2), [x, y, 0], Z, { new: `Stud${i}`, color: BARE }); }
@@ -410,7 +411,7 @@ export function frontHub() {
   return m;
 }
 /** Rear wheel cylinder, 7/8 in bore, with its boots and push rods. Origin on the bore. */
-export function rearCylinder() {
+function rearCylinder() {
   const m = new Design(0.2), AX: P3 = [1, 0, 0];
   m.lathe(rounded([[0, -1.0], [0.68, -1.0], [0.68, -0.78], [0.6, -0.7], [0.6, 0.7], [0.68, 0.78], [0.68, 1.0], [0, 1.0]], 0.05, 3), [0, 0, 0], AX, { new: "Body", color: CAST });
   m.box([0, 0, -0.75], [1.7, 0.9, 0.7], { new: "Pad", color: CAST });
@@ -427,7 +428,7 @@ export function rearCylinder() {
  * The sector shaft passes the worm on the engine side. Its largest diameter, 1.1245 in, is printed on p. 152.
  */
 export const STEER = { sector: 1.95, end: -6.9, arm: 3.4, ball: 0.9, shaft: 1.1245 / 2 } as const;
-export function steeringBox() {
+function steeringBox() {
   const m = new Design(0.2), Y: P3 = [0, 1, 0], S = STEER.sector, n = (name: string, color = CASTDARK) => ({ new: name, color });
   m.lathe(rounded([[0, -2.75], [1.55, -2.75], [1.55, -2.4], [1.42, -2.3], [1.42, 2.2], [1.3, 2.7], [1.0, 3.0], [1.0, 3.35], [0, 3.35]], 0.12, 3), [0, 0, 0], Y, n("Barrel"));
   m.lathe(rounded([[0, -6.2], [0.95, -6.2], [0.95, -5.7], [0.86, -5.5], [0.9, -3.0], [1.15, -1.9], [1.75, -1.3], [1.75, 1.35], [0, 1.35]], 0.12, 3), [0, 0, S], [1, 0, 0], n("SectorHousing"));
@@ -459,7 +460,7 @@ export function steeringBox() {
   return m;
 }
 /** Sector shaft with the two tooth roller in its fork. Same frame as the box. */
-export function steeringSector() {
+function steeringSector() {
   const m = new Design(0.12), S = STEER.sector, r = STEER.shaft, AX: P3 = [1, 0, 0], roll: P3 = [0, 0, 1.36];
   m.lathe(rounded([[0, STEER.end - 0.55], [0.36, STEER.end - 0.55], [0.36, STEER.end], [0.5, STEER.end + 0.05], [0.53, STEER.end + 1.0], [r, STEER.end + 1.1], [r, -0.55], [0, -0.55]], 0.03, 2), [0, 0, S], AX, { new: "Shaft", color: BARE });
   for (let i = 0; i < 24; i++) { const a = (i / 24) * 360, [[y, z]] = arc(0, 0, 0.52, a, a, 1); m.cyl([STEER.end + 0.05, y, S + z], AX, 0.035, 0.95, { new: `Spline${i}`, color: BARE }); }
@@ -485,8 +486,8 @@ const linkArm = (idler: boolean) => () => {
   return m;
 };
 /** Bracket of the idler arm on the right rail: the arm's hub turns under it. Same tilt as the box, the rail at z = `RAIL_GAP`. */
-export const RAIL_GAP = 3.95;
-export function idlerBracket() {
+const RAIL_GAP = 3.95;
+function idlerBracket() {
   const m = new Design(0.2), G = RAIL_GAP, n = (name: string, color = CAST) => ({ new: name, color }), Y: P3 = [0, 1, 0];
   m.lathe(rounded([[0, 0.72], [0.82, 0.72], [0.78, 1.0], [0.78, 2.7], [0.6, 2.95], [0, 2.95]], 0.08, 3), [0, 0, 0], Y, n("Barrel"));
   m.cyl([0, 0.4, 0], Y, 0.42, 0.4, n("Pivot", BARE));
@@ -500,7 +501,7 @@ export function idlerBracket() {
 }
 /** Rod from the steering arm to the idler arm, drawn level across the car around its middle, with `half` to each end stud and the ends bent up by `rise`. */
 export const ROD = { half: 12.8 - STEER.sector, rise: 0.8, joints: 4.0 } as const;
-export function crossRod() {
+function crossRod() {
   const m = new Design(0.2), { half: H, rise: R, joints: J } = ROD, DARK = 0x3a3c3f;
   m.pipe([0, 0, 0], [0, 0, 1], [0, 1, 0], [[-H + 0.5, R], [-H + 1.3, R], [-H + 2.9, 0], [H - 2.9, 0], [H - 1.3, R], [H - 0.5, R]], 0.94, 1.2, { new: "Rod", color: DARK });
   for (const k of [-1, 1]) {
@@ -511,7 +512,7 @@ export function crossRod() {
 }
 /** Inner half of a tie rod, ball at the origin, the wheel toward +z, its stud through the cross rod toward -x. Bent ahead of the rod by `bend`. */
 export const TIE = { bend: 0.45, from: 3.4 } as const;
-export function tieRodInner() {
+function tieRodInner() {
   const m = new Design(0.2), X: P3 = [1, 0, 0], DARK = 0x3a3c3f;
   m.lathe(rounded([[0, 0.62], [0.5, 0.6], [0.7, 0.4], [0.72, -0.3], [0.5, -0.52], [0, -0.52]], 0.08, 3), [0, 0, 0], X, { new: "Socket", color: DARK });
   m.lathe(rounded([[0.2, -0.5], [0.6, -0.5], [0.62, -0.62], [0.34, -0.85], [0.2, -0.85]], 0.05, 3), [0, 0, 0], X, { new: "Seal", color: BLACK });
@@ -521,7 +522,7 @@ export function tieRodInner() {
   return m;
 }
 /** Adjusting sleeve with its two clamps, along z around the origin. */
-export function tieSleeve() {
+function tieSleeve() {
   const m = new Design(0.2), Z: P3 = [0, 0, 1], L = 2.7;
   m.lathe([[0.36, -L], [0.5, -L], [0.5, L], [0.36, L]], [0, 0, 0], Z, { new: "Sleeve", color: 0x6f7376 });
   m.box([0, -0.45, 0], [0.12, 0.4, 2 * L + 1], { cut: "Sleeve" });
@@ -535,7 +536,7 @@ export function tieSleeve() {
   return m;
 }
 /** Outer end of a tie rod, ball at the origin, its stud up into the spindle arm, its thread toward -z. */
-export function tieRodEnd() {
+function tieRodEnd() {
   const m = new Design(0.15), Y: P3 = [0, 1, 0], DARK = 0x3a3c3f;
   m.lathe(rounded([[0, -0.68], [0.45, -0.66], [0.68, -0.45], [0.72, 0.25], [0.52, 0.5], [0, 0.5]], 0.08, 3), [0, 0, 0], Y, { new: "Socket", color: DARK });
   m.lathe(rounded([[0.2, 0.48], [0.62, 0.48], [0.64, 0.6], [0.34, 0.86], [0.2, 0.86]], 0.05, 3), [0, 0, 0], Y, { new: "Seal", color: BLACK });
@@ -550,7 +551,7 @@ export function tieRodEnd() {
  * The inlet (+x) sits toward the car's middle and the outlet (-x) toward the rail, as the two passages of a reverse-flow muffler lie side by side.
  */
 export const MUFFLER = { half: 10, w: 8, h: 4.4, inlet: -1.6, outlet: 1.6, neck: 1.9 } as const;
-export function exhaustMuffler() {
+function exhaustMuffler() {
   const m = new Design(0.2), { half: H, w, h } = MUFFLER, STEEL = 0x8f8b84, SEAM = 0x7d7973, r = h / 2, flat = w / 2 - r;
   const oval = (e: number): P2[] => [...arc(flat, 0, r + e, -90, 90, 20), ...arc(-flat, 0, r + e, 90, 270, 20)];
   m.extrude("x", oval(0), -H, 2 * H, { new: "Shell", color: STEEL });
@@ -572,7 +573,7 @@ export function exhaustMuffler() {
   return m;
 }
 /** Guillotine clamp around a 2 in pipe along x: U-bolt from below, saddle and two nuts on top. */
-export function pipeClamp() {
+function pipeClamp() {
   const m = new Design(0.12), R = 1.14, n = (name: string, color = 0x9b9ea1) => ({ new: name, color });
   m.pipe([0, 0, 0], [0, 0, 1], [0, 1, 0], [[-R - 0.16, 2.0], [-R - 0.16, 0], [-0.9, -0.96], [0, -R - 0.16], [0.9, -0.96], [R + 0.16, 0], [R + 0.16, 2.0]], 0.3, 0.45, n("UBolt", BARE));
   m.extrude("x", [[-1.75, 1.55], [-1.75, 1.0], [-R, 0.35], ...arc(0, 0, R, 162, 18, 16), [R, 0.35], [1.75, 1.0], [1.75, 1.55], [0.9, 1.7], [-0.9, 1.7]], -0.36, 0.72, n("Saddle"));
@@ -580,8 +581,8 @@ export function pipeClamp() {
   return m;
 }
 /** Hanger: bracket bolted up to the frame or floor at y = `HANG`, a strip of rubber fabric, and the strap around the pipe at the origin. */
-export const HANG = 3.1;
-export function pipeHanger() {
+const HANG = 3.1;
+function pipeHanger() {
   const m = new Design(0.15), n = (name: string, color = CASTDARK) => ({ new: name, color });
   m.extrude("x", [...arc(0, 0, 1.12, 115, 425, 28), [0.48, 1.75], [0.36, 1.75], ...arc(0, 0, 1.02, 70, -250, 28), [-0.36, 1.75], [-0.48, 1.75]], -0.5, 1, n("Strap"));
   m.extrude("z", rounded([[-0.5, 1.15], [0.5, 1.15], [0.5, HANG - 0.2], [-0.5, HANG - 0.2]], 0.12, 3), -0.16, 0.32, n("Rubber", BLACK));
@@ -592,7 +593,7 @@ export function pipeHanger() {
   return m;
 }
 /** Two-bolt flange for a 2 in pipe, its face at the origin looking along +x, bolts on the z = y diagonal. */
-export function exhaustFlange() {
+function exhaustFlange() {
   const m = new Design(0.12), q = Math.SQRT1_2, n = (name: string, color = CAST) => ({ new: name, color });
   const lobes: P2[] = [...arc(1.62 * q, 1.62 * q, 0.48, -20, 110, 10), ...arc(0, 0, 1.45, 85, 185, 10), ...arc(-1.62 * q, -1.62 * q, 0.48, 160, 290, 10), ...arc(0, 0, 1.45, 265, 365, 10)];
   m.extrude("x", lobes, -0.42, 0.42, n("Flange"));

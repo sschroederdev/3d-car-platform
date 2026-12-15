@@ -2,7 +2,7 @@ import { Box3, Color, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } 
 import { expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import models from "../../src/three/models.json";
-import { body, doorFront, doorRear, range } from "./body";
+import { body, doorFront, doorRear, glassZ, mix, range, rearGlassAt, ventOutline, windshieldAt } from "./body";
 import { trim } from "./body-trim";
 import { cabin } from "./cabin";
 import { EXTERIOR } from "./colors";
@@ -41,7 +41,74 @@ const corners = (name: string): At[] => { const p = shape(name).getAttribute("po
 /** Every place a straight line meets these meshes, nearest first. */
 const hits = (names: string[], from: At, dir: At) => new Raycaster(new Vector3(...from), new Vector3(...dir).normalize()).intersectObjects(names.map((n) => { const m = new Mesh(shape(n), new MeshBasicMaterial({ side: DoubleSide })); m.name = n; return m; }));
 
-it("keeps the hood hinges, their springs and pads under the hood", () => {
+it("holds the entire vent perimeter in rubber on both sides", () => {
+  for (const side of [-1, 1]) {
+    const suffix = side > 0 ? "__rh" : "";
+    ventOutline.forEach(([x0, y0], i) => {
+      const closing = i === ventOutline.length - 1;
+      const [x1, y1] = ventOutline[closing ? 0 : i + 1];
+      const seal = closing ? "body_vent_window_back_edge_seals" : "body_vent_window_seals_hardtop";
+      for (const u of range(0, 1, 24)) {
+        const x = mix(x0, x1, u), y = mix(y0, y1, u);
+        const crossings = hits([seal + suffix], [x, y, side * (glassZ(y) - 1)], [0, 0, side]);
+        const label = `${seal}${suffix} at ${x}, ${y}`;
+        expect(crossings.some(h => h.distance < 0.90), label).toBe(true);
+        expect(crossings.some(h => h.distance > 1.14), label).toBe(true);
+      }
+    });
+  }
+});
+
+it("seats both faces of the side glass in the roof rail seals", () => {
+  for (const side of ["", "__rh"]) {
+    const seal = ["body_roof_rail_seal_hardtop" + side];
+    for (const pane of ["vent", "door", "quarter"]) {
+      const edge = corners("standin_body_" + pane + "_glass" + side)
+        .filter(([x, y]) => y > 55 || (pane === "quarter" && x < -17 && y > 42.1));
+      expect(edge.length).toBeGreaterThan(0);
+      for (const [x, y, z] of edge) {
+        const crossings = hits(seal, [x, y, z - 1], [0, 0, 1]);
+        const label = `${pane}${side} at ${x}, ${y}, ${z}`;
+        expect(crossings.some(h => h.distance < 1), label).toBe(true);
+        expect(crossings.some(h => h.distance > 1), label).toBe(true);
+      }
+    }
+  }
+});
+
+it("keeps the windshield seal in contact with all four pane edges", () => {
+  for (const u of range(0, 1, 24)) {
+    for (const side of [-1, 1]) {
+      for (const [x, y, z] of [windshieldAt(u, side), windshieldAt((side + 1) / 2, 2 * u - 1)]) {
+        const crossings = hits(["body_windshield_seal_hardtop"], [x + 2, y, z], [-1, 0, 0]);
+        expect(crossings.some(h => h.distance < 2)).toBe(true);
+        expect(crossings.some(h => h.distance > 2)).toBe(true);
+      }
+    }
+  }
+});
+
+it("extends the SolidCraft rear pane into both lower seal corners", () => {
+  const pane = corners("standin_body_rear_window");
+  for (const side of [-1, 1]) {
+    const [x, y, z] = rearGlassAt(1, side * 0.99);
+    const nearest = pane.reduce((d, p) => Math.min(d, Math.hypot(p[0] - x, p[1] - y, p[2] - z)), Infinity);
+    expect(nearest).toBeLessThan(0.44);
+  }
+});
+
+it("covers the rear glass inset along both posts and across the top and bottom", () => {
+  const seal = ["standin_body_rear_window_seal"];
+  for (const v of range(0, 1, 20)) {
+    for (const side of [-1, 1]) {
+      for (const [x, y, z] of [rearGlassAt(v, side * 0.995), rearGlassAt((side + 1) / 2, 1.99 * v - 0.995)]) {
+        expect(hits(seal, [x - 2, y, z], [1, 0, 0]).some(h => Math.abs(h.distance - 2) < 1)).toBe(true);
+      }
+    }
+  }
+});
+
+it("keeps the hood hinges, their springs and pads under the hood", { timeout: 30000 }, () => {
   for (const part of ["standin_body_hood_hinge", "body_hood_hinge_spring", "body_hood_hinge_pads"]) for (const name of [part, `${part}__rh`]) {
     let over = -Infinity;
     for (const [x, y, z] of corners(name)) for (const h of hits(["standin_body_hood"], [x, 90, z], [0, -1, 0]).slice(0, 2)) over = Math.max(over, y - h.point.y);

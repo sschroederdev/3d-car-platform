@@ -94,6 +94,10 @@
         2,
         3
       ],
+      "removes": [
+        "cooling_thermostat",
+        "cooling_thermostat_housing"
+      ],
       "source_ref": "Ford 7098-54 p.157 (scan PDF p.51)"
     },
     {
@@ -105,6 +109,10 @@
       ],
       "spec_refs": [
         5
+      ],
+      "refits": [
+        "cooling_thermostat",
+        "cooling_thermostat_housing"
       ],
       "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)"
     },

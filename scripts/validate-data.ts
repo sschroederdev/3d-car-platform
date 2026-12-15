@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { loadVehicle, systemOfPath, type Files } from "../src/lib/load";
 import { CONNECTION_KINDS } from "../src/lib/types";
-import { SYSTEM_ID, UNSAFE_SVG, assemblyErrors, fordNumberIssues, recordErrors, walkthroughErrors } from "./data-checks";
+import { SYSTEM_ID, UNSAFE_SVG, assemblyErrors, fordNumberIssues, partErrors, recordErrors, walkthroughErrors } from "./data-checks";
 import { readVehicleFiles } from "./read-vehicle";
 import { profileErrors } from "../src/lib/profile";
 import type { CarProfile } from "../src/lib/types";
@@ -23,6 +23,7 @@ for (const x of [...v.parts, ...v.connections]) errors.push(...recordErrors(x, t
 for (const k of v.kb) errors.push(...recordErrors(k, false));
 const warnings: string[] = [];
 for (const p of v.parts) {
+  errors.push(...partErrors(p));
   const r = fordNumberIssues(p.id, p.ford_numbers);
   errors.push(...r.errors);
   warnings.push(...r.warnings);

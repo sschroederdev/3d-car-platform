@@ -80,6 +80,24 @@
       "source_ref": "Ford 7098-54 p.48 (scan PDF p.9) Ford 7098-54 p.49 (scan PDF p.9)",
       "confidence": "unverified",
       "notes": "This position gives the most fuel."
+    },
+    {
+      "label": "Fordomatic throttle linkage: accelerator pedal height",
+      "value": "3-13/16 in from the toe board to the center of the pedal ball",
+      "source_ref": "Ford 7098-54 p.61 (scan PDF p.13)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Fordomatic throttle control rod clevis",
+      "value": "2-1/2 turns counterclockwise after the pin fits freely; up to 3 turns if bands slip, never over 3-1/2",
+      "source_ref": "Ford 7098-54 p.61 (scan PDF p.13)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Throttle linkage adjustment tool",
+      "value": "T54L-77230-A",
+      "source_ref": "Ford 7098-54 p.61 (scan PDF p.13)",
+      "confidence": "unverified"
     }
   ],
   "steps": [

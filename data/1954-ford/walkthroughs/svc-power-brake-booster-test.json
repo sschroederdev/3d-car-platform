@@ -1,0 +1,108 @@
+{
+  "id": "svc-power-brake-booster-test",
+  "title": "Power brake booster: performance and leak tests",
+  "system_id": "brakes",
+  "summary": "Ford's three quick tests for the 1954 vacuum brake booster: does it assist, does it hold vacuum, and is there a fluid or vacuum leak.",
+  "applies_to": "1954 passenger cars with the optional power brakes (vacuum booster with its own slave cylinder).",
+  "interval": "When the pedal feels hard, sinks, or kicks back.",
+  "difficulty": "easy",
+  "tools": [
+    "Vacuum gauge with a tee",
+    "Watch with a second hand"
+  ],
+  "supplies": [
+    "Brake fluid, for topping up after any repair"
+  ],
+  "specs": [
+    {
+      "label": "Booster vacuum at idle",
+      "value": "18 to 21 in Hg, gauge between the check valve and the booster",
+      "source_ref": "Ford 7098-54 p.103 (scan PDF p.36)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Check valve leak limit",
+      "value": "No more than 1 in Hg drop in 15 seconds after the engine stops",
+      "source_ref": "Ford 7098-54 p.103 (scan PDF p.36)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Pedal hold test",
+      "value": "Pedal held fully down for 1 minute with the engine running: any downward movement is a fluid leak, any kick-back is a vacuum leak",
+      "source_ref": "Ford 7098-54 p.103 (scan PDF p.36)",
+      "confidence": "unverified"
+    }
+  ],
+  "steps": [
+    {
+      "title": "System performance test",
+      "text": "With the engine off, pump the brake pedal several times to use up the stored vacuum. Push the pedal half way down and note the effort it takes to hold it there. Start the engine while holding it. If the booster works, the pedal needs less foot pressure as soon as the engine runs. If nothing changes, do the vacuum tests.",
+      "part_ids": [
+        "brake_booster"
+      ],
+      "source_ref": "Ford 7098-54 p.103 (scan PDF p.36)"
+    },
+    {
+      "title": "Hydraulic hold test",
+      "text": "Stop the engine and pump the pedal again to use up the vacuum. Push the pedal half way down and keep steady pressure on it. If it slowly sinks, the hydraulic system is leaking; go on to the pressure tests.",
+      "part_ids": [
+        "brake_booster",
+        "brake_master_cylinder",
+        "brake_booster_slave_cylinder_body"
+      ],
+      "source_ref": "Ford 7098-54 p.103 (scan PDF p.36)"
+    },
+    {
+      "title": "Vacuum at the booster",
+      "text": "Tee a vacuum gauge in between the check valve and the booster. Run the engine at idle and read the gauge. If vacuum is low or unsteady, the engine needs a tune-up before the booster can be judged.",
+      "part_ids": [
+        "brake_booster_vacuum_check_valve",
+        "brake_booster_hose",
+        "engine_intake_manifold_239"
+      ],
+      "spec_refs": [
+        0
+      ],
+      "source_ref": "Ford 7098-54 p.103 (scan PDF p.36)"
+    },
+    {
+      "title": "Check valve test",
+      "text": "Stop the engine and watch the gauge for 15 seconds. A faster drop than the limit means the check valve is leaking.",
+      "part_ids": [
+        "brake_booster_vacuum_check_valve"
+      ],
+      "spec_refs": [
+        1
+      ],
+      "source_ref": "Ford 7098-54 p.103 (scan PDF p.36)"
+    },
+    {
+      "title": "Pedal hold test with the engine running",
+      "text": "Reconnect the check valve to the booster. With the engine running, push the pedal all the way down and hold it for one minute. Watch the pedal.",
+      "part_ids": [
+        "brake_booster",
+        "brake_booster_control_valve_diaphragm",
+        "brake_booster_slave_cup"
+      ],
+      "spec_refs": [
+        2
+      ],
+      "caution": "A sinking pedal means brake fluid is escaping somewhere. Do not drive the car until the leak is found.",
+      "source_ref": "Ford 7098-54 p.103 (scan PDF p.36)"
+    },
+    {
+      "title": "If the booster has to come out",
+      "text": "For an overhaul, Ford says to wash all metal parts in brake fluid only, and replace the control valve diaphragm, all rubber cups and seals and the springs. On installation, connect the hydraulic lines and bleed the air out of the whole brake system.",
+      "part_ids": [
+        "brake_booster",
+        "brake_booster_control_valve_diaphragm",
+        "brake_booster_slave_cup",
+        "brake_booster_push_rod_seal"
+      ],
+      "caution": "General shop practice: never clean brake rubber parts in petroleum solvent or carburetor cleaner; it swells them.",
+      "source_ref": "Ford 7098-54 p.103 (scan PDF p.36)"
+    }
+  ],
+  "source_ref": "Ford 7098-54 p.103 (scan PDF p.36)",
+  "status": "draft"
+}

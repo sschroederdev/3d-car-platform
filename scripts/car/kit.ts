@@ -159,12 +159,6 @@ export function skin(rows: readonly (readonly P3[])[], closeRows = false): Geo {
   g.computeVertexNormals();
   return g;
 }
-/** Sheet given some thickness by a second skin offset along the normals, so edges do not look like paper. */
-export function thick(g: Geo, t: number): Geo {
-  const inner = g.clone(), p = inner.getAttribute("position"), n = g.getAttribute("normal");
-  for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) - n.getX(i) * t, p.getY(i) - n.getY(i) * t, p.getZ(i) - n.getZ(i) * t);
-  return fuse([g, flip(inner)]);
-}
 
 /** Curve through points, leaving each end in a given direction and bowed until the centerline has the wanted length. */
 export function hose(from: P3, to: P3, dirA: P3, dirB: P3, length: number): P3[] {
@@ -206,7 +200,7 @@ export const mirror = (g: Geo): Geo => {
   m.setAttribute("normal", n);
   return m;
 };
-export const flat = (g: Geo): Geo => { const n = g.index ? g.toNonIndexed() : g; n.computeVertexNormals(); return n; };
+const flat = (g: Geo): Geo => { const n = g.index ? g.toNonIndexed() : g; n.computeVertexNormals(); return n; };
 /** Smooth normals except across sharp corners. */
 export function soft(g: Geo): Geo {
   const n = g.index ? g.toNonIndexed() : g, p = n.getAttribute("position"), face: THREE.Vector3[] = [], at = new Map<string, THREE.Vector3[]>();

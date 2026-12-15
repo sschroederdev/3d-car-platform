@@ -1,15 +1,15 @@
 // SolidCraft designs for the body shell. Every panel is sheet metal with real thickness, lofted through stations of the master surface in
 // ../body.ts and cut along the panel gaps read off photos. Sizes without a source there are estimates.
 import { C } from "../kit";
-import { BELT, DARK, DOOR_BOTTOM, FRONT_OPENING, HEADLAMP, INNER_MARK, NOSE_R, NOSE_X, PAINT_MARK as PAINT, REAR_OPENING, ROOF_MARK as ROOF, TAILLAMP, TAILLAMP_R, TAIL_R, YS_STEP, between, curve, doorFront, doorRear, firewallX, floorAt, glassEdge, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, lower, mix, noseX, railY, railZ, range, rearBase, rearGlassAt, rearTop, roofEnd, roofOver, section, sideZ, windowRear, windshieldBase } from "../body";
+import { BELT, DARK, DOOR_BOTTOM, FRONT_OPENING, HEADLAMP, INNER_MARK, NOSE_R, NOSE_X, PAINT_MARK as PAINT, REAR_OPENING, ROOF_MARK as ROOF, TAILLAMP, TAILLAMP_R, TAIL_R, YS_STEP, between, curve, doorFront, doorRear, firewallX, floorAt, glassEdge, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, lower, mix, noseX, quarterGlassEdge, railY, railZ, range, rearBase, rearGlassAt, rearTop, roofEnd, roofOver, section, sideZ, ventOutline, windowRear, windshieldAt, windshieldBase } from "../body";
 import { WHEEL_Y, XF, XR } from "../layout";
-import { Design, arc, at, mm, type P2, type P3 } from "./sc";
+import { Design, arc, at, dir, mm, type P2, type P3 } from "./sc";
 
 /** Thickness of the sheet. Ford's panels are about 0.036 in; a little more keeps both faces apart on screen. */
 const SHEET = 0.05, GAP = 0.09, STEEL = 0x8b9196;
 /** Outer face of the door's inner panel, from the center of the car. */
 const DOOR_IN = 31.45;
-const dir = ([x, y, z]: P3) => [x, -z, y], sub = (a: P3, b: P3): P3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const sub = (a: P3, b: P3): P3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const cross = (a: P3, b: P3): P3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a: P3, b: P3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const unit = (a: P3): P3 => { const l = Math.hypot(...a); return [a[0] / l, a[1] / l, a[2] / l]; };
 /** Where a flat outline lies: origin and the two directions its points count along. */
@@ -168,7 +168,7 @@ function doorOpening() {
 }
 
 /** The quarter panel ends here; the rear panel and the tail lamp housing take over. */
-export const END = -92.9;
+const END = -92.9;
 function quarter() {
   const d = new Body();
   // The raised rear quarter starts in a slanted crease. Stations lean with it there, so it runs along one of them and stays straight.
@@ -400,7 +400,7 @@ function wheelhouse() {
 const GLASS = 0.22;
 function windshield() {
   const d = new Body(0.4);
-  rows(d, "Glass", C.glass, (v, t) => { const p = between(windshieldBase(t * 0.975), header(t * 0.975), mix(0.02, 0.98, v)), b = 0.7 * Math.sin(Math.PI * v); return [p[0] + b * 0.7, p[1] + b * 0.7, p[2]]; }, range(0, 1, 8), WIDE, GLASS);
+  rows(d, "Glass", C.glass, windshieldAt, range(0, 1, 8), WIDE, GLASS);
   return d;
 }
 function rearWindow() {
@@ -414,7 +414,8 @@ function rearWindow() {
     const r = (a * Math.PI) / 180, k = Math.abs(a), v0 = vFrom(k);
     return [{ o: [0, AXIS, 0], u: [1, 0, 0], v: [0, Math.cos(r), Math.sin(r)] }, range(v0, 1, 16).map((v): P2 => { const p = g(v, tAt(v, k)); return [p[0], Math.hypot(p[2], p[1] - AXIS)]; })];
   };
-  const A = [...range(0, 40, 5), ...range(42.5, end(1) - 1.5, 17)], all = [...A.slice(1).reverse().map((a) => -a), ...A];
+  // Carry the last section under the gasket without collapsing it to a point.
+  const A = [...range(0, 40, 5), ...range(42.5, end(1) - 1.5, 17), end(1) - 0.35], all = [...A.slice(1).reverse().map((a) => -a), ...A];
   d.sheet("Glass", C.glass, all.map(station), GLASS);
   return d;
 }
@@ -426,12 +427,12 @@ function pane(name: string, pts: P2[][]) {
   d.tint(C.glass, name);
   return d;
 }
-const under = (x: number): P2 => [x, railY(x) - 0.7], quarterEdge = range(0.06, 0.97, 10).map((v): P2 => { const p = windowRear(v); return [p[0] + 0.35, p[1] - 0.3]; });
+const under = (x: number): P2 => [x, railY(x) - 0.7], quarterEdge = range(0.06, 0.97, 10).map(quarterGlassEdge);
 
 export const bodyParts: Record<string, () => Design> = {
   bodyFender: fender, bodyDoor: doorPanel, bodyQuarter: quarter, bodyHood: hood, bodyFrontPanel: frontPanel, bodyGrilleOpening: grilleOpening, bodyCowl: cowl, bodyRoof: roof, bodyRoofPost: roofPost, bodyDoorOpening: doorOpening, bodyFloor: floor, bodyFirewall: firewall, bodyInnerFender: innerFender, bodyRadiatorSupport: radiatorSupport, bodyWheelhouse: wheelhouse, bodyTrunkLid: trunkLid, bodyRearPanel: rearPanel,
   bodyWindshield: windshield, bodyRearWindow: rearWindow,
-  bodyVentGlass: () => pane("Vent", join([11.6, 42.2], [28.6, 42.4], [17.6, 55.8], [11.6, under(11.6)[1]], [11.6, 42.2])),
+  bodyVentGlass: () => pane("Vent", join(...ventOutline, ventOutline[0])),
   bodyDoorGlass: () => pane("Door", join([-16.2, 42], [10.8, 42.1], under(10.8), under(-3), under(-15.05), [-16.2, 42])),
   bodyQuarterGlass: () => pane("Quarter", [...join([-36.7, 42], [-16.6, 42], [-15.6, quarterEdge[0][1]], quarterEdge[0]), quarterEdge, [quarterEdge[10], [-36.7, 42]]]),
 };

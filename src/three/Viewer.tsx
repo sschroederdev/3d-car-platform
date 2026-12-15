@@ -9,13 +9,13 @@ import { href } from "../lib/router";
 import { addDetail, hasDetail } from "./detail";
 import { disposeStudio, studioScene } from "./studio";
 import { boxUv } from "./uv";
-import { baseNode, explodeBySystem, groupBySystem, inCabin, isBody, modelForNode, partForNode, type Vec3 } from "./logic";
+import { baseNode, explodeBySystem, explodeCar, groupBySystem, inCabin, isBody, modelForNode, partForNode, type Vec3 } from "./logic";
 import MODEL_DATA from "./models.json";
 import "./viewer.css";
 
 // Written by scripts/gen-standin.ts (stand-ins) and scripts/import-model.ts (third-party models).
 type ModelId = string;
-const MODELS = MODEL_DATA as Record<ModelId, {
+export const MODELS = MODEL_DATA as Record<ModelId, {
   label: string; url: string; note?: string; nodes: string[];
   /** What each shape is based on. A modeled part without `sourced` is an estimate. */
   parts?: Record<string, { sourced?: string; need?: string }>;
@@ -24,7 +24,8 @@ const MODELS = MODEL_DATA as Record<ModelId, {
 // The exact car, on the owner's machine only. It replaces the stand-in's exterior; the parts inside stay.
 const LOCAL_CAR = __LOCAL_CAR__ ? "/local-models/crestline.glb" : null;
 const SEE_THROUGH = 0.12;
-const HOME: Vec3 = [4, 1.5, 4.2], FOV = 32;
+// eslint-disable-next-line react-refresh/only-export-components -- shared with StepView
+export const HOME: Vec3 = [4, 1.5, 4.2], FOV = 32;
 // Interior view: eye height in the front seat, looking at the dash. Meters in the model's axes, placed by eye.
 const EYE: Vec3 = [-0.2, 1.22, 0], LOOK: Vec3 = [0.66, 0.97, -0.07];
 // The roof keeps most of the studio's light off the seats and the panel. Reflections know nothing of it, so they are turned down in there.
@@ -55,8 +56,12 @@ function lightCabin(mat: MeshStandardMaterial, env: Texture | null) {
   mat.needsUpdate = true;
 }
 
-function Model({ scene, meshes, shown, offsets, selected, exploded, seeThrough, bodyOnly, onSelect }: {
+export function Model({ scene, meshes, shown, offsets, selected, exploded, seeThrough, bodyOnly, onSelect, focus, gone }: {
   scene: Object3D; meshes: Mesh[]; shown: Mesh[]; offsets: Record<string, Vec3>; selected: string | null; exploded: boolean; seeThrough: boolean; bodyOnly: boolean; onSelect: (n: string | null) => void;
+  /** Base nodes picked together (a service step), in place of `selected`. Empty picks nothing and fades nothing. */
+  focus?: Set<string>;
+  /** Meshes that are off the car and out of the picture. */
+  gone?: Set<string>;
 }) {
   const get = useThree((s) => s.get);
   useEffect(() => {
@@ -68,22 +73,23 @@ function Model({ scene, meshes, shown, offsets, selected, exploded, seeThrough, 
   useEffect(() => { const { shadowMap } = get().gl; shadowMap.autoUpdate = false; return () => { shadowMap.autoUpdate = true; }; }, [get]);
   useEffect(() => { shown.forEach((m) => {
     const finish = m.userData.finish as MeshStandardMaterial, own = finish.opacity;
-    const on = !selected || baseNode(m.name) === baseNode(selected);
-    const faded = seeThrough && isBody(m.name) && !(selected && on);
-    const base = faded ? Math.min(own, SEE_THROUGH) : selected && on ? Math.max(own, 0.7) : own; // glass too, or a picked window stays invisible
+    const picked = focus ? focus.size > 0 : !!selected;
+    const on = focus ? !focus.size || focus.has(baseNode(m.name)) : !selected || baseNode(m.name) === baseNode(selected!);
+    const faded = seeThrough && isBody(m.name) && !(picked && on);
+    const base = faded ? Math.min(own, SEE_THROUGH) : picked && on ? Math.max(own, 0.7) : own; // glass too, or a picked window stays invisible
     // The simple parts inside were not shaped for the exact car, so they stay out of sight until it is opened up.
-    m.visible = !m.userData.inside || seeThrough || exploded || !!selected;
+    m.visible = !gone?.has(m.name) && (!m.userData.inside || seeThrough || exploded || picked);
     // A faded body lets taps reach the parts inside. Hidden meshes are still hit by the raycaster too.
-    m.raycast = m.visible && !(isBody(m.name) && (seeThrough || (selected && !bodyOnly))) ? Mesh.prototype.raycast : () => {};
+    m.raycast = m.visible && !(isBody(m.name) && (seeThrough || (picked && !bodyOnly))) ? Mesh.prototype.raycast : () => {};
     m.material = lookOf(finish, inCabin(m.name), get().scene.environment, {
       transparent: !on || base < 1,
       opacity: on ? base : Math.min(base, isBody(m.name) && !bodyOnly ? 0.05 : 0.15),
       depthWrite: on && base === 1,
-      emissive: on && selected ? 0x882222 : 0,
+      emissive: on && picked ? 0x882222 : 0,
     });
     m.castShadow = on && base === 1;
     m.receiveShadow = true;
-  }); get().gl.shadowMap.needsUpdate = true; }, [get, shown, selected, exploded, seeThrough, bodyOnly]);
+  }); get().gl.shadowMap.needsUpdate = true; }, [get, shown, selected, exploded, seeThrough, bodyOnly, focus, gone]);
 
   const target = new Vector3();
   useFrame((_, dt) => shown.forEach((m) => {
@@ -118,7 +124,8 @@ function targetBounds(meshes: Mesh[], offsets: Record<string, Vec3>, exploded: b
   return box;
 }
 
-function Controls({ frame, offsets, exploded, inside, pad }: { frame: Mesh[]; offsets: Record<string, Vec3>; exploded: boolean; inside: boolean; pad: number }) {
+/** `view`, when given, is the direction to look from (toward the framed parts); otherwise the camera keeps its current angle. */
+export function Controls({ frame, offsets, exploded, inside, pad, view }: { frame: Mesh[]; offsets: Record<string, Vec3>; exploded: boolean; inside: boolean; pad: number; view?: Vec3 }) {
   const { camera, gl, size, get } = useThree();
   const controls = useMemo(() => {
     const c = new OrbitControls(camera, gl.domElement);
@@ -145,18 +152,18 @@ function Controls({ frame, offsets, exploded, inside, pad }: { frame: Mesh[]; of
     const { center, radius } = box.getBoundingSphere(new Sphere());
     const vfov = MathUtils.degToRad(cam.fov);
     const hfov = 2 * Math.atan(Math.tan(vfov / 2) * (size.width / size.height));
-    const dir = cam.position.clone().sub(controls.target).normalize();
+    const dir = view ? new Vector3(...view).normalize() : cam.position.clone().sub(controls.target).normalize();
     // Any turn of the car must fit the width, but a long low car needs less height than its full radius.
     const tall = Math.min(radius, (box.max.y - box.min.y) / 2 + radius * Math.abs(dir.y));
     cam.position.copy(center).addScaledVector(dir, pad * Math.max(radius / Math.sin(hfov / 2), tall / Math.sin(vfov / 2)));
     controls.target.copy(center);
     controls.update();
-  }, [camera, controls, frame, offsets, exploded, inside, size, pad]);
+  }, [camera, controls, frame, offsets, exploded, inside, size, pad, view]);
   return null;
 }
 
 /** A car photo studio's reflections (studio.ts), one key light and a soft shadow on the floor. The reflection map is generated on the device, so nothing is fetched. */
-function Studio({ scene, floor }: { scene: Object3D; floor: boolean }) {
+export function Studio({ scene, floor }: { scene: Object3D; floor: boolean }) {
   const get = useThree((s) => s.get);
   useEffect(() => {
     const { gl, scene: root } = get();
@@ -205,7 +212,9 @@ const label = (n: string) => (partForNode(n, vehicle.parts)?.name ?? pretty(base
 const withoutUrl = (s = "unknown") => s.replace(/ \(http.*\)$/, "");
 const inData = (n: string) => !!partForNode(n, vehicle.parts);
 
-function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: string | null; onModel: (m: ModelId) => void }) {
+/** Load a model, and on the owner's machine the exact car over it, as one scene with one list of meshes. */
+// eslint-disable-next-line react-refresh/only-export-components -- shared with StepView
+export function useCar(model: ModelId) {
   const exact = model === "car" ? LOCAL_CAR : null;
   // Imported models are meshopt-compressed by scripts/optimize-glb.ts.
   const gltfs = useLoader(GLTFLoader, exact ? [MODELS[model].url, exact] : [MODELS[model].url], (l) => l.setMeshoptDecoder(MeshoptDecoder));
@@ -235,6 +244,11 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
     });
     return { scene, meshes: [...kept.values()] };
   }, [gltfs]);
+  return { exact, gltfs, scene, meshes };
+}
+
+function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: string | null; onModel: (m: ModelId) => void }) {
+  const { exact, gltfs, scene, meshes } = useCar(model);
   const bySystem = useMemo(() => groupBySystem(meshes.map((m) => {
     const ancestors: string[] = [];
     m.traverseAncestors((a) => ancestors.push(a.name));
@@ -254,11 +268,12 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
     meshes.forEach((m) => { m.position.copy(m.userData.base ??= m.position.clone()); });
     const centers = Object.fromEntries(shown.map((m) => [m.name, new Box3().setFromObject(m).getCenter(new Vector3()).toArray()]));
     const own = Object.fromEntries(shown.filter((m) => m.userData.out).map((m) => [m.name, m.userData.out as Vec3]));
-    const radius = new Box3().setFromObject(scene).getBoundingSphere(new Sphere()).radius;
-    const out = explodeBySystem(centers, systemOf, radius * 0.5, own);
+    // The whole car comes apart in layers (body, engine, chassis); one system on its own spreads out part by part.
+    const out = system ? explodeBySystem(centers, systemOf, new Box3().setFromObject(scene).getBoundingSphere(new Sphere()).radius * 0.5, own)
+      : explodeCar(Object.keys(centers), systemOf, own);
     for (const n of ON_SHELL) if (n in out) out[n] = out.standin_body_shell;
     return out;
-  }, [meshes, shown, bySystem, scene]);
+  }, [meshes, shown, bySystem, scene, system]);
 
   const [exploded, setExploded] = useState(false);
   const [seeThrough, setSeeThrough] = useState(false);

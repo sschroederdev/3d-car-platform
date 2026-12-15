@@ -12,10 +12,10 @@ public/diagrams/*.svg   ->  (ids must match)  ->
 ```
 
 - **Data is the product.** One folder per vehicle, plain JSON in git. Review happens in pull requests; history is free.
-- **Part-centric.** `Part` is the node, `Connection` the edge (`kind`: wire, brake_line, fuel_line, hose, cable, linkage), `System` the top-level grouping, `Group` a named set of connections (a circuit, for electrical), `Assembly` a named set of parts that come off the car together, nested into sub-assemblies. Types in `src/lib/types.ts`.
+- **Part-centric.** `Part` is the node, `Connection` the edge (`kind`: wire, brake_line, fuel_line, hose, cable, linkage), `System` the top-level grouping, `Group` a named set of connections (a circuit, for electrical), `Assembly` a named set of parts that come off the car together, nested into sub-assemblies. A part's measured values (torques, clearances, capacities, settings) sit in its `specs`, each with its own `source_ref` and `confidence`; fasteners are parts of type `fastener`. An assembly's `quantities` say how many of a part it holds, only where a source states it. Types in `src/lib/types.ts`.
 - **Views read the same data.** The wiring SVG is one view: hand-traced in Inkscape from an original Ford-printed sheet, every wire `<path>` and electrical part `<g>` carries `data-id` matching the JSON. Parts browser, KB, service walkthroughs and 3D are others.
 - **The app is thin.** React + TS, hash routes (`src/lib/router.ts`): `#/parts` (also `#/`), `#/part/:id`, `#/3d`, `#/edit`, `#/kb`, `#/services`, `#/service/:id`, `#/car`, `#/wiring`, one page each in `src/pages/`. `#/edit` is a GLB editor (`src/edit`, see `docs/DATA-ENTRY.md` section 8) that splits meshes, links nodes to parts and shows the parts graph (system, basic-number assembly, part). `#/wiring` answers "Page not found" until `connections/electrical.json` holds real wires; the sample layout is gone. Highlight logic is a breadth-first walk over the connection graph (`src/lib/graph.ts`).
-- **The build is the guard.** `npm run build` runs `scripts/validate-data.ts` first and fails on duplicate ids, broken references, missing pins, unknown systems or connection kinds, wire attributes on non-wires, parts filed under the wrong system, SVG/data drift, unsafe SVG content (script, event handlers, `javascript:`, `foreignObject`), system ids that are not path-safe, empty `source_ref`, `PLACEHOLDER` sources, or invalid `confidence`.
+- **The build is the guard.** `npm run build` runs `scripts/validate-data.ts` first and fails on duplicate ids, broken references, missing pins, unknown systems or connection kinds, wire attributes on non-wires, parts filed under the wrong system, SVG/data drift, unsafe SVG content (script, event handlers, `javascript:`, `foreignObject`), system ids that are not path-safe, empty `source_ref`, `PLACEHOLDER` sources, or invalid `confidence` (on parts, connections, part specs and assembly quantities), part specs without a label or value, quantities for a part the assembly does not hold, and a car profile (`profile.json`) whose fields have unknown decoders, unknown parts, or values that lack a `source_ref` or do not decode.
 
 ## Data layout
 ```
@@ -24,7 +24,7 @@ data/<vehicle>/
   systems.json               System[]
   groups.json                Group[] (circuits)
   kb.json                    KbEntry[]
-  assemblies.json            Assembly[]: parts that come off together, nested by parent_id (system, assembly, sub-assembly, part); a part sits in at most one
+  assemblies.json            Assembly[]: parts that come off together, nested by parent_id (system, assembly, sub-assembly, part); a part sits in at most one; optional quantities per part
   bulletins.json             OCMP service bulletin index (links only; see research/ocmp-bulletins-index.md)
   parts/<system>.json        Part[], every system_id equals <system>
   connections/<system>.json  Connection[]
@@ -46,7 +46,7 @@ Add a system by dropping files into `parts/` and `connections/`; `src/data.ts` (
 | Offline | Service worker caches app shell and data (`public/sw.js`) | Same |
 | Hosting | Cloudflare Pages, scans on R2 | Same |
 | Desktop | None | Tauri wrapper around the same build if asked for (see ADR 0001) |
-| 3D | Whole-car GLB with one shape per part (`scripts/gen-standin.ts`, shapes in `scripts/car/`, what to measure in `docs/3D-MEASUREMENTS.md`), react-three-fiber (`src/three`), restored-look materials, one mesh per finish (`scripts/car/finishes.ts`), with surface detail and UVs made on loading, studio lighting (see `public/models/README.md`), see-through body, interior view, one system at a time, zoom to part, explode by system then part | Real scans per assembly |
+| 3D | Whole-car GLB with one shape per part (`scripts/gen-standin.ts`, shapes in `scripts/car/`, what to measure in `docs/3D-MEASUREMENTS.md`), react-three-fiber (`src/three`), restored-look materials, one mesh per finish (`scripts/car/finishes.ts`), with surface detail and UVs made on loading, studio lighting (see `public/models/README.md`), see-through body, interior view, one system at a time, zoom to part, exploded view (whole car in layers: body lifted off, engine out, rolling chassis; one system spreads part by part) | Real scans per assembly |
 
 ## Car profile
 `data/<vehicle>/profile.json` records the codes on the owner's car: serial, plate body, paint, trim and date, engine casting number, date and CF mark, distributor and carburetor IDs, axle tag, transmission. Each field names a decoder in `src/lib/codes.ts` (serial in `src/lib/serial.ts`), where to find it, what photo to take, and `affects`: the parts whose numbers or specs depend on it, with a source. `value` stays null until read off the car; a value needs a `source_ref` such as `owner:stefan photo 2026-12-20` and must decode. Decoded values say `sourced`, `inferred` (a Ford pattern from other years, or computed) or `unknown`. The `#/car` page decodes what you type and keeps it on the device only; part pages list the fields that decide them. Sources: `research/car-profile-codes.md` and `research/codes-electrical.md`.

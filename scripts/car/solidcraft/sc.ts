@@ -4,7 +4,8 @@ export type P2 = readonly [number, number];
 export type P3 = readonly [number, number, number];
 export const mm = (n: number) => +(n * 25.4).toFixed(4);
 export const at = ([x, y, z]: P3) => [mm(x), mm(-z), mm(y)];
-const dir = ([x, y, z]: P3) => [x, -z, y];
+/** The same direction in SolidCraft's frame. */
+export const dir = ([x, y, z]: P3) => [x, -z, y];
 export const both = (half: P2[]): P2[] => [...half, ...half.map(([z, y]) => [-z, y] as P2).reverse()];
 export const arc = (x: number, y: number, r: number, a0: number, a1: number, n = 12): P2[] => Array.from({ length: n + 1 }, (_, i) => { const t = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180; return [x + r * Math.cos(t), y + r * Math.sin(t)] as const; });
 export const rect = (w: number, h: number, x = 0, y = 0): P2[] => [[x - w / 2, y - h / 2], [x + w / 2, y - h / 2], [x + w / 2, y + h / 2], [x - w / 2, y + h / 2]];

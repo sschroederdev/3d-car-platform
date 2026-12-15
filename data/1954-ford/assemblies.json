@@ -14,7 +14,9 @@
       "brake_front_hold_down_kit",
       "brake_front_adjusting_hole_cover",
       "brake_front_baffle_gasket",
-      "brake_front_drum"
+      "brake_front_drum",
+      "brake_backing_plate_upper_nut",
+      "brake_backing_plate_lower_nut"
     ],
     "notes": "Same parts on the left and right; the 3D model marks the right one with __rh.",
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/brakes.json. Not yet checked against the parts book.",
@@ -66,7 +68,15 @@
       "susp_coil_spring_insulator",
       "susp_front_shock",
       "susp_ball_joint_washer_kit",
-      "susp_control_arm_bushing_kit"
+      "susp_control_arm_bushing_kit",
+      "susp_shock_plate_bolt",
+      "susp_shock_stud_nut",
+      "susp_shock_mounting_plate",
+      "susp_shock_mount_bolt",
+      "susp_shock_mount_bushing",
+      "susp_shock_mount_spacer",
+      "susp_coil_spring_retaining_ring",
+      "susp_fender_apron_shield"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/suspension.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -81,7 +91,25 @@
       "susp_upper_arm_shaft_kit",
       "susp_upper_arm_bushing_front",
       "susp_upper_arm_bushing_rear",
-      "susp_upper_arm_bumper"
+      "susp_upper_arm_bumper",
+      "susp_upper_ball_joint_spindle_nut",
+      "susp_upper_ball_joint_arm_nut",
+      "susp_upper_shaft_frame_nut",
+      "susp_upper_shaft_arm_nut",
+      "susp_upper_bumper_nut",
+      "susp_upper_arm",
+      "susp_upper_arm_shim",
+      "susp_upper_arm_shaft_bolt",
+      "susp_arm_bushing_washer_3090",
+      "susp_upper_ball_joint_cover",
+      "susp_upper_ball_joint_dust_shield",
+      "susp_upper_ball_joint_seal",
+      "susp_upper_ball_joint_retainer",
+      "susp_upper_arm_shaft_end_nut",
+      "susp_upper_ball_joint_nut",
+      "susp_upper_ball_joint_attach_nut",
+      "susp_upper_arm_bumper_nut",
+      "susp_upper_arm_shaft_frame_nut"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/suspension.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -94,7 +122,23 @@
     "part_ids": [
       "susp_lower_ball_joint",
       "susp_lower_arm_inner_bushing",
-      "susp_lower_arm_bumper"
+      "susp_lower_arm_bumper",
+      "susp_lower_ball_joint_spindle_nut",
+      "susp_lower_ball_joint_arm_nut",
+      "susp_lower_arm_front_crossmember_nut",
+      "susp_lower_arm_no2_crossmember_nut",
+      "susp_lower_bumper_nut",
+      "susp_lower_arm",
+      "susp_lower_ball_joint_cover",
+      "susp_lower_ball_joint_seal",
+      "susp_lower_ball_joint_retainer",
+      "susp_arm_shaft_nut",
+      "susp_arm_bushing_washer_3091",
+      "susp_lower_ball_joint_nut",
+      "susp_lower_ball_joint_attach_nut",
+      "susp_lower_arm_bumper_nut",
+      "susp_lower_arm_leg_bolt",
+      "susp_lower_arm_front_shim"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/suspension.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -105,10 +149,23 @@
     "system_id": "suspension",
     "part_ids": [
       "susp_stabilizer_end_link_kit",
-      "susp_stabilizer_frame_bushing"
+      "susp_stabilizer_frame_bushing",
+      "susp_stabilizer_bar",
+      "susp_stabilizer_bracket",
+      "susp_stabilizer_reinforcing_plate",
+      "susp_stabilizer_frame_bolt",
+      "susp_stabilizer_link_bolt"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/suspension.json. Not yet checked against the parts book.",
-    "confidence": "unverified"
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "susp_stabilizer_frame_bushing",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.71 (scan PDF p.19)",
+        "confidence": "unverified"
+      }
+    ]
   },
   {
     "id": "asm_steering_gear",
@@ -120,7 +177,13 @@
       "steering_worm_bearing",
       "steering_worm_bearing_race",
       "steering_box_rebuild_kit",
-      "steering_upper_tube_bearing_kit"
+      "steering_upper_tube_bearing_kit",
+      "steering_wheel_nut",
+      "steering_pitman_arm_nut",
+      "steering_gear_to_frame_bolt",
+      "steering_housing_cap_bolt",
+      "steering_housing_cover_bolt",
+      "steering_column_bracket_bolt"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/steering.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -134,7 +197,11 @@
       "steering_idler_arm_power",
       "steering_tie_rod_end",
       "steering_tie_rod_sleeve",
-      "steering_drag_link_seals"
+      "steering_drag_link_seals",
+      "steering_pitman_to_idler_rod_nut",
+      "steering_tie_rod_end_nut",
+      "steering_sleeve_clamp_bolt",
+      "steering_idler_bracket_bolt"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/steering.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -156,7 +223,10 @@
     "system_id": "engine",
     "part_ids": [
       "engine_block_239",
-      "engine_mount_front_v8"
+      "engine_mount_front_v8",
+      "engine_valve_chamber_cover_bolt_239",
+      "engine_pushrod_cover_bolt_239",
+      "engine_mount_front_fasteners_v8"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -170,10 +240,29 @@
       "engine_heads_239",
       "engine_rocker_covers_239",
       "engine_rocker_cover_gaskets",
-      "engine_intake_manifold_239"
+      "engine_intake_manifold_239",
+      "engine_head_bolt_239",
+      "engine_intake_manifold_bolt_239",
+      "engine_rocker_cover_nut_239",
+      "engine_head_gasket_239",
+      "engine_push_rod_chamber_cover_239"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.",
-    "confidence": "unverified"
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "engine_head_bolt_239",
+        "qty": 20,
+        "source_ref": "Toboldt, Fix Your Ford (1962) p.12 (ten per head, two heads)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "engine_head_gasket_239",
+        "qty": 2,
+        "source_ref": "Toboldt, Fix Your Ford (1962) p.12 (one per head)",
+        "confidence": "unverified"
+      }
+    ]
   },
   {
     "id": "asm_valve_train_239",
@@ -188,7 +277,20 @@
       "engine_rocker_arms_239",
       "engine_valves_intake_239",
       "engine_valves_exhaust_239",
-      "engine_valve_springs_239"
+      "engine_valve_springs_239",
+      "engine_front_cover_bolt_239",
+      "engine_cam_sprocket_bolt_239",
+      "engine_cam_thrust_plate_screw_239",
+      "engine_rocker_shaft_bolt_239",
+      "engine_rocker_adjusting_nut_239",
+      "engine_push_rods_239",
+      "engine_rocker_adjusting_screw_239",
+      "engine_rocker_shaft_plugs_239",
+      "engine_valve_stem_seals_239",
+      "engine_fuel_pump_eccentric_239",
+      "engine_cam_thrust_washer_239",
+      "engine_cam_bearings_239",
+      "engine_cam_rear_plug_239"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -206,7 +308,14 @@
       "engine_pistons_239",
       "engine_piston_rings_239",
       "engine_piston_pins_239",
-      "engine_crank_pulley_239"
+      "engine_crank_pulley_239",
+      "engine_main_bearing_cap_bolt_239",
+      "engine_flywheel_bolt_239",
+      "engine_crank_pulley_bolt_239",
+      "engine_rod_nut_239",
+      "engine_flywheel_239",
+      "engine_crank_oil_slinger_239",
+      "engine_rear_main_side_seals_239"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -221,7 +330,14 @@
       "engine_oil_filter_239",
       "engine_oil_filter_adapter",
       "engine_oil_pressure_sender",
-      "engine_breather_screen"
+      "engine_breather_screen",
+      "engine_oil_pan_bolt_239",
+      "engine_oil_pump_bolt_239",
+      "engine_oil_pump_cover_bolt_239",
+      "engine_oil_pump_tube_nut_239",
+      "engine_breather_cover_bolt_239",
+      "engine_oil_pump_inlet_tube_239",
+      "engine_oil_pump_intermediate_shaft_239"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -232,7 +348,9 @@
     "system_id": "engine",
     "part_ids": [
       "engine_exhaust_crossover_v8",
-      "engine_muffler"
+      "engine_muffler",
+      "engine_exhaust_manifold_bolt_239",
+      "engine_exhaust_heat_control_valve_v8"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -255,7 +373,8 @@
     "system_id": "cooling",
     "part_ids": [
       "cooling_thermostat_housing",
-      "cooling_thermostat"
+      "cooling_thermostat",
+      "cooling_water_outlet_bolt_v8"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/cooling.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -267,7 +386,8 @@
     "part_ids": [
       "cooling_water_pump_v8",
       "cooling_fan_v8",
-      "cooling_fan_belt_v8"
+      "cooling_fan_belt_v8",
+      "cooling_water_pump_bolt_v8"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/cooling.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -305,7 +425,8 @@
       "fuel_pump_v8",
       "fuel_filter",
       "carburetor",
-      "fuel_air_cleaner"
+      "fuel_air_cleaner",
+      "fuel_pump_combination_v8"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/fuel.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -316,7 +437,8 @@
     "system_id": "drivetrain",
     "part_ids": [
       "clutch_disc_v8",
-      "clutch_pressure_plate_v8"
+      "clutch_pressure_plate_v8",
+      "clutch_cover_bolt_v8"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/drivetrain.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -328,7 +450,12 @@
     "part_ids": [
       "generator",
       "regulator",
-      "battery"
+      "battery",
+      "generator_pulley_v8",
+      "generator_bracket_v8",
+      "generator_armature_v8",
+      "circuit_breaker",
+      "interior_light_fuse"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/electrical.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -339,7 +466,14 @@
     "system_id": "electrical",
     "part_ids": [
       "starter",
-      "starter_relay"
+      "starter_relay",
+      "starter_seal",
+      "starter_side_mounting_bolt",
+      "starter_drive",
+      "starter_brushes",
+      "starter_armature",
+      "starter_field_coil_lh",
+      "starter_field_coil_rh"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/electrical.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -352,7 +486,11 @@
       "ign_switch",
       "coil",
       "distributor",
-      "spark_plugs"
+      "spark_plugs",
+      "ign_spark_plug_gaskets",
+      "ign_wire_set_v8",
+      "ign_wire_brackets_v8",
+      "ign_coil_mounting_bolts"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/electrical.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -396,5 +534,1229 @@
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/body.json. Not yet checked against the parts book.",
     "confidence": "unverified"
+  },
+  {
+    "id": "asm_rear_axle",
+    "name": "Rear axle and differential",
+    "system_id": "drivetrain",
+    "part_ids": [
+      "axle_diff_pinion_shaft",
+      "axle_diff_pinion_gears",
+      "axle_diff_side_gear_thrust_washers",
+      "axle_diff_pinion_gear_thrust_washers",
+      "axle_ring_gear_pinion",
+      "axle_bearing_retainer_lock_nut",
+      "axle_diff_bearing_cap_screw",
+      "axle_diff_adjusting_nut_lock_screw",
+      "axle_carrier_stud_nut",
+      "axle_pinion_flange_nut"
+    ],
+    "notes": "Proposed from the rear axle tables of the 1954 shop manual supplement. Passenger car and station wagon/Courier numbers differ; both are on each part record.",
+    "source_ref": "Ford 7098-54 p.153 (scan PDF p.49)",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_fordomatic",
+    "name": "Fordomatic transmission",
+    "system_id": "drivetrain",
+    "part_ids": [
+      "trans_fdm_stator_support_asm",
+      "trans_fdm_stator_clutch_retainer_asm",
+      "trans_fdm_front_pump_body_asm",
+      "trans_fdm_front_pump_drive_gear_asm",
+      "trans_fdm_case_bushing_asm",
+      "trans_fdm_input_shaft_asm",
+      "trans_fdm_front_drum_sun_gear_asm",
+      "trans_fdm_center_support_asm",
+      "trans_fdm_drum_planetary_gear_asm",
+      "trans_fdm_output_shaft_asm",
+      "trans_fdm_rear_pump_body_asm",
+      "trans_fdm_extension_bushing",
+      "trans_fdm_converter_cover_to_converter_impeller_nuts",
+      "trans_fdm_converter_impeller_hub_to_converter_impeller_housing_bolts",
+      "trans_fdm_converter_housing_to_trans_case_bolts",
+      "trans_fdm_front_pump_to_trans_case_bolts",
+      "trans_fdm_front_servo_to_trans_case_bolts",
+      "trans_fdm_rear_servo_to_trans_case_bolts",
+      "trans_fdm_planetary_support_to_trans_case_bolts",
+      "trans_fdm_oil_distributor_to_oil_distributor_sleeve_bolts",
+      "trans_fdm_upper_valve_body_to_lower_valve_body_bolts",
+      "trans_fdm_control_valve_body_to_trans_case_bolts",
+      "trans_fdm_pressure_regulator_assembly_to_trans_case_bolts",
+      "trans_fdm_extension_assembly_to_trans_case_bolts",
+      "trans_fdm_oil_pan_to_trans_case_bolts",
+      "trans_fdm_case_assembly_gage_hole_plugs",
+      "trans_fdm_rear_band_adjusting_screw_lock_nut",
+      "trans_fdm_front_band_adjusting_screw_lock_nut",
+      "trans_fdm_detent_lever_nut",
+      "trans_fdm_inner_throttle_lever_nut",
+      "trans_fdm_front_pump_cover_screws",
+      "trans_fdm_rear_pump_cover_screws_quarter_in",
+      "trans_fdm_rear_pump_cover_screw_10_24",
+      "trans_fdm_governor_inspection_cover_screws",
+      "trans_fdm_converter_cover_drain_plug",
+      "trans_fdm_converter_housing_to_engine_bolts",
+      "trans_fdm_upper_front_plate_bolts",
+      "trans_fdm_starter_attaching_bolts",
+      "trans_fdm_lower_front_plate_bolts",
+      "trans_fdm_rear_universal_joint_flange_bolts",
+      "trans_fdm_cross_member_to_frame_bolts",
+      "trans_fdm_engine_rear_support_to_cross_member_bolts",
+      "trans_fdm_engine_rear_support_to_trans_case_bolts",
+      "trans_fdm_trans_vent_assembly",
+      "trans_fdm_governor_valve_body_to_counterweight_screws",
+      "trans_fdm_governor_valve_body_cover_screws",
+      "trans_fdm_pressure_regulator_studs_and_nut",
+      "trans_fdm_pressure_regulator_cover_screws",
+      "trans_fdm_control_valve_body_screws",
+      "trans_fdm_control_valve_body_plug",
+      "trans_fdm_control_valve_lower_body_plug"
+    ],
+    "notes": "Proposed. Service assemblies from the Fordomatic bushings table and every fastener in the Fordomatic torque table. The table also includes starter, rear universal joint flange, crossmember and engine rear support bolts, which are listed here as the table lists them.",
+    "source_ref": "Ford 7098-54 p.156 (scan PDF p.51)",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_fordomatic_flywheel",
+    "name": "Fordomatic flywheel assembly (1954)",
+    "system_id": "drivetrain",
+    "part_ids": [
+      "trans_fordomatic_flywheel",
+      "trans_fordomatic_drive_plates",
+      "trans_fordomatic_flywheel_bolts"
+    ],
+    "notes": "Flywheel with two riveted drive plates (three rivets each), bolted to the crankshaft.",
+    "source_ref": "Ford 7098-54 p.59 (scan PDF p.12)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "trans_fordomatic_drive_plates",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.59 (scan PDF p.12)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "trans_fordomatic_flywheel_bolts",
+        "qty": 6,
+        "source_ref": "Ford 7098-54 p.59 (scan PDF p.12)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_distributor_v8",
+    "name": "Distributor, 239 V8 (FAE-12127-A)",
+    "system_id": "electrical",
+    "parent_id": "asm_ignition",
+    "part_ids": [
+      "dist_v8_cap",
+      "dist_v8_rotor",
+      "dist_v8_cam_upper_shaft",
+      "dist_v8_shaft",
+      "dist_v8_bushing",
+      "dist_v8_gear",
+      "dist_v8_gear_pin",
+      "dist_v8_collar",
+      "dist_v8_collar_pin",
+      "dist_v8_breaker_plate",
+      "dist_v8_breaker_plate_lock_ring",
+      "dist_v8_point_assembly",
+      "dist_v8_point_screws",
+      "dist_v8_primary_terminal_nut",
+      "dist_v8_condenser",
+      "dist_v8_primary_spring",
+      "dist_v8_secondary_spring",
+      "dist_v8_vacuum_diaphragm",
+      "dist_v8_hairpin_retainer",
+      "dist_v8_primary_wire",
+      "dist_v8_ground_wire",
+      "dist_v8_housing",
+      "dist_v8_oiler",
+      "dist_v8_primary_terminal",
+      "dist_v8_hold_down_clamp_bolt"
+    ],
+    "notes": "Component parts named in Fig. 11 (8-cylinder distributor disassembled) and the p.42 to 47 text. The existing part 'distributor' stays in asm_ignition as the complete unit.",
+    "source_ref": "Ford 7098-54 p.42 (scan PDF p.6) Ford 7098-54 p.44 (scan PDF p.7) Ford 7098-54 p.46 (scan PDF p.8) Ford 7098-54 p.47 (scan PDF p.8)",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_carburetor_v8",
+    "name": "Carburetor, 239 V8 (Holley-Ford AA-1 two-barrel, EBU-9510)",
+    "system_id": "fuel",
+    "parent_id": "asm_fuel_supply_v8",
+    "part_ids": [
+      "carb_v8_spark_control_valve",
+      "carb_v8_air_horn",
+      "carb_v8_main_body",
+      "carb_v8_throttle_body",
+      "carb_v8_float",
+      "carb_v8_float_lever_shaft",
+      "carb_v8_needle_valve_seat",
+      "carb_v8_needle_seat_gasket",
+      "carb_v8_choke_lever",
+      "carb_v8_choke_lever_plunger",
+      "carb_v8_choke_plate_shaft",
+      "carb_v8_throttle_plates_shaft",
+      "carb_v8_idle_needles",
+      "carb_v8_main_jets",
+      "carb_v8_power_valve",
+      "carb_v8_power_valve_gasket",
+      "carb_v8_spark_control_valve_gasket",
+      "carb_v8_drain_plugs",
+      "carb_v8_accel_pump",
+      "carb_v8_pump_check_ball",
+      "carb_v8_pump_discharge_nozzle",
+      "carb_v8_pump_discharge_needle",
+      "carb_v8_nozzle_bars",
+      "carb_v8_nozzle_bar_gaskets",
+      "carb_v8_nozzle_bar_clamps",
+      "carb_v8_idle_tubes",
+      "carb_v8_throttle_kicker",
+      "carb_v8_idle_speed_screw",
+      "carb_v8_throttle_body_gasket",
+      "carb_v8_air_horn_gasket",
+      "carb_v8_throttle_body_screws",
+      "carb_v8_air_horn_screws",
+      "carb_v8_spacer",
+      "carb_v8_mounting_nuts"
+    ],
+    "notes": "Component parts named in Figs. 22 to 25 and the p.49 to 51 text. The complete unit stays as part 'carburetor' in asm_fuel_supply_v8. Air horn screw count is not stated in the text.",
+    "source_ref": "Ford 7098-54 p.41 (scan PDF p.5) Ford 7098-54 p.49 (scan PDF p.9) Ford 7098-54 p.50 (scan PDF p.10) Ford 7098-54 p.51 (scan PDF p.10)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "carb_v8_main_jets",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.50 (scan PDF p.10)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "carb_v8_idle_needles",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.50 (scan PDF p.10)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "carb_v8_drain_plugs",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.49 (scan PDF p.9)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "carb_v8_nozzle_bar_gaskets",
+        "qty": 4,
+        "source_ref": "Ford 7098-54 p.51 (scan PDF p.10)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "carb_v8_throttle_body_screws",
+        "qty": 3,
+        "source_ref": "Ford 7098-54 p.51 (scan PDF p.10)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_fuel_pump_v8",
+    "name": "Fuel pump components, 239 V8",
+    "system_id": "fuel",
+    "parent_id": "asm_fuel_supply_v8",
+    "part_ids": [
+      "fuel_pump_v8_sediment_bowl",
+      "fuel_pump_v8_cover",
+      "fuel_pump_v8_body",
+      "fuel_pump_v8_valves",
+      "fuel_pump_v8_valve_plate_screws",
+      "fuel_pump_v8_diaphragm",
+      "fuel_pump_v8_diaphragm_spring",
+      "fuel_pump_v8_rocker_arm",
+      "fuel_pump_v8_rocker_arm_spring",
+      "fuel_pump_v8_rocker_arm_pin",
+      "fuel_pump_v8_link_bushing",
+      "fuel_pump_v8_cover_screws",
+      "fuel_pump_v8_mounting_gasket",
+      "fuel_pump_v8_mounting_bolts"
+    ],
+    "notes": "Parts of the single fuel pump (Fig. 26) and the fuel side of the combination pump (Fig. 28).",
+    "source_ref": "Ford 7098-54 p.52 (scan PDF p.11) Ford 7098-54 p.53 (scan PDF p.11)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "fuel_pump_v8_mounting_bolts",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.52 (scan PDF p.11)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_vacuum_booster_v8",
+    "name": "Vacuum booster section, 239 V8 combination pump",
+    "system_id": "fuel",
+    "parent_id": "asm_fuel_supply_v8",
+    "part_ids": [
+      "fuel_booster_v8_diaphragm",
+      "fuel_booster_v8_cover",
+      "fuel_booster_v8_spring",
+      "fuel_booster_v8_valves",
+      "fuel_booster_v8_oil_seals",
+      "fuel_booster_v8_links",
+      "fuel_booster_v8_cover_screws"
+    ],
+    "notes": "Booster half of the combination fuel pump and vacuum booster (Figs. 27 and 28), standard with Overdrive or Fordomatic.",
+    "source_ref": "Ford 7098-54 p.53 (scan PDF p.11)",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_fordomatic_linkage_v8",
+    "name": "Fordomatic throttle and manual linkage, V8",
+    "system_id": "drivetrain",
+    "part_ids": [
+      "trans_accel_rod_assembly",
+      "trans_carb_connecting_link",
+      "trans_accel_cross_shaft",
+      "trans_cross_shaft_to_rod_link",
+      "trans_throttle_control_rod",
+      "trans_outer_throttle_lever",
+      "trans_outer_manual_lever",
+      "trans_manual_shift_rod",
+      "trans_selector_arm",
+      "trans_shift_selector_tube",
+      "trans_accel_pedal_rod"
+    ],
+    "notes": "Parts as labelled in fig. 3 (Complete Fordomatic Linkage, 8-Cylinder) and fig. 4. The six uses the same throttle control rod clevis setting; its own linkage parts are not shown on these pages.",
+    "source_ref": "Ford 7098-54 p.60 (scan PDF p.13)",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_fordomatic_converter",
+    "name": "Fordomatic converter, flywheel and housing",
+    "system_id": "drivetrain",
+    "part_ids": [
+      "trans_flywheel_to_crank_bolt",
+      "trans_torque_converter",
+      "trans_converter_drain_plug",
+      "trans_drive_plate_bolt",
+      "trans_converter_housing",
+      "trans_converter_housing_bolt",
+      "trans_floor_access_plug",
+      "trans_converter_housing_upper_cover",
+      "trans_converter_housing_lower_cover",
+      "trans_converter_access_plate",
+      "trans_converter_air_duct",
+      "trans_linkage_splash_shield",
+      "trans_fluid_filler_tube",
+      "trans_extension_dust_shield"
+    ],
+    "source_ref": "Ford 7098-54 p.62 (scan PDF p.14) Ford 7098-54 p.63 (scan PDF p.14)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "trans_flywheel_to_crank_bolt",
+        "qty": 6,
+        "source_ref": "Ford 7098-54 p.62 (scan PDF p.14) Ford 7098-54 p.63 (scan PDF p.14)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "trans_converter_drain_plug",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.62 (scan PDF p.14) Ford 7098-54 p.63 (scan PDF p.14)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "trans_drive_plate_bolt",
+        "qty": 6,
+        "source_ref": "Ford 7098-54 p.62 (scan PDF p.14) Ford 7098-54 p.63 (scan PDF p.14)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "trans_floor_access_plug",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.62 (scan PDF p.14) Ford 7098-54 p.63 (scan PDF p.14)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_frame",
+    "name": "Frame",
+    "system_id": "suspension",
+    "part_ids": [
+      "frame_assembly_box",
+      "frame_engine_support_crossmember",
+      "frame_body_mounting_bracket",
+      "frame_capping_strip",
+      "frame_x_crossmember_sunliner"
+    ],
+    "source_ref": "Ford 7098-54 p.64 (scan PDF p.15)",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_front_spindle",
+    "name": "Front spindle",
+    "system_id": "suspension",
+    "parent_id": "asm_front_suspension",
+    "part_ids": [
+      "susp_spindle",
+      "susp_spindle_arm",
+      "susp_spindle_arm_nut"
+    ],
+    "source_ref": "Ford 7098-54 p.67 (scan PDF p.17)",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_rear_spring",
+    "name": "Rear spring and axle mounting",
+    "system_id": "suspension",
+    "part_ids": [
+      "susp_rear_leaf_spring",
+      "susp_rear_spring_clip",
+      "susp_rear_spring_clip_plate",
+      "susp_rear_spring_insulating_pad",
+      "susp_rear_spring_pad_retainer",
+      "susp_rear_spring_center_bolt",
+      "susp_rear_spring_leaf_insert",
+      "susp_rear_spring_clip_nut"
+    ],
+    "notes": "Parts as labelled in fig. 19. Leaf count (five) is for all models except Country Squire, Country Sedan, Ranch Wagon and Courier. Ford refers to the 1952 shop manual for rear spring service.",
+    "source_ref": "Ford 7098-54 p.73 (scan PDF p.20)",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_power_steering",
+    "name": "Power steering (Bendix type linkage booster)",
+    "system_id": "steering",
+    "part_ids": [
+      "steering_ps_idler_arm_rod",
+      "steering_ps_idler_arm_bracket",
+      "steering_ps_idler_arm_bushing",
+      "steering_ps_idler_arm_nut",
+      "steering_ps_idler_bracket_bolt",
+      "steering_ps_pressure_hose",
+      "steering_ps_return_hose",
+      "steering_ps_connecting_rod_nut"
+    ],
+    "notes": "Optional on 1954 passenger cars. Pump with reservoir, control valve on the left end of the steering arm to idler arm rod, power cylinder between that rod and the idler arm bracket, plus hoses. The idler arm itself (steering_idler_arm_power) stays in asm_steering_linkage. Fluid: Automatic Transmission Fluid Type A. No Ford part numbers are printed in these pages. The p.152 torque table fasteners sit in the sub-assemblies.",
+    "source_ref": "Ford 7098-54 p.74 (scan PDF p.21) Ford 7098-54 p.75 (scan PDF p.21) Ford 7098-54 p.77 (scan PDF p.22)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "steering_ps_idler_arm_bushing",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.77 (scan PDF p.22)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "steering_ps_idler_arm_nut",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.97 (scan PDF p.33) Ford 7098-54 p.98 (scan PDF p.34)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "steering_ps_idler_bracket_bolt",
+        "qty": 3,
+        "source_ref": "Ford 7098-54 p.98 (scan PDF p.34)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_ps_pump",
+    "name": "Power steering pump and reservoir",
+    "system_id": "steering",
+    "parent_id": "asm_power_steering",
+    "part_ids": [
+      "steering_ps_pump_body_rotors",
+      "steering_ps_pump_cover",
+      "steering_ps_rotor_shaft",
+      "steering_ps_rotor_shaft_bearing",
+      "steering_ps_rotor_shaft_seal",
+      "steering_ps_flow_control_valve",
+      "steering_ps_flow_control_valve_spring",
+      "steering_ps_relief_valve",
+      "steering_ps_orifice_plate",
+      "steering_ps_outlet_fitting",
+      "steering_ps_pump_cover_gasket",
+      "steering_ps_flow_director_o_ring",
+      "steering_ps_pump_cover_screw",
+      "steering_ps_bracket_to_pump_screw",
+      "steering_ps_pump_pulley",
+      "steering_ps_pulley_bolt",
+      "steering_ps_pump_adjusting_bracket",
+      "steering_ps_pump_support_bracket",
+      "steering_ps_belt_adjusting_bolt",
+      "steering_ps_adjusting_bracket_bolt",
+      "steering_ps_pump_belt",
+      "steering_ps_reservoir_body",
+      "steering_ps_reservoir_cover",
+      "steering_ps_reservoir_cover_gasket",
+      "steering_ps_reservoir_cover_bolt",
+      "steering_ps_filler_cap",
+      "steering_ps_filter_element",
+      "steering_ps_orifice_body",
+      "steering_ps_reservoir_bolt",
+      "steering_ps_element_support_bolt",
+      "steering_ps_orifice_o_ring",
+      "steering_ps_pump_support_head_bolt",
+      "steering_ps_pump_support_water_pump_bolt"
+    ],
+    "notes": "V8 and six pumps differ in how the reservoir is held (orifice body on the V8, element support bolt on the six).",
+    "source_ref": "Ford 7098-54 p.75 (scan PDF p.21) Ford 7098-54 p.76 (scan PDF p.22) Ford 7098-54 p.85 (scan PDF p.26) Ford 7098-54 p.86 (scan PDF p.27) Ford 7098-54 p.87 (scan PDF p.27) Ford 7098-54 p.88 (scan PDF p.28) Ford 7098-54 p.89 (scan PDF p.28)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "steering_ps_pump_cover_screw",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.86 (scan PDF p.27) Ford 7098-54 p.88 (scan PDF p.28)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "steering_ps_bracket_to_pump_screw",
+        "qty": 3,
+        "source_ref": "Ford 7098-54 p.86 (scan PDF p.27) Ford 7098-54 p.88 (scan PDF p.28)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "steering_ps_reservoir_bolt",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.86 (scan PDF p.27)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "steering_ps_orifice_o_ring",
+        "qty": 4,
+        "source_ref": "Ford 7098-54 p.88 (scan PDF p.28)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_ps_control_valve",
+    "name": "Power steering control valve",
+    "system_id": "steering",
+    "parent_id": "asm_power_steering",
+    "part_ids": [
+      "steering_ps_control_valve_housing",
+      "steering_ps_control_valve_spool",
+      "steering_ps_control_valve_sleeve",
+      "steering_ps_valve_sleeve_bolt",
+      "steering_ps_centering_spring",
+      "steering_ps_centering_spring_nut",
+      "steering_ps_centering_spring_cap",
+      "steering_ps_centering_spring_cap_bolt",
+      "steering_ps_spool_stop_screw",
+      "steering_ps_control_valve_ball_stud",
+      "steering_ps_arm_ball_stud_nut",
+      "steering_ps_valve_sleeve_clamp_bolt",
+      "steering_ps_roll_pin",
+      "steering_ps_control_valve_check_valve",
+      "steering_ps_control_valve_seal",
+      "steering_ps_control_valve_dust_shield",
+      "steering_ps_control_valve_hose_seat"
+    ],
+    "source_ref": "Ford 7098-54 p.76 (scan PDF p.22) Ford 7098-54 p.89 (scan PDF p.28) Ford 7098-54 p.90 (scan PDF p.29) Ford 7098-54 p.91 (scan PDF p.29) Ford 7098-54 p.92 (scan PDF p.30) Ford 7098-54 p.93 (scan PDF p.31)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "steering_ps_valve_sleeve_bolt",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.90 (scan PDF p.29) Ford 7098-54 p.92 (scan PDF p.30)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "steering_ps_centering_spring_cap_bolt",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.90 (scan PDF p.29) Ford 7098-54 p.93 (scan PDF p.31)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_ps_power_cylinder",
+    "name": "Power steering power cylinder",
+    "system_id": "steering",
+    "parent_id": "asm_power_steering",
+    "part_ids": [
+      "steering_ps_power_cylinder",
+      "steering_ps_piston_rod_seal",
+      "steering_ps_vent_tube",
+      "steering_ps_cylinder_check_valve",
+      "steering_ps_piston_rod_insulator",
+      "steering_ps_cylinder_rod_mounting_nut",
+      "steering_ps_cylinder_rod_locknut",
+      "steering_ps_cylinder_mount_bushing",
+      "steering_ps_cylinder_stud_nut",
+      "steering_ps_cylinder_hose"
+    ],
+    "source_ref": "Ford 7098-54 p.76 (scan PDF p.22) Ford 7098-54 p.77 (scan PDF p.22) Ford 7098-54 p.94 (scan PDF p.32) Ford 7098-54 p.95 (scan PDF p.32)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "steering_ps_piston_rod_insulator",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.77 (scan PDF p.22)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "steering_ps_cylinder_mount_bushing",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.77 (scan PDF p.22)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "steering_ps_cylinder_hose",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.77 (scan PDF p.22)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_power_brake",
+    "name": "Power brake booster (vacuum)",
+    "system_id": "brakes",
+    "part_ids": [
+      "brake_booster_vacuum_check_valve",
+      "brake_booster_hose",
+      "brake_booster_front_body",
+      "brake_booster_rear_body",
+      "brake_booster_diaphragm",
+      "brake_booster_clamp",
+      "brake_booster_clamp_bolt",
+      "brake_booster_clamp_nut",
+      "brake_booster_diaphragm_nut",
+      "brake_booster_push_rod",
+      "brake_booster_spring",
+      "brake_booster_bypass_tube",
+      "brake_booster_tube_ring",
+      "brake_booster_push_rod_bushing",
+      "brake_booster_push_rod_seal",
+      "brake_booster_push_rod_washer",
+      "brake_booster_snap_ring",
+      "brake_booster_ring_77196",
+      "brake_booster_rear_body_lock_washer",
+      "brake_booster_ring_22421",
+      "brake_booster_bushing_22423",
+      "brake_booster_valve_gasket",
+      "brake_booster_valve_assembly",
+      "brake_booster_control_valve_body",
+      "brake_booster_control_valve_diaphragm",
+      "brake_booster_control_valve_spring",
+      "brake_booster_control_valve_spring_2392",
+      "brake_booster_control_valve_lock_washer",
+      "brake_booster_control_valve_screw",
+      "brake_booster_control_valve_nut",
+      "brake_booster_control_valve_spacer",
+      "brake_booster_valve_piston_washer",
+      "brake_booster_valve_piston",
+      "brake_booster_piston_seal",
+      "brake_booster_air_retainer",
+      "brake_booster_air_filter",
+      "brake_booster_air_screen",
+      "brake_booster_disc",
+      "brake_booster_cover_bolt",
+      "brake_booster_cover_washer",
+      "brake_booster_bleed_screw",
+      "brake_booster_slave_cylinder_body",
+      "brake_booster_slave_piston",
+      "brake_booster_slave_cup",
+      "brake_booster_slave_retainer",
+      "brake_booster_slave_spring",
+      "brake_booster_end_plug_gasket",
+      "brake_booster_end_plug",
+      "brake_booster_slave_check_valve",
+      "brake_booster_mounting_bolt",
+      "brake_booster_mounting_bracket",
+      "brake_booster_control_valve_body_bolt",
+      "brake_booster"
+    ],
+    "notes": "Optional power brake. Parts from Fig. 3 Brake Booster, Disassembled (p.101) plus mounting hardware (p.102). Four control valve body bolts.",
+    "source_ref": "Ford 7098-54 p.101 (scan PDF p.35); Ford 7098-54 p.102 (scan PDF p.36); Ford 7098-54 p.103 (scan PDF p.36)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "brake_booster_control_valve_body_bolt",
+        "qty": 4,
+        "source_ref": "Ford 7098-54 p.101 (scan PDF p.35); Ford 7098-54 p.102 (scan PDF p.36); Ford 7098-54 p.103 (scan PDF p.36)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "brake_booster_air_screen",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.101 (scan PDF p.35); Ford 7098-54 p.102 (scan PDF p.36); Ford 7098-54 p.103 (scan PDF p.36)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_parking_lamp",
+    "name": "Parking lamp (each side)",
+    "system_id": "electrical",
+    "part_ids": [
+      "parking_lamp_retaining_screw",
+      "parking_lamp_retaining_ring",
+      "parking_lamp_lens",
+      "parking_lamp_gasket",
+      "parking_lamp_bulb"
+    ],
+    "notes": "Fig. 6 Parking Light, Disassembled.",
+    "source_ref": "Ford 7098-54 p.107 (scan PDF p.38)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "parking_lamp_retaining_screw",
+        "qty": 3,
+        "source_ref": "Ford 7098-54 p.107 (scan PDF p.38)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_tail_stop_lamp",
+    "name": "Tail and stop lamp (each side)",
+    "system_id": "electrical",
+    "part_ids": [
+      "tail_lamp_mounting_screw",
+      "tail_lamp_retaining_ring",
+      "tail_lamp_lens",
+      "tail_lamp_gasket",
+      "tail_lamp_bulb"
+    ],
+    "notes": "Fig. 7 Tail and Stop Light, Disassembled. The existing tail_l and tail_r parts are the complete lamps.",
+    "source_ref": "Ford 7098-54 p.107 (scan PDF p.38)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "tail_lamp_mounting_screw",
+        "qty": 3,
+        "source_ref": "Ford 7098-54 p.107 (scan PDF p.38)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_horns",
+    "name": "Horns and horn relay",
+    "system_id": "electrical",
+    "part_ids": [
+      "horn_lh",
+      "horn_rh",
+      "horn_relay"
+    ],
+    "notes": "Two horns on Customline and Crestline, one (left) on Mainline.",
+    "source_ref": "Ford 7098-54 p.108 (scan PDF p.39)",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_instrument_cluster",
+    "name": "Instrument cluster",
+    "system_id": "electrical",
+    "part_ids": [
+      "fuel_gauge",
+      "temp_gauge",
+      "gauge_mounting_screw",
+      "oil_pressure_indicator_light",
+      "high_beam_indicator_light",
+      "turn_indicator_light_lh",
+      "turn_indicator_light_rh",
+      "instrument_panel_lights",
+      "ignition_light",
+      "clock_light",
+      "courtesy_light"
+    ],
+    "notes": "1954 cluster: speedometer, fuel gauge, temperature gauge, oil pressure indicator light and generator charge indicator light (p.109). Charge indicator light is kept under asm_charge_indicator.",
+    "source_ref": "Ford 7098-54 p.109 (scan PDF p.39); Ford 7098-54 p.110 (scan PDF p.41)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "gauge_mounting_screw",
+        "qty": 4,
+        "source_ref": "Ford 7098-54 p.109 (scan PDF p.39); Ford 7098-54 p.110 (scan PDF p.41)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_charge_indicator",
+    "name": "Generator charge indicator circuit",
+    "system_id": "electrical",
+    "parent_id": "asm_charging",
+    "part_ids": [
+      "charge_indicator_light"
+    ],
+    "notes": "Fig. 7: #10 yellow with black tracer generator A to regulator A; #16 black with white tracer generator F to regulator F; #16 yellow with black tracer regulator A to the light; #10 yellow regulator B to battery; #16 black with green tracer ignition switch to the light. Text only, no connections created.",
+    "source_ref": "Ford 7098-54 p.111 (scan PDF p.41)",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_radio",
+    "name": "Radio",
+    "system_id": "electrical",
+    "part_ids": [
+      "radio_receiver",
+      "radio_receiver_mounting_nut",
+      "radio_receiver_mounting_bracket",
+      "radio_bottom_cover_screw",
+      "radio_vibrator",
+      "radio_speaker",
+      "radio_speaker_wing_nut"
+    ],
+    "source_ref": "Ford 7098-54 p.112 (scan PDF p.42); Ford 7098-54 p.113 (scan PDF p.42)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "radio_receiver_mounting_nut",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.112 (scan PDF p.42); Ford 7098-54 p.113 (scan PDF p.42)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "radio_receiver_mounting_bracket",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.112 (scan PDF p.42); Ford 7098-54 p.113 (scan PDF p.42)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "radio_bottom_cover_screw",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.112 (scan PDF p.42); Ford 7098-54 p.113 (scan PDF p.42)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "radio_speaker_wing_nut",
+        "qty": 4,
+        "source_ref": "Ford 7098-54 p.112 (scan PDF p.42); Ford 7098-54 p.113 (scan PDF p.42)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_heater",
+    "name": "Heater (1954)",
+    "system_id": "cooling",
+    "part_ids": [
+      "heater_blower_assembly",
+      "heater_blower_motor_fan",
+      "heater_blower_motor_screw",
+      "heater_blower_release_key",
+      "heater_water_valve"
+    ],
+    "notes": "Two heater models: recirculating and fresh air.",
+    "source_ref": "Ford 7098-54 p.113 (scan PDF p.42)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "heater_blower_motor_screw",
+        "qty": 4,
+        "source_ref": "Ford 7098-54 p.113 (scan PDF p.42)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_grille",
+    "name": "Grille (1954)",
+    "system_id": "body",
+    "part_ids": [
+      "body_grille_bar_parking_lamp_housing",
+      "body_grille_bar_to_deflector_bracket",
+      "body_grille_bar_bracket_bolt",
+      "body_grille_extension_screw",
+      "body_grille_bar_support_bracket",
+      "body_grille_center_bracket",
+      "body_grille_support_bracket_bolt"
+    ],
+    "notes": "See Fig. 1 on p.115 for component positions (figure not on scan PDF p.43; possibly on a page not in this scan).",
+    "source_ref": "Ford 7098-54 p.115 (scan PDF p.43)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "body_grille_bar_to_deflector_bracket",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.115 (scan PDF p.43)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_power_window",
+    "name": "Power windows (electric window lifts)",
+    "system_id": "body",
+    "part_ids": [
+      "body_pw_circuit_breaker",
+      "body_pw_safety_relay",
+      "body_pw_master_switch",
+      "body_pw_door_switch",
+      "body_pw_relay",
+      "body_pw_motor",
+      "body_pw_trim_panel_screw",
+      "body_pw_arm_rest_screw",
+      "body_pw_garnish_moulding_screw",
+      "body_pw_door_handle_key"
+    ],
+    "notes": "Electric motor and drive actuate the arm and plate assembly. Two designs: type A and type B. Note p.128: on Mainline and Customline models using type A units the regulator mechanism must be removed before the motor can be detached.",
+    "source_ref": "Ford 7098-54 p.124 (scan PDF p.44); Ford 7098-54 p.127 (scan PDF p.45); Ford 7098-54 p.128 (scan PDF p.46)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "body_pw_arm_rest_screw",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.124 (scan PDF p.44); Ford 7098-54 p.127 (scan PDF p.45); Ford 7098-54 p.128 (scan PDF p.46)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_power_window_front_a",
+    "name": "Front door power window regulator, type A",
+    "system_id": "body",
+    "parent_id": "asm_power_window",
+    "part_ids": [
+      "body_pw_a_front_regulator",
+      "body_pw_a_arm_plate",
+      "body_pw_a_motor_bracket",
+      "body_pw_a_motor_gasket",
+      "body_pw_a_cover_shaft",
+      "body_pw_a_coupling_pinion_shield",
+      "body_pw_a_arm_plate_cap_screw",
+      "body_pw_a_regulator_cap_screw",
+      "body_pw_a_arm_plate_key",
+      "body_pw_a_motor_screw",
+      "body_pw_door_cover_plate"
+    ],
+    "notes": "Fig. 11 and Fig. 12. All of these are serviced as separate assemblies.",
+    "source_ref": "Ford 7098-54 p.124 (scan PDF p.44); Ford 7098-54 p.125 (scan PDF p.44)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "body_pw_a_arm_plate_cap_screw",
+        "qty": 3,
+        "source_ref": "Ford 7098-54 p.124 (scan PDF p.44); Ford 7098-54 p.125 (scan PDF p.44)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "body_pw_a_regulator_cap_screw",
+        "qty": 4,
+        "source_ref": "Ford 7098-54 p.124 (scan PDF p.44); Ford 7098-54 p.125 (scan PDF p.44)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "body_pw_a_motor_screw",
+        "qty": 3,
+        "source_ref": "Ford 7098-54 p.124 (scan PDF p.44); Ford 7098-54 p.125 (scan PDF p.44)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_power_window_front_b",
+    "name": "Front door power window regulator, type B",
+    "system_id": "body",
+    "parent_id": "asm_power_window",
+    "part_ids": [
+      "body_pw_b_front_regulator",
+      "body_pw_b_motor",
+      "body_pw_b_coupling",
+      "body_pw_b_drive",
+      "body_pw_b_regulator_cap_screw",
+      "body_pw_b_motor_nut",
+      "body_pw_b_drive_cap_screw"
+    ],
+    "notes": "Fig. 13 and Fig. 14.",
+    "source_ref": "Ford 7098-54 p.125 (scan PDF p.44); Ford 7098-54 p.126 (scan PDF p.45)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "body_pw_b_motor_nut",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.125 (scan PDF p.44); Ford 7098-54 p.126 (scan PDF p.45)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "body_pw_b_drive_cap_screw",
+        "qty": 3,
+        "source_ref": "Ford 7098-54 p.125 (scan PDF p.44); Ford 7098-54 p.126 (scan PDF p.45)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_power_window_rear_a",
+    "name": "Rear door power window regulator, type A",
+    "system_id": "body",
+    "parent_id": "asm_power_window",
+    "part_ids": [
+      "body_pw_a_rear_regulator",
+      "body_pw_a_rear_regulator_cap_screw",
+      "body_pw_rear_bracket"
+    ],
+    "notes": "Fig. 15.",
+    "source_ref": "Ford 7098-54 p.126 (scan PDF p.45)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "body_pw_a_rear_regulator_cap_screw",
+        "qty": 6,
+        "source_ref": "Ford 7098-54 p.126 (scan PDF p.45)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_power_window_rear_b",
+    "name": "Rear door power window regulator, type B",
+    "system_id": "body",
+    "parent_id": "asm_power_window",
+    "part_ids": [
+      "body_pw_b_rear_regulator",
+      "body_pw_b_rear_regulator_cap_screw"
+    ],
+    "notes": "Fig. 16 and Fig. 17. Motor, coupling, drive and their fasteners are the same kinds as the front type B parts.",
+    "source_ref": "Ford 7098-54 p.127 (scan PDF p.45)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "body_pw_b_rear_regulator_cap_screw",
+        "qty": 4,
+        "source_ref": "Ford 7098-54 p.127 (scan PDF p.45)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_power_window_quarter",
+    "name": "Quarter window power regulator",
+    "system_id": "body",
+    "parent_id": "asm_power_window",
+    "part_ids": [
+      "body_pw_quarter_regulator",
+      "body_pw_quarter_regulator_cap_screw",
+      "body_pw_quarter_window_stop",
+      "body_pw_quarter_window_stop_screw",
+      "body_pw_quarter_roller_retainer"
+    ],
+    "source_ref": "Ford 7098-54 p.127 (scan PDF p.45)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "body_pw_quarter_regulator_cap_screw",
+        "qty": 4,
+        "source_ref": "Ford 7098-54 p.127 (scan PDF p.45)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "body_pw_quarter_window_stop_screw",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.127 (scan PDF p.45)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "body_pw_quarter_roller_retainer",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.127 (scan PDF p.45)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_power_seat",
+    "name": "Power front seat (electric screw and jack)",
+    "system_id": "body",
+    "part_ids": [
+      "body_ps_horizontal_regulator",
+      "body_ps_vertical_regulator",
+      "body_ps_vertical_assist_spring",
+      "body_ps_vertical_cam_link",
+      "body_ps_horizontal_equalizer_bar",
+      "body_ps_vertical_equalizer_bar",
+      "body_ps_seat_track_rh",
+      "body_ps_seat_track_lh",
+      "body_ps_seat_frame",
+      "body_ps_seat_frame_nut",
+      "body_ps_track_stud_bolt",
+      "body_ps_regulator_pin_and_key",
+      "body_ps_floor_bracket",
+      "body_ps_relay",
+      "body_ps_control_switch",
+      "body_ps_circuit_breaker",
+      "body_ps_seat_shield"
+    ],
+    "notes": "Optional on 1954 models. Moves both seat tracks together, fore and aft or up and down. Seat frame, track assembly, horizontal and vertical seat adjusters (each with its own motor), two relays, two switches and wiring. Disconnect the battery ground cable before servicing. Wiring connections in fig. 19.",
+    "source_ref": "Ford 7098-54 p.128 (scan PDF p.46); Ford 7098-54 p.129 (scan PDF p.46); Ford 7098-54 p.130 (scan PDF p.47); Ford 7098-54 p.131 (scan PDF p.47)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "body_ps_seat_frame_nut",
+        "qty": 4,
+        "source_ref": "Ford 7098-54 p.130 (scan PDF p.47)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "body_ps_track_stud_bolt",
+        "qty": 4,
+        "source_ref": "Ford 7098-54 p.130 (scan PDF p.47)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "body_ps_relay",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.128 (scan PDF p.46); Ford 7098-54 p.129 (scan PDF p.46)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "body_ps_control_switch",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.128 (scan PDF p.46)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "body_ps_seat_shield",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.130 (scan PDF p.47)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_country_squire_trim_rails",
+    "name": "Country Squire fibre glass trim rails",
+    "system_id": "body",
+    "part_ids": [
+      "body_squire_side_trim_rail",
+      "body_squire_tailgate_trim_rail",
+      "body_squire_trim_rail_screw",
+      "body_squire_tailgate_blind_sleeve_nut"
+    ],
+    "notes": "Fibre glass trim rails on the 1954 Country Squire. Wood grained transfer replacement is covered in section 6b, on a page not in this scan.",
+    "source_ref": "Ford 7098-54 p.131 (scan PDF p.47)",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_wheel",
+    "name": "Road wheel, each corner",
+    "system_id": "suspension",
+    "part_ids": [
+      "wheel",
+      "wheel_nut"
+    ],
+    "source_ref": "Ford 7098-54 p.151 (scan PDF p.48), wheels and tires table: five bolts per wheel",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "wheel_nut",
+        "qty": 5,
+        "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "asm_deck_lid_bumper",
+    "name": "Deck lid bumpers",
+    "system_id": "body",
+    "part_ids": [
+      "body_deck_lid_bumper",
+      "body_deck_lid_bumper_lock_nut"
+    ],
+    "source_ref": "Ford 7098-54 p.115 (scan PDF p.43)",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_column_shift",
+    "name": "Steering column gear shift mounting",
+    "system_id": "drivetrain",
+    "part_ids": [
+      "trans_shift_column_clamp_bolt",
+      "trans_shift_tube_bracket_bolt"
+    ],
+    "notes": "Only the two fasteners Ford's steering torque table names so far; the shift tube and levers are not yet in the data.",
+    "source_ref": "Ford 7098-54 p.152 (scan PDF p.49)",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_speedometer_unit",
+    "name": "Speedometer unit",
+    "system_id": "electrical",
+    "parent_id": "asm_instrument_cluster",
+    "part_ids": [
+      "speedometer_unit",
+      "speedometer_astra_dome_retainer",
+      "speedometer_astra_dome",
+      "speedometer_mask",
+      "speedometer_head",
+      "speedometer_upper_housing",
+      "speedometer_front_housing",
+      "speedometer_lower_housing",
+      "speedometer_light_shield",
+      "speedometer_back_plate",
+      "speedometer_back_plate_screw",
+      "speedometer_front_housing_screw",
+      "speedometer_lower_housing_screw",
+      "speedometer_dome_retainer_nut",
+      "speedometer_head_screw",
+      "speedometer_mounting_screw",
+      "speedometer_hold_down_clamp",
+      "speedometer_panel_gasket",
+      "speedometer_cable"
+    ],
+    "notes": "Fig. 2 (p.109), Fig. 3 and Fig. 4 (p.110).",
+    "source_ref": "Ford 7098-54 p.109 (scan PDF p.39); Ford 7098-54 p.110 (scan PDF p.41)",
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "speedometer_light_shield",
+        "qty": 3,
+        "source_ref": "Ford 7098-54 p.109 (scan PDF p.39); Ford 7098-54 p.110 (scan PDF p.41)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "speedometer_back_plate_screw",
+        "qty": 6,
+        "source_ref": "Ford 7098-54 p.109 (scan PDF p.39); Ford 7098-54 p.110 (scan PDF p.41)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "speedometer_front_housing_screw",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.109 (scan PDF p.39); Ford 7098-54 p.110 (scan PDF p.41)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "speedometer_lower_housing_screw",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.109 (scan PDF p.39); Ford 7098-54 p.110 (scan PDF p.41)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "speedometer_dome_retainer_nut",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.109 (scan PDF p.39); Ford 7098-54 p.110 (scan PDF p.41)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "speedometer_head_screw",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.109 (scan PDF p.39); Ford 7098-54 p.110 (scan PDF p.41)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "speedometer_mounting_screw",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.109 (scan PDF p.39); Ford 7098-54 p.110 (scan PDF p.41)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "speedometer_hold_down_clamp",
+        "qty": 3,
+        "source_ref": "Ford 7098-54 p.109 (scan PDF p.39); Ford 7098-54 p.110 (scan PDF p.41)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "speedometer_panel_gasket",
+        "qty": 4,
+        "source_ref": "Ford 7098-54 p.109 (scan PDF p.39); Ford 7098-54 p.110 (scan PDF p.41)",
+        "confidence": "unverified"
+      }
+    ]
   }
 ]

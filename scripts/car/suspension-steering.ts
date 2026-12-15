@@ -5,16 +5,17 @@ import { C, arc, ball, beam, bothSides, box, circle, crisp, cyl, deg, hex, ink, 
 import * as THREE from "three";
 import { LOWER, UPPER } from "./solidcraft/chassis-parts";
 import { REAR_SHOCK, REAR_SPRING, ROD, STEER, TIE } from "./solidcraft/running-gear-parts";
-import { TRACK_F, WHEEL_Y, XF, XR } from "./layout";
+import { CASTER, TRACK_F, WHEEL_Y, XF, XR } from "./layout";
+import { aligned } from "./wheels";
 
 const DARK = 0x3a3c3f;
 const tuple = (v: THREE.Vector3) => v.toArray() as unknown as P3;
-const lean = Math.tan(deg(7 + 7 / 60)); // steering axis leans in toward the top
+const lean = Math.tan(deg(7 + 7 / 60)); // steering axis leans in toward the top. The p. 151 table gives 6 to 7 degrees; this older figure stays until the car is measured
 /** Top of the side rails amidships. The drawing measures the upper arm shaft 10.5 in above it and the lower arm bolts 1 in below. */
-const FRAME_Y = 12;
+export const FRAME_Y = 12;
 /** Behind the rear crossmember, where the shocks bolt on. */
 const X_EAR = -52.25;
-const LOW: P3 = [XF, 9.0, 24.8], HIGH: P3 = [XF, 19.6, 24.8 - (19.6 - 9.0) * lean];
+export const LOW: P3 = [XF, 9.0, 24.8], HIGH: P3 = [XF - (19.6 - 9.0) * Math.tan(deg(CASTER)), 19.6, 24.8 - (19.6 - 9.0) * lean]; // caster leans the top back
 const SHAFT: P3 = [XF + UPPER.back, FRAME_Y + 10.5, 13.8], PIVOT: P3 = [XF, FRAME_Y - 1, 7.1]; // upper arm shaft, lower arm bolts
 const COIL_LOW: P3 = [XF, 10.65, 17.2], COIL_TOP: P3 = [XF, 10.65 + 9.59 - 0.678, 17.0];
 
@@ -49,8 +50,8 @@ function front() {
   const hub: P3 = [XF, WHEEL_Y, TRACK_F / 2];
   bothSides(s, "standin_spindle", "iron", [0, 0, 32], [
     ink(C.cast, beam([[XF - 0.2, 11.6, 25.1], [XF - 2, 11.3, 25.2], [XF - 5, 10.5, 24.8], [XF - 8.1, 10.3, 24.2]], 1.1, 1.0, true)),
-    solid("spindle").translate(...hub),
-    ink(C.bright, lathe(crisp([[0.85, 26 - hub[2]], [0.624, 26.3 - hub[2]], [0.624, -1.7], [0.5, -1.3], [0.42, 0.9], [0.374, 1.1], [0.374, 2.7], [0, 2.7]]), hub, "z", 22)), ink(C.steel, hex([XF, WHEEL_Y, hub[2] + 2.0], "z", 1.1, 0.4)),
+    aligned(solid("spindle").translate(...hub)),
+    aligned(ink(C.bright, lathe(crisp([[0.85, 26 - hub[2]], [0.624, 26.3 - hub[2]], [0.624, -1.7], [0.5, -1.3], [0.42, 0.9], [0.374, 1.1], [0.374, 2.7], [0, 2.7]]), hub, "z", 22))), aligned(ink(C.steel, hex([XF, WHEEL_Y, hub[2] + 2.0], "z", 1.1, 0.4))),
   ], { sourced: "Spindle 1.25 in at the inner bearing and 0.75 in at the outer one, leaning 7 degrees 7 minutes. The steering arm is a separate part bolted on." });
 
   // Inner pivots.
@@ -90,7 +91,7 @@ function front() {
 
 function frameAndRear() {
   const s = "suspension";
-  part(s, "standin_frame", "chassis", [0, 0, 0], solid("carFrame").translate(0, FRAME_Y, 0), { sourced: "Victoria and Skyliner frame, 178.8 in long: widths, hole positions, body brackets, spring eye and rail heights as printed in the shop manual supplement, p. 66. The curves between those points are scaled off the drawing.", need: "Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground.", value: 1 });
+  part(s, "standin_frame", "chassis", [0, 0, 0], solid("carFrame").translate(0, FRAME_Y, 0), { sourced: "Victoria and Skyliner frame, 178.8 in long: widths, hole positions, body brackets, spring eye and rail heights as printed in the shop manual supplement, p. 66. The curves between those points are scaled off the drawing. It rides 12 in up: the rear spring's front eye hangs 3 1/8 in under the main top of the frame (p. 66), the spring lies nearly flat under the axle (0.38 in load opening, p. 153) and the wheels stand at their static loaded radius (p. 151). Only the drop from the axle to the spring is estimated.", need: "Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground.", value: 1 });
 
   // Rear leaf springs, hung under the axle (figure 19 on page 73). Solids are drawn around the axle line.
   const axle: P3 = [XR, WHEEL_Y, REAR_SPRING.z], eye: P3 = [XR + REAR_SPRING.rear[0], WHEEL_Y + REAR_SPRING.rear[1], REAR_SPRING.z];

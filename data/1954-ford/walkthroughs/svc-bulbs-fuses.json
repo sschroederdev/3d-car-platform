@@ -197,6 +197,12 @@
     {
       "title": "Parking light",
       "text": "- Remove the retaining screws, the ring and the lens.\n- Take out the old bulb. It has a bayonet base and two filaments, because it also works with the turn signal.\n- Fit the new bulb in the socket.\n- Refit the lens, ring and screws.",
+      "part_ids": [
+        "parking_lamp_lens",
+        "parking_lamp_retaining_ring",
+        "parking_lamp_retaining_screw",
+        "parking_lamp_bulb"
+      ],
       "spec_refs": [
         2
       ],
@@ -217,6 +223,9 @@
     {
       "title": "Dome light",
       "text": "Squeeze the plastic lens across its narrow side until the locking tabs let go, then lift it out of the housing. The bulb and the switch built into the lamp are behind it. Change the bulb and press the lens back until the tabs catch.\n\nThe manual shows one dome light and does not say which bodies use it. If the lamp in your hardtop looks different, do not force the lens.",
+      "part_ids": [
+        "dome_lamp"
+      ],
       "spec_refs": [
         5
       ],
@@ -252,6 +261,9 @@
     {
       "title": "Headlamps and the other lights: general method",
       "text": "For a headlamp, remove the trim ring, then the ring that holds the sealed unit. Leave the aiming screws alone. Support the lamp, pull the plug off the back and fit the new one the same way up. For small lamps, remove the lens or cover, then the bulb. Have the headlamp aim checked afterward.",
+      "part_ids": [
+        "headlamp"
+      ],
       "caution": "Do not turn the aiming screws by mistake. They change where the beam points."
     },
     {

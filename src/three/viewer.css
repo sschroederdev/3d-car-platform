@@ -23,3 +23,11 @@
   .v3d-canvas { flex: 1; height: auto; }
   .v3d-panel { width: 340px; padding: 20px; max-height: none; border-top: 0; border-left: 1px solid var(--rule-strong); }
 }
+
+/* One service step in 3D (StepView) */
+.v3d-step { border: 1px solid var(--rule-strong); background: var(--sheet); }
+.v3d-step-canvas { height: 46vh; min-height: 280px; background: linear-gradient(180deg, #f3efe7 0%, #e6dfd3 62%, #d8d0c2 100%); }
+.v3d-step-canvas canvas { touch-action: none; }
+.v3d-step-caption { padding: 8px 12px; font-size: 14px; border-top: 1px solid var(--rule); }
+.v3d-step-caption p { margin: 0 0 6px; }
+.v3d-step-note { color: var(--ink-3); font-size: 13px; }

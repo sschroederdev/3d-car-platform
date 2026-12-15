@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SYSTEM_ID, UNSAFE_SVG, assemblyErrors, fordNumberIssues, recordErrors } from "./data-checks";
+import { SYSTEM_ID, UNSAFE_SVG, assemblyErrors, fordNumberIssues, partErrors, recordErrors } from "./data-checks";
 
 describe("UNSAFE_SVG", () => {
   it.each(["<script>x</script>", '<rect onclick="x()"/>', "<g\nonload = 'x'>", '<a href="javascript:x">', "<foreignObject>"])("flags %s", (s) => {
@@ -57,5 +57,50 @@ describe("assemblyErrors", () => {
     expect(assemblyErrors([a("x", ["nope"], undefined, "zzz"), a("y", [], "gone")], sys, parts)).toEqual(["x: unknown system zzz", "x: unknown part nope", "y: unknown parent gone"]);
     expect(assemblyErrors([a("l1", [], "l2"), a("l2", [], "l1")], sys, parts)).toEqual(["l1: parent loop through l1", "l2: parent loop through l2"]);
     expect(assemblyErrors([a("x", ["p1"]), a("y", ["p1"])], sys, parts)).toEqual(["p1: in both x and y"]);
+  });
+});
+
+describe("partErrors", () => {
+  const spec = (label: string, value: string, source_ref = "Ford 7098-54 p.155 (scan PDF p.50)", confidence = "unverified") => ({ label, value, source_ref, confidence });
+
+  it("accepts a part with sourced specs, or none", () => {
+    expect(partErrors({ id: "p", specs: [spec("Torque", "65-75 lb-ft"), spec("Torque", "55 lb-ft first pass")] })).toEqual([]);
+    expect(partErrors({ id: "p" })).toEqual([]);
+  });
+
+  it("rejects specs with no label, value, source or confidence", () => {
+    expect(partErrors({ id: "p", specs: [spec("", "1", "", "maybe")] })).toEqual([
+      "p spec 0 (): empty label",
+      "p spec 0 (): empty source_ref",
+      'p spec 0 (): invalid confidence "maybe"',
+    ]);
+    expect(partErrors({ id: "p", specs: [spec("Gap", " ")] })).toEqual(["p spec 0 (Gap): empty value"]);
+    expect(partErrors({ id: "p", specs: "x" })).toEqual(["p: specs must be a list"]);
+  });
+
+  it("rejects the same spec twice and em dashes", () => {
+    expect(partErrors({ id: "p", specs: [spec("Gap", "0.015 in"), spec("Gap", "0.015 in")] })).toEqual(["p spec 1 (Gap): duplicate spec"]);
+    expect(partErrors({ id: "p", specs: [spec("Gap", "0.015 in \u2014 new")] })).toEqual(["p: em dash in text"]);
+  });
+});
+
+describe("assembly quantities", () => {
+  const sys = new Set(["engine"]);
+  const parts = new Set(["bolt", "head"]);
+  const q = (part_id: string, qty: unknown) => ({ part_id, qty, source_ref: "Ford 7098-54 p.155 (scan PDF p.50)", confidence: "unverified" });
+  const a = (quantities: unknown) => ({ id: "heads", system_id: "engine", part_ids: ["bolt", "head"], quantities, source_ref: "s", confidence: "unverified" });
+
+  it("accepts whole counts for parts the assembly holds", () => {
+    expect(assemblyErrors([a([q("bolt", 10), q("head", 2)])], sys, parts)).toEqual([]);
+  });
+
+  it("rejects counts for other parts, bad numbers and repeats", () => {
+    expect(assemblyErrors([a([q("nut", 4)])], sys, parts)).toEqual(["heads: quantity for nut, which is not in its part_ids"]);
+    expect(assemblyErrors([a([q("bolt", 0), q("head", 1.5)])], sys, parts)).toEqual([
+      "heads: quantity for bolt must be a whole number of at least 1",
+      "heads: quantity for head must be a whole number of at least 1",
+    ]);
+    expect(assemblyErrors([a([q("bolt", 10), q("bolt", 10)])], sys, parts)).toEqual(["heads: two quantities for bolt"]);
+    expect(assemblyErrors([a({})], sys, parts)).toEqual(["heads: quantities must be a list"]);
   });
 });
