@@ -38,6 +38,8 @@ export interface Part {
   notes?: string;
   /** Node name in the 3D model. */
   geometry_node?: string;
+  /** Measured values for this part (clearances, torques, capacities, settings), each with its own source. */
+  specs?: ServiceSpec[];
   source_ref: SourceRef;
   confidence: Confidence;
 }
@@ -135,7 +137,16 @@ export interface Assembly {
   system_id: SystemId;
   parent_id?: string;
   part_ids: string[];
+  /** How many of a part the assembly holds, only where a source states it. Each part_id must be in part_ids. */
+  quantities?: AssemblyQuantity[];
   notes?: string;
+  source_ref: SourceRef;
+  confidence: Confidence;
+}
+
+export interface AssemblyQuantity {
+  part_id: string;
+  qty: number;
   source_ref: SourceRef;
   confidence: Confidence;
 }

@@ -21,6 +21,7 @@ Web research, 2026-12-04, 2026-12-05 and 2026-12-11. Every fact links to a page 
 | [2026-12-11-crestline-notes/](2026-12-11-crestline-notes/) | Raw cited notes behind that report; each finding tagged NEW or REPO |
 | [fix-your-ford-1962.md](fix-your-ford-1962.md) | Fix Your Ford (Toboldt, 1962), part 1: page index, 239 V8 procedures, cross-check against Ford's figures. Scan kept out of the repo (copyrighted) |
 | [geometry-7098-54.md](geometry-7098-54.md) | Frame stations, alignment, spring and tire geometry read from 7098-54 (pp.64-73, 151, 153) for the 3D model, 2026-12-15 |
+| [manual-pass-2026-12-15.md](manual-pass-2026-12-15.md) | Second pass over every scanned 7098-54 page (2026-12-15): what went into the parts, specs, fasteners and assemblies, page by page, and what stayed unreadable |
 | [sources/](sources/) | Primary source scans Stefan owns: 1954 shop manual supplement 7098-54 (page index in sources/README.md) |
 
 ## Resolved
@@ -44,6 +45,20 @@ Values and sources as of the third pass: [2026-12-11-crestline-deep-research.md]
 - Front coil height at normal load: 9.59 in (7098-54 p.153) vs 9.9 in (AMA sheet p.16). The 3D model uses 9.59
 - Steering axis inclination: 6 to 7 degrees (7098-54 p.151) vs 7 degrees 7 minutes used in the 3D model from an earlier note. Measure on the car
 - Rocker adjuster on the 1954 239: screw with locknut (Ford lists an adjusting nut torque, p.155) or self-locking screw (Fix Your Ford p.13). Check the car
+
+Found in the 2026-12-15 pass ([manual-pass-2026-12-15.md](manual-pass-2026-12-15.md)):
+- Upper ball joint to upper arm nuts: 28-45 lb-ft (7098-54 p.70, overhaul text) vs 28-43 (p.152 torque table). Data keeps 28-43
+- Front door type B window regulator cap screws: 4 (7098-54 p.125) vs 3 (p.126), inside Ford's own text
+- Six spark plug gap: 0.033-0.037 in (7098-54 p.38) vs 0.034-0.037 in (p.158)
+- V8 fuel pump inlet vacuum: 6 in Hg at idle (7098-54 p.52 test) vs 10 1/2 in (p.157 table); may be two different tests
+- V8 fuel pump pressure test speed: 1000 rpm (7098-54 p.52) vs 1800 rpm (Over-Drive 1954 fact sheet)
+- FAE-12127-A advance at 200 distributor rpm: 0 degrees (7098-54 p.158) vs 0 to 1/2 (p.44 table, used in the distributor walkthrough)
+- Horn current: 12-14 A at 6.2-7.2 V (7098-54 p.159) vs 16 A (AMA sheet)
+- Headlight spacing: 29 5/16 in each side of center, so 58 5/8 in (7098-54 p.159) vs 58 11/16 in wall screen dimension (p.108)
+- Starter drive table prints FAG-11001-B where the starter table prints FAC-11001-B (p.158), likely a misprint
+- Fig. 6 on 7098-54 p.67 labels 3069 a cover, 3048 a bushing and 3056 the upper inner shaft, while vendor listings in the data use B4A-3069 (lower arm inner bushing), B4A-3048 (ball joint washer kit) and B4A-3047-B (upper shaft kit)
+- Ford two-barrel main jet: No. 50 normal (Fix Your Ford p.121, all 1938-54) vs 56 for EBU-9510 (7098-54 p.157). Ford's used
+- Carburetor power valve: closed until vacuum drops to 8 1/2 in Hg (Fix Your Ford p.119) vs opens at 6-7 in (7098-54). Ford's used
 
 Low priority, out of scope (no effect on the diagram or parts data): Sunliner production 33,685 vs 36,685.
 
