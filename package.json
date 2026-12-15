@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "npm run validate && tsc -b && vite build",
     "preview": "vite preview",
-    "test": "vitest run",
+    "test": "vitest run --exclude **/.claude/worktrees/**",
     "validate": "tsx scripts/validate-data.ts data/1954-ford public/diagrams/1954-ford.svg",
     "lint": "eslint .",
     "import": "tsx scripts/import-csv.ts",

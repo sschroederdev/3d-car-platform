@@ -45,9 +45,11 @@ describe("unsafeGltfUris", () => {
     mkdirSync(join(dir, "textures"));
     writeFileSync(join(dir, "scene.bin"), "");
     writeFileSync(join(dir, "textures", "a b.png"), "");
-    symlinkSync("/etc/hostname", join(dir, "link.png"));
-    const uris = ["scene.bin", "textures/a%20b.png", "../x.bin", "/etc/passwd", "file:///etc/passwd", "missing.bin", "link.png", "data:x"];
+    const outside = mkdtempSync(join(tmpdir(), "crp-outside-"));
+    writeFileSync(join(outside, "link.png"), "");
+    symlinkSync(outside, join(dir, "linked"), process.platform === "win32" ? "junction" : "dir");
+    const uris = ["scene.bin", "textures/a%20b.png", "../x.bin", "/etc/passwd", "file:///etc/passwd", "missing.bin", "linked/link.png", "data:x"];
     writeFileSync(join(dir, "scene.gltf"), JSON.stringify({ buffers: uris.slice(0, 4).map((uri) => ({ uri })), images: uris.slice(4).map((uri) => ({ uri })) }));
-    expect(unsafeGltfUris(join(dir, "scene.gltf")).sort()).toEqual(["../x.bin", "/etc/passwd", "file:///etc/passwd", "link.png", "missing.bin"]);
+    expect(unsafeGltfUris(join(dir, "scene.gltf")).sort()).toEqual(["../x.bin", "/etc/passwd", "file:///etc/passwd", "linked/link.png", "missing.bin"]);
   });
 });

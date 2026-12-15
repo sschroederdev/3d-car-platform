@@ -104,6 +104,7 @@ Five sets of photos settle the most:
 | Rear bumper (not in the parts list) | Height of the bumper face and distance between the guards. |
 | Quarter panel script, "Crestline" | Length of the script and its distance from the door. |
 | Crest emblem, door, quarter and back seat | Which of those places carry one on your car, and its height. |
+| Rear window seal (not in the parts list) | Cross section of the rear window seal. |
 | Windshield seal, hardtop and convertible | Length around the windshield opening. |
 | Roof rail seal, hardtop | Length from the windshield post to the end of the quarter window. |
 | Rear seat (not in the parts list) | Width of the cushion, height of the seat back, and a photo of the covers for their color. |

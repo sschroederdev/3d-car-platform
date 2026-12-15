@@ -166,6 +166,13 @@ export const roofEnd = (s: number): P3 => {
 };
 /** Side glass leans in toward the roof. */
 export const glassZ = (y: number) => 31 - ((y - 42) / 14.6) * 5.5;
+/** Vent glass perimeter from the bottom of the divider around to its top. */
+export const ventOutline: P2[] = [[11.6, 42.2], [28.6, 42.4], [17.6, 55.8], [11.6, railY(11.6) - 0.7]];
+/** Common edge of the quarter pane and its roof rail seal. */
+export const quarterGlassEdge = (v: number): P2 => {
+  const [x, y] = windowRear(v);
+  return [x + 0.35, y - 0.3];
+};
 export const T = range(-1, 1, 24), between = (a: P3, b: P3, t: number): P3 => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
 export const flipZ = ([x, y, z]: P3): P3 => [x, y, -z];
 export const reverse = (p: P3[]) => [...p].reverse();
@@ -200,6 +207,9 @@ export const lidWidth = (v: number) => {
   return v < 0.12 ? 1 - 0.26 * turn((0.12 - v) / 0.12) : v > 0.86 ? 1 - 0.3 * turn((v - 0.86) / 0.14) : 1;
 };
 const glassBlend = (v: number, t: number): P3 => { const c = between(rearTop(0), rearBase(0), v), e = glassEdge(v), a = Math.abs(t) ** mix(2.6, 3.8, v); return [mix(c[0] - 0.9 * Math.sin(Math.PI * v), e[0], a), mix(c[1] + 0.5 * Math.sin(Math.PI * v), e[1], a), e[2] * t]; };
+/** Inset pane from base to header. */
+export const windshieldAt = (v: number, t: number): P3 => { const p = between(windshieldBase(t * 0.975), header(t * 0.975), mix(0.02, 0.98, v)), b = 0.7 * Math.sin(Math.PI * v); return [p[0] + b * 0.7, p[1] + b * 0.7, p[2]]; };
+
 /** Rear window glass: v from the top (0) to the base (1), t across. The top row lies on rearTop, so the glass follows the round corners. */
 export const rearGlassAt = (v: number, t: number): P3 => { const p = glassBlend(v, t), top = rearTop(t), q = glassBlend(0, t), k = (1 - v) ** 3; return [p[0] + (top[0] - q[0]) * k, p[1] + (top[1] - q[1]) * k, p[2] + (top[2] - q[2]) * k]; };
 

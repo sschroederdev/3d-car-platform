@@ -3,7 +3,7 @@
 // Widths, bumper heights and overhangs are from Ford's 1954 sheet. The rest is estimated from photos. None of it comes from another 3D model.
 import * as THREE from "three";
 import { C, bothSides, box, cyl, beam, deg, entries, flip, fuse, ink, lathe, mirror, move, notModeled, part, pipe, skin, soft, solid, spring, turn, v3, type Geo, type P2, type P3 } from "./kit";
-import { DARK, FRONT_OPENING, REAR_OPENING, between, bottom, curve, doorFront, doorRear, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, mix, noseX, onSide, railY, railZ, range, rearBase, rearTop, roofEnd, sideZ, windowRear, windshieldBase } from "./body";
+import { DARK, FRONT_OPENING, REAR_OPENING, between, bottom, curve, doorFront, doorRear, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, mix, noseX, onSide, quarterGlassEdge, railY, railZ, range, rearBase, rearGlassAt, rearTop, roofEnd, sideZ, ventOutline, windowRear, windshieldAt, windshieldBase } from "./body";
 
 const s = "body";
 /** Grille lamps, from photos: center of the right parking lamp at the front edge of its ring, and the front of the ring in the middle. */
@@ -116,12 +116,12 @@ function brightwork() {
   bothSides(s, "standin_body_window_trim", "chrome", [0, 14, 30], ink(C.chrome, ...frames), { need: "Photo of the molding at the foot of the rear roof post, and the height of the belt molding.", value: 2 });
   part(s, "standin_body_belt_script", "chrome", [0, 14, -34], ink(C.chrome, ...tiny(-1)), { need: "Length of the small Victoria script on the door belt and its distance from the door edge.", value: 3 });
   part(s, "standin_body_belt_script__rh", "chrome", [0, 14, 34], ink(C.chrome, ...tiny(1)));
-  // Reveal moldings around the windshield and the rear window, half on the glass and half on the body.
+  // Keep the rear reveal below the seal. Positive profile offsets run up the glass.
   const fine = range(-1, 1, 60), glass = (low: (t: number) => P3, high: (t: number) => P3, at: "low" | "high", profile: P2[], out: 1 | -1, a = fine) => sweep(a.map((t) => (at === "low" ? low : high)(t)), (i) => {
     const t = a[i], up = v3(high(t)).sub(v3(low(t))), e = 0.02, line = at === "low" ? low : high, d = v3(line(Math.min(1.05, t + e))).sub(v3(line(Math.max(-1.05, t - e)))), n = d.cross(up).normalize();
     return (n.x * out < 0 ? n.negate() : n).toArray() as unknown as P3;
   }, profile);
-  const step: P2[] = [[-0.45, -0.1], [-0.45, 0.12], [-0.36, 0.24], [-0.2, 0.32], [0, 0.34], [0.2, 0.3], [0.36, 0.2], [0.45, 0.06], [0.45, -0.1]], twin = ribs([[-0.75, -0.08, 0.3], [0.02, 0.6, 0.22]]);
+  const step: P2[] = [[-0.45, -0.1], [-0.45, 0.12], [-0.36, 0.24], [-0.2, 0.32], [0, 0.34], [0.2, 0.3], [0.36, 0.2], [0.45, 0.06], [0.45, -0.1]], twin = ribs([[-1.18, -0.78, 0.3], [-0.72, -0.34, 0.22]]);
   part(s, "standin_body_glass_trim", "chrome", [0, 26, 0], ink(C.chrome, glass(windshieldBase, header, "low", step, 1, range(-1.035, 1.035, 60)), glass(windshieldBase, header, "high", step, 1), glass(rearBase, rearTop, "low", twin, -1)));
 
   grille();
@@ -195,18 +195,71 @@ function emblems() {
   part(s, "body_trunk_emblem", "chrome", [-22, 30, 0], [seat(solid("crest"), lid(32.4), "x", -0.04), seat(fuse([wing, mirror(wing)]), lid(29.4), "x")], { need: "Width across the emblem and its height above the plate.", value: 3 });
 }
 
+/** Sample each corner once so the closed spline follows both posts. */
+function windowBead(at: (v: number, t: number) => P3, radius: number) {
+  const across = range(-1, 1, 80), down = range(0, 1, 32);
+  const loop = [
+    ...across.slice(0, -1).map((t) => at(0, t)),
+    ...down.slice(0, -1).map((v) => at(v, 1)),
+    ...across.slice(1).reverse().map((t) => at(1, t)),
+    ...down.slice(1).reverse().map((v) => at(v, -1)),
+  ];
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(loop.map(v3), true), 480, radius, 12, true);
+}
+
+function windshieldSeal() {
+  // Bridge the bowed pane and straight posts with an estimated rubber profile.
+  return ink(C.rubber, windowBead((v, t) => {
+    const opening = between(windshieldBase(t), header(t), v);
+    return between(opening, windshieldAt(v, t), 0.62);
+  }, 0.78));
+}
+
+function rearWindowSeal() {
+  // Halfway between the inset pane (t = 0.99) and the opening.
+  const bead = windowBead((v, t) => rearGlassAt(v, t * 0.995), 0.44);
+
+  // Above the lower post panel (49.4 in) the roof paint ends on a different
+  // curve from the glass. Match their heights and tuck the lip under the molding.
+  const lip = skin(range(0, 0.54, 24).map((v) => {
+    const p = rearGlassAt(v, 0.995);
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 12; i++) {
+      const mid = (lo + hi) / 2;
+      if (roofEnd(mid)[1] > p[1]) lo = mid;
+      else hi = mid;
+    }
+    const [x, y, z] = roofEnd(hi);
+    return [p, [x + 0.2, y, z - 0.08] as P3];
+  }));
+  return ink(C.rubber, bead, lip, mirror(lip));
+}
+
 function seals() {
+  part(s, "standin_body_rear_window_seal", "rubber", [-20, 18, 0], rearWindowSeal(), { need: "Cross section of the rear window seal.", value: 2 });
   const rope = (p: P3[], r: number, n = p.length * 3) => ink(C.rubber, pipe(p, r, n, 7));
-  const inAt = (p: P3, d: number): P3 => [p[0] - d, p[1] - d * 0.2, p[2] * (1 - d * 0.006)];
-  part(s, "body_windshield_seal_hardtop", "rubber", [12, 24, 0], rope([...range(-1, 1, 48).map((t) => inAt(windshieldBase(t), 0.5)), ...range(1, -1, 48).map((t) => inAt(header(t), 0.5)), inAt(windshieldBase(-1), 0.5)], 0.3, 240), { sourced: "Fits the 56.0 in wide glass.", need: "Length around the windshield opening.", value: 2 });
+  part(s, "body_windshield_seal_hardtop", "rubber", [12, 24, 0], windshieldSeal(), { sourced: "Fits the 56.0 in wide glass.", need: "Length around the windshield opening.", value: 2 });
   part(s, "body_cowl_lace", "felt", [4, 26, 0], ink(0x2b2621, pipe(range(-0.95, 0.95, 18).map((t): P3 => { const [x, y, z] = hoodAt(0, t); return [x + 0.4, y - 0.42, z]; }), 0.2, 60, 6)), { need: "Width of the lace.", value: 3 });
-  bothSides(s, "body_roof_rail_seal_hardtop", "rubber", [0, 20, 22], rope([...range(18, windowRear(0)[0] + 0.5, 10).map((x): P3 => [x, railY(x) - 0.5, railZ(x) - 0.5]), ...range(0.1, 0.96, 8).map((v): P3 => { const p = windowRear(v); return [p[0] + 0.4, p[1] - 0.4, p[2] - 0.5]; })], 0.4, 60), { need: "Length from the windshield post to the end of the quarter window.", value: 2 });
+  // Follow the inclined glass plane from the vent to the foot of the rear post.
+  const railSeal = (x: number, y: number): P3 => [x, y + 0.14, glassZ(y) - 0.09];
+  const railPath = [
+    railSeal(18, 55.8),
+    ...range(11.6, -15.05, 12).map(x => railSeal(x, railY(x) - 0.7)),
+    ...range(0.06, 0.97, 10).map(v => railSeal(...quarterGlassEdge(v))),
+    railSeal(...quarterGlassEdge(1)),
+  ];
+  bothSides(s, "body_roof_rail_seal_hardtop", "rubber", [0, 20, 22], rope(railPath, 0.4, 100), { need: "Length from the windshield post to the end of the quarter window.", value: 2 });
   // Door seal: it lies in the recess of the hinge post and the lock post and along the raised edge of the sill, against the inner panel of the door.
   const front = (y: number): P3 => [doorFront(y) + 0.17, y, 31.42], rear = (y: number): P3 => [doorRear(y) - 0.17, y, 31.42];
   bothSides(s, "body_door_seals_hardtop", "rubber", [0, 0, 22], rope([[doorFront(41.7) + 0.17, 41.65, 31.0], ...[41.2, 40.6, 39.6, 38, 35, 31, 26, 21, 17, 14.6].map(front), ...range(28.9, -15.6, 10).map((x): P3 => [x, 13.54, 31.06]), ...[14.6, 17, 21, 26, 31, 35, 38, 39.6, 40.6, 41.2].map(rear), [doorRear(41.7) - 0.17, 41.65, 31.0]], 0.34, 170), { need: "Length around the door opening.", value: 3 });
-  const atGlass = (p: P2[], d = 0): P3[] => p.map(([x, y]) => [x, y, glassZ(y) - d]);
-  bothSides(s, "body_vent_window_seals_hardtop", "rubber", [8, 0, 34], rope(atGlass([[11.9, 42.5], [20, 42.5], [28, 42.7], [24.6, 46.9], [21, 51.2], [17.7, 55.2], [12, 55.8]], 0.1), 0.2, 50), { need: "Height and length of the vent window.", value: 3 });
-  bothSides(s, "body_vent_window_back_edge_seals", "rubber", [4, 0, 36], ink(C.rubber, beam(range(42.4, 55.9, 4).map((y): P3 => [10.9, y, glassZ(y) - 0.1]), 0.5, 0.45)), { need: "Height of the vent window post.", value: 3 });
+  // Straight rubber runs with rounded joints at the two bends.
+  const ventPath = ventOutline.map(([x, y]): P3 => [x, y, glassZ(y)]);
+  const [postX, low] = ventOutline[0], high = ventOutline[3][1];
+  const radius = 0.26;
+  const runs = ventPath.slice(1).map((p, i) => pipe([ventPath[i], p], radius, 1, 16));
+  const joints = ventPath.map(p => move(new THREE.SphereGeometry(radius, 16, 12), p));
+  bothSides(s, "body_vent_window_seals_hardtop", "rubber", [8, 0, 34], ink(C.rubber, ...runs, ...joints), { need: "Height and length of the vent window.", value: 3 });
+  bothSides(s, "body_vent_window_back_edge_seals", "rubber", [4, 0, 36], ink(C.rubber, beam([low - 0.3, high + 0.18].map((y): P3 => [postX - 0.4, y, glassZ(y)]), 1.02, 0.44)), { need: "Height of the vent window post.", value: 3 });
   const channel = ink(0x4a4c4e, ...[[-0.34, 0, 0.08, 0.95], [0.1, 0.43, 0.8, 0.09], [0.1, -0.43, 0.8, 0.09]].map(([dx, dz, w, d]) => box([-15.6 + dx, 29.5, 31.1 + dz], [w, 23, d], 0.03))), felt = ink(0x2b2621, box([-15.75, 29.5, 31.1], [0.2, 22.8, 0.7], 0.05));
   part(s, "body_door_glass_channel_lh", "steel", [0, 0, -18], mirror(fuse([channel, felt])), { need: "Length of the channel.", value: 3 });
   bothSides(s, "body_quarter_window_front_seals", "felt", [-6, 0, 34], ink(0x2b2621, beam(range(42.4, 55.7, 4).map((y): P3 => [mix(-16.7, -15.6, (y - 42) / 14), y, glassZ(y) - 0.1]), 0.45, 0.4)), { need: "Height of the front edge of the quarter window.", value: 3 });
