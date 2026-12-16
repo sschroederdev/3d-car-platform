@@ -1,0 +1,15 @@
+.car-field { border-top: 1px solid var(--rule-strong); padding: 12px 0 8px; }
+.car-field h2 { margin: 0 0 4px; }
+.car-field .where { margin: 0 0 8px; color: var(--ink-2); }
+.car-field input { max-width: 320px; font-family: var(--mono); text-transform: uppercase; }
+.car-field .status { font-size: 14px; color: var(--ink-3); margin: 6px 0; }
+.car-decoded { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 8px 0; }
+.car-decoded dt { color: var(--ink-3); }
+.car-decoded dd { margin: 0; }
+.car-decoded .note, .car-decoded .src { display: block; font-size: 13px; color: var(--ink-3); }
+.car-cert { font-size: 12px; font-weight: 600; margin-left: 8px; color: var(--ink-3); }
+.car-cert.inferred, .car-cert.unknown { color: var(--needle); }
+.car-affects { margin: 8px 0 0; padding-left: 20px; }
+.car-affects li { margin-bottom: 6px; }
+.car-affects .src { font-size: 13px; color: var(--ink-3); }
+.car-field details summary { cursor: pointer; color: var(--ink-3); font-size: 14px; }

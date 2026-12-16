@@ -1,0 +1,340 @@
+{
+  "id": "stefan-1954-ford",
+  "name": "Stefan's 1954 Ford",
+  "vehicle_id": "1954-ford",
+  "fields": [
+    {
+      "id": "serial",
+      "label": "Serial number",
+      "decoder": "serial",
+      "where": "Warranty plate on the driver's door hinge pillar. Old Cars Weekly says Ford moved it there in 1953, and a JEGS guide lists the driver's door pillar for 1952-54; no 1954 factory source found.",
+      "photo": "The whole warranty plate, straight on, in daylight or with a flash at an angle so the stamping casts a shadow.",
+      "value": null,
+      "affects": [
+        {
+          "part_ids": [
+            "engine_block_239",
+            "engine_cam_239",
+            "engine_heads_239",
+            "carburetor",
+            "distributor",
+            "fuel_pump_v8",
+            "fuel_pump_six",
+            "clutch_disc_v8",
+            "clutch_disc_six",
+            "cooling_water_pump_v8",
+            "cooling_water_pump_six",
+            "generator"
+          ],
+          "why": "The first letter is the engine: A for the 223 six, U for the 239 V8. These parts have separate six and V8 numbers.",
+          "source_ref": "Ford 7098-54 p.154 (scan PDF p.50) Ford 7098-54 p.157 (scan PDF p.51) Ford 7098-54 p.158 (scan PDF p.52)"
+        },
+        {
+          "part_ids": [
+            "body_windshield_seal_hardtop",
+            "body_roof_rail_seal_hardtop",
+            "body_door_seals_hardtop",
+            "body_vent_window_seals_hardtop",
+            "body_vent_window_back_edge_seals",
+            "body_door_glass_channel_lh",
+            "body_quarter_window_front_seals",
+            "body_quarter_window_lower_pad",
+            "body_quarter_window_anti_rattlers",
+            "body_door_quarter_anti_rattler_kit",
+            "body_interior_trim_screw_kit_victoria",
+            "fuel_tank",
+            "brake_rear_drum",
+            "susp_rear_leaf_spring",
+            "wheel"
+          ],
+          "why": "The fourth letter is the body (C Sunliner, F Skyliner, V Victoria, T Crestline Fordor, G Mainline or Customline sedan or coupe). Hardtop and convertible seals, wagon tank, brakes, springs and tires differ by body.",
+          "source_ref": "Ford 7098-54 p.151 (scan PDF p.48) Ford 7098-54 p.153 (scan PDF p.49) Ford 7098-54 p.157 (scan PDF p.51) https://www.oldcarsweekly.com/features/qa-kit-foster-april-10-2014"
+        }
+      ]
+    },
+    {
+      "id": "body_type",
+      "label": "Body type number",
+      "decoder": "body_type",
+      "where": "Warranty plate, next to the serial (for example 76B, 60F, 60B, 73C).",
+      "photo": "Same photo as the serial number.",
+      "value": null,
+      "affects": [
+        {
+          "part_ids": [
+            "body_windshield_seal_hardtop",
+            "body_roof_rail_seal_hardtop",
+            "body_door_seals_hardtop",
+            "body_vent_window_seals_hardtop",
+            "body_vent_window_back_edge_seals",
+            "body_door_glass_channel_lh",
+            "body_quarter_window_front_seals",
+            "body_quarter_window_lower_pad",
+            "body_quarter_window_anti_rattlers",
+            "body_door_quarter_anti_rattler_kit",
+            "body_interior_trim_screw_kit_victoria"
+          ],
+          "why": "Victoria (60B), Skyliner (60F) and Sunliner (76B) take the hardtop and convertible glass and door seals; sedans take other numbers.",
+          "source_ref": "https://cgfordparts.com/products/windshield-seal-52-54-pass-mercury-hardtop-convertible-ba-7603110-d https://cgfordparts.com/products/windshield-seal-52-54-pass-merc-coupe-sedan-wagon-with-groove-for-chrome-ba-7003110-f https://cgfordparts.com/products/door-seals-52-54-passenger-convertible-hardtop-ba-7620530-s"
+        },
+        {
+          "part_ids": [
+            "wheel"
+          ],
+          "why": "A Victoria or convertible with Fordomatic takes 7.10 x 15 tires at 24 and 21 psi; other cars take 6.70 x 15 at 26 and 23.",
+          "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)"
+        },
+        {
+          "part_ids": [
+            "fuel_tank",
+            "brake_rear_drum",
+            "susp_rear_leaf_spring"
+          ],
+          "why": "Ranch Wagon and Courier take a 19 gallon tank, 11 in brakes and a wagon rear spring.",
+          "source_ref": "Ford 7098-54 p.151 (scan PDF p.48) Ford 7098-54 p.153 (scan PDF p.49) Ford 7098-54 p.157 (scan PDF p.51)"
+        }
+      ]
+    },
+    {
+      "id": "paint",
+      "label": "Paint code",
+      "decoder": "paint",
+      "where": "Warranty plate. Two letters mean a two-tone.",
+      "photo": "Same photo as the serial number.",
+      "value": null,
+      "affects": [
+        {
+          "part_ids": [],
+          "why": "Original color for refinishing. No paint parts are in the data yet.",
+          "source_ref": "https://classiccars.com/listings/view/1926288/1954-ford-crestline-for-sale-in-morgantown-pennsylvania-19543"
+        }
+      ]
+    },
+    {
+      "id": "trim",
+      "label": "Trim code",
+      "decoder": "trim",
+      "where": "Warranty plate.",
+      "photo": "Same photo as the serial number.",
+      "value": null,
+      "affects": [
+        {
+          "part_ids": [],
+          "why": "Original upholstery. No trim parts are in the data yet.",
+          "source_ref": "https://classiccars.com/listings/view/1917178/1954-ford-crestline-for-sale-in-morgantown-pennsylvania-19543"
+        }
+      ]
+    },
+    {
+      "id": "production_date",
+      "label": "Production date code",
+      "decoder": "production_date",
+      "where": "Warranty plate: day, month letter, then a number (for example 13HDP470A).",
+      "photo": "Same photo as the serial number.",
+      "value": null,
+      "affects": [
+        {
+          "part_ids": [
+            "engine_cam_239",
+            "distributor",
+            "engine_block_239"
+          ],
+          "why": "V8 production moved from Dearborn to Cleveland during the 1954 model year, and the two blocks take different cams and distributor gears. The switch date is not known, so the date narrows it down but the engine itself settles it.",
+          "source_ref": "https://www.ford-trucks.com/forums/384545-1955-239-a-54-or-a-55-a.html"
+        }
+      ]
+    },
+    {
+      "id": "transmission",
+      "label": "Transmission",
+      "decoder": "transmission",
+      "where": "Tell us: 3-speed, overdrive (pull handle under the dash) or Fordomatic.",
+      "photo": "Not needed if you know it. Otherwise the shifter and the area under the dash left of the steering column.",
+      "value": null,
+      "affects": [
+        {
+          "part_ids": [
+            "distributor"
+          ],
+          "why": "V8 timing is 6 degrees before top center with Fordomatic and 3 with standard or overdrive.",
+          "source_ref": "Ford 7098-54 p.158 (scan PDF p.52)"
+        },
+        {
+          "part_ids": [
+            "fuel_pump_v8"
+          ],
+          "why": "The combination fuel pump with vacuum booster was standard with overdrive or Fordomatic.",
+          "source_ref": "Ford 7098-54 p.52 (scan PDF p.11)"
+        },
+        {
+          "part_ids": [
+            "clutch_disc_v8",
+            "clutch_disc_six",
+            "clutch_pressure_plate_v8"
+          ],
+          "why": "Only standard and overdrive cars have a clutch.",
+          "source_ref": "Ford 7098-54 p.155 (scan PDF p.50) Ford 7098-54 p.156 (scan PDF p.51)"
+        },
+        {
+          "part_ids": [
+            "carburetor"
+          ],
+          "why": "The V8 carburetor came in a standard transmission version (EBU-F) and a Fordomatic version (EBU-E).",
+          "source_ref": "https://over-drive-magazine.com/2025/10/06/1954-ford-cars-fact-sheet/"
+        },
+        {
+          "part_ids": [
+            "wheel"
+          ],
+          "why": "Victoria and convertible with Fordomatic take 7.10 x 15 tires.",
+          "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)"
+        },
+        {
+          "part_ids": [
+            "trans_fordomatic_flywheel",
+            "trans_torque_converter",
+            "trans_fordomatic_fluid"
+          ],
+          "why": "Fordomatic cars only: new for 1954 a flywheel assembly drives the converter, and the transmission takes Type A fluid.",
+          "source_ref": "Ford 7098-54 p.59 (scan PDF p.12) Ford 7098-54 p.62 (scan PDF p.14) Ford 7098-54 p.63 (scan PDF p.14)"
+        },
+        {
+          "part_ids": [
+            "trans_speedo_drive_gear_snap_ring"
+          ],
+          "why": "Overdrive cars only: the main shaft speedometer drive gear snap ring comes in four thicknesses.",
+          "source_ref": "Ford 7098-54 p.155 (scan PDF p.50)"
+        }
+      ]
+    },
+    {
+      "id": "engine_casting_number",
+      "label": "Engine block casting number",
+      "decoder": "casting_number",
+      "where": "Cast into the block. Cleveland blocks: side of the block above the oil filter. Dearborn blocks: near the distributor, above the generator. A forum post says a car 239 reads EBU on the left side of the block.",
+      "photo": "The casting number, with a flashlight held low so the raised letters cast shadows. Wire brush first if it is greasy.",
+      "value": null,
+      "affects": [
+        {
+          "part_ids": [
+            "engine_block_239",
+            "engine_cam_239",
+            "distributor",
+            "engine_heads_239",
+            "dist_v8_gear",
+            "engine_head_gasket_239"
+          ],
+          "why": "EBU is the 1954 car 239. An EBV, EBY or later block is a replacement engine and takes different cams, cam bearings and head gaskets.",
+          "source_ref": "https://www.jalopyjournal.com/forum/threads/y-block-engine-id-casting-numbers-fyi.789702/ https://en.wikipedia.org/wiki/Ford_Y-block_engine https://www.ford-trucks.com/forums/384545-1955-239-a-54-or-a-55-a.html"
+        }
+      ]
+    },
+    {
+      "id": "engine_casting_date",
+      "label": "Engine date code",
+      "decoder": "casting_date",
+      "where": "Stamped on the flat spot on top of the timing cover; a date is also cast into the side of the block near the starter.",
+      "photo": "Top of the timing cover, and the block next to the starter.",
+      "value": null,
+      "affects": [
+        {
+          "part_ids": [
+            "engine_block_239"
+          ],
+          "why": "A date after the plate's production date means the engine or timing cover was replaced.",
+          "source_ref": "https://www.ford-trucks.com/forums/384545-1955-239-a-54-or-a-55-a.html"
+        }
+      ]
+    },
+    {
+      "id": "engine_plant",
+      "label": "CF mark (Cleveland)",
+      "decoder": "engine_plant",
+      "where": "Top rear of the block near the distributor. Enter CF if it is there, NONE if not.",
+      "photo": "Top rear of the block around the distributor.",
+      "value": null,
+      "affects": [
+        {
+          "part_ids": [
+            "engine_cam_239",
+            "distributor",
+            "engine_heads_239",
+            "dist_v8_gear",
+            "engine_head_gasket_239"
+          ],
+          "why": "Dearborn 239s have a 13-tooth distributor gear and larger cam journals; Cleveland blocks take the later cam and 14-tooth gear. Head gaskets differ too.",
+          "source_ref": "https://www.ford-trucks.com/forums/384545-1955-239-a-54-or-a-55-a.html https://www.ford-trucks.com/forums/1102430-1954-239-ohv-engine-specs.html"
+        }
+      ]
+    },
+    {
+      "id": "distributor_tag",
+      "label": "Distributor ID",
+      "decoder": "distributor",
+      "where": "Stamped on the curved part of the distributor base (there is no casting number).",
+      "photo": "The stamped number on the base, cleaned.",
+      "value": null,
+      "affects": [
+        {
+          "part_ids": [
+            "distributor"
+          ],
+          "why": "Ford lists FAE-12127-A for the 1954 V8 and FAA-12127-C for the six. A forum post adds B4A-12127-A with a 14-tooth gear.",
+          "source_ref": "Ford 7098-54 p.158 (scan PDF p.52) https://www.ford-trucks.com/forums/1102430-1954-239-ohv-engine-specs.html"
+        }
+      ]
+    },
+    {
+      "id": "carburetor_id",
+      "label": "Carburetor ID",
+      "decoder": "carburetor",
+      "where": "EBU is cast into the float chamber; the venturi size (1 in on the EBU) is on the back of the carburetor. A letter may follow on a tag or stamping.",
+      "photo": "Both sides of the float bowl, the back of the carburetor, and any tag under a carburetor screw.",
+      "value": null,
+      "affects": [
+        {
+          "part_ids": [
+            "carburetor",
+            "fuel_pump_v8"
+          ],
+          "why": "Confirms the original carburetor and which transmission it was set up for.",
+          "source_ref": "Ford 7098-54 p.157 (scan PDF p.51) https://www.jalopyjournal.com/forum/posts/12721095/"
+        }
+      ]
+    },
+    {
+      "id": "axle_tag",
+      "label": "Rear axle tag",
+      "decoder": "axle_tag",
+      "where": "A small tag held by one of the axle cover or carrier bolts. Enter the ratio (3.90) or the tooth counts (39/10).",
+      "photo": "The tag, both sides if stamped on both.",
+      "value": null,
+      "affects": [
+        {
+          "part_ids": [
+            "axle_ring_gear_pinion"
+          ],
+          "why": "The ratio is set by the driving gear and pinion. It says whether the axle is original for the engine and transmission. The speedometer driven gear is not in the parts data yet.",
+          "source_ref": "https://over-drive-magazine.com/2025/10/06/1954-ford-cars-fact-sheet/"
+        }
+      ]
+    },
+    {
+      "id": "rocker_arm_photo",
+      "label": "Rocker arm, valve cover off",
+      "decoder": "photo",
+      "where": "Remove one valve cover.",
+      "photo": "One rocker arm and the shaft from the side, plus the adjusting screw end.",
+      "value": null,
+      "affects": [
+        {
+          "part_ids": [
+            "engine_rocker_arms_239"
+          ],
+          "why": "Confirms the rocker type for the valve lash walkthrough. A shaft put in upside down blocks its oil holes.",
+          "source_ref": "https://fordbarn.com/forum/showthread.php?p=2232836"
+        }
+      ]
+    }
+  ]
+}
