@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
@@ -270,6 +270,14 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
   const [inside, setInside] = useState(false);
   const goInside = () => { setInside(!inside); setSystem(""); setSelected(null); setExploded(false); setSeeThrough(false); };
   const pickSystem = (id: string) => { setSystem(id); setInside(false); setSelected(null); setSeeThrough(false); };
+  const selectionTitle = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const title = selectionTitle.current;
+    if (selected && title) {
+      title.focus({ preventScroll: true });
+      title.closest(".v3d-panel")?.scrollTo(0, 0);
+    }
+  }, [selected]);
   const frame = useMemo(() => (selected ? shown.filter((m) => physicalNode(m.name) === physicalNode(selected)) : shown), [shown, selected]);
   const part = selected ? partForNode(selected, vehicle.parts) : undefined;
   const { parts: basisOf } = MODELS[model], basis = selected ? basisOf?.[baseNode(selected)] : undefined;
@@ -320,7 +328,8 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
         <div aria-live="polite">
           {selected
             ? <>
-              <h2>{part ? <a href={href.part(part.id)}>{label(selected)}</a> : label(selected)}</h2>
+              <h2 ref={selectionTitle} tabIndex={-1}>{part ? <a href={href.part(part.id)}>{label(selected)}</a> : label(selected)}</h2>
+              <button type="button" onClick={() => setSelected(null)}>Clear selection</button>
               {basisOf && !part && <p>Shown for context. It is not in the parts list.</p>}
               {basisOf && <p>{basis?.sourced ? `Published: ${basis.sourced} The rest of the size and shape is estimated.`
                 : "Size and shape are estimated. No published figures were found."}</p>}
