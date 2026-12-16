@@ -146,11 +146,11 @@ const unit = (p: P3, q: P3): P3 => { const d = Math.hypot(q[0] - p[0], q[1] - p[
 export const glassEdge = (v: number): P3 => { const p = squareEdge(mix(V0, 1, v)), k = (1 - v) ** 2; return [p[0], p[1] + (B[1] - B0[1]) * k, p[2]]; };
 /** Where the roof paint would end before its start is turned to follow the corner. */
 const endLine = (s: number): P3 => { const p = squareEnd(s), e = squareEnd(0), k = (1 - s) ** 2; return [p[0] + (B[0] - e[0]) * k, p[1] + (B[1] - e[1]) * k, p[2] + (B[2] - e[2]) * k]; };
-/** Way the corner runs where it reaches the side: halfway between the glass edge and the end of the paint, so the molding over the corner and
- * down the paint edge turns without a step, and the glass edge, hidden under it, bends only a little. */
-const sideWay = (() => { const g = unit(B, glassEdge(0.01)), r = unit(B, endLine(0.01)); return unit([0, 0, 0], [g[0] + r[0], g[1] + r[1], g[2] + r[2]]); })();
+/** Way the corner runs where it reaches the side: along the glass edge, so the corner stays on the cabin surface and the glass meets the roof
+ * all the way round. The end of the paint leaves the corner the same way, so the molding over both turns down without a step. */
+const sideWay = unit(B, glassEdge(0.01));
 const sweepDown = (() => {
-  const a1 = squareTop(T0 + 0.01), ta = unit(A, onCabin(a1[0], a1[2])), tb = sideWay, c = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]), k = 0.7 * c, kb = 0.6 * c;
+  const a1 = squareTop(T0 + 0.01), ta = unit(A, onCabin(a1[0], a1[2])), tb = sideWay, c = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]), k = 0.75 * c, kb = 0.6 * c;
   const P: P3[] = [A, [A[0] + ta[0] * k, A[1] + ta[1] * k, A[2] + ta[2] * k], [B[0] - tb[0] * kb, B[1] - tb[1] * kb, B[2] - tb[2] * kb], B];
   return (s: number): P3 => { const w = [(1 - s) ** 3, 3 * s * (1 - s) ** 2, 3 * s * s * (1 - s), s ** 3], f = (i: number) => w.reduce((n, b, j) => n + b * P[j][i], 0); return [f(0), f(1), f(2)]; };
 })();
