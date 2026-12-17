@@ -296,59 +296,59 @@ Five sets of photos settle the most:
 | Country Squire tail gate trim rail (fibre glass) | Listed from the shop manual or the parts tables, with no published size yet. |
 | Country Squire trim rail oval head screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Country Squire tail gate trim blind sleeve nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power brake booster assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster vacuum check valve | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster vacuum hose to intake manifold | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster front body | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster rear body | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster diaphragm | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster clamp ring | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster clamp bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power brake booster clamp nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power brake booster diaphragm nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power brake booster push rod | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster diaphragm return spring | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster by-pass tube | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster by-pass tube ring | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster push rod bushing | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster push rod seal | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster push rod washer | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power brake booster snap ring | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power brake booster ring | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster lock washer | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power brake booster ring | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster bushing | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster valve assembly gasket | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster valve assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster control valve body | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster control valve diaphragm | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster control valve spring | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster spring | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster control valve lock washer | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power brake booster control valve screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power brake booster control valve nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power brake booster spacer | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster valve piston washer | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power brake booster valve piston assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster piston seal | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster air cleaner retainer | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster air filter | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster air screen | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster disc | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power brake booster washer | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power brake booster slave cylinder bleed screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power brake booster slave cylinder body | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster slave cylinder piston | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster slave cylinder cup | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster slave cylinder retainer | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster slave cylinder spring | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster end plug gasket | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster slave cylinder end plug | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power brake booster slave piston check valve | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster to mounting bracket bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power brake booster mounting bracket | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power brake booster control valve body bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
+| Power brake booster assembly | Only with power brakes. This car has manual brakes. |
+| Power brake booster vacuum check valve | Only with power brakes. This car has manual brakes. |
+| Power brake booster vacuum hose to intake manifold | Only with power brakes. This car has manual brakes. |
+| Power brake booster front body | Only with power brakes. This car has manual brakes. |
+| Power brake booster rear body | Only with power brakes. This car has manual brakes. |
+| Power brake booster diaphragm | Only with power brakes. This car has manual brakes. |
+| Power brake booster clamp ring | Only with power brakes. This car has manual brakes. |
+| Power brake booster clamp bolt | Only with power brakes. This car has manual brakes. |
+| Power brake booster clamp nut | Only with power brakes. This car has manual brakes. |
+| Power brake booster diaphragm nut | Only with power brakes. This car has manual brakes. |
+| Power brake booster push rod | Only with power brakes. This car has manual brakes. |
+| Power brake booster diaphragm return spring | Only with power brakes. This car has manual brakes. |
+| Power brake booster by-pass tube | Only with power brakes. This car has manual brakes. |
+| Power brake booster by-pass tube ring | Only with power brakes. This car has manual brakes. |
+| Power brake booster push rod bushing | Only with power brakes. This car has manual brakes. |
+| Power brake booster push rod seal | Only with power brakes. This car has manual brakes. |
+| Power brake booster push rod washer | Only with power brakes. This car has manual brakes. |
+| Power brake booster snap ring | Only with power brakes. This car has manual brakes. |
+| Power brake booster ring | Only with power brakes. This car has manual brakes. |
+| Power brake booster lock washer | Only with power brakes. This car has manual brakes. |
+| Power brake booster ring | Only with power brakes. This car has manual brakes. |
+| Power brake booster bushing | Only with power brakes. This car has manual brakes. |
+| Power brake booster valve assembly gasket | Only with power brakes. This car has manual brakes. |
+| Power brake booster valve assembly | Only with power brakes. This car has manual brakes. |
+| Power brake booster control valve body | Only with power brakes. This car has manual brakes. |
+| Power brake booster control valve diaphragm | Only with power brakes. This car has manual brakes. |
+| Power brake booster control valve spring | Only with power brakes. This car has manual brakes. |
+| Power brake booster spring | Only with power brakes. This car has manual brakes. |
+| Power brake booster control valve lock washer | Only with power brakes. This car has manual brakes. |
+| Power brake booster control valve screw | Only with power brakes. This car has manual brakes. |
+| Power brake booster control valve nut | Only with power brakes. This car has manual brakes. |
+| Power brake booster spacer | Only with power brakes. This car has manual brakes. |
+| Power brake booster valve piston washer | Only with power brakes. This car has manual brakes. |
+| Power brake booster valve piston assembly | Only with power brakes. This car has manual brakes. |
+| Power brake booster piston seal | Only with power brakes. This car has manual brakes. |
+| Power brake booster air cleaner retainer | Only with power brakes. This car has manual brakes. |
+| Power brake booster air filter | Only with power brakes. This car has manual brakes. |
+| Power brake booster air screen | Only with power brakes. This car has manual brakes. |
+| Power brake booster disc | Only with power brakes. This car has manual brakes. |
+| Power brake booster bolt | Only with power brakes. This car has manual brakes. |
+| Power brake booster washer | Only with power brakes. This car has manual brakes. |
+| Power brake booster slave cylinder bleed screw | Only with power brakes. This car has manual brakes. |
+| Power brake booster slave cylinder body | Only with power brakes. This car has manual brakes. |
+| Power brake booster slave cylinder piston | Only with power brakes. This car has manual brakes. |
+| Power brake booster slave cylinder cup | Only with power brakes. This car has manual brakes. |
+| Power brake booster slave cylinder retainer | Only with power brakes. This car has manual brakes. |
+| Power brake booster slave cylinder spring | Only with power brakes. This car has manual brakes. |
+| Power brake booster end plug gasket | Only with power brakes. This car has manual brakes. |
+| Power brake booster slave cylinder end plug | Only with power brakes. This car has manual brakes. |
+| Power brake booster slave piston check valve | Only with power brakes. This car has manual brakes. |
+| Power brake booster to mounting bracket bolt | Only with power brakes. This car has manual brakes. |
+| Power brake booster mounting bracket | Only with power brakes. This car has manual brakes. |
+| Power brake booster control valve body bolt | Only with power brakes. This car has manual brakes. |
 | Water outlet connection bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Water pump to cylinder block or front cover bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Radiator, 15 quart system | Listed from the shop manual or the parts tables, with no published size yet. |
