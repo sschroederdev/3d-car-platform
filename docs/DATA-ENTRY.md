@@ -122,18 +122,3 @@ Only for a model whose license you trust.
 4. Fix warnings: a node with no name or with several materials cannot be picked by name. Rename it or split it in Blender. To re-import, delete the `models.json` entry, the README section and the GLB first.
 5. Map nodes to parts. If a node name equals the part `id`, nothing to do. Otherwise set `geometry_node` on the part to the node name (CSV column, then `npm run import -- parts ...`, or edit the JSON). Use the bare name for a pair; `__rh` marks the right-hand twin. `npm test` fails if any `geometry_node` is missing from every model in `models.json`.
 6. Add the modifications you made in Blender to the README entry, then `npm run validate && npm test` and commit.
-
-## 8. Editing a model in the browser
-
-`#/edit` (Editor in the top bar) is a small Blender-style editor inside the app. It opens a GLB from your disk, edits it in the page, and saves a copy with Export GLB. Nothing is uploaded.
-
-- **Open:** Open GLB, or drop a file on the view. On `npm run dev` it starts with `local-models/crestline.glb` if you made one (section 7), else the stand-in car.
-- **Select:** click a piece in the view or a row under Scene. Select parent climbs the tree.
-- **Move, rotate, scale:** drag the gizmo. Keys as in Blender: G move, R rotate, S scale, H hide, X or Delete remove, Escape deselect.
-- **Split loose parts:** breaks one mesh into one mesh per connected piece (`name_1`, `name_2`..., largest first). Use it to pull a door handle or a lamp ring out of a merged trim mesh.
-- **Add roof:** copies the stand-in hardtop roof (`standin_body_roof`, shaped by eye like the rest of the stand-in) into the open file under `sys_body`. On the converted Sunliner, delete `standin_body_soft_top`, add the roof, then move and scale it to fit. It lands roughly in place because both files use the app axes in meters; a raw download in other units needs scaling first.
-- **Link to a part:** pick the part under Part, or use Link selected in the Parts graph. The node is renamed to the part id (or its `geometry_node`; `__rh`, then `__3`... if taken) and moved under `sys_<system>`, which is what the 3D viewer's names, highlight and exploded view read.
-- **Parts graph:** the car as system, then assembly (Ford basic-number group), then part, with each part's Ford number and the nodes linked to it. The counts show how much of the data has geometry.
-- **Export GLB:** downloads `<file>-edited.glb`, uncompressed. For a model you may publish, run it through `npm run import:model` (section 7). An edited copy of the downloaded Sunliner is still that model: keep it in `local-models/` (save it as `local-models/crestline.glb` to see it on the 3D page) and never commit it.
-
-There is no undo yet. Reopen the file to start over, and export before a risky step.
