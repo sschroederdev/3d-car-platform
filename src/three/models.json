@@ -160,9 +160,11 @@
       "brake_front_wheel_bearings__rh",
       "brake_front_wheel_bearings",
       "brake_front_backing_plate__rh",
-      "brake_front_backing_plate__steel__rh",
       "brake_front_backing_plate",
-      "brake_front_backing_plate__steel",
+      "brake_backing_plate_upper_nut__rh",
+      "brake_backing_plate_upper_nut",
+      "brake_backing_plate_lower_nut__rh",
+      "brake_backing_plate_lower_nut",
       "brake_front_baffle_gasket__rh",
       "brake_front_baffle_gasket",
       "brake_front_adjusting_hole_cover__rh",
@@ -223,10 +225,14 @@
       "standin_rear_backing_plate__steel__rh",
       "standin_rear_backing_plate",
       "standin_rear_backing_plate__steel",
+      "brake_rear_wheel_cylinder__rh",
+      "brake_rear_wheel_cylinder__steel__rh",
+      "brake_rear_wheel_cylinder__rubber__rh",
+      "brake_rear_wheel_cylinder",
+      "brake_rear_wheel_cylinder__steel",
+      "brake_rear_wheel_cylinder__rubber",
       "standin_rear_brake_hardware__rh",
-      "standin_rear_brake_hardware__rubber__rh",
       "standin_rear_brake_hardware",
-      "standin_rear_brake_hardware__rubber",
       "brake_parking_lever_clip__rh",
       "brake_parking_lever_clip",
       "standin_parking_brake_cable__rh",
@@ -859,6 +865,16 @@
         "need": "Outside diameter of the plate and a photo of its back.",
         "value": 2
       },
+      "brake_backing_plate_upper_nut": {
+        "sourced": "Two upper nuts, spindle to backing plate, 28-43 lb-ft: shop manual supplement, p. 152.",
+        "need": "Thread size of the upper bolts.",
+        "value": 3
+      },
+      "brake_backing_plate_lower_nut": {
+        "sourced": "Two lower nuts, spindle to backing plate, 70 lb-ft at least: shop manual supplement, p. 152.",
+        "need": "Thread size of the lower bolts.",
+        "value": 3
+      },
       "brake_front_baffle_gasket": {
         "need": "Trace of the old gasket on paper.",
         "value": 3
@@ -933,8 +949,13 @@
       "standin_rear_shoes": {
         "sourced": "Lining 10.84 x 1 3/4 x 3/16 in: shop manual supplement, p. 151."
       },
+      "brake_rear_wheel_cylinder": {
+        "sourced": "7/8 in bore: shop manual supplement, p. 151.",
+        "need": "Length of the cylinder body.",
+        "value": 3
+      },
       "standin_rear_brake_hardware": {
-        "sourced": "7/8 in wheel cylinder: shop manual supplement, p. 151. The rest follows the front brake.",
+        "sourced": "Follows the front brake.",
         "need": "Photo of a rear brake with the drum off.",
         "value": 1
       },
@@ -1627,9 +1648,6 @@
       "body_squire_tailgate_trim_rail": "Listed from the shop manual or the parts tables, with no published size yet.",
       "body_squire_trim_rail_screw": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "body_squire_tailgate_blind_sleeve_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "brake_rear_wheel_cylinder": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "brake_backing_plate_upper_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "brake_backing_plate_lower_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "brake_booster": "Listed from the shop manual or the parts tables, with no published size yet.",
       "brake_booster_vacuum_check_valve": "Listed from the shop manual or the parts tables, with no published size yet.",
       "brake_booster_hose": "Listed from the shop manual or the parts tables, with no published size yet.",

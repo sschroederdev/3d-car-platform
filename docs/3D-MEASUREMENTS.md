@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 717 parts in the list, 144 have a shape in the 3D model and 573 do not. 49 of the shapes are built to at least one published size. 32 follow a published description, with an estimated size. 63 are estimated from the parts around them. No shape is exact in every detail.
+Of 717 parts in the list, 147 have a shape in the 3D model and 570 do not. 50 of the shapes are built to at least one published size. 34 follow a published description, with an estimated size. 63 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -129,6 +129,8 @@ Five sets of photos settle the most:
 | Thermostat | Flange diameter. |
 | Bell housing (not in the parts list) | Photo of the clutch housing from below and from the left. |
 | Front hub | Overall length of the hub. |
+| Spindle to brake backing plate upper nuts | Thread size of the upper bolts. |
+| Spindle to brake backing plate lower nuts | Thread size of the lower bolts. |
 | Front brake baffle gasket | Trace of the old gasket on paper. |
 | Adjusting hole cover | Size of the slot in the backing plate. |
 | Front brake anchor pin | Diameter of the pin. |
@@ -140,6 +142,7 @@ Five sets of photos settle the most:
 | Wheel cylinder mounting hardware | Bolt size. |
 | Brake hose connector bolt | Thread size and length. |
 | Brake hose clip to frame | Photo of the bracket on the frame. |
+| Rear wheel cylinder, passenger car | Length of the cylinder body. |
 | Parking brake lever retainer clip | Photo of the parking brake lever on a rear shoe. |
 | Brake hose rear (not in the parts list) | Length of the hose between the frame and the axle. |
 | Front coil spring insulator | Thickness of the pad. |
@@ -293,9 +296,6 @@ Five sets of photos settle the most:
 | Country Squire tail gate trim rail (fibre glass) | Listed from the shop manual or the parts tables, with no published size yet. |
 | Country Squire trim rail oval head screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Country Squire tail gate trim blind sleeve nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Rear wheel cylinder, passenger car | Listed from the shop manual or the parts tables, with no published size yet. |
-| Spindle to brake backing plate upper nuts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Spindle to brake backing plate lower nuts | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Power brake booster assembly | Listed from the shop manual or the parts tables, with no published size yet. |
 | Power brake booster vacuum check valve | Listed from the shop manual or the parts tables, with no published size yet. |
 | Power brake booster vacuum hose to intake manifold | Listed from the shop manual or the parts tables, with no published size yet. |
