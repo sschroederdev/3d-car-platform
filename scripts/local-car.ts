@@ -8,7 +8,7 @@ import { ALL_EXTENSIONS, KHRMaterialsClearcoat } from "@gltf-transform/extension
 import { transformMesh } from "@gltf-transform/functions";
 import { externalUris } from "./glb-uris";
 import { optimizeGlb } from "./optimize-glb";
-import { pieces } from "../src/edit/split";
+import { pieces } from "./split-mesh";
 
 const OUT = "local-models/crestline.glb";
 type Vec3 = [number, number, number];
