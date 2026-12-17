@@ -216,8 +216,15 @@ function windshieldSeal() {
 }
 
 function rearWindowSeal() {
-  // Halfway between the inset pane (t = 0.99) and the opening.
-  const bead = windowBead((v, t) => rearGlassAt(v, t * 0.995), 0.44);
+  // Halfway between the inset pane (t = 0.99) and the opening, sunk behind the face of the glass so only a thin line of rubber shows
+  // between the glass and the molding over it, as on the car, instead of a round bead standing on the glass.
+  const inside = (v: number, t: number): P3 => {
+    const p = v3(rearGlassAt(v, t * 0.995)), e = 0.01, a = v3(rearGlassAt(Math.min(1, v + e), t * 0.995)).sub(v3(rearGlassAt(Math.max(0, v - e), t * 0.995)));
+    const b = v3(rearGlassAt(v, Math.min(1, t + e) * 0.995)).sub(v3(rearGlassAt(v, Math.max(-1, t - e) * 0.995))), n = a.cross(b).normalize();
+    if (n.dot(p.clone().sub(new THREE.Vector3(-20, 40, 0))) < 0) n.negate();
+    return p.addScaledVector(n, -0.2).toArray() as unknown as P3;
+  };
+  const bead = windowBead(inside, 0.28);
 
   // Above the lower post panel (49.4 in) the roof paint ends on a different
   // curve from the glass. Match their heights and tuck the lip under the molding.
