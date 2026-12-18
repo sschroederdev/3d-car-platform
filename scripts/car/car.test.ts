@@ -149,6 +149,9 @@ it("shows no daylight and no outside paint beside the seats, from the sill up to
   for (const k of [1, -1]) for (const eye of [[-7.9, 48, 0], [-17.7, 47.2, 7.9]] as const) for (const x of range(-50, 33, 30)) for (const y of [15, 20, 27, 34, 39, 41.6]) {
     if (x > 27 && y > 41) continue; // through the vent window, down onto the cowl
     const h = hits(walls, [eye[0], eye[1], k * eye[2]], [x - eye[0], y - eye[1], k * (32 - eye[2])])[0], at = `from ${eye} toward ${x}, ${y}, side ${k}`;
+    // The rear window wraps forward to the post, so near the belt behind it the view goes out through the glass, as on the car.
+    const glass = hits(["standin_body_rear_window"], [eye[0], eye[1], k * eye[2]], [x - eye[0], y - eye[1], k * (32 - eye[2])])[0];
+    if (glass && (!h || glass.distance < h.distance)) continue;
     expect(h, at).toBeDefined();
     const c = shape(h.object.name).getAttribute("color"), i = h.face!.a, paint = new Color(EXTERIOR);
     expect(Math.hypot(c.getX(i) - paint.r, c.getY(i) - paint.g, c.getZ(i) - paint.b), `${h.object.name} ${at}`).toBeGreaterThan(0.1);

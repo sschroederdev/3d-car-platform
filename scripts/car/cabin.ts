@@ -6,7 +6,7 @@
 // that has to follow the body shell are surfaces built here, because they take their shape from the functions in body.ts.
 import * as THREE from "three";
 import { C, ball, bothSides, box, crisp, cyl, deg, ink, lathe, mirror, part, pipe, skin, slab, solid, turn, type Geo, type P2, type P3 } from "./kit";
-import { GOLD, curve, mix, doorFront, doorRear, firewallX, flat, glassEdge, glassZ, header, rearBase, rearGlassAt, rearTop, railY, railZ, ridge, roofAt, sideZ, windowRear, windshieldBase } from "./body";
+import { GOLD, curve, doorFront, doorRear, firewallX, flat, glassEdge, glassZ, header, rearBase, rearGlassAt, rearTop, ridge, roofAt, sideZ, windowRear, windshieldBase } from "./body";
 import { INTERIOR } from "./colors";
 import { DASH_X } from "./layout";
 import { tone } from "./solidcraft/interior-parts";
@@ -251,18 +251,14 @@ function roof() {
   const bows = [0.006, 0.18, 0.34, 0.5, 0.62, 0.73, 0.83, 0.91, 0.995], U = stations(bows, 0.004, 0.03), V = [-1, ...range(-0.97, 0.97, 18), 1];
   const liner = (u: number, t: number, extra = 0): P3 => { const p = roofAt(u, t), i = Math.max(1, bows.findIndex((b) => b >= u - 1e-6)), a = bows[i - 1], b = bows[i], sag = 0.28 * Math.sin((Math.PI * (u - a)) / (b - a)); return [p[0], p[1] - 0.95 - (0.35 + sag * 0.6) * (1 - Math.abs(t) ** 3) + extra, p[2] * 0.985]; };
   part(s, "standin_cabin_headliner", "headliner", [0, 24, 0], [ink(LINER, skin(U.map((u) => V.map((t) => liner(u, t))))), ink(tone(0.55), ...bows.slice(1, -1).map((u) => pipe(V.filter((_, i) => i % 2 === 0).map((t) => liner(u, t, -0.03)), 0.07, 18, 4)))], { need: "Photo of the headliner, for its color and the number of seams.", value: 3 });
-  // Trim around the windshield, along the roof rails, over the rear posts and around the rear window.
+  // Trim on the windshield posts and around the rear window.
   const post = range(-0.07, 0.96, 6).map((v) => { const a = windshieldBase(1), b = header(1); return [a[0] + (b[0] - a[0]) * v - 1.3, a[1] + (b[1] - a[1]) * v - 0.2, a[2] + (b[2] - a[2]) * v - 1.1] as P3; });
   const lap = range(-0.07, 0.96, 6).map((v) => { const a = windshieldBase(0.95), b = header(0.95); return [a[0] + (b[0] - a[0]) * v - 0.75, a[1] + (b[1] - a[1]) * v, a[2] + (b[2] - a[2]) * v] as P3; });
   const section = (p: P3, i: number): P3[] => { const w = 1.9 - i * 0.1; return [lap[i], [p[0] + 0.2, p[1], p[2] - 0.75], [p[0] - 0.5, p[1], p[2] - 0.8], [p[0] - w, p[1], p[2] - 0.35], [p[0] - w - 0.1, p[1], p[2] + 0.5]]; };
-  const a = skin(post.map(section)), over = (line: (t: number) => P3, dx: number, dy: number, k: number, r: number, t1 = 0.96) => pipe(range(-t1, t1, 14).map((t): P3 => { const p = line(t); return [p[0] + dx, p[1] + dy, p[2] * k]; }), r, 28, 6);
-  const rail = pipe(range(17.6, -47.6, 12).map((x): P3 => [x, railY(x) - 1.0, railZ(x) - 1.35]), 0.5, 24, 6), side = range(0, 0.96, 8).map((v): P3 => { const p = glassEdge(v); return [p[0] + 0.9, p[1] - 0.1, p[2] - 1.0]; });
-  // One bead over the top of the rear window and down both sides, so it follows the round corners without a joint.
-  const top = range(-1, 1, 41).slice(1, -1).map((t): P3 => { const p = rearTop(t), w = Math.abs(t) ** 4; return [p[0] + mix(1.1, 0.9, w), p[1] + mix(-0.9, -0.1, w), mix(p[2] * 0.95, p[2] - Math.sign(t), w)]; });
-  const bead = pipe([...side.map(([x, y, z]): P3 => [x, y, -z]).reverse(), ...top, ...side], 0.45, 96, 6);
-  // Flange from the bead to just inside the edge of the rear glass.
+  const a = skin(post.map(section));
+  // Flange from the roof edge to just inside the edge of the rear glass.
   const flange = skin(range(0.02, 0.98, 12).map((v) => { const p = glassEdge(v), q = rearGlassAt(v, 0.972); return [[p[0] + 0.9, p[1] - 0.1, p[2] - 1.0], [q[0] + 0.55, q[1], q[2]]] as P3[]; }));
-  part(s, "standin_cabin_garnish", "interior", [0, 14, 0], [ink(INTERIOR, a, mirror(a)), ink(INTERIOR, over(header, -1.3, -0.75, 0.96, 0.6, 1), rail, mirror(rail), bead, flange, mirror(flange)), ink(INTERIOR, over(rearBase, 1.2, -0.35, 0.975, 0.5, 1))], { need: "Photo of the trim around the windshield from inside.", value: 3 });
+  part(s, "standin_cabin_garnish", "interior", [0, 14, 0], [ink(INTERIOR, a, mirror(a)), ink(INTERIOR, flange, mirror(flange))], { need: "Photo of the trim around the windshield from inside.", value: 3 });
   const sail = [0.03, 0.2, 0.4, 0.6, 0.8, 0.98].map((v) => range(-0.05, 1, 6).map((w): P3 => { const p = windowRear(v), q = glassEdge(v); return [p[0] + (q[0] - p[0]) * w, p[1] + (q[1] - p[1]) * w, p[2] + (q[2] - p[2]) * w - 0.95]; }));
   // Up into the round corner of the rear window, so no bare roof shows between the headliner and the trim.
   sail.unshift(range(-0.05, 1, 6).map((w): P3 => { const p = windowRear(0.03), q = glassEdge(0.03), c = rearTop(0.86), k = Math.max(0, w) ** 4; return [p[0] + (q[0] - p[0]) * w + (c[0] - q[0]) * k, p[1] + (q[1] - p[1]) * w + (c[1] - 0.6 - q[1]) * k, p[2] + (q[2] - p[2]) * w + (c[2] - q[2]) * k - 0.95]; }));
