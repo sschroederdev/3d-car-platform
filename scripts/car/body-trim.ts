@@ -3,7 +3,7 @@
 // Widths, bumper heights and overhangs are from Ford's 1954 sheet. The rest is estimated from photos. None of it comes from another 3D model.
 import * as THREE from "three";
 import { C, bothSides, box, cyl, beam, deg, entries, flip, fuse, ink, lathe, mirror, move, notModeled, part, pipe, skin, soft, solid, spring, turn, v3, type Geo, type P2, type P3 } from "./kit";
-import { DARK, FRONT_OPENING, REAR_OPENING, between, bottom, curve, doorFront, doorRear, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, mix, noseX, onSide, quarterGlassEdge, railY, railZ, range, rearBase, rearGlassAt, rearTop, roofEnd, sideZ, ventOutline, windowRear, windshieldAt, windshieldBase } from "./body";
+import { DARK, FRONT_OPENING, REAR_OPENING, between, bottom, curve, doorFront, doorRear, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, mix, noseX, onSide, quarterGlassEdge, railY, railZ, range, rearBase, rearGlassAt, rearTop, roofEnd, sideZ, toCabin, ventOutline, windowRear, windshieldAt, windshieldBase } from "./body";
 
 const s = "body";
 /** Grille lamps, from photos: center of the right parking lamp at the front edge of its ring, and the front of the ring in the middle. */
@@ -93,20 +93,20 @@ function brightwork() {
   const upright = (low: number, high: number, w: number) => sweep(range(0, 1, 6).map((t): P3 => { const x = mix(low, high, t), y = mix(42, railY(high) - 0.4, t); return [x, y, glassZ(y)]; }), () => [0, 0.36, 1], [[-w / 2, -0.15], [-w / 2, 0.16], [-w / 2 + 0.1, 0.26], [w / 2 - 0.1, 0.26], [w / 2, 0.16], [w / 2, -0.15]]);
   const vent = ([[28.9, 42.4], [25.2, 46.9], [21.5, 51.4], [17.9, 55.8]] as P2[]).map(([x, y]): P3 => [x, y, glassZ(y)]);
   // Wide molding with three bands: from the quarter window up the end of the roof paint, then over the rear window to the middle of the car.
-  const bands = ribs([[-0.15, 0.5, 0.26], [0.5, 1.08, 0.2], [1.08, 1.75, 0.26]]), end = [...range(1, 0, 26).map(roofEnd), ...range(0, 1, 34).slice(1).map((q) => rearTop(1 - q * q))];
-  const frame = end.map((p, i) => {
+  const bands = ribs([[-0.15, 0.5, 0.26], [0.5, 1.08, 0.2], [1.08, 1.75, 0.26]]), dense = [...range(1, 0, 200).map(roofEnd), ...range(0, 1, 400).slice(1).map((q) => rearTop(1 - q))];
+  // Evenly spaced along the edge, since the corner and the line across the top run at different speeds in t.
+  const run = dense.map((_, i) => (i ? length(dense[i - 1], dense[i]) : 0)).map(((sum) => (l: number) => (sum += l))(0)), end = range(0, run[run.length - 1], 110).map((l) => { const i = Math.max(1, run.findIndex((r) => r >= l)); return between(dense[i - 1], dense[i], (l - run[i - 1]) / Math.max(1e-9, run[i] - run[i - 1])); });
+  // Each band lies on the cabin surface as drawn, not on the tessellated roof, so the facets and loft seams of the roof sheet put no
+  // waves in it. The frame turns smoothly along the edge.
+  // Where the roof meets the side behind the quarter window the surface has a fold; each line of the profile is then relaxed along the
+  // molding a few times, so it rounds that fold instead of kinking over it.
+  const rows = end.map((p, i) => {
     const d = v3(end[Math.min(i + 1, end.length - 1)]).sub(v3(end[Math.max(i - 1, 0)])).normalize(), n = new THREE.Vector3(0, p[1] - 36, p[2]).normalize(), e = n.clone().cross(d).normalize();
     if (e.x < 0) e.negate();
-    // How far the roof skin lies above or below a straight line out from the edge.
-    const rise = (u: number) => { const q = v3(p).addScaledVector(e, u), from = q.clone().addScaledVector(n, 6), h = spot("standin_body_roof", from.toArray() as unknown as P3, n.clone().negate().toArray() as unknown as P3); return h ? h.p.sub(q).dot(n) : 0; };
-    return { p, n, e, a: rise(0.5), b: rise(1.6) };
+    return bands.map(([u, lift]) => v3(toCabin(v3(p).addScaledVector(e, u).toArray() as unknown as P3)).addScaledVector(n, lift));
   });
-  // Averaged over the few inches around each point, so a crease in the skin under the molding, or the seam where the roof sheets meet, does not put a step in it.
-  const near = (i: number, k: "a" | "b") => { let s = 0, w = 0; for (const f of frame) { const q = frame[i].p, c = Math.max(0, 1 - Math.hypot(f.p[0] - q[0], f.p[1] - q[1], f.p[2] - q[2]) / 2); s += f[k] * c; w += c; } return s / w; };
-  const wide = molding(frame.map(({ p, n, e }, i) => {
-    const a = near(i, "a"), b = near(i, "b");
-    return bands.map(([u, lift]) => v3(p).addScaledVector(e, u).addScaledVector(n, a + ((b - a) * (u - 0.5)) / 1.1 + lift).toArray() as unknown as P3);
-  }), [-0.3, 0.6, 0.8]);
+  for (let pass = 0; pass < 30; pass++) for (let k = 0; k < bands.length; k++) { const was = rows.map((r) => r[k].clone()); for (let i = 1; i < rows.length - 1; i++) rows[i][k].copy(was[i - 1]).add(was[i + 1]).multiplyScalar(0.25).addScaledVector(was[i], 0.5); }
+  const wide = molding(rows.map((r) => r.map((q) => q.toArray() as unknown as P3)), [-0.3, 0.6, 0.8]);
   // Chrome over the panel at the foot of the post.
   const sheet = entries.find((e) => e.name === "standin_body_roof_post__rh")!.geometry.clone(), up = sheet.getAttribute("position"), un = sheet.getAttribute("normal");
   for (let i = 0; i < up.count; i++) up.setXYZ(i, up.getX(i) + un.getX(i) * 0.05, up.getY(i) + un.getY(i) * 0.05, up.getZ(i) + un.getZ(i) * 0.05);

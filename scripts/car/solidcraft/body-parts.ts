@@ -1,7 +1,7 @@
 // SolidCraft designs for the body shell. Every panel is sheet metal with real thickness, lofted through stations of the master surface in
 // ../body.ts and cut along the panel gaps read off photos. Sizes without a source there are estimates.
 import { C } from "../kit";
-import { BELT, DARK, DOOR_BOTTOM, FRONT_OPENING, HEADLAMP, INNER_MARK, NOSE_R, NOSE_X, PAINT_MARK as PAINT, REAR_OPENING, ROOF_MARK as ROOF, TAILLAMP, TAILLAMP_R, TAIL_R, YS_STEP, between, curve, doorFront, doorRear, firewallX, floorAt, glassEdge, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, lower, mix, noseX, quarterGlassEdge, railY, railZ, range, rearBase, rearGlassAt, rearTop, roofEnd, roofOver, section, sideZ, ventOutline, windowRear, windshieldAt, windshieldBase } from "../body";
+import { BELT, DARK, DOOR_BOTTOM, FRONT_OPENING, HEADLAMP, INNER_MARK, NOSE_R, NOSE_X, PAINT_MARK as PAINT, REAR_OPENING, ROOF_MARK as ROOF, TAILLAMP, TAILLAMP_R, TAIL_R, YS_STEP, between, cabinY, curve, doorFront, doorRear, firewallX, floorAt, glassEdge, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, lower, mix, noseX, quarterGlassEdge, railY, railZ, range, rearBase, rearGlassAt, rearTop, roofEnd, roofOver, section, sideZ, ventOutline, windowRear, windshieldAt, windshieldBase } from "../body";
 import { WHEEL_Y, XF, XR } from "../layout";
 import { Design, arc, at, dir, mm, type P2, type P3 } from "./sc";
 
@@ -251,8 +251,8 @@ function cowl() {
 
 /** Cross section of the cabin at x: the roof down to the drip rail, then the leaning side. */
 const cabin = (x: number): P2[] => {
-  const zr = railZ(x), yr = railY(x);
-  return [...range(0, 0.9, 18), ...range(0.91, 1, 12)].map((a): P2 => [zr * a, roofOver(x, zr * a)]).concat(range(0, 1, 14).slice(1).map((k): P2 => [mix(zr, 31.2, k ** 0.92), mix(yr, 41.5, k)]));
+  const zr = railZ(x);
+  return [...range(0, 0.9, 18), ...range(0.91, 1, 12)].map((a): P2 => [zr * a, roofOver(x, zr * a)]).concat(range(0, 1, 14).slice(1).map((k): P2 => { const z = mix(zr, 31.2, k ** 0.92); return [z, cabinY(x, z)]; }));
 };
 const AXIS = 40, RAIL = 57.6;
 const angle = (z: number, y: number) => (Math.atan2(z, y - AXIS) * 180) / Math.PI;
@@ -403,8 +403,14 @@ function windshield() {
   rows(d, "Glass", C.glass, windshieldAt, range(0, 1, 8), WIDE, GLASS);
   return d;
 }
+/** Points along a line at shares of its length. */
+const byLength = (pts: P2[], at: number[]): P2[] => {
+  const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  return at.map((f) => { const l = f * L[L.length - 1]; let i = 1; while (i < L.length - 1 && L[i] < l) i++; const k = (l - L[i - 1]) / Math.max(1e-9, L[i] - L[i - 1]); return [mix(pts[i - 1][0], pts[i][0], k), mix(pts[i - 1][1], pts[i][1], k)]; });
+};
 function rearWindow() {
   const d = new Body(0.4);
+  // Points are spaced along each station, closer toward the top, where the glass turns out of the roof's plane.
   // Stations stand on lines out from the roof's axis, like the roof's own, so the round top corners keep their shape: a flat row across
   // the glass would have to squash them into its plane.
   const g = (v: number, t: number) => rearGlassAt(v, t * 0.99), of = (p: P3) => angle(p[2], p[1]), end = (v: number) => of(g(v, 1));
@@ -412,7 +418,8 @@ function rearWindow() {
   const vFrom = (a: number) => { if (a <= end(0)) return 0; let lo = 0, hi = 1; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (end(m) < a) lo = m; else hi = m; } return hi; };
   const station = (a: number): [Plane, P2[]] => {
     const r = (a * Math.PI) / 180, k = Math.abs(a), v0 = vFrom(k);
-    return [{ o: [0, AXIS, 0], u: [1, 0, 0], v: [0, Math.cos(r), Math.sin(r)] }, range(v0, 1, 16).map((v): P2 => { const p = g(v, tAt(v, k)); return [p[0], Math.hypot(p[2], p[1] - AXIS)]; })];
+    const dense = range(v0, 1, 90).map((v): P2 => { const p = g(v, tAt(v, k)); return [p[0], Math.hypot(p[2], p[1] - AXIS)]; });
+    return [{ o: [0, AXIS, 0], u: [1, 0, 0], v: [0, Math.cos(r), Math.sin(r)] }, byLength(dense, range(0, 1, 18).map((s) => s ** 1.4))];
   };
   // Carry the last section under the gasket without collapsing it to a point.
   const A = [...range(0, 40, 5), ...range(42.5, end(1) - 1.5, 17), end(1) - 0.35], all = [...A.slice(1).reverse().map((a) => -a), ...A];
