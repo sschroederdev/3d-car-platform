@@ -2,7 +2,7 @@ import { Box3, Color, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } 
 import { expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import models from "../../src/three/models.json";
-import { body, doorFront, doorRear, glassZ, mix, range, rearGlassAt, ventOutline, windshieldAt } from "./body";
+import { body, doorFront, doorRear, glassZ, mix, quarterGlassEdge, range, rearGlassAt, ventOutline, windshieldAt } from "./body";
 import { trim } from "./body-trim";
 import { cabin } from "./cabin";
 import { EXTERIOR } from "./colors";
@@ -64,7 +64,8 @@ it("seats both faces of the side glass in the roof rail seals", () => {
     const seal = ["body_roof_rail_seal_hardtop" + side];
     for (const pane of ["vent", "door", "quarter"]) {
       const edge = corners("standin_body_" + pane + "_glass" + side)
-        .filter(([x, y]) => y > 55 || (pane === "quarter" && x < -17 && y > 42.1));
+        // Only the outline: the curved corner of the quarter pane also has points inside its face.
+        .filter(([x, y]) => y > 55 || (pane === "quarter" && x < -17 && y > 42.1 && range(0, 1, 200).some((v) => { const [ex, ey] = quarterGlassEdge(v); return Math.hypot(ex - x, ey - y) < 0.3; })));
       expect(edge.length).toBeGreaterThan(0);
       for (const [x, y, z] of edge) {
         const crossings = hits(seal, [x, y, z - 1], [0, 0, 1]);

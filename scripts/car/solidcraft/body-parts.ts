@@ -1,7 +1,7 @@
 // SolidCraft designs for the body shell. Every panel is sheet metal with real thickness, lofted through stations of the master surface in
 // ../body.ts and cut along the panel gaps read off photos. Sizes without a source there are estimates.
 import { C } from "../kit";
-import { BELT, DARK, DOOR_BOTTOM, FRONT_OPENING, HEADLAMP, INNER_MARK, NOSE_R, NOSE_X, PAINT_MARK as PAINT, REAR_OPENING, ROOF_MARK as ROOF, TAILLAMP, TAILLAMP_R, TAIL_R, YS_STEP, between, curve, doorFront, doorRear, firewallX, floorAt, glassEdge, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, lower, mix, noseX, quarterGlassEdge, railY, railZ, range, rearBase, rearGlassAt, rearTop, roofEnd, roofOver, section, sideZ, ventOutline, windowRear, windshieldAt, windshieldBase } from "../body";
+import { BELT, DARK, PAINT_END, atHeight, DOOR_BOTTOM, FRONT_OPENING, HEADLAMP, INNER_MARK, NOSE_R, NOSE_X, PAINT_MARK as PAINT, REAR_OPENING, ROOF_MARK as ROOF, TAILLAMP, TAILLAMP_R, TAIL_R, YS_STEP, between, curve, doorFront, doorRear, firewallX, floorAt, glassEdge, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, lower, mix, noseX, quarterGlassEdge, railY, railZ, range, rearBase, rearGlassAt, rearTop, roofEnd, roofOver, section, sideZ, ventOutline, windowRear, windshieldAt, windshieldBase } from "../body";
 import { WHEEL_Y, XF, XR } from "../layout";
 import { Design, arc, at, dir, mm, type P2, type P3 } from "./sc";
 
@@ -266,24 +266,26 @@ const reach = (x: number, a: number) => {
 const crossing = (pts: P3[], a: number) => { const l = pts.map((p): P2 => [angle(p[2], p[1]), p[0]]), i = l.findIndex((p) => p[0] >= a); if (i === 0) return l[0][1]; if (i < 0) return l[l.length - 1][1]; return mix(l[i - 1][1], l[i][1], (a - l[i - 1][0]) / (l[i][0] - l[i - 1][0])); };
 
 function roof() {
-  const d = new Body(), S = range(0, 1, 40), front = S.map(header), back = [...S.map(rearTop), ...S.slice(1).map(roofEnd)], post = S.map(windowRear);
+  const d = new Body(), S = range(0, 1, 40), front = S.map(header), post = S.map(windowRear);
+  // Back edge of the paint: over the rear window, down the front edge of its opening to the chrome panel, then across the post.
+  const top = glassEdge(0)[1], vEnd = (top - PAINT_END) / (top - glassEdge(1)[1]), back = [...S.map(rearTop), ...range(0, vEnd, 6).slice(1).map(glassEdge), ...S.slice(1).map(roofEnd)];
   const along = (a: number, x0: number, x1: number, n: number): [Plane, P2[]] => { const r = (a * Math.PI) / 180, k = Math.abs(a); return [{ o: [0, AXIS, 0], u: [1, 0, 0], v: [0, Math.cos(r), Math.sin(r)] }, range(0, 1, n).map((t): P2 => { const x = mix(x0, x1, t < 0.5 ? t ** 1.15 * 2 ** 0.15 : t); return [x, reach(x, k)]; })]; };
   const A = [...range(0, 30, 6), ...range(34, 50, 5), 52, 54, 56, RAIL], all = [...A.slice(1).reverse().map((a) => -a), ...A];
   d.sheet("Roof", ROOF, all.map((a) => along(a, crossing(front, Math.abs(a)), crossing(back, Math.abs(a)), 26)), SHEET);
   // The front edge turns down to the windshield opening.
   const brow = range(-1, 1, 40).map((t) => { const h = header(t); return { h, y: roofOver(h[0], h[2] * 0.999) - 0.03 }; });
   d.strip("Header", ROOF, brow.map(({ h, y }): P3 => [h[0] - 0.03, y, h[2]]), DOWN, ([x, y, z]) => { const h = brow.find((b) => b.h[2] === z && b.h[0] - 0.03 === x)!.h; return Math.max(0.2, y - h[1] + 0.1); });
-  const P = range(RAIL, angle(roofEnd(1)[2], roofEnd(1)[1]) - 1.2, 12);
+  const P = range(RAIL, angle(roofEnd(0)[2], roofEnd(0)[1]) - 0.2, 14);
   for (const k of [-1, 1]) {
     d.sheet(`Post${k}`, ROOF, P.map((a) => along(k * a, crossing(post, a), crossing(back, a), 10)), SHEET);
-    d.strip(`Rail${k}`, ROOF, range(18.2, -15.4, 12).map((x): P3 => { const r = (RAIL * Math.PI) / 180, q = reach(x, RAIL); return [x, AXIS + q * Math.cos(r) + 0.02, k * q * Math.sin(r)]; }), () => [0, -0.2, k], 0.42);
+    d.strip(`Rail${k}`, ROOF, range(18.2, windowRear(0)[0] - 0.4, 16).map((x): P3 => { const r = (RAIL * Math.PI) / 180, q = reach(x, RAIL); return [x, AXIS + q * Math.cos(r) + 0.02, k * q * Math.sin(r)]; }), () => [0, -0.2, k], 0.42);
   }
   return d;
 }
-/** Panel under the painted roof, at the foot of the rear post. */
+/** Panel under the painted roof, at the foot of the rear post, between the quarter window and the rear window. The chrome cover is made from it. */
 function roofPost() {
-  const d = new Body(), S = range(0, 1, 60), at = (f: (t: number) => P3, y: number) => { const l = S.map(f), i = l.findIndex((p) => p[1] <= y); return i < 1 ? l[Math.max(0, i)] : between(l[i - 1], l[i], (l[i - 1][1] - y) / (l[i - 1][1] - l[i][1])); };
-  d.sheet("Panel", PAINT, range(BELT, 49.4, 10).map((y) => { const a = y < 45.2 ? at(windowRear, y) : at(roofEnd, y), b = at(glassEdge, y); return [Y(y), range(0, 1, 4).map((k): P2 => { const p = between(a, b, k); return [p[2] + 0.2 * Math.sin(Math.PI * k), p[0]]; })]; }), -SHEET);
+  const d = new Body();
+  d.sheet("Panel", PAINT, range(BELT, PAINT_END + 0.15, 10).map((y) => { const a = atHeight(windowRear, y), b = atHeight(glassEdge, y); return [Y(y), range(0, 1, 4).map((k): P2 => { const p = between(a, b, k); return [mix(a[2], b[2], k) + 0.15 * Math.sin(Math.PI * k), p[0]]; })]; }), -SHEET);
   return d;
 }
 
