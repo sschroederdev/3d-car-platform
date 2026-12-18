@@ -307,12 +307,12 @@ const lidHole = (grow: number): [Plane, Edge[]] => {
 
 function rearPanel() {
   const d = new Body(), yc = curve([-44, 41.7], [-56, 42.4], [-65.5, 42.9], [-69.6, 42.5], [-74, 42.1], [-79, 41.3]), [plane, hole] = lidHole(0.13);
-  d.sheet("Deck", PAINT, range(-44.5, -78.5, 18).map((x) => [X(x), range(1, -1, 30).map((t): P2 => [(innerZ(x) + 0.05) * t, mix(yc(x), innerY(x) - 0.02, Math.abs(t) ** 2.3)])]), SHEET);
+  d.sheet("Deck", PAINT, range(-40.2, -78.5, 20).map((x) => [X(x), range(1, -1, 30).map((t): P2 => [(innerZ(x) + 0.05) * t, mix(yc(x), innerY(x) - 0.02, Math.abs(t) ** 2.3)])]), SHEET);
   const sill = range(-1, 1, 26).map((t): P2 => { const p = rearBase(t * 0.998); return [p[2], p[0] - 0.15]; });
   d.cut("Deck", Y(0), [sill, ...join(sill[26], [34, -40], [-34, -40], sill[0])], 36, 12);
   d.cut("Deck", plane, hole, -12, 24);
   // The front edge of the deck turns up to the rear window opening.
-  const foot = range(-0.97, 0.97, 30).map((t) => { const p = rearBase(t), x = p[0] - 0.16; return { top: p[1], p: [x, mix(yc(x), innerY(x), Math.min(1, Math.abs(p[2]) / innerZ(x)) ** 2.3) - 0.06, p[2]] as P3 }; });
+  const foot = range(-0.995, 0.995, 40).map((t) => { const p = rearBase(t), x = p[0] - 0.16; return { top: p[1], p: [x, mix(yc(x), innerY(x), Math.min(1, Math.abs(p[2]) / innerZ(x)) ** 2.3) - 0.06, p[2]] as P3 }; });
   d.strip("WindowSill", PAINT, foot.map((f) => f.p), () => [0, 1, 0], ([, y, z]) => Math.max(0.15, foot.find((f) => f.p[2] === z)!.top - y));
   // Between the fenders below the lid. It wraps around the rear corners to meet the quarter panels.
   const xc = curve([12.8, -96.3], [14, -96.8], [18, -97.2], [22, -96.7], [26.9, -95.9], [31.4, -95.6], [34.5, -94.4], [35.6, -93.5]), edge = curve([12.8, -95.6], [14, -96.1], [18, -96.5], [22, -95.9], [27, -94.8], [31.4, -94.5], [34.3, -93.4], [35.6, -92.4]), ridge = curve([12.8, -96.2], [15, -97.1], [19, -97.2], [22, -96.6], [26.5, -95.5], [30, -94.9], [35.6, -94.6]);
