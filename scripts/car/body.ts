@@ -119,14 +119,17 @@ const along = (pts: P3[]): ((t: number) => P3) => { const f = [0, 1, 2].map((k) 
 export const windowRear = along([[-15, 56.2, 25.6], [-20, 55.7, 25.8], [-25, 54.5, 26.5], [-29.3, 51.8, 27.7], [-33, 48, 29], [-35.7, 44.6, 30.2], [-37.6, 41.9, 31]]);
 const squareEdge = along([[-48.8, 56.2, 22.5], [-46.6, 54.5, 24.2], [-44.2, 52.2, 26], [-41.9, 49.8, 27.6], [-41.2, 47.6, 28.7], [-43, 44.8, 29.7], [-47.4, 41.9, 30.4]]);
 const squareEnd = along([[-48.8, 56.2, 22.5], [-45.6, 53.7, 25], [-42.4, 51, 27.1], [-39.2, 48.4, 28.7], [-35.6, 45.2, 30]]);
-// The roof rolls over into the rear window. Over the last ROLL inches it comes down to the window's level top edge (EDGE_Y, as drawn before),
+// The roof rolls over into the rear window. Over the last ROLL inches it comes down to the top edge of the window (EDGE below),
 // and across the middle its fall steepens to about the glass's own slope, so roof and glass read as one curve. Shape by eye from photos, not measured.
-const ROLL = 14, EDGE_Y = 56.2, ROLL_SLOPE = 0.42;
-/** Where the rear window's top edge would cross a line along the car, before its corners are rounded. */
-const edgeX = (z: number) => -54 + 5.2 * Math.min(1, Math.abs(z) / 22.5) ** 2.6;
+const ROLL = 14, ROLL_SLOPE = 0.42;
+// Where the top edge of the rear window lies, as x and height for a distance from the center: the straight run across the top and the
+// start of the round corners below (rearTop), sampled. The roof comes down to this line, so it meets the glass along the whole edge.
+// An earlier guess put the edge up to 0.6 in ahead of the glass in the corners: the roof dipped there and the molding over it waved.
+const EDGE: P3[] = [[0.00, -54.00, 56.20], [2.25, -53.99, 56.20], [4.50, -53.92, 56.20], [6.75, -53.77, 56.20], [9.00, -53.52, 56.20], [11.25, -53.14, 56.20], [13.50, -52.62, 56.20], [15.14, -52.18, 56.20], [16.56, -51.79, 56.22], [17.80, -51.45, 56.23], [18.86, -51.14, 56.24], [19.76, -50.86, 56.23], [20.53, -50.60, 56.22], [21.17, -50.35, 56.18], [21.70, -50.09, 56.12], [22.15, -49.83, 56.02], [22.53, -49.56, 55.89], [22.85, -49.25, 55.72]];
+const edgeX = curve(...EDGE.map(([z, x]): P2 => [z, x])), edgeY = curve(...EDGE.map(([z, , y]): P2 => [z, y]));
 const roofBase = (x: number, z: number) => railY(x) + (roofY(x) - railY(x)) * (1 - Math.min(1, Math.abs(z) / railZ(x)) ** 2.5) ** 0.72;
 const rollOver = (x: number, z: number) => {
-  const e = edgeX(z), u = clamp((x - e) / ROLL), w = 1 - ease((Math.abs(z) - 9) / 9), drop = roofBase(e, z) - EDGE_Y;
+  const a = Math.abs(z), e = edgeX(a), u = clamp((x - e) / ROLL), w = 1 - ease((a - 12) / 11), drop = roofBase(e, z) - edgeY(a);
   return -drop * (2 * u ** 3 - 3 * u ** 2 + 1) + w * ROLL * ROLL_SLOPE * (u ** 3 - 2 * u ** 2 + u);
 };
 /** Roof height at a place, between the drip rails. */
@@ -140,6 +143,13 @@ const cabinY = (x: number, z: number) => {
 // heading the way each line runs where it meets them. Both ends lie on the cabin surface, so the roof ends on the edge without a lip.
 // Radius by eye from photos, not measured.
 const onCabin = (x: number, z: number): P3 => [x, cabinY(x, z), z];
+/** Nearest point of the cabin surface seen from a line along the car 36 in up: out from that line through p. Trim that lies on the roof uses it. */
+export const toCabin = (p: P3): P3 => {
+  const a = Math.atan2(Math.abs(p[2]), p[1] - 36), at = (r: number): P3 => [p[0], 36 + r * Math.cos(a), (p[2] < 0 ? -1 : 1) * r * Math.sin(a)];
+  let lo = 5, hi = 45;
+  for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2, q = at(m); if (q[1] < cabinY(q[0], q[2])) lo = m; else hi = m; }
+  return at((lo + hi) / 2);
+};
 const T0 = 0.6, V0 = 0.35, A0 = squareTop(T0), A = onCabin(A0[0], A0[2]), B0 = squareEdge(V0), B = onCabin(B0[0], B0[2]);
 const unit = (p: P3, q: P3): P3 => { const d = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]); return [(q[0] - p[0]) / d, (q[1] - p[1]) / d, (q[2] - p[2]) / d]; };
 /** Side edge of the rear window glass, from the end of the round corner (0) down to the belt (1). */
@@ -160,7 +170,9 @@ export const rearTop = (t: number): P3 => { const a = Math.abs(t); if (a <= T0) 
  * It leaves the corner the way the corner runs, then settles onto its own line. */
 export const roofEnd = (s: number): P3 => {
   const p = endLine(s), h = 0.01, q = endLine(h), v = Math.hypot(q[0] - B[0], q[1] - B[1], q[2] - B[2]) / h, f = s * (1 - s) ** 2;
-  return [p[0] + (sideWay[0] * v - (q[0] - B[0]) / h) * f, p[1] + (sideWay[1] * v - (q[1] - B[1]) / h) * f, p[2] + (sideWay[2] * v - (q[2] - B[2]) / h) * f];
+  const r: P3 = [p[0] + (sideWay[0] * v - (q[0] - B[0]) / h) * f, p[1] + (sideWay[1] * v - (q[1] - B[1]) / h) * f, p[2] + (sideWay[2] * v - (q[2] - B[2]) / h) * f];
+  // Laid onto the cabin surface (it stood up to 0.6 in off it), except at its foot, which meets the quarter window frame.
+  return between(r, toCabin(r), 1 - s ** 3);
 };
 /** Side glass leans in toward the roof. */
 export const glassZ = (y: number) => 31 - ((y - 42) / 14.6) * 5.5;
@@ -200,7 +212,9 @@ const glassBlend = (v: number, t: number): P3 => { const c = between(rearTop(0),
 export const windshieldAt = (v: number, t: number): P3 => { const p = between(windshieldBase(t * 0.975), header(t * 0.975), mix(0.02, 0.98, v)), b = 0.7 * Math.sin(Math.PI * v); return [p[0] + b * 0.7, p[1] + b * 0.7, p[2]]; };
 
 /** Rear window glass: v from the top (0) to the base (1), t across. The top row lies on rearTop, so the glass follows the round corners. */
-export const rearGlassAt = (v: number, t: number): P3 => { const p = glassBlend(v, t), top = rearTop(t), q = glassBlend(0, t), k = (1 - v) ** 3; return [p[0] + (top[0] - q[0]) * k, p[1] + (top[1] - q[1]) * k, p[2] + (top[2] - q[2]) * k]; };
+/** Top edge of the glass: the top of the opening, set in 0.3 in, so the glass stays under the molding where the round corners stand a little off the roof. */
+const glassTop = (t: number): P3 => { const p = rearTop(t), r = Math.hypot(p[1] - 36, p[2]), k = 0.3 / r; return [p[0], p[1] - (p[1] - 36) * k, p[2] - p[2] * k]; };
+export const rearGlassAt = (v: number, t: number): P3 => { const p = glassBlend(v, t), top = glassTop(t), q = glassBlend(0, t), k = (1 - v) ** 3; return [p[0] + (top[0] - q[0]) * k, p[1] + (top[1] - q[1]) * k, p[2] + (top[2] - q[2]) * k]; };
 
 /** Outer panels, built in SolidCraft from the curves above (solidcraft/body-parts.ts). Painted parts take the car's color here. */
 function panels() {
