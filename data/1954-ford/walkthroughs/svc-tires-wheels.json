@@ -95,16 +95,25 @@
     },
     {
       "title": "Look over the tires",
-      "text": "Check both sidewalls and the whole tread for cracks, bulges, cuts and nails. Replace a tire with a bulge, exposed cord or deep cracks. Check the age too: old rubber can fail with plenty of tread left."
+      "text": "Check both sidewalls and the whole tread for cracks, bulges, cuts and nails. Replace a tire with a bulge, exposed cord or deep cracks. Check the age too: old rubber can fail with plenty of tread left.",
+      "part_ids": [
+        "wheel"
+      ]
     },
     {
       "title": "Look for uneven wear",
-      "text": "Measure the tread at the inner edge, center and outer edge, in several places around the tire.\n- Both edges worn: usually too little air.\n- Center worn: usually too much air.\n- One edge worn, or a feathered edge: have the wheel alignment checked.\n- Cupped or patchy wear: look at the shock absorbers, wheel balance and front end joints."
+      "text": "Measure the tread at the inner edge, center and outer edge, in several places around the tire.\n- Both edges worn: usually too little air.\n- Center worn: usually too much air.\n- One edge worn, or a feathered edge: have the wheel alignment checked.\n- Cupped or patchy wear: look at the shock absorbers, wheel balance and front end joints.",
+      "part_ids": [
+        "wheel"
+      ]
     },
     {
       "title": "Remove the wheel, if you need to",
       "text": "Park on level ground, set the parking brake and chock the wheels that stay down. Loosen the nuts slightly, raise the car, set it on jack stands, then take off the nuts and wheel.",
       "part_ids": [
+        "wheel"
+      ],
+      "removes": [
         "wheel"
       ],
       "caution": "Never work under a car held only by a jack."
@@ -126,16 +135,23 @@
       "title": "Refit the wheel and tighten the nuts",
       "text": "Fit the wheel and run all the nuts down by hand until it sits flat. Lower the car until the tire just holds the wheel still. Tighten the nuts in a star pattern, a little at a time, then finish with the torque wrench.",
       "part_ids": [
-        "wheel"
+        "wheel",
+        "wheel_nut"
       ],
       "spec_refs": [
         3
+      ],
+      "refits": [
+        "wheel"
       ],
       "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)"
     },
     {
       "title": "Check again after a short drive",
-      "text": "After the first few miles, let the wheels cool and check the nut torque again. Recheck the cold pressure the next morning; a tire that has dropped has a leak."
+      "text": "After the first few miles, let the wheels cool and check the nut torque again. Recheck the cold pressure the next morning; a tire that has dropped has a leak.",
+      "part_ids": [
+        "wheel_nut"
+      ]
     }
   ],
   "source_ref": "Ford 7098-54 p.151 (scan PDF p.48) https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=15",

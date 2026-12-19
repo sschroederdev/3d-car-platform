@@ -1,0 +1,241 @@
+{
+  "id": "svc-wheel-alignment",
+  "title": "Front wheel alignment: check and adjust",
+  "system_id": "suspension",
+  "summary": "Check caster, camber and toe-in in Ford's order, then correct them with shims at the upper arm inner shaft and with the tie rod sleeves.",
+  "applies_to": "1954 passenger cars, ball joint front suspension, manual or power steering.",
+  "interval": "After any front suspension or steering part is replaced, after a hard hit, or when tires wear unevenly.",
+  "difficulty": "involved",
+  "tools": [
+    "Level floor or alignment rack",
+    "Caster and camber gauge",
+    "Toe gauge",
+    "Tire pressure gauge",
+    "Jack and jack stands",
+    "Wrenches for the inner shaft bolts and tie rod sleeve clamps",
+    "Torque wrench (ft-lb)",
+    "Chalk"
+  ],
+  "supplies": [
+    "Upper arm shims, 1/32 in and 1/8 in"
+  ],
+  "specs": [
+    {
+      "label": "Caster",
+      "value": "0 to 1 degree",
+      "source_ref": "Ford 7098-54 p.72 (scan PDF p.20)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Caster, maximum difference side to side",
+      "value": "1/2 degree",
+      "source_ref": "Ford 7098-54 p.72 (scan PDF p.20)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Camber",
+      "value": "1/4 to 1 1/4 degrees",
+      "source_ref": "Ford 7098-54 p.72 (scan PDF p.20)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Camber, maximum difference side to side",
+      "value": "1/4 degree",
+      "source_ref": "Ford 7098-54 p.72 (scan PDF p.20)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Toe-in",
+      "value": "1/16 to 1/8 in",
+      "source_ref": "Ford 7098-54 p.72 (scan PDF p.20)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Caster change per shim",
+      "value": "1/16 in added at the front bolt, or removed at the rear bolt: caster +1/2 degree. 1/16 in added at the rear bolt, or removed at the front bolt: caster -1/2 degree",
+      "source_ref": "Ford 7098-54 p.72 (scan PDF p.20)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Camber change per shim",
+      "value": "Each 1/16 in added at both bolts: camber +1/4 degree. Each 1/16 in removed at both bolts: -1/4 degree",
+      "source_ref": "Ford 7098-54 p.73 (scan PDF p.20)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Shim sizes available",
+      "value": "1/32 in and 1/8 in",
+      "source_ref": "Ford 7098-54 p.72 (scan PDF p.20)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Maximum difference between the front and rear shim stacks",
+      "value": "1/8 in",
+      "source_ref": "Ford 7098-54 p.72 (scan PDF p.20)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Maximum total shim stack",
+      "value": "9/16 in",
+      "source_ref": "Ford 7098-54 p.73 (scan PDF p.20)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Upper arm inner shaft to frame bolts",
+      "value": "65 to 90 ft-lb",
+      "source_ref": "Ford 7098-54 p.72 (scan PDF p.20)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Tie rod sleeve clamp",
+      "value": "12 to 20 ft-lb",
+      "source_ref": "Ford 7098-54 p.152 (scan PDF p.49)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Tire pressures",
+      "value": "See the tires and wheels walkthrough; they depend on tire size and body",
+      "source_ref": "Ford 7098-54 p.151 (scan PDF p.48)",
+      "confidence": "unverified"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Level the car",
+      "text": "All alignment angles are measured from true horizontal or vertical, so the car must stand level. A runway type rack levels it for you. With portable gauges, find a level spot and mark it on the floor so you use the same spot every time.",
+      "source_ref": "Ford 7098-54 p.71 (scan PDF p.19)"
+    },
+    {
+      "title": "Set the tire pressures",
+      "text": "Check all four tires and set them to the specified pressures.",
+      "part_ids": [
+        "wheel"
+      ],
+      "spec_refs": [
+        12
+      ],
+      "source_ref": "Ford 7098-54 p.71 (scan PDF p.19)"
+    },
+    {
+      "title": "Mark straight ahead",
+      "text": "Drive the car in a straight line far enough to settle the steering. Stop, and put matching chalk marks on the steering wheel hub and the steering column tube flange. You will return to these marks during the checks.",
+      "source_ref": "Ford 7098-54 p.71 (scan PDF p.19)"
+    },
+    {
+      "title": "Check wheel bearings, ball joints and linkage",
+      "text": "Raise the front wheels. Push and pull each wheel at the sides; adjust the bearings if there is free play. Grasp the tire top and bottom and shake it while watching the brake carrier plate; replace worn ball joints. Push the fronts of the wheels apart and pull them together while watching the tie rod ends; replace worn ends.",
+      "part_ids": [
+        "brake_front_wheel_bearings",
+        "susp_upper_ball_joint",
+        "susp_lower_ball_joint",
+        "steering_tie_rod_end"
+      ],
+      "caution": "Alignment on worn parts does not hold. Fix wear before measuring.",
+      "source_ref": "Ford 7098-54 p.71 (scan PDF p.19) Ford 7098-54 p.72 (scan PDF p.20)"
+    },
+    {
+      "title": "Check mounting bolts and balance",
+      "text": "Check the steering gear mounting bolts and the idler arm bracket bolts and tighten them if needed. Spin each wheel; an out of balance wheel shakes the front end. Balance if required.",
+      "part_ids": [
+        "steering_gear_to_frame_bolt",
+        "steering_idler_bracket_bolt",
+        "wheel"
+      ],
+      "source_ref": "Ford 7098-54 p.72 (scan PDF p.20)"
+    },
+    {
+      "title": "Check caster",
+      "text": "Roll the car onto the level spots with the front wheels centered. Fit the gauge and read caster on each side. Note the difference between the sides as well as each value.",
+      "part_ids": [
+        "susp_upper_arm_shim"
+      ],
+      "spec_refs": [
+        0,
+        1
+      ],
+      "source_ref": "Ford 7098-54 p.72 (scan PDF p.20)"
+    },
+    {
+      "title": "Check camber",
+      "text": "Reset the gauge and read camber on each side, and the difference between them.",
+      "part_ids": [
+        "susp_upper_arm_shim"
+      ],
+      "spec_refs": [
+        2,
+        3
+      ],
+      "source_ref": "Ford 7098-54 p.72 (scan PDF p.20)"
+    },
+    {
+      "title": "Check toe-in",
+      "text": "Push the car back about six feet, then roll it forward about three feet so the wheels sit as they do when driving. Set a toe gauge at the front wheels and read toe-in.",
+      "part_ids": [
+        "steering_tie_rod_end",
+        "steering_tie_rod_sleeve"
+      ],
+      "spec_refs": [
+        4
+      ],
+      "source_ref": "Ford 7098-54 p.72 (scan PDF p.20)"
+    },
+    {
+      "title": "Check steering axis inclination",
+      "text": "Ford calls king pin inclination a built-in angle. If it is out, a suspension part is bent: look for the damaged part instead of trying to adjust it.",
+      "part_ids": [
+        "susp_spindle",
+        "susp_upper_arm",
+        "susp_lower_arm"
+      ],
+      "caution": "Ford says not to bend any suspension part to correct alignment.",
+      "source_ref": "Ford 7098-54 p.72 (scan PDF p.20)"
+    },
+    {
+      "title": "Adjust caster and camber with shims",
+      "text": "Both are set by shims between the upper arm inner shaft and the frame, and can be done at the same time. Loosen the two inner shaft bolts. To change caster, move shim thickness between the front and rear bolt. To change camber, add or remove the same thickness at both bolts. Work out the change from the per-shim figures, then torque the bolts.",
+      "part_ids": [
+        "susp_upper_arm_shim",
+        "susp_upper_arm_shaft_bolt",
+        "susp_upper_arm_shaft_frame_nut"
+      ],
+      "spec_refs": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "caution": "Keep the front and rear stacks within 1/8 in of each other and the total stack within 9/16 in.",
+      "source_ref": "Ford 7098-54 p.72 (scan PDF p.20) Ford 7098-54 p.73 (scan PDF p.20)"
+    },
+    {
+      "title": "Adjust toe-in and center the wheel",
+      "text": "With the front wheels straight ahead, look at the steering wheel spokes. If they are horizontal, lengthen or shorten both connecting rods (tie rods) by the same amount: turn the right and left sleeves the same number of turns in opposite directions. If the spokes sit turned, adjust the two sides unequally to bring them level (Ford's Fig. 18): lengthening the left rod or shortening the right rod increases toe-in, and the opposite decreases it. Tighten the sleeve clamps.",
+      "part_ids": [
+        "steering_tie_rod_sleeve",
+        "steering_sleeve_clamp_bolt",
+        "steering_tie_rod_end"
+      ],
+      "spec_refs": [
+        4,
+        11
+      ],
+      "source_ref": "Ford 7098-54 p.73 (scan PDF p.20) Ford 7098-54 p.152 (scan PDF p.49)"
+    },
+    {
+      "title": "Power steering cars",
+      "text": "Adjust toe with the engine running, so the power steering control valve can return to center with the wheels straight ahead. The steering wheel then centers correctly.",
+      "part_ids": [
+        "steering_ps_control_valve_spool"
+      ],
+      "source_ref": "Ford 7098-54 p.73 (scan PDF p.20)"
+    },
+    {
+      "title": "Road test",
+      "text": "Drive the car. It should run straight with the steering wheel spokes level and return to center after a turn. Recheck toe if the wheel sits off center."
+    }
+  ],
+  "source_ref": "Ford 7098-54 p.71 (scan PDF p.19) Ford 7098-54 p.72 (scan PDF p.20) Ford 7098-54 p.73 (scan PDF p.20) Ford 7098-54 p.151 (scan PDF p.48) Ford 7098-54 p.152 (scan PDF p.49)",
+  "status": "draft"
+}

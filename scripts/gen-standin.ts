@@ -17,6 +17,7 @@ import { split } from "./car/finishes";
 import { entries, FINISH, info, notModeled } from "./car/kit";
 import { suspensionAndSteering } from "./car/suspension-steering";
 import { wheels } from "./car/wheels";
+import { explainUnmodeled } from "./car/not-modeled";
 import { optimizeGlb } from "./optimize-glb";
 import { loadVehicle } from "../src/lib/load";
 import { readVehicleFiles } from "./read-vehicle";
@@ -48,6 +49,8 @@ for (const e of meshes) {
 mkdirSync("public/models", { recursive: true });
 writeFileSync(FILE, Buffer.from(await new GLTFExporter().parseAsync(car, { binary: true }) as ArrayBuffer));
 await optimizeGlb(FILE, FILE, 1); // compress only, no simplifying
+const { parts } = loadVehicle(readVehicleFiles("data/1954-ford")), nameOf = (id: string) => parts.find((p) => p.id === id)?.name;
+explainUnmodeled(parts);
 const models = JSON.parse(readFileSync("src/three/models.json", "utf8"));
 models.car = {
   label: "Car", url: "/models/car-standin.glb",
@@ -57,7 +60,6 @@ models.car = {
 writeFileSync("src/three/models.json", JSON.stringify(models, null, 2) + "\n");
 console.log(`wrote ${FILE} and src/three/models.json: ${meshes.length} meshes`);
 
-const { parts } = loadVehicle(readVehicleFiles("data/1954-ford")), nameOf = (id: string) => parts.find((p) => p.id === id)?.name;
 // A published size, as opposed to a published description such as "one on each side".
 const sized = (id: string) => /\d (in|mm|to 1|degrees?)\b|\d x \d|\d-tooth|-tooth/.test(info[id]?.sourced ?? ""), made = parts.filter((p) => !notModeled[p.id]);
 const pretty = (id: string) => { const s = id.replace(/^standin_((body|cabin)_)?/, "").replace(/_/g, " "); return `${s[0].toUpperCase()}${s.slice(1)} (not in the parts list)`; };

@@ -3,8 +3,11 @@
 import { existsSync, readFileSync } from "node:fs";
 import { loadVehicle, systemOfPath, type Files } from "../src/lib/load";
 import { CONNECTION_KINDS } from "../src/lib/types";
-import { SYSTEM_ID, UNSAFE_SVG, assemblyErrors, fordNumberIssues, recordErrors, walkthroughErrors } from "./data-checks";
+import { SYSTEM_ID, UNSAFE_SVG, assemblyErrors, fordNumberIssues, partErrors, recordErrors, walkthroughErrors } from "./data-checks";
 import { readVehicleFiles } from "./read-vehicle";
+import { profileErrors } from "../src/lib/profile";
+import type { CarProfile } from "../src/lib/types";
+import { join } from "node:path";
 
 const [dir, svgPath] = process.argv.slice(2);
 const files = readVehicleFiles(dir);
@@ -20,6 +23,7 @@ for (const x of [...v.parts, ...v.connections]) errors.push(...recordErrors(x, t
 for (const k of v.kb) errors.push(...recordErrors(k, false));
 const warnings: string[] = [];
 for (const p of v.parts) {
+  errors.push(...partErrors(p));
   const r = fordNumberIssues(p.id, p.ford_numbers);
   errors.push(...r.errors);
   warnings.push(...r.warnings);
@@ -70,6 +74,9 @@ for (const w of v.walkthroughs) errors.push(...walkthroughErrors(w, systems, par
 errors.push(...assemblyErrors(v.assemblies, systems, partIds));
 // One file per walkthrough, named by its id, so links and file names never drift apart.
 for (const [path, w] of Object.entries(files.walkthroughs)) if (systemOfPath(path) !== w.id) errors.push(`${path}: file name must be ${w.id}.json`);
+// The owner's car profile: decoders must exist, values must decode, affected parts must exist.
+const profilePath = join(dir, "profile.json");
+if (existsSync(profilePath)) errors.push(...profileErrors(JSON.parse(readFileSync(profilePath, "utf8")) as CarProfile, partIds));
 for (const k of v.kb) for (const r of k.related_ids) if (!seen.has(r)) errors.push(`${k.id}: related id ${r} not found`);
 
 for (const w of warnings) console.warn(`warning: ${w}`);

@@ -30,6 +30,40 @@ export function explodeBySystem(centers: Record<string, Vec3>, systemOf: Record<
     .map(([n, o]) => [n, (own[n]?.map((v) => v * (many ? 0.5 : 1)) ?? o).map((v, i) => v + groupOff[id][i]) as Vec3])));
 }
 
+/** Which way each layer of the whole car moves when it is exploded, in meters. X points forward, Y up. */
+export const CAR_LAYERS = { body: [0, 2.1, 0], engine: [0, 0.65, 0], chassis: [0, 0, 0] } as const satisfies Record<string, Vec3>;
+export type CarLayer = keyof typeof CAR_LAYERS;
+/** How much of a part's own offset (from the model file) it keeps in the whole-car view, so each layer opens up a little without crowding the next. */
+export const CAR_OWN = 0.35;
+// Electrical and fuel parts run through the whole car, so these say which of them are bolted to the engine. The rest of them sit on the body, except the fuel tank, which hangs from the frame.
+const ON_ENGINE = /^(standin_)?(spark_plugs|generator|starter(?!_relay)|distributor|coil|carburetor|fuel_air_cleaner|fuel_pump|fuel_filter)/;
+// The exhaust pipes and muffler hang under the car. Only the manifolds stay on the engine.
+const UNDER_CAR = /^(standin_)?(engine_)?(muffler|exhaust_crossover|exhaust_pipe|tail_pipe)/;
+
+/** Where a part goes when the whole car comes apart: the body comes off the frame, the engine lifts out of its bay, and the rolling chassis stays put. */
+export function carLayer(node: string, system: string): CarLayer {
+  const n = baseNode(node);
+  switch (system) {
+    case "body": return "body";
+    case "cooling": return "engine";
+    case "engine": return UNDER_CAR.test(n) ? "chassis" : "engine";
+    case "electrical": return ON_ENGINE.test(n) ? "engine" : "body";
+    case "fuel": return ON_ENGINE.test(n) ? "engine" : "chassis";
+    default: return "chassis";
+  }
+}
+
+/**
+ * The whole car exploded: each layer (carLayer) moves as one piece by CAR_LAYERS, and each part also takes CAR_OWN of its own offset.
+ * A part with no offset of its own stays where its layer puts it.
+ */
+export function explodeCar(nodes: string[], systemOf: Record<string, string>, own: Record<string, Vec3> = {}): Record<string, Vec3> {
+  return Object.fromEntries(nodes.map((n) => {
+    const layer = CAR_LAYERS[carLayer(n, systemOf[n])], o = own[n] ?? [0, 0, 0];
+    return [n, layer.map((v, i) => v + o[i] * CAR_OWN) as Vec3];
+  }));
+}
+
 /** Body panels and the cabin wrap everything. See-through mode fades them and lets taps reach the parts inside. */
 export const isBody = (node: string) => /^standin_(body|cabin)_/.test(node);
 
@@ -59,3 +93,27 @@ export function groupBySystem(nodes: { name: string; ancestors: string[] }[]): R
   }
   return out;
 }
+
+/** A twin and its materials share one piece: "drum__steel__rh" and "drum__rh" move together, apart from the LH "drum". */
+export const pieceOf = (node: string) => baseNode(node) + (node.endsWith("__rh") ? "__rh" : "");
+
+/**
+ * Where a part goes when a service step takes it off: out along its own exploded offset when the model gives one,
+ * else straight away from the middle of the car, so a head lifts up and out, an oil pan drops and a wheel comes off sideways.
+ * The distance grows with the part, so a small one clears its neighbors and a big one does not fly off the screen.
+ */
+export function removalOffset(center: Vec3, carCenter: Vec3, radius: number, own?: Vec3): Vec3 {
+  const dist = Math.min(0.9, Math.max(0.25, radius * 1.6));
+  let d: number[] = own && Math.hypot(...own) > 1e-6 ? own : center.map((v, i) => v - carCenter[i]);
+  if (Math.hypot(...d) < 1e-6) d = [0, 1, 0];
+  const len = Math.hypot(...d);
+  return d.map((v) => (v / len) * dist) as Vec3;
+}
+
+/** Shapes that come off with a part's own shape: a wheel brings its tire and hubcap. */
+export const MOVES_WITH: Record<string, string[]> = {
+  standin_wheel_front: ["standin_tire_front", "standin_wheel_cover_front"],
+  standin_wheel_rear: ["standin_tire_rear", "standin_wheel_cover_rear"],
+};
+/** A node and whatever comes off with it. */
+export const withCompanions = (nodes: string[]) => [...new Set(nodes.flatMap((n) => [n, ...(MOVES_WITH[n] ?? [])]))];

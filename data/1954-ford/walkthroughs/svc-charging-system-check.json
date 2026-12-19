@@ -75,6 +75,18 @@
       "value": "Positive terminal grounded",
       "source_ref": "https://over-drive-magazine.com/wp-content/uploads/2025/10/1954-Ford-I-6-and-V-8-AMA-1-25.pdf#page=8",
       "confidence": "factory"
+    },
+    {
+      "label": "Regulator setting thermometer",
+      "value": "Ford Tool T50T-10505-A (held by a small magnet on the air deflector, 1/2 in from the regulator cover; never on the cover itself, the magnet affects the setting)",
+      "source_ref": "Ford 7098-54 p.107 (scan PDF p.38)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Charge indicator socket voltage (bulb out, ignition on, engine off)",
+      "value": "6 V from center contact (black wire with green tracer) to ground",
+      "source_ref": "Ford 7098-54 p.111 (scan PDF p.41)",
+      "confidence": "unverified"
     }
   ],
   "steps": [

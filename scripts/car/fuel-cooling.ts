@@ -38,7 +38,7 @@ function fuelOnEngine() {
 }
 
 /** Fuel tank: 28.5 x 23 in over the flange, 26.5 x 21 in body, 7.5 in deep. Wide side across the car. */
-export const TANK = { x: -77.5, top: 19.4 };
+const TANK = { x: -77.5, top: 19.4 };
 function tank() {
   inFrame([TANK.x, TANK.top, 0], () => {
     part("fuel", "fuel_tank", "sheet", [0, 0, 0], solid("gasTank"), { sourced: "28.5 x 23 in over the flange, 26.5 x 21 in without it, 7.5 in deep, measured by two sellers on the reproduction tank.", need: "Where the filler neck leaves the tank, and how far the tank sits behind the axle.", value: 1 });

@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { vehicle } from "../data";
 
 // Stricter than parsePartNumber, which reads APK-260 as basic 260; validate-data covers every system with the parser.
-const FORD_NUMBER = /^(?:[A-Z0-9]{2,3}-)?\d[A-Z]?\d{3,4}(?:-[A-Z]{1,2})?$/;
+// Ford standard hardware (bolts, nuts, washers) is numbered NNNNN-S or NNNNNN-S, with an optional digit after the S.
+const FORD_NUMBER = /^(?:(?:[A-Z0-9]{2,3}-)?\d[A-Z]?\d{3,4}(?:-[A-Z]{1,2})?|\d{5,6}-S\d?)$/;
 
 describe("brakes data", () => {
   const parts = vehicle.parts.filter((p) => p.system_id === "brakes");
@@ -21,5 +22,7 @@ describe("brakes data", () => {
     expect(FORD_NUMBER.test("8A-2001-154-K")).toBe(false);
     expect(FORD_NUMBER.test("APK-260")).toBe(false);
     expect(FORD_NUMBER.test("8A-2A094")).toBe(true);
+    expect(FORD_NUMBER.test("356415-S")).toBe(true);
+    expect(FORD_NUMBER.test("356415-SK")).toBe(false);
   });
 });

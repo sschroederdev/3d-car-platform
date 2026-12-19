@@ -38,6 +38,8 @@ export interface Part {
   notes?: string;
   /** Node name in the 3D model. */
   geometry_node?: string;
+  /** Measured values for this part (clearances, torques, capacities, settings), each with its own source. */
+  specs?: ServiceSpec[];
   source_ref: SourceRef;
   confidence: Confidence;
 }
@@ -103,6 +105,10 @@ export interface ServiceStep {
   /** Indexes into the walkthrough's specs. */
   spec_refs?: number[];
   caution?: string;
+  /** Parts this step takes off the car (a subset of part_ids). In the 3D walk-through they lift out and stay off until a step refits them. */
+  removes?: string[];
+  /** Parts this step puts back (a subset of part_ids). */
+  refits?: string[];
   /** Absent means general shop practice, shown as such. */
   source_ref?: SourceRef;
 }
@@ -135,7 +141,16 @@ export interface Assembly {
   system_id: SystemId;
   parent_id?: string;
   part_ids: string[];
+  /** How many of a part the assembly holds, only where a source states it. Each part_id must be in part_ids. */
+  quantities?: AssemblyQuantity[];
   notes?: string;
+  source_ref: SourceRef;
+  confidence: Confidence;
+}
+
+export interface AssemblyQuantity {
+  part_id: string;
+  qty: number;
   source_ref: SourceRef;
   confidence: Confidence;
 }
@@ -159,3 +174,36 @@ export const COLOR_NAMES: Record<ColorCode, string> = {
   BK: "black", WH: "white", GY: "gray", PK: "pink", RD: "red", OG: "orange", YE: "yellow",
   GN: "green", BU: "blue", VT: "violet", BN: "brown", TN: "tan", NC: "no color",
 };
+
+/** One part group whose numbers or specs depend on a profile field. */
+export interface ProfileDependency {
+  /** Parts in data/<vehicle>/parts; empty when the affected parts are not entered yet. */
+  part_ids: string[];
+  why: string;
+  source_ref: SourceRef;
+}
+
+/** One code or photo on the owner's car, e.g. the serial number or the distributor ID. */
+export interface ProfileField {
+  id: string;
+  label: string;
+  /** Key of DECODERS in src/lib/codes.ts. */
+  decoder: string;
+  /** Where on the car to find it. */
+  where: string;
+  /** What photo to take. */
+  photo: string;
+  /** As read off the car; null until read. */
+  value: string | null;
+  /** Required once value is set, e.g. "owner:stefan photo 2026-12-20". */
+  source_ref?: SourceRef;
+  affects: ProfileDependency[];
+}
+
+/** The owner's own car: its codes, decoded, and which parts each one decides. */
+export interface CarProfile {
+  id: string;
+  name: string;
+  vehicle_id: string;
+  fields: ProfileField[];
+}

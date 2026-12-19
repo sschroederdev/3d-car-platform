@@ -89,6 +89,31 @@
       "value": "1-5-4-8-6-3-7-2; No. 1 socket is marked \"1\" on the cap",
       "source_ref": "Ford 7098-54 p.39 (scan PDF p.4)",
       "confidence": "unverified"
+    },
+    {
+      "label": "Shaft end play and gear backlash, installed in engine (V8)",
+      "value": "End play 0.002 to 0.004 in; backlash 0.003 to 0.005 in",
+      "source_ref": "Ford 7098-54 p.48 (scan PDF p.9)",
+      "confidence": "unverified",
+      "notes": "Table 3; dial indicator on the rotor about 5/8 in from center for backlash."
+    },
+    {
+      "label": "Shaft end play on the bench (V8 overhaul)",
+      "value": "0.020 to 0.024 in between collar and housing",
+      "source_ref": "Ford 7098-54 p.47 (scan PDF p.8)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Gear location (V8 overhaul)",
+      "value": "4.991 to 4.996 in, bottom face of gear to bottom face of mounting pad",
+      "source_ref": "Ford 7098-54 p.47 (scan PDF p.8)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Shaft and bushing wear limits (V8)",
+      "value": "Shaft at least 0.4675 in at the bushing; bushing ID at most 0.4690 in",
+      "source_ref": "Ford 7098-54 p.46 (scan PDF p.8)",
+      "confidence": "unverified"
     }
   ],
   "steps": [
@@ -118,6 +143,9 @@
       ],
       "spec_refs": [
         1
+      ],
+      "removes": [
+        "distributor"
       ],
       "source_ref": "Ford 7098-54 p.45 (scan PDF p.7) Toboldt, Fix Your Ford (1962) p.19"
     },
@@ -174,6 +202,9 @@
       "part_ids": [
         "distributor",
         "engine_oil_pump_239"
+      ],
+      "refits": [
+        "distributor"
       ],
       "caution": "If the tang is not engaged, the distributor will not seat against the block, and tightening the clamp bolt can break its flange.",
       "source_ref": "Ford 7098-54 p.40 (scan PDF p.5) Ford 7098-54 p.44 (scan PDF p.7)"

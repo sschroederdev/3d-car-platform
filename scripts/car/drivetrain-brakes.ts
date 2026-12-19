@@ -4,6 +4,7 @@ import { C, arc, ball, beam, bothSides, box, circle, crisp, cyl, deg, fuse, gear
 import { ENGINE, REAR_JOINT, TRACK_F, TRACK_R, WHEEL_Y, XF, XR } from "./layout";
 import { BRAKE, BRAKE_TILT } from "./solidcraft/running-gear-parts";
 import { MOUNT } from "./solidcraft/wheel-parts";
+import { aligned } from "./wheels";
 
 const CY = ENGINE[1], SHAFT = 53.06;
 const DROP = Math.atan2(CY - REAR_JOINT[1], Math.sqrt(SHAFT ** 2 - (CY - REAR_JOINT[1]) ** 2));
@@ -41,8 +42,10 @@ function drivetrain() {
 }
 
 /** Shapes drawn around the right wheel center, +z pointing away from the car. */
-const corner = (name: string, finish: Finish, x: number, track: number, out: P3, shapes: Geo | Geo[], about?: Info) =>
-  bothSides("brakes", name, finish, out, fuse([shapes].flat()).translate(x, WHEEL_Y, track / 2), about);
+const corner = (name: string, finish: Finish, x: number, track: number, out: P3, shapes: Geo | Geo[], about?: Info) => {
+  const g = fuse([shapes].flat()).translate(x, WHEEL_Y, track / 2);
+  bothSides("brakes", name, finish, out, x === XF ? aligned(g) : g, about); // the front brakes sit on the spindle, so they take its camber and toe
+};
 
 function brakes() {
   const f = (name: string, finish: Finish, out: number, shapes: Geo | Geo[], about?: Info, dx = 0, dy = 0) => corner(name, finish, XF, TRACK_F, [dx, dy, out], shapes, about);
@@ -60,10 +63,11 @@ function brakes() {
   };
   f("brake_front_wheel_bearings", "steel", 13, [...bearing(1.2495, 2.45, 0.7, -2.1, -1), ...bearing(0.7495, 1.75, 0.6, 1.45, 1)], { sourced: "Spindle fits: 1.2495 in inner bearing, 0.7495 in outer bearing.", need: "Numbers stamped on the bearings, which give their outside sizes.", value: 2 });
 
-  f("brake_front_backing_plate", "chassis", -5, [
-    solid("brakePlateFront"),
-    ink(C.steel, ...[45, 135, 225, 315].map((a) => hex([2.2 * Math.cos(deg(a)), 2.2 * Math.sin(deg(a)), PLATE - 0.48], [0, 0, -1], 0.6, 0.25))),
-  ], { sourced: "Four bolts in a square, with the shoes leaning 12.5 degrees off it: photo in the shop manual supplement, p. 99.", need: "Outside diameter of the plate and a photo of its back.", value: 2 });
+  f("brake_front_backing_plate", "chassis", -5, solid("brakePlateFront"), { sourced: "Four bolts in a square, with the shoes leaning 12.5 degrees off it: photo in the shop manual supplement, p. 99.", need: "Outside diameter of the plate and a photo of its back.", value: 2 });
+  // The plate is held to the spindle by two upper and two lower nuts, torqued differently (p. 152). Their sizes are not printed.
+  const plateNuts = (angles: number[]) => ink(C.steel, ...angles.map((a) => hex([2.2 * Math.cos(deg(a)), 2.2 * Math.sin(deg(a)), PLATE - 0.48], [0, 0, -1], 0.6, 0.25)));
+  f("brake_backing_plate_upper_nut", "steel", -8, plateNuts([45, 135]), { sourced: "Two upper nuts, spindle to backing plate, 28-43 lb-ft: shop manual supplement, p. 152.", need: "Thread size of the upper bolts.", value: 3 }, 0, 4);
+  f("brake_backing_plate_lower_nut", "steel", -8, plateNuts([225, 315]), { sourced: "Two lower nuts, spindle to backing plate, 70 lb-ft at least: shop manual supplement, p. 152.", need: "Thread size of the lower bolts.", value: 3 }, 0, -4);
   f("brake_front_baffle_gasket", "felt", -9, ink(C.gasket, slab(circle(0, 0, 2.6, 36), "z", PLATE - 0.4, 0.06, { holes: [circle(0, 0, 1.6, 28), ...[45, 135, 225, 315].map((a) => circle(2.2 * Math.cos(deg(a)), 2.2 * Math.sin(deg(a)), 0.22, 12))] })), { need: "Trace of the old gasket on paper.", value: 3 });
   /** Drawn upright, then leaned with the whole brake. */
   const t = deg(BRAKE_TILT), lean = (g: Geo) => turn(g, "z", t), on = (x: number, y: number, z: number): P3 => [x * Math.cos(t) - y * Math.sin(t), x * Math.sin(t) + y * Math.cos(t), z];
@@ -110,8 +114,9 @@ function brakes() {
   r("brake_rear_drum", "iron", 12, [solid("drumRear").translate(0, 0, IN), ink(C.steel, ...circle(0, 0, 2.25, 5).map(([x, y]) => lathe(crisp([[0, -0.3], [0.25, -0.3], [0.25, FACE + 0.85], [0.19, FACE + 0.93], [0, FACE + 0.93]]), [x, y, 0], "z", 16)), lathe(crisp([[1.45, FACE - 0.2], [1.45, FACE + 0.15], [1.3, FACE + 0.35], [0.7, FACE + 0.45], [0, FACE + 0.48]]), [0, 0, 0], "z", 32))], { sourced: "10 in inside, wide enough for the 1.75 in rear lining.", need: "Depth and outside diameter of a drum.", value: 2 });
   r("standin_rear_shoes", "chassis", 4, [solid("shoeRear"), swap(solid("shoeRearLever"))], { sourced: "Lining 10.84 x 1 3/4 x 3/16 in: shop manual supplement, p. 151." });
   r("standin_rear_backing_plate", "chassis", -4, [solid("brakePlateRear"), ink(C.steel, ...[45, 135, 225, 315].map((a) => hex([2.2 * Math.cos(deg(a)), 2.2 * Math.sin(deg(a)), PLATE - 0.3], "z", 0.6, 0.25)))]);
-  r("standin_rear_brake_hardware", "steel", 9, [...anchor(), solid("rearCylinder").translate(0, wy, SHOE_Z), solid("brakeAdjuster"), ...holds(), ink(0x4d6b8a, ...returns(SHOE_Z + 0.42)), ink(0x55585a, ...low(SHOE_Z + 0.3)),
-    ink(C.steel, slab([[-3.5, 1.75], [-3.1, 1.95], [3.1, 1.95], [3.5, 1.75], [3.5, 1.55], [3.0, 1.45], [-3.0, 1.45], [-3.5, 1.55]], "z", SHOE_Z - 0.32, 0.14))], { sourced: "7/8 in wheel cylinder: shop manual supplement, p. 151. The rest follows the front brake.", need: "Photo of a rear brake with the drum off.", value: 1 });
+  r("brake_rear_wheel_cylinder", "iron", 6, solid("rearCylinder").translate(0, wy, SHOE_Z), { sourced: "7/8 in bore: shop manual supplement, p. 151.", need: "Length of the cylinder body.", value: 3 }, 0, -2);
+  r("standin_rear_brake_hardware", "steel", 9, [...anchor(), solid("brakeAdjuster"), ...holds(), ink(0x4d6b8a, ...returns(SHOE_Z + 0.42)), ink(0x55585a, ...low(SHOE_Z + 0.3)),
+    ink(C.steel, slab([[-3.5, 1.75], [-3.1, 1.95], [3.1, 1.95], [3.5, 1.75], [3.5, 1.55], [3.0, 1.45], [-3.0, 1.45], [-3.5, 1.55]], "z", SHOE_Z - 0.32, 0.14))], { sourced: "Follows the front brake.", need: "Photo of a rear brake with the drum off.", value: 1 });
   r("brake_parking_lever_clip", "steel", 8, ink(C.steel, slab([...arc(0, 0, 0.3, deg(40), deg(320), 20), ...arc(0, 0, 0.17, deg(320), deg(40), 20)], "z", -0.03, 0.06).translate(-3.2, 3.68, SHOE_Z + 0.16)), { need: "Photo of the parking brake lever on a rear shoe.", value: 3 }, -6, 6);
   bothSides("brakes", "standin_parking_brake_cable", "rubber", [0, -10, 10], [ink(C.black, pipe([[XR + 2.45, 11.25, 25.2], [XR + 3.6, 11.3, 24.3], [XR + 6.5, 11.4, 23.5], [XR + 13, 11.2, 23.2], [XR + 19.5, 10.5, 22.6], [XR + 23.4, 10.3, 22.1]], 0.2, 50, 12)), ink(C.steel, cyl([XR + 2.3, 11.25, 25.35], [XR + 2.75, 11.25, 24.9], 0.3, 0.3, 14))], { need: "Photo from below of the route of the parking brake cables. The route shown is a guess.", value: 2 });
 

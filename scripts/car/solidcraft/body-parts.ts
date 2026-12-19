@@ -3,13 +3,13 @@
 import { C } from "../kit";
 import { BELT, CORNER_T, DARK, DOOR_BOTTOM, FRONT_OPENING, HEADLAMP, INNER_MARK, NOSE_R, NOSE_X, PAINT_MARK as PAINT, REAR_OPENING, ROOF_MARK as ROOF, TAILLAMP, TAILLAMP_R, TAIL_R, YS_STEP, between, curve, doorFront, doorRear, firewallX, floorAt, glassEdge, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, lower, mix, noseX, quarterGlassEdge, railY, railZ, range, rearBase, rearGlassAt, rearTop, roofEnd, roofOver, section, sideZ, ventOutline, windowRear, windshieldAt, windshieldBase } from "../body";
 import { WHEEL_Y, XF, XR } from "../layout";
-import { Design, arc, at, mm, type P2, type P3 } from "./sc";
+import { Design, arc, at, dir, mm, type P2, type P3 } from "./sc";
 
 /** Thickness of the sheet. Ford's panels are about 0.036 in; a little more keeps both faces apart on screen. */
 const SHEET = 0.05, GAP = 0.09, STEEL = 0x8b9196;
 /** Outer face of the door's inner panel, from the center of the car. */
 const DOOR_IN = 31.45;
-const dir = ([x, y, z]: P3) => [x, -z, y], sub = (a: P3, b: P3): P3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const sub = (a: P3, b: P3): P3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const cross = (a: P3, b: P3): P3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a: P3, b: P3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const unit = (a: P3): P3 => { const l = Math.hypot(...a); return [a[0] / l, a[1] / l, a[2] / l]; };
 /** Where a flat outline lies: origin and the two directions its points count along. */
@@ -176,7 +176,7 @@ function doorOpening() {
 }
 
 /** The quarter panel ends here; the rear panel and the tail lamp housing take over. */
-export const END = -92.9;
+const END = -92.9;
 function quarter() {
   const d = new Body();
   // The raised rear quarter starts in a slanted crease. Stations lean with it there, so it runs along one of them and stays straight.

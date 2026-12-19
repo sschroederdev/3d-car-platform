@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { explodeBySystem, explodeOffsets, groupBySystem, inCabin, modelForNode, partForNode, type Vec3 } from "./logic";
+import { CAR_LAYERS, CAR_OWN, carLayer, explodeBySystem, explodeCar, explodeOffsets, groupBySystem, inCabin, modelForNode, partForNode, type Vec3 } from "./logic";
 import models from "./models.json";
 import { vehicle } from "../data";
 import type { Part } from "../lib/types";
@@ -83,4 +83,28 @@ describe("groupBySystem", () => {
 it("knows what sits under the roof", () => {
   for (const n of ["standin_cabin_front_seat__vinyl", "standin_cabin_kick_panel__rh", "standin_steering_wheel", "standin_horn_ring"]) expect(inCabin(n), n).toBe(true);
   for (const n of ["standin_body_roof", "standin_steering_box", "steering_worm_shaft", "battery"]) expect(inCabin(n), n).toBe(false);
+});
+
+describe("explodeCar", () => {
+  it("lifts the body off the frame and the engine out of its bay, and leaves the chassis", () => {
+    const o = explodeCar(["standin_body_hood", "engine_block_239", "standin_frame"], { standin_body_hood: "body", engine_block_239: "engine", standin_frame: "suspension" });
+    expect(o.standin_body_hood).toEqual(CAR_LAYERS.body);
+    expect(o.engine_block_239).toEqual(CAR_LAYERS.engine);
+    expect(o.standin_frame).toEqual([0, 0, 0]);
+    expect(CAR_LAYERS.body[1]).toBeGreaterThan(CAR_LAYERS.engine[1]);
+  });
+  it("adds a share of a part's own offset", () => {
+    expect(explodeCar(["w"], { w: "suspension" }, { w: [0, 0, 1] }).w).toEqual([0, 0, CAR_OWN]);
+  });
+  it("files electrical and fuel parts by where they are bolted on", () => {
+    expect(carLayer("distributor", "electrical")).toBe("engine");
+    expect(carLayer("spark_plugs__rh", "electrical")).toBe("engine");
+    expect(carLayer("starter_relay", "electrical")).toBe("body");
+    expect(carLayer("standin_headlamp", "electrical")).toBe("body");
+    expect(carLayer("carburetor", "fuel")).toBe("engine");
+    expect(carLayer("fuel_tank", "fuel")).toBe("chassis");
+    expect(carLayer("engine_muffler", "engine")).toBe("chassis");
+    expect(carLayer("standin_exhaust_manifold", "engine")).toBe("engine");
+    expect(carLayer("cooling_radiator", "cooling")).toBe("engine");
+  });
 });

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { vehicle } from "../data";
-import { loadDone, matchesWalkthrough, partIdsOf, saveDone, walkthroughsForPart } from "./walkthroughs";
+import { loadDone, matchesWalkthrough, partIdsOf, saveDone, sharedLead, stepScene, walkthroughsForPart } from "./walkthroughs";
 import { walkthroughErrors } from "../../scripts/data-checks";
-import type { Walkthrough } from "./types";
+import type { Assembly, Part, Walkthrough } from "./types";
 
 const w = (over: Partial<Walkthrough> = {}): Walkthrough => ({
   id: "svc-test", title: "Test job", system_id: "brakes", summary: "Adjust things", applies_to: "All", difficulty: "easy",
@@ -73,5 +73,84 @@ describe("seeded walkthroughs", () => {
 
   it("cite a source on every spec", () => {
     for (const x of vehicle.walkthroughs) for (const s of x.specs) expect(s.source_ref.trim()).not.toBe("");
+  });
+});
+
+describe("3D walk-through scene", () => {
+  const part = (id: string, geometry_node?: string): Part => ({ id, name: id.toUpperCase(), system_id: "fuel", ford_numbers: [], source_ref: "owner:test", confidence: "unverified", ...(geometry_node ? { geometry_node } : {}) });
+  const parts = [part("carb", "standin_carb"), part("float"), part("cleaner"), part("pump"), part("lonely")];
+  const asm: Assembly[] = [{ id: "asm_carb", name: "Carburetor", system_id: "fuel", part_ids: ["carb", "float"], source_ref: "owner:test", confidence: "unverified" }];
+  const nodes = new Set(["standin_carb", "cleaner", "pump"]);
+  const job = w({ steps: [
+    { title: "Off", text: "", part_ids: ["cleaner", "carb"], removes: ["cleaner", "carb"] },
+    { title: "Strip", text: "", part_ids: ["float", "lonely"] },
+    { title: "Pump", text: "", part_ids: ["pump"] },
+    { title: "On", text: "", part_ids: ["carb", "cleaner"], refits: ["carb"] },
+  ] });
+
+  it("highlights the step's own shapes and keeps removed parts off", () => {
+    const s = stepScene(job, 0, parts, asm, nodes);
+    expect(s.focus).toEqual(["cleaner", "standin_carb"]);
+    expect(s.off.sort()).toEqual(["cleaner", "standin_carb"]);
+    expect(s.removing).toEqual(["cleaner", "standin_carb"]);
+    expect(stepScene(job, 2, parts, asm, nodes).off.sort()).toEqual(["cleaner", "standin_carb"]);
+  });
+
+  it("shows the assembly for a part with no shape, and lists parts with neither", () => {
+    const s = stepScene(job, 1, parts, asm, nodes);
+    expect(s.focus).toEqual([]);
+    expect(s.via).toEqual([{ node: "standin_carb", label: "Carburetor" }]);
+    expect(s.inside).toEqual(["FLOAT"]);
+    expect(s.missing).toEqual(["LONELY"]);
+  });
+
+  it("brings refitted parts back and says which ones move", () => {
+    const s = stepScene(job, 3, parts, asm, nodes);
+    expect(s.off).toEqual(["cleaner"]);
+    expect(s.refit).toEqual(["standin_carb"]);
+    expect(s.context.sort()).toEqual(["cleaner", "pump", "standin_carb"]);
+  });
+
+  it("refuses removes that the step does not name", () => {
+    const bad = w({ steps: [{ title: "x", text: "", part_ids: ["a"], removes: ["b"] }] });
+    expect(walkthroughErrors(bad, new Set(["brakes"]), new Set(["a", "b"]))).toContain("svc-test step 1: removes b is not in part_ids");
+  });
+});
+
+describe("3D walk-through stand-ins", () => {
+  const part = (id: string, geometry_node?: string): Part => ({ id, name: id, system_id: "suspension", ford_numbers: [], source_ref: "owner:test", confidence: "unverified", ...(geometry_node ? { geometry_node } : {}) });
+  const parts = [part("arm", "arm"), part("shim"), part("a", "a"), part("b", "b"), part("c", "c"), part("d", "d"), part("e", "e"), part("nut")];
+  const asm: Assembly[] = [{ id: "asm_big", name: "Front suspension", system_id: "suspension", part_ids: ["a", "b", "c", "d", "e", "nut"], source_ref: "owner:test", confidence: "unverified" },
+    { id: "asm_arm", name: "Upper arm", system_id: "suspension", part_ids: ["arm", "shim"], source_ref: "owner:test", confidence: "unverified" }];
+  const nodes = new Set(["arm", "a", "b", "c", "d", "e"]);
+
+  it("does not add stand-ins next to the step's own shapes", () => {
+    const s = stepScene(w({ steps: [{ title: "x", text: "", part_ids: ["arm", "shim"] }] }), 0, parts, asm, nodes);
+    expect(s.via).toEqual([]);
+    expect(s.missing).toEqual(["shim"]);
+  });
+
+  it("does not light up a whole system for one fastener", () => {
+    const s = stepScene(w({ steps: [{ title: "x", text: "", part_ids: ["nut"] }] }), 0, parts, asm, nodes);
+    expect(s.via).toEqual([]);
+    expect(s.missing).toEqual(["nut"]);
+  });
+});
+
+describe("stand-in one level up", () => {
+  const part = (id: string, name: string, geometry_node?: string): Part => ({ id, name, system_id: "fuel", ford_numbers: [], source_ref: "owner:test", confidence: "unverified", ...(geometry_node ? { geometry_node } : {}) });
+  const parts = [part("carburetor", "Carburetor", "carburetor"), part("pump", "Fuel pump, 239 V8", "pump"), part("filter", "Fuel filter", "filter"), part("float", "Float"), part("bowl", "Bowl")];
+  const asm: Assembly[] = [
+    { id: "asm_supply", name: "Fuel pump to carburetor", system_id: "fuel", part_ids: ["carburetor", "pump", "filter"], source_ref: "owner:test", confidence: "unverified" },
+    { id: "asm_carb", name: "Carburetor, 239 V8 (two-barrel)", system_id: "fuel", parent_id: "asm_supply", part_ids: ["float"], source_ref: "owner:test", confidence: "unverified" },
+    { id: "asm_pump", name: "Fuel pump components, 239 V8", system_id: "fuel", parent_id: "asm_supply", part_ids: ["bowl"], source_ref: "owner:test", confidence: "unverified" },
+  ];
+  const nodes = new Set(["carburetor", "pump", "filter"]);
+  const at = (id: string) => stepScene(w({ steps: [{ title: "x", text: "", part_ids: [id] }] }), 0, parts, asm, nodes).via;
+
+  it("picks the shape named like the sub-assembly", () => {
+    expect(at("float")).toEqual([{ node: "carburetor", label: "Carburetor, 239 V8 (two-barrel)" }]);
+    expect(at("bowl")).toEqual([{ node: "pump", label: "Fuel pump components, 239 V8" }]);
+    expect(sharedLead("Fuel pump, 239 V8", "Fuel pump components")).toBe(2);
   });
 });

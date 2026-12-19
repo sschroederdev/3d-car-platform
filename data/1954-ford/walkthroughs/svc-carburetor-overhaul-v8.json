@@ -1,0 +1,330 @@
+{
+  "id": "svc-carburetor-overhaul-v8",
+  "title": "Carburetor overhaul, 239 V8 two-barrel",
+  "system_id": "fuel",
+  "summary": "Take the V8 two-barrel carburetor off, strip it, clean the passages to Ford's drill sizes, set the float and jets, and put it back.",
+  "applies_to": "239 V8, carburetor EBU-9510. Ford's six-cylinder and Fordomatic carburetor notes are elsewhere in the manual.",
+  "interval": "When the car runs badly after the ignition is right: flooding, hard starting, flat spots, or after the car has stood for years.",
+  "difficulty": "involved",
+  "tools": [
+    "Screwdrivers",
+    "Wrenches",
+    "Jet wrench (Ford main jet tool T52L-9594-AAD or a close fitting screwdriver)",
+    "Float level gauge or a ruler reading thousandths (Ford T52L-9510-AHD)",
+    "Number 31, 56, 60 and 65 drills, used by hand as passage cleaners",
+    "Compressed air",
+    "Small wire, bent to a hook, for the pump check ball retainer",
+    "Pan of water heated to just below boiling, for the float check",
+    "Vacuum gauge"
+  ],
+  "supplies": [
+    "Carburetor gasket kit (always new gaskets)",
+    "Carburetor repair kit if parts are worn",
+    "Carburetor cleaning solvent",
+    "Four nozzle bar gaskets",
+    "Carburetor spacer, if the old one is damaged"
+  ],
+  "specs": [
+    {
+      "label": "Float level",
+      "value": "1.275 to 1.305 in, from the air horn flange surface to the bottom of the float (not the soldered seam), air horn upside down",
+      "source_ref": "Ford 7098-54 p.49 (scan PDF p.9) Ford 7098-54 p.51 (scan PDF p.10)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Main jets",
+      "value": "Number 56 at sea level; number 54 from 5,000 to 10,000 ft; number 52 higher",
+      "source_ref": "Ford 7098-54 p.51 (scan PDF p.10) Ford 7098-54 p.157 (scan PDF p.51)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Upper idle feed holes, above the throttle plates",
+      "value": "Clean with number 60 (0.040 in) and number 65 (0.035 in) drills",
+      "source_ref": "Ford 7098-54 p.50 (scan PDF p.10)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Lower idle discharge holes",
+      "value": "Clean with a number 56 (0.0465 in) drill",
+      "source_ref": "Ford 7098-54 p.50 (scan PDF p.10)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Distributor vacuum hole in the throttle body",
+      "value": "Clean with a number 56 (0.0465 in) drill",
+      "source_ref": "Ford 7098-54 p.50 (scan PDF p.10)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Spark control valve bore vacuum passages",
+      "value": "Clean with a number 31 (0.120 in) drill",
+      "source_ref": "Ford 7098-54 p.50 (scan PDF p.10)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Idle mixture needles, starting setting",
+      "value": "In until they just touch the seats, then out 1 1/2 turns",
+      "source_ref": "Ford 7098-54 p.51 (scan PDF p.10)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Accelerating pump link positions",
+      "value": "Three holes in the throttle lever: closest to the throttle plate is the shortest stroke (hot weather), center hole for average conditions, longest stroke for cold weather",
+      "source_ref": "Ford 7098-54 p.48 (scan PDF p.9) Ford 7098-54 p.49 (scan PDF p.9)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Idle speed",
+      "value": "475 to 500 rpm standard and overdrive; 450 rpm Fordomatic in neutral",
+      "source_ref": "Ford 7098-54 p.48 (scan PDF p.9)",
+      "confidence": "unverified"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Remove the carburetor",
+      "text": "Remove the air cleaner. Disconnect the accelerator rod and the choke wire at the carburetor, then the distributor vacuum line and the fuel line. Remove the hold down nuts and lockwashers and lift the carburetor and spacer off the manifold.",
+      "part_ids": [
+        "fuel_air_cleaner",
+        "carb_v8_mounting_nuts",
+        "carburetor",
+        "carb_v8_spacer"
+      ],
+      "removes": [
+        "fuel_air_cleaner",
+        "carburetor",
+        "carb_v8_spacer"
+      ],
+      "caution": "Plug the manifold opening with a clean rag so nothing falls into the engine.",
+      "source_ref": "Ford 7098-54 p.49 (scan PDF p.9)"
+    },
+    {
+      "title": "Remove the choke lever and throttle kicker",
+      "text": "Remove the screw and flat washer holding the choke lever to the air horn and take off the lever. Lift out the choke lever plunger and spring. Remove the screw and washer holding the throttle kicker to the main body. Unhook the accelerating pump link from the pump rod and the throttle lever.",
+      "part_ids": [
+        "carb_v8_choke_lever",
+        "carb_v8_choke_lever_plunger",
+        "carb_v8_throttle_kicker",
+        "carb_v8_accel_pump"
+      ],
+      "source_ref": "Ford 7098-54 p.49 (scan PDF p.9)"
+    },
+    {
+      "title": "Separate the three bodies",
+      "text": "Remove the screws holding the throttle body to the main body and lift off the throttle body and gasket. Remove the air horn screws and lift the air horn off the main body.",
+      "part_ids": [
+        "carb_v8_throttle_body",
+        "carb_v8_throttle_body_screws",
+        "carb_v8_throttle_body_gasket",
+        "carb_v8_air_horn",
+        "carb_v8_air_horn_screws",
+        "carb_v8_main_body"
+      ],
+      "source_ref": "Ford 7098-54 p.49 (scan PDF p.9)"
+    },
+    {
+      "title": "Strip the main body",
+      "text": "Lift out the accelerating pump. Remove the nozzle bar clamp screws and clamps, then the pump discharge nozzle and the two nozzle bars. Remove the two drain plugs and gaskets, the two main jets, and the power valve and gasket.",
+      "part_ids": [
+        "carb_v8_accel_pump",
+        "carb_v8_nozzle_bar_clamps",
+        "carb_v8_pump_discharge_nozzle",
+        "carb_v8_nozzle_bars",
+        "carb_v8_drain_plugs",
+        "carb_v8_main_jets",
+        "carb_v8_power_valve",
+        "carb_v8_power_valve_gasket"
+      ],
+      "source_ref": "Ford 7098-54 p.49 (scan PDF p.9)"
+    },
+    {
+      "title": "Remove the pump check ball",
+      "text": "Bend the end of a small wire into a hook, hook the pump check ball retainer in its bore and pull it. Turn the body over and catch the check ball and the pump discharge needle. Remove the idle tubes from the nozzle bars.",
+      "part_ids": [
+        "carb_v8_pump_check_ball",
+        "carb_v8_pump_discharge_needle",
+        "carb_v8_idle_tubes"
+      ],
+      "caution": "The check ball and needle are small and easy to lose. Work over a tray.",
+      "source_ref": "Ford 7098-54 p.49 (scan PDF p.9) Ford 7098-54 p.50 (scan PDF p.10)"
+    },
+    {
+      "title": "Strip the air horn and throttle body",
+      "text": "From the air horn remove the float lever shaft, the float and the needle valve, then the needle seat with a jet wrench. From the throttle body remove the two idle mixture needles and springs, and the spark control valve and gasket. Leave the throttle plates and shaft in unless you must take them out to clean; if you do, mark which bore each plate came from.",
+      "part_ids": [
+        "carb_v8_float_lever_shaft",
+        "carb_v8_float",
+        "carb_v8_needle_valve_seat",
+        "carb_v8_idle_needles",
+        "carb_v8_spark_control_valve",
+        "carb_v8_spark_control_valve_gasket",
+        "carb_v8_throttle_plates_shaft"
+      ],
+      "caution": "Ford says the throttle plates and shaft should not come out of the throttle body. Damaged ones mean a new throttle body assembly.",
+      "source_ref": "Ford 7098-54 p.49 (scan PDF p.9) Ford 7098-54 p.50 (scan PDF p.10)"
+    },
+    {
+      "title": "Clean",
+      "text": "Wash every part in carburetor solvent except the power valve and the spark control valve; solvent can ruin their diaphragms. Clear all gum from the throttle bores. Open the small passages by hand with the drills listed, then blow every passage through with compressed air.",
+      "part_ids": [
+        "carb_v8_throttle_body",
+        "carb_v8_main_body",
+        "carb_v8_air_horn",
+        "carb_v8_power_valve",
+        "carb_v8_spark_control_valve"
+      ],
+      "spec_refs": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "caution": "Turn the drills by hand only. A drill in a power tool will enlarge the holes and spoil the calibration.",
+      "source_ref": "Ford 7098-54 p.50 (scan PDF p.10)"
+    },
+    {
+      "title": "Inspect the throttle body",
+      "text": "Hold the throttle plates closed and look for light around their edges; a very snug fit is needed for a good idle. Discard the throttle body if worn or loose. Replace the idle needles if they have a ridge. Replace the throttle body if the spark control valve gasket face is damaged, and the spark control valve if its stem binds.",
+      "part_ids": [
+        "carb_v8_throttle_body",
+        "carb_v8_throttle_plates_shaft",
+        "carb_v8_idle_needles",
+        "carb_v8_spark_control_valve"
+      ],
+      "source_ref": "Ford 7098-54 p.50 (scan PDF p.10) Ford 7098-54 p.51 (scan PDF p.10)"
+    },
+    {
+      "title": "Inspect the main body",
+      "text": "Replace the main body if it is cracked, has stripped threads, or has nicks that would leak at a gasket face or at the power valve seat. Replace a broken pump piston spring, a pump piston with a worn leather cup or broken expander spring, plugged or bent idle tubes, a ridged discharge needle and a damaged discharge nozzle. Check that the power valve stem and diaphragm move freely.",
+      "part_ids": [
+        "carb_v8_main_body",
+        "carb_v8_accel_pump",
+        "carb_v8_idle_tubes",
+        "carb_v8_pump_discharge_needle",
+        "carb_v8_pump_discharge_nozzle",
+        "carb_v8_power_valve"
+      ],
+      "source_ref": "Ford 7098-54 p.51 (scan PDF p.10)"
+    },
+    {
+      "title": "Inspect the air horn and float",
+      "text": "Open and close the choke plate several times; it must not bind or be loose. Hold the float under water heated to just below boiling: bubbles mean a leak and a new float. Polish the needle contact face of the float arm. Replace the needle valve and seat together if either shows wear. Replace the choke lever if the V opening is worn.",
+      "part_ids": [
+        "carb_v8_air_horn",
+        "carb_v8_choke_plate_shaft",
+        "carb_v8_float",
+        "carb_v8_needle_valve_seat",
+        "carb_v8_choke_lever"
+      ],
+      "source_ref": "Ford 7098-54 p.51 (scan PDF p.10)"
+    },
+    {
+      "title": "Assemble the air horn and set the float",
+      "text": "Install the needle seat with a new gasket, then the needle and float. Hold the air horn upside down with the float closed and measure from the flange surface to the bottom of the float. Bend the float arm to bring it within limits.",
+      "part_ids": [
+        "carb_v8_needle_valve_seat",
+        "carb_v8_needle_seat_gasket",
+        "carb_v8_float",
+        "carb_v8_float_lever_shaft"
+      ],
+      "spec_refs": [
+        0
+      ],
+      "source_ref": "Ford 7098-54 p.49 (scan PDF p.9) Ford 7098-54 p.51 (scan PDF p.10)"
+    },
+    {
+      "title": "Assemble the main body",
+      "text": "Install the main jets for your altitude and the drain plugs with new gaskets. Install the power valve with a new gasket. Fit the pump discharge needle, the discharge nozzle and a new gasket. Lay four new nozzle bar gaskets in place, set both nozzle bars with the high end toward the fuel bowl, and clamp them. Install the pump check ball and retainer, then the accelerating pump.",
+      "part_ids": [
+        "carb_v8_main_jets",
+        "carb_v8_drain_plugs",
+        "carb_v8_power_valve",
+        "carb_v8_power_valve_gasket",
+        "carb_v8_pump_discharge_needle",
+        "carb_v8_pump_discharge_nozzle",
+        "carb_v8_nozzle_bar_gaskets",
+        "carb_v8_nozzle_bars",
+        "carb_v8_nozzle_bar_clamps",
+        "carb_v8_pump_check_ball",
+        "carb_v8_accel_pump"
+      ],
+      "spec_refs": [
+        1
+      ],
+      "caution": "The two long nozzle bar clamp screws go on the pump discharge side of the throat.",
+      "source_ref": "Ford 7098-54 p.51 (scan PDF p.10)"
+    },
+    {
+      "title": "Assemble the throttle body",
+      "text": "Turn the idle needles and springs in gently with your fingers until they just touch the seats, then back them out to the starting setting. Install the spark control valve with a new gasket.",
+      "part_ids": [
+        "carb_v8_idle_needles",
+        "carb_v8_spark_control_valve",
+        "carb_v8_spark_control_valve_gasket"
+      ],
+      "spec_refs": [
+        6
+      ],
+      "caution": "Do not turn the needles tight against their seats; a grooved needle has to be replaced.",
+      "source_ref": "Ford 7098-54 p.51 (scan PDF p.10) Ford 7098-54 p.48 (scan PDF p.9)"
+    },
+    {
+      "title": "Join the bodies",
+      "text": "Put a new throttle body gasket on the main body and fasten the throttle body with its three screws and lockwashers. Put a new gasket on top and fasten the air horn. Hook up the accelerating pump link in the hole that suits the season.",
+      "part_ids": [
+        "carb_v8_throttle_body_gasket",
+        "carb_v8_throttle_body_screws",
+        "carb_v8_air_horn_gasket",
+        "carb_v8_air_horn_screws",
+        "carb_v8_accel_pump"
+      ],
+      "spec_refs": [
+        7
+      ],
+      "source_ref": "Ford 7098-54 p.51 (scan PDF p.10) Ford 7098-54 p.48 (scan PDF p.9)"
+    },
+    {
+      "title": "Fit the choke lever and throttle kicker",
+      "text": "Fasten the throttle kicker and spring to the main body with the screw and flat washer. Fit the choke lever plunger spring and plunger, then the choke lever.",
+      "part_ids": [
+        "carb_v8_throttle_kicker",
+        "carb_v8_choke_lever_plunger",
+        "carb_v8_choke_lever"
+      ],
+      "source_ref": "Ford 7098-54 p.51 (scan PDF p.10)"
+    },
+    {
+      "title": "Install on the engine",
+      "text": "Set the spacer on the manifold, using a new one if needed. Set the carburetor on it and tighten the lockwashers and nuts evenly. Connect the choke and the throttle linkage, the fuel line and the distributor vacuum line. Fit the air cleaner.",
+      "part_ids": [
+        "carb_v8_spacer",
+        "carburetor",
+        "carb_v8_mounting_nuts",
+        "fuel_air_cleaner"
+      ],
+      "refits": [
+        "carb_v8_spacer",
+        "carburetor",
+        "fuel_air_cleaner"
+      ],
+      "caution": "Ford prints no torque for the hold down nuts. Tighten them evenly and moderately; overtightening warps the throttle body flange.",
+      "source_ref": "Ford 7098-54 p.51 (scan PDF p.10)"
+    },
+    {
+      "title": "Adjust idle and check the pump",
+      "text": "Warm the engine, then set idle mixture for the highest steady vacuum and set the idle speed (see the idle speed and mixture walkthrough). With the air cleaner off, open the throttle: a quick, steady stream should come from the pump discharge the instant it opens.",
+      "part_ids": [
+        "carb_v8_idle_needles",
+        "carb_v8_idle_speed_screw",
+        "carb_v8_pump_discharge_nozzle"
+      ],
+      "spec_refs": [
+        8
+      ],
+      "caution": "Check for fuel leaks at the fuel line and the bowl before you start the engine. Keep a fire extinguisher at hand.",
+      "source_ref": "Ford 7098-54 p.48 (scan PDF p.9) Ford 7098-54 p.49 (scan PDF p.9)"
+    }
+  ],
+  "source_ref": "Ford 7098-54 p.48 (scan PDF p.9) Ford 7098-54 p.49 (scan PDF p.9) Ford 7098-54 p.50 (scan PDF p.10) Ford 7098-54 p.51 (scan PDF p.10) Ford 7098-54 p.157 (scan PDF p.51)",
+  "status": "draft"
+}

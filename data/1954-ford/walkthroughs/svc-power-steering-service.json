@@ -1,0 +1,270 @@
+{
+  "id": "svc-power-steering-service",
+  "title": "Power steering: check, filter, belt and pressure test",
+  "system_id": "steering",
+  "summary": "Routine care of the 1954 linkage type power steering: fluid level, leak and torque checks, filter change, belt tension, and Ford's pressure test to find out whether the pump, valve or cylinder is at fault.",
+  "applies_to": "1954 passenger cars with the optional linkage type power steering.",
+  "interval": "Fluid level and belt every 1000 miles; filter element every 25,000 miles.",
+  "difficulty": "moderate",
+  "tools": [
+    "Suction gun",
+    "Wrenches",
+    "Torque wrench (ft-lb and inch-pounds)",
+    "Spring scale (0 to 20 lb), for steering effort",
+    "Power steering pressure gauge with shut-off valve (Ford T53P-33610-A or equivalent)",
+    "Ruler, for belt deflection"
+  ],
+  "supplies": [
+    "Automatic Transmission Fluid, Type A (or a modern fluid recommended as its replacement)",
+    "Filter element",
+    "Reservoir cover gasket and retaining bolt seal",
+    "Rags and drip pan"
+  ],
+  "specs": [
+    {
+      "label": "Fluid",
+      "value": "Automatic Transmission Fluid, Type A",
+      "source_ref": "Ford 7098-54 p.81 (scan PDF p.24) Ford 7098-54 p.82 (scan PDF p.25)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Fluid level check",
+      "value": "Every 1000 miles",
+      "source_ref": "Ford 7098-54 p.81 (scan PDF p.24) Ford 7098-54 p.82 (scan PDF p.25)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Filter element",
+      "value": "Replace every 25,000 miles",
+      "source_ref": "Ford 7098-54 p.82 (scan PDF p.25)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Steering wheel effort, engine idling",
+      "value": "Pull at the rim no more than 12 lb, and equal left and right",
+      "source_ref": "Ford 7098-54 p.82 (scan PDF p.25)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Relief pressure, wheels against the stops",
+      "value": "700 to 900 psi",
+      "source_ref": "Ford 7098-54 p.82 (scan PDF p.25)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Time limits",
+      "value": "Wheels against the stops no longer than 30 seconds at a time; gauge shut-off valve closed no longer than 15 seconds",
+      "source_ref": "Ford 7098-54 p.81 (scan PDF p.24) Ford 7098-54 p.82 (scan PDF p.25) Ford 7098-54 p.83 (scan PDF p.25)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Power cylinder piston rod mounting nut",
+      "value": "40 to 50 ft-lb",
+      "source_ref": "Ford 7098-54 p.81 (scan PDF p.24)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Power cylinder piston rod locknut",
+      "value": "40 to 50 lb-in (finger tight plus 1/3 turn)",
+      "source_ref": "Ford 7098-54 p.81 (scan PDF p.24)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Power cylinder to steering arm to idler arm rod stud nut",
+      "value": "60 to 70 ft-lb",
+      "source_ref": "Ford 7098-54 p.81 (scan PDF p.24)",
+      "confidence": "unverified",
+      "notes": "Ford's overhaul pages give 50 to 60 ft-lb for a used nut (p.95, p.98)."
+    },
+    {
+      "label": "Belt tension",
+      "value": "1/4 in deflection at the center of the belt under 5 to 7 lb thumb pressure",
+      "source_ref": "Ford 7098-54 p.89 (scan PDF p.28)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Belt adjusting bolt",
+      "value": "30 to 35 ft-lb",
+      "source_ref": "Ford 7098-54 p.89 (scan PDF p.28)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Adjusting bracket to pump support bolt",
+      "value": "20 to 25 ft-lb",
+      "source_ref": "Ford 7098-54 p.89 (scan PDF p.28)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Hose fittings at the pump",
+      "value": "About 30 to 35 ft-lb",
+      "source_ref": "Ford 7098-54 p.89 (scan PDF p.28)",
+      "confidence": "unverified"
+    },
+    {
+      "label": "Control valve centering spring nut",
+      "value": "Snug, then back off no more than 1/4 turn",
+      "source_ref": "Ford 7098-54 p.83 (scan PDF p.25)",
+      "confidence": "unverified"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Check the fluid level",
+      "text": "Start the engine, turn the steering wheel left and right several times, then shut the engine off. Remove the reservoir filler cap and read the dipstick on it. Top up to the full mark.",
+      "part_ids": [
+        "steering_ps_filler_cap",
+        "steering_ps_reservoir_body"
+      ],
+      "spec_refs": [
+        0,
+        1
+      ],
+      "source_ref": "Ford 7098-54 p.81 (scan PDF p.24)"
+    },
+    {
+      "title": "Check for leaks",
+      "text": "Oil under the reservoir means loose reservoir to pump bolts or bad reservoir O-rings. Oil down the sides means a loose cover bolt or a bad cover gasket. Check all hose connections. Oil at the control valve cap and sleeve means worn spool seals. Oil at the piston rod end of the power cylinder means a bad rod seal; at the vent tube, tighten the connections.",
+      "part_ids": [
+        "steering_ps_reservoir_body",
+        "steering_ps_reservoir_bolt",
+        "steering_ps_orifice_o_ring",
+        "steering_ps_reservoir_cover_gasket",
+        "steering_ps_pressure_hose",
+        "steering_ps_return_hose",
+        "steering_ps_control_valve_seal",
+        "steering_ps_piston_rod_seal",
+        "steering_ps_vent_tube"
+      ],
+      "source_ref": "Ford 7098-54 p.81 (scan PDF p.24)"
+    },
+    {
+      "title": "Check the power cylinder mounting",
+      "text": "Loose cylinder nuts ruin the rubber insulators. Take the locknut off the piston rod, torque the mounting nut, refit the locknut and torque it in inch-pounds. Torque the nut holding the cylinder to the steering arm to idler arm rod stud.",
+      "part_ids": [
+        "steering_ps_cylinder_rod_mounting_nut",
+        "steering_ps_cylinder_rod_locknut",
+        "steering_ps_cylinder_stud_nut",
+        "steering_ps_piston_rod_insulator"
+      ],
+      "spec_refs": [
+        6,
+        7,
+        8
+      ],
+      "caution": "The piston rod locknut is in inch-pounds. A foot-pound wrench will crush the insulators.",
+      "source_ref": "Ford 7098-54 p.81 (scan PDF p.24)"
+    },
+    {
+      "title": "Check the belt",
+      "text": "Press the pump belt at the middle of its run and measure the deflection. To adjust, loosen the belt adjusting bolt and the adjusting bracket to support bolt, move the pump to tension the belt, and torque both bolts. Check that the crank and pump pulleys line up.",
+      "part_ids": [
+        "steering_ps_pump_belt",
+        "steering_ps_belt_adjusting_bolt",
+        "steering_ps_adjusting_bracket_bolt",
+        "steering_ps_pump_pulley",
+        "engine_crank_pulley_239"
+      ],
+      "spec_refs": [
+        9,
+        10,
+        11
+      ],
+      "source_ref": "Ford 7098-54 p.81 (scan PDF p.24) Ford 7098-54 p.89 (scan PDF p.28)"
+    },
+    {
+      "title": "Change the filter element",
+      "text": "Remove the filler cap and draw as much fluid as you can out of the reservoir with a suction gun. Remove the cover retaining bolt, the cover and gasket, and lift out the element. Put in a new element, lay the spring seat on top and fit the spring. Put a new seal on the retaining bolt and a new gasket in the cover, refit the cover and tighten the bolt. Fill with fluid and refit the cap.",
+      "part_ids": [
+        "steering_ps_filter_element",
+        "steering_ps_reservoir_cover",
+        "steering_ps_reservoir_cover_gasket",
+        "steering_ps_reservoir_cover_bolt",
+        "steering_ps_filler_cap"
+      ],
+      "spec_refs": [
+        0,
+        2
+      ],
+      "source_ref": "Ford 7098-54 p.82 (scan PDF p.25)"
+    },
+    {
+      "title": "Check operation and the relief valve",
+      "text": "On dry concrete, turn the wheel two turns each way with the engine off, then with it running. Effort should be clearly less with the engine running. With the engine running, turn until the wheels reach the stops: a working relief valve makes a distinct buzz. Repeat the other way.",
+      "part_ids": [
+        "steering_ps_relief_valve",
+        "steering_ps_power_cylinder"
+      ],
+      "spec_refs": [
+        5
+      ],
+      "caution": "Do not hold the wheels against the stops for more than 30 seconds; the fluid overheats.",
+      "source_ref": "Ford 7098-54 p.81 (scan PDF p.24)"
+    },
+    {
+      "title": "Measure steering effort",
+      "text": "If steering feels wrong, first make sure alignment, tires and shock absorbers are right. Set the parking brake on a dry concrete floor, run the engine at idle and turn the wheel back and forth to warm the fluid. Hook a spring scale on the rim and measure the pull to turn left and right.",
+      "part_ids": [
+        "steering_ps_centering_spring"
+      ],
+      "spec_refs": [
+        3
+      ],
+      "source_ref": "Ford 7098-54 p.82 (scan PDF p.25)"
+    },
+    {
+      "title": "Pressure test: connect the gauge",
+      "text": "Disconnect the pressure hose from the pump outlet fitting. Connect the gauge inlet hose to the pump outlet and the gauge outlet hose to the pressure hose, so the gauge sits between the pump and its shut-off valve. Open the valve and run the engine at idle.",
+      "part_ids": [
+        "steering_ps_outlet_fitting",
+        "steering_ps_pressure_hose"
+      ],
+      "source_ref": "Ford 7098-54 p.82 (scan PDF p.25)"
+    },
+    {
+      "title": "Pressure test: read it",
+      "text": "Turn the wheels hard against the stops and read the gauge. If it is below 700 psi, turn the wheels off the stops and slowly close the shut-off valve while you watch the gauge.\n\n- Rises to 700 to 900 psi with the valve closed: the pump is good; the trouble is in the control valve, hoses or power cylinder.\n- Does not rise: the pump needs overhaul.\n- Rises but not to 700 psi: overhaul the pump, control valve and power cylinder.",
+      "part_ids": [
+        "steering_ps_pump_body_rotors",
+        "steering_ps_relief_valve",
+        "steering_ps_control_valve_housing",
+        "steering_ps_power_cylinder"
+      ],
+      "spec_refs": [
+        4,
+        5
+      ],
+      "caution": "Do not leave the shut-off valve closed for more than 15 seconds.",
+      "source_ref": "Ford 7098-54 p.82 (scan PDF p.25) Ford 7098-54 p.83 (scan PDF p.25)"
+    },
+    {
+      "title": "Remove the gauge and bleed",
+      "text": "Shut the engine off, remove the gauge and reconnect the pressure hose to the outlet fitting. Fill the reservoir, run the engine at idle about two minutes, check the level and the hose connections. Raise to about 1000 rpm and turn the wheel left and right several times. Stop the engine, check for leaks and top up.",
+      "part_ids": [
+        "steering_ps_pressure_hose",
+        "steering_ps_outlet_fitting",
+        "steering_ps_reservoir_body"
+      ],
+      "spec_refs": [
+        12
+      ],
+      "source_ref": "Ford 7098-54 p.83 (scan PDF p.25) Ford 7098-54 p.89 (scan PDF p.28)"
+    },
+    {
+      "title": "Common fixes Ford lists",
+      "text": "Poor return to center: check the idler arm bushings and the steering gear adjustment. Free play: check the ball stud in the control valve seats and the spool stop screw, then the centering spring nut. A ball stud rubbing the side of the valve sleeve slot means a missing roll pin.",
+      "part_ids": [
+        "steering_ps_idler_arm_bushing",
+        "steering_ps_control_valve_ball_stud",
+        "steering_ps_spool_stop_screw",
+        "steering_ps_centering_spring_nut",
+        "steering_ps_roll_pin"
+      ],
+      "spec_refs": [
+        13
+      ],
+      "source_ref": "Ford 7098-54 p.83 (scan PDF p.25)"
+    }
+  ],
+  "source_ref": "Ford 7098-54 p.81 (scan PDF p.24) Ford 7098-54 p.82 (scan PDF p.25) Ford 7098-54 p.83 (scan PDF p.25) Ford 7098-54 p.89 (scan PDF p.28)",
+  "status": "draft"
+}
