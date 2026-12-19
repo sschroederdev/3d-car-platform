@@ -195,16 +195,32 @@ function emblems() {
   part(s, "body_trunk_emblem", "chrome", [-22, 30, 0], [seat(solid("crest"), lid(32.4), "x", -0.04), seat(fuse([wing, mirror(wing)]), lid(29.4), "x")], { need: "Width across the emblem and its height above the plate.", value: 3 });
 }
 
-/** Sample each corner once so the closed spline follows both posts. */
-function windowBead(at: (v: number, t: number) => P3, radius: number) {
-  const across = range(-1, 1, 80), down = range(0, 1, 32);
+/** Closed line around a pane's edge. Sample each corner once so the spline follows both posts; closer samples (`across`, `down`) keep it on
+ * a tightly curved edge. */
+function beadLine(at: (v: number, t: number) => P3, n: [number, number] = [80, 32]) {
+  const across = range(-1, 1, n[0]), down = range(0, 1, n[1]);
   const loop = [
     ...across.slice(0, -1).map((t) => at(0, t)),
     ...down.slice(0, -1).map((v) => at(v, 1)),
     ...across.slice(1).reverse().map((t) => at(1, t)),
     ...down.slice(1).reverse().map((v) => at(v, -1)),
   ];
-  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(loop.map(v3), true), 480, radius, 12, true);
+  return new THREE.CatmullRomCurve3(loop.map(v3), true);
+}
+function windowBead(at: (v: number, t: number) => P3, radius: number, n?: [number, number], segments = 480) {
+  return new THREE.TubeGeometry(beadLine(at, n), segments, radius, 12, true);
+}
+/** Center line of the rear window seal: the pane's edge (rearGlassAt at |t| = 1), which is the edge of the opening too. It is sampled closely,
+ * so through the round corners and into the lower corners the seal stays on that edge. */
+export const rearSealLine = (sink = 0) => beadLine(sink ? (v, t) => sunk(rearGlassAt, v, t, sink) : rearGlassAt, [640, 160]);
+/** Slim seal: its tube sits this far behind the face of the glass. */
+export const REAR_SEAL_RADIUS = 0.28, REAR_SEAL_SINK = 0.2;
+/** A point of a pane f(v, t), moved this far in behind its outer face. */
+function sunk(f: (v: number, t: number) => P3, v: number, t: number, depth: number): P3 {
+  const p = v3(f(v, t)), e = 0.01, a = v3(f(Math.min(1, v + e), t)).sub(v3(f(Math.max(0, v - e), t)));
+  const b = v3(f(v, Math.min(1, t + e))).sub(v3(f(v, Math.max(-1, t - e)))), n = a.cross(b).normalize();
+  if (n.dot(p.clone().sub(new THREE.Vector3(-20, 40, 0))) < 0) n.negate();
+  return p.addScaledVector(n, -depth).toArray() as unknown as P3;
 }
 
 function windshieldSeal() {
@@ -216,20 +232,14 @@ function windshieldSeal() {
 }
 
 function rearWindowSeal() {
-  // Halfway between the inset pane (t = 0.99) and the opening, sunk behind the face of the glass so only a thin line of rubber shows
-  // between the glass and the molding over it, as on the car, instead of a round bead standing on the glass.
-  const inside = (v: number, t: number): P3 => {
-    const p = v3(rearGlassAt(v, t * 0.995)), e = 0.01, a = v3(rearGlassAt(Math.min(1, v + e), t * 0.995)).sub(v3(rearGlassAt(Math.max(0, v - e), t * 0.995)));
-    const b = v3(rearGlassAt(v, Math.min(1, t + e) * 0.995)).sub(v3(rearGlassAt(v, Math.max(-1, t - e) * 0.995))), n = a.cross(b).normalize();
-    if (n.dot(p.clone().sub(new THREE.Vector3(-20, 40, 0))) < 0) n.negate();
-    return p.addScaledVector(n, -0.2).toArray() as unknown as P3;
-  };
-  const bead = windowBead(inside, 0.28);
+  // On the pane's edge (the shared line), sunk behind the face of the glass so only a thin line of rubber shows between the glass and the
+  // molding over it, as on the car, instead of a round bead standing on the glass.
+  const bead = new THREE.TubeGeometry(rearSealLine(REAR_SEAL_SINK), 1600, REAR_SEAL_RADIUS, 12, true);
 
   // Above the lower post panel (49.4 in) the roof paint ends on a different
   // curve from the glass. Match their heights and tuck the lip under the molding.
   const lip = skin(range(0, 0.54, 24).map((v) => {
-    const p = rearGlassAt(v, 0.995);
+    const p = rearGlassAt(v, 1);
     let lo = 0, hi = 1;
     for (let i = 0; i < 12; i++) {
       const mid = (lo + hi) / 2;

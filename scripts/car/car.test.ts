@@ -1,9 +1,9 @@
-import { Box3, Color, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from "three";
+import { Box3, Color, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Triangle, Vector3 } from "three";
 import { expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import models from "../../src/three/models.json";
 import { body, doorFront, doorRear, glassZ, mix, range, rearGlassAt, ventOutline, windshieldAt } from "./body";
-import { trim } from "./body-trim";
+import { rearSealLine, trim } from "./body-trim";
 import { cabin } from "./cabin";
 import { EXTERIOR } from "./colors";
 import { drivetrainAndBrakes } from "./drivetrain-brakes";
@@ -88,20 +88,112 @@ it("keeps the windshield seal in contact with all four pane edges", () => {
   }
 });
 
-it("extends the SolidCraft rear pane into both lower seal corners", () => {
-  const pane = corners("standin_body_rear_window");
+// ---- rear window: pane, seal and roof share one edge line (rearGlassAt at |t| = 1) ----
+const MM = 1 / 25.4;
+/** Triangles of a mesh, with its welded edges (two triangles each on a closed solid, listed with the way each one runs along it). */
+function welded(name: string) {
+  const g = shape(name), p = g.getAttribute("position"), n = g.index?.count ?? p.count, at = (k: number) => new Vector3().fromBufferAttribute(p, g.index ? g.index.getX(k) : k);
+  const tris: Triangle[] = [], key = (v: Vector3) => `${v.x.toFixed(4)},${v.y.toFixed(4)},${v.z.toFixed(4)}`, ids = new Map<string, number>(), id = (v: Vector3) => ids.get(key(v)) ?? (ids.set(key(v), ids.size), ids.size - 1);
+  const edges = new Map<string, { a: Vector3; b: Vector3; faces: number[]; runs: number[] }>();
+  for (let i = 0; i < n; i += 3) {
+    const t = new Triangle(at(i), at(i + 1), at(i + 2)), vs = [t.a, t.b, t.c];
+    tris.push(t);
+    for (let k = 0; k < 3; k++) {
+      const a = id(vs[k]), b = id(vs[(k + 1) % 3]), name = a < b ? `${a}|${b}` : `${b}|${a}`;
+      const e = edges.get(name) ?? { a: vs[k], b: vs[(k + 1) % 3], faces: [], runs: [] };
+      e.faces.push(tris.length - 1); e.runs.push(a < b ? 1 : -1); edges.set(name, e);
+    }
+  }
+  return { tris, edges: [...edges.values()] };
+}
+const pane = welded("standin_body_rear_window");
+/** Edges of the pane's outer face where it turns down into its thickness: the visible edge of the glass. */
+const rim = (() => {
+  const inside = new Vector3(-40, 40, 0), out: [Vector3, Vector3][] = [];
+  for (const e of pane.edges) {
+    if (e.faces.length !== 2) continue;
+    const [n0, n1] = e.faces.map((i) => pane.tris[i].getNormal(new Vector3())), away = e.a.clone().add(e.b).multiplyScalar(0.5).sub(inside).normalize();
+    if (n0.dot(n1) < Math.cos(Math.PI / 4) && Math.max(n0.dot(away), n1.dot(away)) > 0.6) out.push([e.a, e.b]);
+  }
+  return out;
+})();
+const toRim = (p: Vector3) => {
+  let best = Infinity; const q = new Vector3();
+  for (const [a, b] of rim) { const d = b.clone().sub(a), c = a.clone().addScaledVector(d, Math.max(0, Math.min(1, p.clone().sub(a).dot(d) / d.lengthSq()))); if (c.distanceTo(p) < best) { best = c.distanceTo(p); q.copy(c); } }
+  return { d: best, q };
+};
+const toMesh = (p: Vector3, tris: Triangle[]) => tris.reduce((d, t) => Math.min(d, t.closestPointToPoint(p, new Vector3()).distanceTo(p)), Infinity);
+
+it("keeps the rear pane a closed solid with consistent normals, no folds and no self-intersection", { timeout: 120000 }, () => {
+  // Every edge between exactly two triangles that run along it in opposite ways: closed, and wound the same way all round.
+  expect(pane.edges.filter((e) => e.faces.length !== 2 || e.runs[0] + e.runs[1] !== 0).length).toBe(0);
+  // Wound outward: positive volume.
+  expect(pane.tris.reduce((v, t) => v + t.a.dot(t.b.clone().cross(t.c)) / 6, 0)).toBeGreaterThan(0);
+  // No triangle turned back on its neighbour.
+  expect(pane.edges.filter((e) => { const [n0, n1] = e.faces.map((i) => pane.tris[i].getNormal(new Vector3())); return n0.dot(n1) < Math.cos((154 * Math.PI) / 180); }).length).toBe(0);
+  // No edge of one triangle passes through another triangle that it does not share a corner with.
+  const cell = 0.5, grid = new Map<string, number[]>(), box = new Box3();
+  pane.tris.forEach((t, i) => {
+    box.setFromPoints([t.a, t.b, t.c]);
+    for (let x = Math.floor(box.min.x / cell); x <= Math.floor(box.max.x / cell); x++) for (let y = Math.floor(box.min.y / cell); y <= Math.floor(box.max.y / cell); y++) for (let z = Math.floor(box.min.z / cell); z <= Math.floor(box.max.z / cell); z++) {
+      const k = `${x},${y},${z}`; (grid.get(k) ?? grid.set(k, []).get(k)!).push(i);
+    }
+  });
+  const shares = (s: Triangle, t: Triangle) => [s.a, s.b, s.c].some((p) => [t.a, t.b, t.c].some((q) => p.distanceTo(q) < 1e-6));
+  const ray = new Raycaster(), hit = new Vector3(), crossings = new Set<string>();
+  for (const list of grid.values()) for (const i of list) for (const j of list) {
+    if (i === j) continue;
+    const s = pane.tris[i], t = pane.tris[j];
+    if (shares(s, t)) continue;
+    for (const [a, b] of [[s.a, s.b], [s.b, s.c], [s.c, s.a]]) {
+      const len = a.distanceTo(b);
+      ray.ray.set(a, b.clone().sub(a).normalize());
+      if (ray.ray.intersectTriangle(t.a, t.b, t.c, false, hit) && hit.distanceTo(a) < len - 1e-6 && hit.distanceTo(a) > 1e-6) crossings.add(`${Math.min(i, j)}|${Math.max(i, j)}`);
+    }
+  }
+  expect(crossings.size).toBe(0);
+});
+
+it("runs the rear pane's edge along the seal's center line: no more than 1 mm short of it and 0.5 mm past it", { timeout: 60000 }, () => {
+  const axis = rearSealLine().getSpacedPoints(1600), centre = new Vector3(...rearGlassAt(0.5, 0));
+  let short = 0, past = 0;
+  for (const [a, b] of rim) {
+    const p = a.clone().add(b).multiplyScalar(0.5);
+    let k = 0;
+    axis.forEach((c, i) => { if (c.distanceTo(p) < axis[k].distanceTo(p)) k = i; });
+    const q = axis[k], along = axis[(k + 1) % axis.length].clone().sub(axis[(k + axis.length - 1) % axis.length]).normalize();
+    const inward = centre.clone().sub(q), out = inward.sub(along.multiplyScalar(inward.dot(along))).normalize().negate(), s = p.clone().sub(q).dot(out);
+    short = Math.max(short, -s); past = Math.max(past, s);
+  }
+  expect(rim.length).toBeGreaterThan(100);
+  expect(short).toBeLessThan(1 * MM);
+  expect(past).toBeLessThan(0.5 * MM);
+  // And the other way: every point of the edge line along both posts, into the lower corners, and across the top has the pane's edge
+  // within 1 mm of it.
+  for (const side of [-1, 1]) for (const v of range(0, 1, 40)) expect(toRim(new Vector3(...rearGlassAt(v, side))).d, `post ${side} at ${v}`).toBeLessThan(1 * MM);
+  for (const t of range(-1, 1, 80)) expect(toRim(new Vector3(...rearGlassAt(0, t))).d, `top at ${t}`).toBeLessThan(1 * MM);
+});
+
+it("keeps both rounded upper corners of the rear pane within 0.01 inches of the design", () => {
   for (const side of [-1, 1]) {
-    const [x, y, z] = rearGlassAt(1, side * 0.99);
-    const nearest = pane.reduce((d, p) => Math.min(d, Math.hypot(p[0] - x, p[1] - y, p[2] - z)), Infinity);
-    expect(nearest).toBeLessThan(0.44);
+    const design = [...range(0.59, 1, 100).map((t) => rearGlassAt(0, side * t)), ...range(0, 0.3, 40).map((v) => rearGlassAt(v, side))];
+    expect(Math.max(...design.map((p) => toRim(new Vector3(...p)).d)), `side ${side}`).toBeLessThan(0.01);
   }
 });
 
-it("covers the rear glass inset along both posts and across the top and bottom", () => {
+it("brings the roof down onto the top of the rear pane: within 0.5 mm all along rearTop", { timeout: 60000 }, () => {
+  const roof = welded("standin_body_roof").tris;
+  for (const t of range(-1, 1, 81)) {
+    const edge = toRim(new Vector3(...rearGlassAt(0, t))).q;
+    expect(toMesh(edge, roof), `t ${t}`).toBeLessThan(0.5 * MM);
+  }
+});
+
+it("covers the rear pane's edge with the seal along both posts and across the top and bottom", () => {
   const seal = ["standin_body_rear_window_seal"];
   for (const v of range(0, 1, 20)) {
     for (const side of [-1, 1]) {
-      for (const [x, y, z] of [rearGlassAt(v, side * 0.995), rearGlassAt((side + 1) / 2, 1.99 * v - 0.995)]) {
+      for (const [x, y, z] of [rearGlassAt(v, side), rearGlassAt((side + 1) / 2, 2 * v - 1)]) {
         expect(hits(seal, [x - 2, y, z], [1, 0, 0]).some(h => Math.abs(h.distance - 2) < 1)).toBe(true);
       }
     }

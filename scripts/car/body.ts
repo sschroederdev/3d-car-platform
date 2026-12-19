@@ -137,20 +137,23 @@ const cabinY = (x: number, z: number) => {
   return a <= zr ? roofOver(x, z) : mix(yr, 41.5, Math.min(1, (a - zr) / (31.2 - zr)) ** (1 / 0.92));
 };
 // The top corners of the rear window are round: the top edge leaves its line at T0 and turns down into the side edge at V0 on one smooth curve,
-// heading the way each line runs where it meets them. Both ends lie on the cabin surface, so the roof ends on the edge without a lip.
+// heading the way each line runs where it meets them. Both ends lie on the cabin surface; in between the curve cuts under the shoulder of the
+// roof, and the roof panel comes down onto it (solidcraft/body-parts.ts), so the roof ends on the edge without a lip.
 // Radius by eye from photos, not measured.
 const onCabin = (x: number, z: number): P3 => [x, cabinY(x, z), z];
-const T0 = 0.6, V0 = 0.35, A0 = squareTop(T0), A = onCabin(A0[0], A0[2]), B0 = squareEdge(V0), B = onCabin(B0[0], B0[2]);
+/** Where along rearTop (t) the round corner starts. */
+export const CORNER_T = 0.6;
+const T0 = CORNER_T, V0 = 0.35, A0 = squareTop(T0), A = onCabin(A0[0], A0[2]), B0 = squareEdge(V0), B = onCabin(B0[0], B0[2]);
 const unit = (p: P3, q: P3): P3 => { const d = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]); return [(q[0] - p[0]) / d, (q[1] - p[1]) / d, (q[2] - p[2]) / d]; };
 /** Side edge of the rear window glass, from the end of the round corner (0) down to the belt (1). */
 export const glassEdge = (v: number): P3 => { const p = squareEdge(mix(V0, 1, v)), k = (1 - v) ** 2; return [p[0], p[1] + (B[1] - B0[1]) * k, p[2]]; };
 /** Where the roof paint would end before its start is turned to follow the corner. */
 const endLine = (s: number): P3 => { const p = squareEnd(s), e = squareEnd(0), k = (1 - s) ** 2; return [p[0] + (B[0] - e[0]) * k, p[1] + (B[1] - e[1]) * k, p[2] + (B[2] - e[2]) * k]; };
-/** Way the corner runs where it reaches the side: along the glass edge, so the corner stays on the cabin surface and the glass meets the roof
- * all the way round. The end of the paint leaves the corner the same way, so the molding over both turns down without a step. */
-const sideWay = unit(B, glassEdge(0.01));
+/** Way the corner runs where it reaches the side: the way the glass edge leaves it, so the pane's edge (and the seal on it) turns the corner
+ * without a kink. The end of the paint leaves the corner the same way (roofEnd), so the molding over the corner turns without a step too. */
+const sideWay = unit(B, glassEdge(1e-4));
 const sweepDown = (() => {
-  const a1 = squareTop(T0 + 0.01), ta = unit(A, onCabin(a1[0], a1[2])), tb = sideWay, c = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]), k = 0.75 * c, kb = 0.6 * c;
+  const a1 = squareTop(T0 + 1e-4), ta = unit(A, onCabin(a1[0], a1[2])), tb = sideWay, c = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]), k = 0.7 * c, kb = 0.6 * c;
   const P: P3[] = [A, [A[0] + ta[0] * k, A[1] + ta[1] * k, A[2] + ta[2] * k], [B[0] - tb[0] * kb, B[1] - tb[1] * kb, B[2] - tb[2] * kb], B];
   return (s: number): P3 => { const w = [(1 - s) ** 3, 3 * s * (1 - s) ** 2, 3 * s * s * (1 - s), s ** 3], f = (i: number) => w.reduce((n, b, j) => n + b * P[j][i], 0); return [f(0), f(1), f(2)]; };
 })();
@@ -199,7 +202,8 @@ const glassBlend = (v: number, t: number): P3 => { const c = between(rearTop(0),
 /** Inset pane from base to header. */
 export const windshieldAt = (v: number, t: number): P3 => { const p = between(windshieldBase(t * 0.975), header(t * 0.975), mix(0.02, 0.98, v)), b = 0.7 * Math.sin(Math.PI * v); return [p[0] + b * 0.7, p[1] + b * 0.7, p[2]]; };
 
-/** Rear window glass: v from the top (0) to the base (1), t across. The top row lies on rearTop, so the glass follows the round corners. */
+/** Rear window glass: v from the top (0) to the base (1), t across. Its edge (v = 0, |t| = 1, v = 1) is rearTop, glassEdge and rearBase exactly:
+ * one line that the pane runs out to, the seal is centered on and the roof ends on (there is no separate inset to keep in step). */
 export const rearGlassAt = (v: number, t: number): P3 => { const p = glassBlend(v, t), top = rearTop(t), q = glassBlend(0, t), k = (1 - v) ** 3; return [p[0] + (top[0] - q[0]) * k, p[1] + (top[1] - q[1]) * k, p[2] + (top[2] - q[2]) * k]; };
 
 /** Outer panels, built in SolidCraft from the curves above (solidcraft/body-parts.ts). Painted parts take the car's color here. */
