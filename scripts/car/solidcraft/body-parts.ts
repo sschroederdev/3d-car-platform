@@ -1,7 +1,7 @@
-// SolidCraft designs for the body shell. Every panel is sheet metal with real thickness, lofted through stations of the master surface in
+﻿// SolidCraft designs for the body shell. Every panel is sheet metal with real thickness, lofted through stations of the master surface in
 // ../body.ts and cut along the panel gaps read off photos. Sizes without a source there are estimates.
 import { C } from "../kit";
-import { BELT, DARK, DOOR_BOTTOM, FRONT_OPENING, HEADLAMP, INNER_MARK, NOSE_R, NOSE_X, PAINT_MARK as PAINT, REAR_OPENING, ROOF_MARK as ROOF, TAILLAMP, TAILLAMP_R, TAIL_R, YS_STEP, between, curve, doorFront, doorRear, firewallX, floorAt, glassEdge, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, lower, mix, noseX, quarterGlassEdge, railY, railZ, range, rearBase, rearGlassAt, rearTop, roofEnd, roofOver, section, sideZ, ventOutline, windowRear, windshieldAt, windshieldBase } from "../body";
+import { BELT, CORNER_T, DARK, DOOR_BOTTOM, FRONT_OPENING, HEADLAMP, INNER_MARK, NOSE_R, NOSE_X, PAINT_MARK as PAINT, REAR_OPENING, ROOF_MARK as ROOF, TAILLAMP, TAILLAMP_R, TAIL_R, YS_STEP, between, curve, doorFront, doorRear, firewallX, floorAt, glassEdge, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, lower, mix, noseX, quarterGlassEdge, railY, railZ, range, rearBase, rearGlassAt, rearTop, roofEnd, roofOver, section, sideZ, ventOutline, windowRear, windshieldAt, windshieldBase } from "../body";
 import { WHEEL_Y, XF, XR } from "../layout";
 import { Design, arc, at, mm, type P2, type P3 } from "./sc";
 
@@ -52,15 +52,23 @@ class Body extends Design {
     this.run("sketch.finish");
     return name;
   }
-  loft(name: string, color: number, stations: [Plane, Edge[]][]) {
-    this.run("solid.loft", { sections: stations.map(([p, e]) => ({ sketch: this.outline(p, e) })), operation: "new", body_name: name });
-    this.tint(color, name);
+  /** `more` adds to the loft's parameters; with an operation of its own the loft joins an existing body and keeps its color. */
+  loft(name: string, color: number, stations: [Plane, Edge[]][], more: object = {}) {
+    this.run("solid.loft", { sections: stations.map(([p, e]) => ({ sketch: this.outline(p, e) })), operation: "new", body_name: name, ...more });
+    if (!("operation" in more)) this.tint(color, name);
   }
   /** Sheet through open curves, one per station. `t` counts to the left of the curve's direction. */
-  sheet(name: string, color: number, stations: [Plane, P2[], number?][], t: number) {
+  sheet(name: string, color: number, stations: [Plane, P2[], number?][], t: number, more: object = {}) {
     const inner = stations.map(([, c, k = 1]) => c.map((q, i): P2 => { const a = c[Math.max(0, i - 1)], b = c[Math.min(c.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [q[0] - ((b[1] - a[1]) / l) * t * k, q[1] + ((b[0] - a[0]) / l) * t * k]; }));
     const out = splines(stations.map(([, c]) => c)), back = splines(inner.map((c) => [...c].reverse()));
-    this.loft(name, color, stations.map(([p, c], i) => [p, [out[i], [c[c.length - 1], inner[i][c.length - 1]], back[i], [inner[i][0], c[0]]]]));
+    this.loft(name, color, stations.map(([p, c], i) => [p, [out[i], [c[c.length - 1], inner[i][c.length - 1]], back[i], [inner[i][0], c[0]]]]), more);
+  }
+  /** Sheet symmetrical about the center line, through stations at angles 0, A[1], ... and their mirror images. A loft takes at most 50
+   * stations, so it is lofted as two halves that both leave the center square to it, which keeps the sheet smooth across the joint. */
+  halves(name: string, color: number, A: number[], station: (a: number) => [Plane, P2[]], t: number) {
+    const square = { continuity: ["g1", "g0"] };
+    this.sheet(name, color, A.map(station), t, square);
+    this.sheet(name, color, A.map((a) => station(-a)), t, { ...square, operation: "join", targets: [name] });
   }
   /** The same from straight pieces, for pressed shapes with sharp bends. Every station needs the same number of points. */
   folded(name: string, color: number, stations: [Plane, P2[]][], t: number) {
@@ -266,16 +274,26 @@ const reach = (x: number, a: number) => {
 const crossing = (pts: P3[], a: number) => { const l = pts.map((p): P2 => [angle(p[2], p[1]), p[0]]), i = l.findIndex((p) => p[0] >= a); if (i === 0) return l[0][1]; if (i < 0) return l[l.length - 1][1]; return mix(l[i - 1][1], l[i][1], (a - l[i - 1][0]) / (l[i][0] - l[i - 1][0])); };
 
 function roof() {
-  const d = new Body(), S = range(0, 1, 40), front = S.map(header), back = [...S.map(rearTop), ...S.slice(1).map(roofEnd)], post = S.map(windowRear);
-  const along = (a: number, x0: number, x1: number, n: number): [Plane, P2[]] => { const r = (a * Math.PI) / 180, k = Math.abs(a); return [{ o: [0, AXIS, 0], u: [1, 0, 0], v: [0, Math.cos(r), Math.sin(r)] }, range(0, 1, n).map((t): P2 => { const x = mix(x0, x1, t < 0.5 ? t ** 1.15 * 2 ** 0.15 : t); return [x, reach(x, k)]; })]; };
-  const A = [...range(0, 30, 6), ...range(34, 50, 5), 52, 54, 56, RAIL], all = [...A.slice(1).reverse().map((a) => -a), ...A];
-  d.sheet("Roof", ROOF, all.map((a) => along(a, crossing(front, Math.abs(a)), crossing(back, Math.abs(a)), 26)), SHEET);
+  const d = new Body(), S = range(0, 1, 40), front = S.map(header), post = S.map(windowRear);
+  // The back edge at an angle, found on the curve itself: the rear window's top edge up to the top of its post, then the end of the paint.
+  const corner = angle(rearTop(1)[2], rearTop(1)[1]);
+  const backAt = (a: number): P3 => { const f = a <= corner ? rearTop : roofEnd; let lo = 0, hi = 1; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (angle(f(m)[2], f(m)[1]) < a) lo = m; else hi = m; } return f((lo + hi) / 2); };
+  // Over the last few inches the panel comes down onto the rear window's edge: through the round corners that edge runs under the shoulder
+  // of the cabin, and the panel ending on it keeps the glass flush with the roof. Elsewhere the edge lies on the cabin and nothing moves.
+  const along = (a: number, x0: number, n: number): [Plane, P2[]] => {
+    const r = (a * Math.PI) / 180, k = Math.abs(a), e = backAt(k), x1 = e[0], drop = k <= corner ? Math.hypot(e[2], e[1] - AXIS) - reach(x1, k) : 0, roll = Math.min(9, 0.6 * (x0 - x1)), xs = x1 + roll;
+    const xsMain = range(0, 1, n).map((t) => mix(x0, xs, t < 0.5 ? t ** 1.15 * 2 ** 0.15 : t)), xsRoll = range(0, 1, 10).slice(1).map((t) => mix(xs, x1, t));
+    return [{ o: [0, AXIS, 0], u: [1, 0, 0], v: [0, Math.cos(r), Math.sin(r)] }, [...xsMain, ...xsRoll].map((x): P2 => { const u = Math.min(1, Math.max(0, (xs - x) / roll)); return [x, reach(x, k) + drop * u * u * (3 - 2 * u)]; })];
+  };
+  // Close together where the edge turns down through the corner.
+  const A = [...range(0, 30, 6), 34, 37, ...range(38, 57, 19), RAIL];
+  d.halves("Roof", ROOF, A, (a) => along(a, crossing(front, Math.abs(a)), 26), SHEET);
   // The front edge turns down to the windshield opening.
   const brow = range(-1, 1, 40).map((t) => { const h = header(t); return { h, y: roofOver(h[0], h[2] * 0.999) - 0.03 }; });
   d.strip("Header", ROOF, brow.map(({ h, y }): P3 => [h[0] - 0.03, y, h[2]]), DOWN, ([x, y, z]) => { const h = brow.find((b) => b.h[2] === z && b.h[0] - 0.03 === x)!.h; return Math.max(0.2, y - h[1] + 0.1); });
-  const P = range(RAIL, angle(roofEnd(1)[2], roofEnd(1)[1]) - 1.2, 12);
+  const P = [...range(RAIL, corner, 9), ...range(corner, angle(roofEnd(1)[2], roofEnd(1)[1]) - 1.2, 8).slice(1)];
   for (const k of [-1, 1]) {
-    d.sheet(`Post${k}`, ROOF, P.map((a) => along(k * a, crossing(post, a), crossing(back, a), 10)), SHEET);
+    d.sheet(`Post${k}`, ROOF, P.map((a) => along(k * a, crossing(post, a), 10)), SHEET);
     d.strip(`Rail${k}`, ROOF, range(18.2, -15.4, 12).map((x): P3 => { const r = (RAIL * Math.PI) / 180, q = reach(x, RAIL); return [x, AXIS + q * Math.cos(r) + 0.02, k * q * Math.sin(r)]; }), () => [0, -0.2, k], 0.42);
   }
   return d;
@@ -403,20 +421,46 @@ function windshield() {
   rows(d, "Glass", C.glass, windshieldAt, range(0, 1, 8), WIDE, GLASS);
   return d;
 }
+const TIP = 0.6;
 function rearWindow() {
-  const d = new Body(0.4);
+  // Fine facets, so the edge stays within a few thousandths of an inch of the line the seal and the roof follow.
+  const d = new Body(0.1);
   // Stations stand on lines out from the roof's axis, like the roof's own, so the round top corners keep their shape: a flat row across
-  // the glass would have to squash them into its plane.
-  const g = (v: number, t: number) => rearGlassAt(v, t * 0.99), of = (p: P3) => angle(p[2], p[1]), end = (v: number) => of(g(v, 1));
+  // the glass would have to squash them into its plane. The pane runs out to its edge line (|t| = 1), the same line the seal and roof use.
+  const g = rearGlassAt, of = (p: P3) => angle(p[2], p[1]), end = (v: number) => of(g(v, 1));
   const tAt = (v: number, a: number) => { let lo = 0, hi = 1; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (of(g(v, m)) < a) lo = m; else hi = m; } return (lo + hi) / 2; };
   const vFrom = (a: number) => { if (a <= end(0)) return 0; let lo = 0, hi = 1; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (end(m) < a) lo = m; else hi = m; } return hi; };
   const station = (a: number): [Plane, P2[]] => {
     const r = (a * Math.PI) / 180, k = Math.abs(a), v0 = vFrom(k);
     return [{ o: [0, AXIS, 0], u: [1, 0, 0], v: [0, Math.cos(r), Math.sin(r)] }, range(v0, 1, 16).map((v): P2 => { const p = g(v, tAt(v, k)); return [p[0], Math.hypot(p[2], p[1] - AXIS)]; })];
   };
-  // Carry the last section under the gasket without collapsing it to a point.
-  const A = [...range(0, 40, 5), ...range(42.5, end(1) - 1.5, 17), end(1) - 0.35], all = [...A.slice(1).reverse().map((a) => -a), ...A];
-  d.sheet("Glass", C.glass, all.map(station), GLASS);
+  // Stations evenly spaced along the edge (center of the top, 0; start of the round corner, CORNER_T; top of the post, 1; base, 2), and no
+  // two more than `most` degrees apart: the loft's edge runs through every station's end, so it follows the round corner closely. No station
+  // sits exactly on the top of the post, where the corner's curvature changes: the loft wrinkles there.
+  const edge = (p: number) => (p <= 1 ? g(0, p) : g(p - 1, 1)), P = range(0, 2, 4000), turn = P.map((p) => of(edge(p))), run = [0];
+  for (let i = 1; i < P.length; i++) run.push(run[i - 1] + Math.hypot(...sub(edge(P[i]), edge(P[i - 1]))));
+  const stretch = (a0: number, a1: number, most: number) => {
+    const i0 = turn.findIndex((a) => a >= a0), i1 = turn.findIndex((a) => a >= a1), angleAt = (s: number) => { const j = Math.max(i0 + 1, run.findIndex((r) => r >= s)); return mix(turn[j - 1], turn[j], (s - run[j - 1]) / (run[j] - run[j - 1])); };
+    for (let n = Math.ceil((a1 - a0) / most); ; n++) {
+      const A = range(run[i0], run[i1], n).map(angleAt);
+      A[0] = a0; A[n] = a1;
+      if (A.every((a, i) => !i || a - A[i - 1] <= most)) return A;
+    }
+  };
+  const round = of(edge(CORNER_T)), foot = end(1);
+  const A = [...stretch(0, round, 4), ...stretch(round, foot - 3, 1.9).slice(1), ...range(foot - 3, foot - TIP, 6).slice(1)];
+  d.halves("Glass", C.glass, A, station, GLASS);
+  // Short of the lower corners the stations get too short for the loft to stay smooth, so the last one ends 0.6 degrees early and the pane
+  // is closed to a point exactly in each corner by a loft from that end face.
+  for (const k of [-1, 1]) {
+    const [{ o, u, v }, c] = station(k * A[A.length - 1]), q = c[8], n = unit([c[9][0] - c[7][0], c[9][1] - c[7][1], 0]);
+    const on = ([a, b]: P2): P3 => [o[0] + u[0] * a + v[0] * b, o[1] + u[1] * a + v[1] * b, o[2] + u[2] * a + v[2] * b];
+    const face = on([q[0] - n[1] * GLASS * 0.5, q[1] + n[0] * GLASS * 0.5]), tip = `Tip${k}`; // halfway into the thickness, as Body.sheet offsets it
+    d.run("sketch.create", { plane: { origin: at(g(1, k)), x_dir: dir(u), y_dir: dir(v) }, name: tip });
+    d.run("sketch.point", { point: [0, 0] });
+    d.run("sketch.finish");
+    d.run("solid.loft", { sections: [{ face: at(face), body: "Glass" }, { sketch: tip, point: "p1" }], operation: "join", targets: ["Glass"] });
+  }
   return d;
 }
 /** Flat side glass in its leaning plane. Points are (x, height). */

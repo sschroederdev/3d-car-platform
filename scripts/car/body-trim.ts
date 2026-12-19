@@ -195,17 +195,25 @@ function emblems() {
   part(s, "body_trunk_emblem", "chrome", [-22, 30, 0], [seat(solid("crest"), lid(32.4), "x", -0.04), seat(fuse([wing, mirror(wing)]), lid(29.4), "x")], { need: "Width across the emblem and its height above the plate.", value: 3 });
 }
 
-/** Sample each corner once so the closed spline follows both posts. */
-function windowBead(at: (v: number, t: number) => P3, radius: number) {
-  const across = range(-1, 1, 80), down = range(0, 1, 32);
+/** Closed line around a pane's edge. Sample each corner once so the spline follows both posts; closer samples (`across`, `down`) keep it on
+ * a tightly curved edge. */
+function beadLine(at: (v: number, t: number) => P3, n: [number, number] = [80, 32]) {
+  const across = range(-1, 1, n[0]), down = range(0, 1, n[1]);
   const loop = [
     ...across.slice(0, -1).map((t) => at(0, t)),
     ...down.slice(0, -1).map((v) => at(v, 1)),
     ...across.slice(1).reverse().map((t) => at(1, t)),
     ...down.slice(1).reverse().map((v) => at(v, -1)),
   ];
-  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(loop.map(v3), true), 480, radius, 12, true);
+  return new THREE.CatmullRomCurve3(loop.map(v3), true);
 }
+function windowBead(at: (v: number, t: number) => P3, radius: number, n?: [number, number], segments = 480) {
+  return new THREE.TubeGeometry(beadLine(at, n), segments, radius, 12, true);
+}
+/** Center line of the rear window seal: the pane's edge (rearGlassAt at |t| = 1), which is the edge of the opening too. It is sampled closely,
+ * so through the round corners and into the lower corners the seal stays on that edge. */
+export const rearSealLine = () => beadLine(rearGlassAt, [640, 160]);
+export const REAR_SEAL_RADIUS = 0.44;
 
 function windshieldSeal() {
   // Bridge the bowed pane and straight posts with an estimated rubber profile.
@@ -216,13 +224,12 @@ function windshieldSeal() {
 }
 
 function rearWindowSeal() {
-  // Halfway between the inset pane (t = 0.99) and the opening.
-  const bead = windowBead((v, t) => rearGlassAt(v, t * 0.995), 0.44);
+  const bead = new THREE.TubeGeometry(rearSealLine(), 1600, REAR_SEAL_RADIUS, 12, true);
 
   // Above the lower post panel (49.4 in) the roof paint ends on a different
   // curve from the glass. Match their heights and tuck the lip under the molding.
   const lip = skin(range(0, 0.54, 24).map((v) => {
-    const p = rearGlassAt(v, 0.995);
+    const p = rearGlassAt(v, 1);
     let lo = 0, hi = 1;
     for (let i = 0; i < 12; i++) {
       const mid = (lo + hi) / 2;
