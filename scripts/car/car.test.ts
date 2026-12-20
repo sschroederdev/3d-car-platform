@@ -109,13 +109,13 @@ function welded(name: string) {
 const pane = welded("standin_body_rear_window");
 /** Edges of the pane's outer face where it turns down into its thickness: the visible edge of the glass. */
 const rim = (() => {
-  const inside = new Vector3(-40, 40, 0), out: [Vector3, Vector3][] = [];
-  for (const e of pane.edges) {
-    if (e.faces.length !== 2) continue;
-    const [n0, n1] = e.faces.map((i) => pane.tris[i].getNormal(new Vector3())), away = e.a.clone().add(e.b).multiplyScalar(0.5).sub(inside).normalize();
-    if (n0.dot(n1) < Math.cos(Math.PI / 4) && Math.max(n0.dot(away), n1.dot(away)) > 0.6) out.push([e.a, e.b]);
-  }
-  return out;
+  // The outer face is everything reached from its middle without turning a corner of 45 degrees or more; the rim is where that stops.
+  const normals = pane.tris.map((t) => t.getNormal(new Vector3())), middle = new Vector3(...rearGlassAt(0.5, 0)), next = pane.tris.map((): number[] => []);
+  const turns = (e: (typeof pane.edges)[number]) => normals[e.faces[0]].dot(normals[e.faces[1]]) < Math.cos(Math.PI / 4), pairs = pane.edges.filter((e) => e.faces.length === 2);
+  for (const e of pairs) if (!turns(e)) { next[e.faces[0]].push(e.faces[1]); next[e.faces[1]].push(e.faces[0]); }
+  const gap = (t: Triangle) => t.closestPointToPoint(middle, new Vector3()).distanceTo(middle), gaps = pane.tris.map(gap), face = new Set([gaps.indexOf(Math.min(...gaps))]);
+  for (const i of face) for (const j of next[i]) face.add(j);
+  return pairs.filter((e) => turns(e) && e.faces.filter((i) => face.has(i)).length === 1).map((e): [Vector3, Vector3] => [e.a, e.b]);
 })();
 const toRim = (p: Vector3) => {
   let best = Infinity; const q = new Vector3();

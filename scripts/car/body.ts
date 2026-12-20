@@ -15,8 +15,8 @@ export const DARK = 0x151516, GOLD = 0xb9a15a;
 /** Stands for "painted" in the SolidCraft files. `painted` swaps it for the car's color, so a new shade needs no new solids. */
 export const PAINT_MARK = 0x2f7f86, ROOF_MARK = 0xefe6d2, INNER_MARK = 0x7fd0b0;
 /** `cabin` tells from its normal whether a painted face is seen from the seats. Those get the inside color. */
-const painted = (name: string, cabin?: (x: number, y: number) => boolean) => {
-  const g = solid(name), c = g.getAttribute("color"), n = g.getAttribute("normal"), inside = new Color(INTERIOR);
+const painted = (name: string, cabin?: (x: number, y: number) => boolean, from?: "blender") => {
+  const g = solid(name, from), c = g.getAttribute("color"), n = g.getAttribute("normal"), inside = new Color(INTERIOR);
   for (const [mark, color] of [[PAINT_MARK, PAINT], [ROOF_MARK, ROOF], [INNER_MARK, INTERIOR]]) { const m = new Color(mark), paint = new Color(color); for (let i = 0; i < c.count; i++) if (Math.abs(c.getX(i) - m.r) + Math.abs(c.getY(i) - m.g) + Math.abs(c.getZ(i) - m.b) < 0.02) { const p = cabin?.(n.getX(i), n.getY(i)) ? inside : paint; c.setXYZ(i, p.r, p.g, p.b); } }
   return g;
 };
@@ -110,61 +110,81 @@ type Line = (t: number) => P3;
 /** A bowed line that stays in one plane, so it can be one station of a loft. */
 const bow = (c: P3, e: P3, k: number): Line => (t) => { const a = Math.abs(t) ** k; return [mix(c[0], e[0], a), mix(c[1], e[1], a), e[2] * t]; };
 export const windshieldBase = bow([39.9, 44.7, 0], [30.9, 42.9, 30.4], 2.4), header = bow([26.7, 58.1, 0], [18.3, 56.9, 25.2], 2.4);
-const squareTop = bow([-54, 56.2, 0], [-48.8, 56.2, 22.5], 2.6);
 export const rearBase = bow([-65.5, 43.6, 0], [-47.4, 41.9, 30.4], 3.8);
 export const railY = curve([18.3, 56.8], [0, 56.6], [-15, 56.3], [-30, 56], [-42, 56], [-48.8, 56.2]), railZ = curve([18.3, 25.2], [0, 25.6], [-15, 25.5], [-30, 24.9], [-42, 23.8], [-48.8, 22.5]);
-const roofY = curve([26.7, 58.1], [25, 58.9], [22, 59.9], [18, 60.7], [12, 61.5], [4, 62], [-9, HEIGHT], [-21, 62.1], [-31, 61.5], [-38, 60.6], [-43, 59.6], [-48, 58.3], [-54, 56.2]);
-// Rear edge of the quarter window, and the line where roof paint and rear window end: the panel between them comes down to the belt.
+const roofY = curve([26.7, 58.1], [25, 58.9], [22, 59.9], [18, 60.7], [12, 61.5], [4, 62], [-9, HEIGHT], [-21, 62.1], [-31, 61.65], [-38, 60.95], [-43, 60.1], [-48, 58.85], [-54, 56.2], [-58, 53.9]);
+// Rear edge of the quarter window.
 const along = (pts: P3[]): ((t: number) => P3) => { const f = [0, 1, 2].map((k) => curve(...pts.map((p, i): P2 => [i / (pts.length - 1), p[k]]))); return (t) => [f[0](t), f[1](t), f[2](t)]; };
 export const windowRear = along([[-15, 56.2, 25.6], [-20, 55.7, 25.8], [-25, 54.5, 26.5], [-29.3, 51.8, 27.7], [-33, 48, 29], [-35.7, 44.6, 30.2], [-37.6, 41.9, 31]]);
-const squareEdge = along([[-48.8, 56.2, 22.5], [-46.6, 54.5, 24.2], [-44.2, 52.2, 26], [-41.9, 49.8, 27.6], [-41.2, 47.6, 28.7], [-43, 44.8, 29.7], [-47.4, 41.9, 30.4]]);
-const squareEnd = along([[-48.8, 56.2, 22.5], [-45.6, 53.7, 25], [-42.4, 51, 27.1], [-39.2, 48.4, 28.7], [-35.6, 45.2, 30]]);
-// The roof rolls over into the rear window. Over the last ROLL inches it comes down to the window's level top edge (EDGE_Y, as drawn before),
-// and across the middle its fall steepens to about the glass's own slope, so roof and glass read as one curve. Shape by eye from photos, not measured.
-const ROLL = 14, EDGE_Y = 56.2, ROLL_SLOPE = 0.42;
-/** Where the rear window's top edge would cross a line along the car, before its corners are rounded. */
-const edgeX = (z: number) => -54 + 5.2 * Math.min(1, Math.abs(z) / 22.5) ** 2.6;
+// ---- rear window opening ----
+// On the car the molding over the rear window is straight seen from the side and one arc seen from behind: its lower edge lies in a single
+// tilted plane, from the foot of the rear post over the glass to the other foot. So it is drawn here as one curve in that plane, and the roof
+// is rounded down onto it. Read by eye from the photos credited in public/models/README.md, not measured.
+const TOP: P2 = [-54, 56.2], FOOT: P2 = [-35.6, 45.2], FOOT_Z = 29.6, RUN = Math.hypot(TOP[0] - FOOT[0], TOP[1] - FOOT[1]);
+/** The arc, from the center of the roof (0) to the foot of the right post (1). */
+export const rearArc = (q: number): P3 => {
+  const a = Math.abs(q), b1 = 3 * a * (1 - a) ** 2, b2 = 3 * a * a * (1 - a), b3 = a ** 3, A = 22, B = 11.5;
+  const k = (b2 * (RUN - B) + b3 * RUN) / RUN, z = b1 * A + b2 * (FOOT_Z - 0.2 * B) + b3 * FOOT_Z;
+  return [mix(TOP[0], FOOT[0], k), mix(TOP[1], FOOT[1], k), (q < 0 ? -1 : 1) * z];
+};
+/** The value in [lo, hi] where a rising function reaches a target. */
+export const solve = (f: (v: number) => number, want: number, lo: number, hi: number) => { for (let i = 0; i < 36; i++) { const m = (lo + hi) / 2; if (f(m) < want) lo = m; else hi = m; } return (lo + hi) / 2; };
+/** Where on the arc the glass leaves it and turns down its own side edge. From here to the foot the chrome panel with the medallion lies below it. */
+export const ARC_END = solve((q) => rearArc(q)[0], -40.2, 0, 1);
+const SIDE = rearArc(ARC_END);
+/** Top edge of the rear window: t from the center (0) to the right corner (1), even steps across the car. */
+export const rearTop = (t: number): P3 => { const q = solve((k) => rearArc(k)[2], Math.abs(t) * SIDE[2], 0, ARC_END); return rearArc(t < 0 ? -q : q); };
+/** Side edge of the rear window, from its upper corner on the arc (0) down and back to the belt (1). */
+export const glassEdge = along([SIDE, [-41.0, 46.1, 29.2], [-42.3, 44.1, 29.85], [-44.5, 42.6, 30.25], [-47.4, 41.9, 30.4]]);
+/** The painted roof ends on the rest of the arc, from the corner of the glass (0) to the quarter window (1). */
+export const roofEnd = (s: number): P3 => rearArc(mix(ARC_END, 1, s));
+
+// ---- the cabin's outer surface, as a distance from a line along the car at this height, by the angle from upright (degrees) ----
+export const AXIS = 40;
+export const angleOf = (p: P3) => (Math.atan2(Math.abs(p[2]), p[1] - AXIS) * 180) / Math.PI;
 const roofBase = (x: number, z: number) => railY(x) + (roofY(x) - railY(x)) * (1 - Math.min(1, Math.abs(z) / railZ(x)) ** 2.5) ** 0.72;
-const rollOver = (x: number, z: number) => {
-  const e = edgeX(z), u = clamp((x - e) / ROLL), w = 1 - ease((Math.abs(z) - 9) / 9), drop = roofBase(e, z) - EDGE_Y;
-  return -drop * (2 * u ** 3 - 3 * u ** 2 + 1) + w * ROLL * ROLL_SLOPE * (u ** 3 - 2 * u ** 2 + u);
+/** The roof out to the drip rail, then the side leaning down to the belt. */
+const plainReach = (x: number, a: number) => {
+  const zr = railZ(x), yr = railY(x), side = (k: number): P3 => [x, mix(yr, 41.5, k), mix(zr, 31.2, k ** 0.92)], top = (z: number): P3 => [x, roofBase(x, z), z];
+  const p = a <= angleOf(top(zr)) ? top(solve((z) => angleOf(top(z)), a, 0, zr)) : side(solve((k) => angleOf(side(k)), a, 0, 1.15));
+  return Math.hypot(p[1] - AXIS, p[2]);
 };
+/** The same surface behind the door glass, where the edge along the drip rail fades into a round shoulder. Averaging over the angle rounds the
+ * shoulder, averaging along the car evens out the bends in the curves above, so a reflection runs over the panel without a step. */
+const SOFT = { x: -62, a: -12, dx: 0.5, da: 1, nx: 97, na: 105 };
+let soft: number[][] | undefined;
+const softTable = () => {
+  const raw = range(0, SOFT.nx - 1, SOFT.nx - 1).map((i) => range(0, SOFT.na - 1, SOFT.na - 1).map((k) => plainReach(SOFT.x + i * SOFT.dx, Math.abs(SOFT.a + k * SOFT.da))));
+  const blur = (get: (k: number) => number, n: number, at: number, w: number) => { let sum = 0, all = 0; for (let k = Math.max(0, Math.floor(at - 3 * w)); k <= Math.min(n - 1, at + 3 * w); k++) { const g = Math.exp(-(((k - at) / w) ** 2) / 2); sum += g * get(k); all += g; } return sum / all; };
+  const round = raw.map((row, i) => row.map((v, k) => { const w = 9 * ease((-14 - SOFT.x - i * SOFT.dx) / 22) * ease((86 - Math.abs(SOFT.a + k)) / 14); return w < 0.2 ? v : blur((q) => row[q], SOFT.na, k, w); }));
+  return round.map((row, i) => row.map((_, k) => blur((q) => round[q][k], SOFT.nx, i, 5)));
+};
+/** Smooth value between four neighbors. */
+const between4 = (p: number[], t: number) => p[1] + 0.5 * t * (p[2] - p[0] + t * (2 * p[0] - 5 * p[1] + 4 * p[2] - p[3] + t * (3 * (p[1] - p[2]) + p[3] - p[0])));
+const softReach = (x: number, a: number) => {
+  soft ??= softTable();
+  const table = soft, u = clamp((x - SOFT.x) / SOFT.dx, 1, SOFT.nx - 2.001), v = clamp((a - SOFT.a) / SOFT.da, 1, SOFT.na - 2.001), i = Math.floor(u), k = Math.floor(v);
+  const smooth = between4([-1, 0, 1, 2].map((d) => between4([-1, 0, 1, 2].map((e) => table[i + d][k + e]), v - k)), u - i), w = ease((-14 - x) / 8);
+  return w < 1 ? mix(plainReach(x, a), smooth, w) : smooth;
+};
+/** Angle of the foot of the post, where the painted roof ends. */
+export const FOOT_ANGLE = angleOf(rearArc(1));
+/** The arc at an angle. */
+export const arcAt = (a: number): P3 => rearArc(solve((q) => angleOf(rearArc(q)), a, 0, 1));
+/** Rear edge of the quarter window at an angle. */
+export const windowAt = (a: number): P3 => windowRear(solve((v) => angleOf(windowRear(v)), a, 0, 1));
+const rolls = new Map<number, { from: number; to: number; drop: number }>();
+/** Over its last 16 inches the roof bends down onto the arc, so it runs into the glass on the same curve the glass wraps on. */
+const rollAt = (a: number) => {
+  let r = rolls.get(a);
+  if (!r) { const e = arcAt(Math.min(a, FOOT_ANGLE)), from = e[0] + Math.min(16, Math.max(0.5, 0.8 * (windowAt(a)[0] - e[0]))); r = { from, to: e[0], drop: Math.hypot(e[1] - AXIS, e[2]) - softReach(e[0], Math.min(a, FOOT_ANGLE)) }; rolls.set(a, r); }
+  return r;
+};
+export const cabinReach = (x: number, a: number) => { if (x > -14) return plainReach(x, a); const r = rollAt(a); return softReach(x, a) + r.drop * clamp((r.from - x) / (r.from - r.to)) ** 2; };
+/** Point of the cabin's outer surface on the right side, `inset` inches in. */
+export const cabinPoint = (x: number, a: number, inset = 0): P3 => { const r = cabinReach(x, a) - inset, t = (a * Math.PI) / 180; return [x, AXIS + r * Math.cos(t), r * Math.sin(t)]; };
 /** Roof height at a place, between the drip rails. */
-export const roofOver = (x: number, z: number) => roofBase(x, z) + rollOver(x, z);
-/** Height of the cabin's outer surface at (x, z): the roof out to the drip rail, then the side leaning down to the belt. Same shape as the roof panel's cross section. */
-const cabinY = (x: number, z: number) => {
-  const zr = railZ(x), yr = railY(x), a = Math.abs(z);
-  return a <= zr ? roofOver(x, z) : mix(yr, 41.5, Math.min(1, (a - zr) / (31.2 - zr)) ** (1 / 0.92));
-};
-// The top corners of the rear window are round: the top edge leaves its line at T0 and turns down into the side edge at V0 on one smooth curve,
-// heading the way each line runs where it meets them. Both ends lie on the cabin surface; in between the curve cuts under the shoulder of the
-// roof, and the roof panel comes down onto it (solidcraft/body-parts.ts), so the roof ends on the edge without a lip.
-// Radius by eye from photos, not measured.
-const onCabin = (x: number, z: number): P3 => [x, cabinY(x, z), z];
-/** Where along rearTop (t) the round corner starts. */
-export const CORNER_T = 0.6;
-const T0 = CORNER_T, V0 = 0.35, A0 = squareTop(T0), A = onCabin(A0[0], A0[2]), B0 = squareEdge(V0), B = onCabin(B0[0], B0[2]);
-const unit = (p: P3, q: P3): P3 => { const d = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]); return [(q[0] - p[0]) / d, (q[1] - p[1]) / d, (q[2] - p[2]) / d]; };
-/** Side edge of the rear window glass, from the end of the round corner (0) down to the belt (1). */
-export const glassEdge = (v: number): P3 => { const p = squareEdge(mix(V0, 1, v)), k = (1 - v) ** 2; return [p[0], p[1] + (B[1] - B0[1]) * k, p[2]]; };
-/** Where the roof paint would end before its start is turned to follow the corner. */
-const endLine = (s: number): P3 => { const p = squareEnd(s), e = squareEnd(0), k = (1 - s) ** 2; return [p[0] + (B[0] - e[0]) * k, p[1] + (B[1] - e[1]) * k, p[2] + (B[2] - e[2]) * k]; };
-/** Way the corner runs where it reaches the side: the way the glass edge leaves it, so the pane's edge (and the seal on it) turns the corner
- * without a kink. The end of the paint leaves the corner the same way (roofEnd), so the molding over the corner turns without a step too. */
-const sideWay = unit(B, glassEdge(1e-4));
-const sweepDown = (() => {
-  const a1 = squareTop(T0 + 1e-4), ta = unit(A, onCabin(a1[0], a1[2])), tb = sideWay, c = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]), k = 0.7 * c, kb = 0.6 * c;
-  const P: P3[] = [A, [A[0] + ta[0] * k, A[1] + ta[1] * k, A[2] + ta[2] * k], [B[0] - tb[0] * kb, B[1] - tb[1] * kb, B[2] - tb[2] * kb], B];
-  return (s: number): P3 => { const w = [(1 - s) ** 3, 3 * s * (1 - s) ** 2, 3 * s * s * (1 - s), s ** 3], f = (i: number) => w.reduce((n, b, j) => n + b * P[j][i], 0); return [f(0), f(1), f(2)]; };
-})();
-/** Top edge of the rear window, where the roof paint ends: t from the center (0) to the right side (1). */
-export const rearTop = (t: number): P3 => { const a = Math.abs(t); if (a <= T0) { const q = squareTop(t); return onCabin(q[0], q[2]); } const p = sweepDown((a - T0) / (1 - T0)); return [p[0], p[1], Math.sign(t) * p[2]]; };
-/** The painted roof ends on this line, from the end of the round corner (0) down to the quarter window (1). Below it sits the chrome panel with the medallion.
- * It leaves the corner the way the corner runs, then settles onto its own line. */
-export const roofEnd = (s: number): P3 => {
-  const p = endLine(s), h = 0.01, q = endLine(h), v = Math.hypot(q[0] - B[0], q[1] - B[1], q[2] - B[2]) / h, f = s * (1 - s) ** 2;
-  return [p[0] + (sideWay[0] * v - (q[0] - B[0]) / h) * f, p[1] + (sideWay[1] * v - (q[1] - B[1]) / h) * f, p[2] + (sideWay[2] * v - (q[2] - B[2]) / h) * f];
-};
+export const roofOver = (x: number, z: number) => (x > -14 ? roofBase(x, z) : cabinPoint(x, solve((a) => cabinPoint(x, a)[2], Math.abs(z), 0, 80))[1]);
 /** Side glass leans in toward the roof. */
 export const glassZ = (y: number) => 31 - ((y - 42) / 14.6) * 5.5;
 /** Vent glass perimeter from the bottom of the divider around to its top. */
@@ -177,7 +197,7 @@ export const quarterGlassEdge = (v: number): P2 => {
 export const between = (a: P3, b: P3, t: number): P3 => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
 
 /** Roof surface: u from the windshield (0) to the rear window (1), t across. */
-export const roofAt = (u: number, t: number): P3 => { const f = header(t), r = rearTop(t), x = mix(f[0], r[0], u), z = railZ(mix(18.3, -48.8, u)) * t; return [x, roofOver(x, z), z]; };
+export const roofAt = (u: number, t: number): P3 => { const f = header(t), r = rearTop((railZ(-48.8) * t) / SIDE[2]), x = mix(f[0], r[0], u), z = railZ(mix(18.3, -48.8, u)) * t; return [x, roofOver(x, z), z]; };
 
 /** Hood: center line and edge, from the cowl to the nose. The front edge is at the height the photos give, just above the grille. */
 const hoodC = along([[44, 44.9, 0], [52, 44.6, 0], [62, 44.2, 0], [72, 43.6, 0], [78, 43, 0], [82, 41.9, 0], [85, 40.1, 0], [86.9, 36.6, 0], [87.5, 31.6, 0]]), hoodE = along([[35.5, 41.75, 29.9], [47, 40.9, 27.3], [57.5, 40.4, 26.1], [68, 39.7, 25], [74, 38.4, 24.1], [77.5, 37, 23.8], [80, 35.6, 23.4], [81.6, 33.4, 23.3], [82, 30.8, 23.3]]);
@@ -198,15 +218,17 @@ export const lidWidth = (v: number) => {
   const turn = (u: number) => (1 - Math.sqrt(1 - 0.97 * u * u)) / (1 - Math.sqrt(0.03));
   return v < 0.12 ? 1 - 0.26 * turn((0.12 - v) / 0.12) : v > 0.86 ? 1 - 0.3 * turn((v - 0.86) / 0.14) : 1;
 };
-const glassBlend = (v: number, t: number): P3 => { const c = between(rearTop(0), rearBase(0), v), e = glassEdge(v), a = Math.abs(t) ** mix(2.6, 3.8, v); return [mix(c[0] - 0.9 * Math.sin(Math.PI * v), e[0], a), mix(c[1] + 0.5 * Math.sin(Math.PI * v), e[1], a), e[2] * t]; };
 /** Inset pane from base to header. */
 export const windshieldAt = (v: number, t: number): P3 => { const p = between(windshieldBase(t * 0.975), header(t * 0.975), mix(0.02, 0.98, v)), b = 0.7 * Math.sin(Math.PI * v); return [p[0] + b * 0.7, p[1] + b * 0.7, p[2]]; };
 
-/** Rear window glass: v from the top (0) to the base (1), t across. Its edge (v = 0, |t| = 1, v = 1) is rearTop, glassEdge and rearBase exactly:
- * one line that the pane runs out to, the seal is centered on and the roof ends on (there is no separate inset to keep in step). */
-export const rearGlassAt = (v: number, t: number): P3 => { const p = glassBlend(v, t), top = rearTop(t), q = glassBlend(0, t), k = (1 - v) ** 3; return [p[0] + (top[0] - q[0]) * k, p[1] + (top[1] - q[1]) * k, p[2] + (top[2] - q[2]) * k]; };
+/** Rear window glass: v from the top (0) to the base (1), t across. Its edge is rearTop, glassEdge and rearBase exactly: one line that the pane
+ * runs out to, the seal is centered on and the roof ends on. Between them it is a straight blend, a little full in the middle. */
+export const rearGlassAt = (v: number, t: number): P3 => {
+  const k = t < 0 ? -1 : 1, a = rearTop(t), b = rearBase(t), c = between(SIDE, rearBase(1), v), e = glassEdge(v), w = Math.abs(t) ** 6, full = Math.sin(Math.PI * v) * (1 - Math.abs(t) ** 3);
+  return [mix(a[0], b[0], v) + (e[0] - c[0]) * w - 0.9 * full, mix(a[1], b[1], v) + (e[1] - c[1]) * w + 0.5 * full, mix(a[2], b[2], v) + k * (e[2] - c[2]) * w];
+};
 
-/** Outer panels, built in SolidCraft from the curves above (solidcraft/body-parts.ts). Painted parts take the car's color here. */
+/** Outer panels, built from the curves above in SolidCraft (solidcraft/body-parts.ts), and around the rear window in Blender (blender/). Painted parts take the car's color here. */
 function panels() {
   bothSides(s, "standin_body_front_fender", "paint", [14, 4, 26], painted("bodyFender"), { sourced: "Headlamp center 34 9/16 in above the ground and 29 5/16 in from the center line (Ford manual 7098-54, page 159). The front and the width of the car match the published overhang and width.", need: "Height of the wheel opening above the ground, and its width at hub height.", value: 1 });
   bothSides(s, "standin_body_door", "paint", [0, 0, 34], painted("bodyDoor"), { need: "Length of the door at the belt and at the sill.", value: 2 });
@@ -215,13 +237,13 @@ function panels() {
   part(s, "standin_body_front_panel", "paint", [20, 0, 0], painted("bodyFrontPanel"), { need: "Height of the grille opening at the center and at the ends.", value: 2 });
   part(s, "standin_body_grille_opening", "chassis", [18, 0, 0], solid("bodyGrilleOpening"));
   part(s, "standin_body_cowl", "paint", [0, 20, 0], painted("bodyCowl", (_, y) => y < 0.4));
-  part(s, "standin_body_roof", "paint", [0, 40, 0], painted("bodyRoof"), { sourced: `Highest point ${HEIGHT} in above the road.`, need: "Photo straight from the side, taken from far away.", value: 1 });
-  bothSides(s, "standin_body_roof_post", "paint", [-6, 30, 16], painted("bodyRoofPost"));
+  part(s, "standin_body_roof", "paint", [0, 40, 0], painted("bodyRoof", undefined, "blender"), { sourced: `Highest point ${HEIGHT} in above the road.`, need: "Photo straight from the side, taken from far away.", value: 1 });
+  bothSides(s, "standin_body_roof_post", "paint", [-6, 30, 16], painted("bodyRoofPost", undefined, "blender"));
   part(s, "standin_body_trunk_lid", "paint", [-14, 30, 0], painted("bodyTrunkLid"), { sourced: "The opening under it is 50.1 in wide at the top and 44.0 in at the bottom.", need: "Length of the lid over the curve, and its width at the widest point.", value: 3 });
   part(s, "standin_body_rear_panel", "paint", [-14, 6, 0], painted("bodyRearPanel"), { need: "Height of the lower edge of the trunk lid above the ground.", value: 3 });
 
   part(s, "standin_body_windshield", "glass", [20, 18, 0], solid("bodyWindshield"), { sourced: "56.0 in wide and 44 degrees from upright, one piece." });
-  part(s, "standin_body_rear_window", "glass", [-20, 18, 0], solid("bodyRearWindow"), { sourced: "56.9 in wide and 43 degrees from upright, as published." });
+  part(s, "standin_body_rear_window", "glass", [-20, 18, 0], solid("bodyRearWindow", "blender"), { sourced: "56.9 in wide and 43 degrees from upright, as published." });
   bothSides(s, "standin_body_vent_glass", "glass", [8, 0, 40], solid("bodyVentGlass"));
   bothSides(s, "standin_body_door_glass", "glass", [0, 6, 44], solid("bodyDoorGlass"));
   bothSides(s, "standin_body_quarter_glass", "glass", [-8, 6, 40], solid("bodyQuarterGlass"));

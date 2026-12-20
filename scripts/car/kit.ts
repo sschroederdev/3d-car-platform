@@ -245,9 +245,9 @@ export function ink(color: number, ...gs: Geo[]): Geo {
   return g;
 }
 
-/** A part built in SolidCraft (scripts/car/solidcraft/), in inches and in the frame it was designed in. Reads the plain GLB that `npm run gen:solids` writes. */
-export function solid(name: string): Geo {
-  const b = readFileSync(new URL(`./solidcraft/${name}.glb`, import.meta.url)), end = 20 + b.readUInt32LE(12), j = JSON.parse(b.toString("utf8", 20, end));
+/** A part built in SolidCraft (scripts/car/solidcraft/) or Blender (scripts/car/blender/), in inches and in the frame it was designed in. Reads the plain GLB that `npm run gen:solids` or `npm run gen:rear` writes. */
+export function solid(name: string, from: "solidcraft" | "blender" = "solidcraft"): Geo {
+  const b = readFileSync(new URL(`./${from}/${name}.glb`, import.meta.url)), end = 20 + b.readUInt32LE(12), j = JSON.parse(b.toString("utf8", 20, end));
   const read = (i: number) => {
     const a = j.accessors[i], v = j.bufferViews[a.bufferView], n = a.count * ({ SCALAR: 1, VEC3: 3 } as Record<string, number>)[a.type], from = end + 8 + (v.byteOffset ?? 0) + (a.byteOffset ?? 0);
     const bytes = b.buffer.slice(b.byteOffset + from, b.byteOffset + from + n * (a.componentType === 5123 ? 2 : 4));

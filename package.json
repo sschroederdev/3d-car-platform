@@ -15,6 +15,7 @@
     "import:model": "tsx scripts/import-model.ts",
     "gen:standin": "tsx scripts/gen-standin.ts",
     "gen:solids": "tsx scripts/car/solidcraft/build.ts",
+    "gen:rear": "tsx scripts/car/blender/build.ts",
     "local:car": "tsx scripts/local-car.ts",
     "checklist": "tsx scripts/verify-checklist.ts data/1954-ford docs/VERIFY-CHECKLIST.md"
   },
