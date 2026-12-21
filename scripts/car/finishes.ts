@@ -33,7 +33,7 @@ export const PART_FINISH: Record<string, Rules> = {
   // What the washers are made of is not known, so they stay as they were.
   susp_ball_joint_washer_kit: { [C.gasket]: "rubber" },
   // What the strap pads are made of is not known either.
-  fuel_tank_straps: { [C.black]: "steel" },
+  fuel_tank_strap_pads: { [C.black]: "steel" },
   distributor: { 0x5d2a1a: "plastic" }, ign_switch: { 0x141416: "plastic" }, light_switch: { 0x141416: "plastic" },
   standin_body_cowl: { 0x151516: "chassis" },
   standin_body_plate: { 0xe9e6da: "enamel", 0x1b2a4a: "enamel" },
