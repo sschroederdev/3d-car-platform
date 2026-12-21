@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 717 parts in the list, 147 have a shape in the 3D model and 570 do not. 50 of the shapes are built to at least one published size. 34 follow a published description, with an estimated size. 63 are estimated from the parts around them. No shape is exact in every detail.
+Of 724 parts in the list, 163 have a shape in the 3D model and 561 do not. 52 of the shapes are built to at least one published size. 48 follow a published description, with an estimated size. 63 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -34,8 +34,8 @@ Five sets of photos settle the most:
 | Brake master cylinder | Photo of the cylinder on the firewall with a ruler beside it. |
 | Brake line kit, 6 pieces | Photos from underneath showing where each brake line runs. The routes shown are a guess. |
 | Frame (not in the parts list) | Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground. |
-| Steering box (not in the parts list) | Photo of the box on the frame from above. |
-| Drag link (not in the parts list) | Photo of the steering linkage from below. |
+| Steering gear housing | Photo of the box on the frame from above. |
+| Steering arm to idler arm rod (drag link) | Photo of the steering linkage from below. |
 | Starter relay | Photo of the right inner fender showing the relay and the regulator. |
 | Generator | Length and diameter of the body, and a photo of its bracket. |
 | Distributor | Photo from the passenger side with the air cleaner off. |
@@ -72,16 +72,18 @@ Five sets of photos settle the most:
 | Parking brake cable (not in the parts list) | Photo from below of the route of the parking brake cables. The route shown is a guess. |
 | Upper ball joint | Photo of the joint from below with a ruler, and the stud diameter. |
 | Lower ball joint | Photo of the joint with a ruler, and the stud diameter. |
+| Spindle arm | Length of the arm from the spindle to the tie rod hole, and how far it drops. |
 | Upper control arm shaft kit | Length of the shaft and the distance between its two bolts. |
 | Front shock absorber, tube type | Closed and open length, and tube diameter. |
 | Stabilizer bar frame bushing | Diameter of the stabilizer bar. |
 | Rear leaf spring (not in the parts list) | Distance from the front eye to the axle, and the thickness of one leaf. |
 | Rear shock (not in the parts list) | Closed and open length, and tube diameter. |
 | Steering box worm and shaft | Overall length of the shaft, and the angle of the column. |
+| Steering gear upper housing cap bolts | Ford calls this the upper housing cap, but the model puts the cap and its shims at the lower end of the worm. Photo of the box to say which end it is on. |
 | Steering column (not in the parts list) | Photo of the column from the driver's door. Black to match your car. The levers and the bowl still follow photos of two other 1954 Victorias. |
 | Steering wheel (not in the parts list) | Photo straight on, and the thickness of the rim. |
 | Horn ring (not in the parts list) | Photo straight on. Taken from photos of two 1954 Victorias: check the bell and the half ring on your car. |
-| Pitman arm (not in the parts list) | Length of the arm between centers. |
+| Steering arm (pitman arm) | Length of the arm between centers. |
 | Idler arm kit, manual steering | Length of the arm between centers. |
 | Outer tie rod end | Length from the center of the stud to the end of the thread. |
 | Tie rod adjusting sleeve | Length of the sleeve. |
@@ -156,13 +158,22 @@ Five sets of photos settle the most:
 | Rear shackle (not in the parts list) | Photo of the shackle from the side, and its length between bolts. |
 | Rear u bolts (not in the parts list) | Thickness of the spring plate. |
 | Rear axle bumper (not in the parts list) | Photo of the rubber above the axle. |
+| Steering wheel nut | Thread size of the shaft. |
 | Steering box worm gear | Number stamped on the gear. |
 | Steering box worm bearing | Number stamped on the bearing. |
 | Steering box worm bearing race | Outside diameter. |
+| Steering gear to frame bolts | Thread size and length of the bolts. |
+| Steering gear housing cover bolts | How many bolts hold the cover, and their thread size. |
 | Upper steering tube bearing kit | Outside and inside diameter. |
 | Horn ring insulator | Diameter and thickness. |
 | Horn button / horn ring spring | Diameter and free length. |
+| Pitman arm nut | Thread size of the sector shaft. |
+| Pitman arm to idler arm rod nut | Thread size of the stud. |
 | Drag link seals, set of 4 | Outside diameter of one seal. |
+| Idler arm castellated nut and flat washer | Thread size at each end of the arm. |
+| Idler arm bracket to frame bolts | How many bolts hold the bracket, and their thread size. |
+| Tie rod end stud nuts | Thread size of the studs. |
+| Tie rod adjusting sleeve clamp bolts | Thread size of the clamp bolts. |
 | Tire front (not in the parts list) | Brand and tread of the tires on the car, and the width of the whitewall. |
 | Wheel cover front (not in the parts list) | Diameter of a cover, and how far its center stands out. |
 | Tire rear (not in the parts list) | Brand and tread of the tires on the car, and the width of the whitewall. |
@@ -226,6 +237,7 @@ Five sets of photos settle the most:
 | Water pump, 223 six | Fits the 223 six. The model shows the V8, which has its own pump. |
 | Clutch disc, 223 six | Fits the 223 six. The model shows the V8, which has a 10 in disc. |
 | 1954 brake overhaul kit | A kit. The parts in it are shown one by one under their own names. |
+| Spindle arm to spindle nut | The spindle arm bolts also hold the brake carrier plate (p. 71), so these nuts are drawn as the brake backing plate nuts. |
 | Upper and lower control arm bushing kit | A kit. Its upper and lower bushings are shown one by one. |
 | Idler arm, power steering | Only for power steering. The model shows manual steering. |
 | Steering box rebuild kit | A kit. The bearings and races in the box are shown one by one. |
@@ -655,16 +667,8 @@ Five sets of photos settle the most:
 | Combination pump links and link spacer, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Vacuum booster cover screws, 239 V8 combination pump | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Carburetor, Police Interceptor V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Steering wheel nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Pitman arm nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Steering gear to frame bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Steering gear upper housing cap bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Steering gear housing cover bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |
+| Steering linkage cotter pins | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Steering column to instrument panel bracket bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Pitman arm to idler arm rod nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Tie rod end stud nuts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Tie rod adjusting sleeve clamp bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Idler arm bracket to frame bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Power steering pump support to cylinder head bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Power steering pump support to water pump housing bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Power steering pump adjusting bracket to support bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
@@ -764,7 +768,6 @@ Five sets of photos settle the most:
 | Lower ball joint cover | Listed from the shop manual or the parts tables, with no published size yet. |
 | Lower ball joint seal | Listed from the shop manual or the parts tables, with no published size yet. |
 | Lower ball joint seal retainer | Listed from the shop manual or the parts tables, with no published size yet. |
-| Spindle arm | Listed from the shop manual or the parts tables, with no published size yet. |
 | Front shock absorber lower mounting plate | Listed from the shop manual or the parts tables, with no published size yet. |
 | Shock mounting bolt, basic 3057 | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Bushing, basic 3048 | Listed from the shop manual or the parts tables, with no published size yet. |
@@ -781,7 +784,6 @@ Five sets of photos settle the most:
 | Upper ball joint assembly to arm nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Upper arm rubber bumper nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Upper arm inner shaft to frame nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Spindle arm to spindle nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Stabilizer bar frame bracket | Listed from the shop manual or the parts tables, with no published size yet. |
 | Stabilizer bar reinforcing plate | Listed from the shop manual or the parts tables, with no published size yet. |
 | Stabilizer bar to frame bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |

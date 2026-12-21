@@ -25,7 +25,7 @@ export const PART_FINISH: Record<string, Rules> = {
   // Spring steel and hardened steel drawn in the dark tones of a casting, and bearing metal drawn in the tone of aluminum.
   engine_valve_springs_239: METAL, engine_breather_screen: METAL, engine_timing_chain: METAL, engine_main_bearings_239: METAL, engine_rod_bearings_239: METAL,
   brake_front_wheel_bearings: METAL, brake_front_anchor_pin: METAL, standin_rear_brake_hardware: METAL,
-  steering_worm_gear: METAL, steering_worm_bearing_race: METAL, standin_steering_sector: METAL,
+  steering_worm_gear: METAL, steering_worm_bearing_race: METAL, steering_sector_shaft: METAL,
   // Glazed porcelain.
   spark_plugs: { [C.white]: "plastic" },
   // Fiber spacers and gaskets between die-cast bodies.
