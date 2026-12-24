@@ -64,6 +64,68 @@ def finish(bm, name, mat, outward):
     return o
 
 
+def fair(o, behind, keep):
+    """Make the sheet behind x = `behind` (inches) as smooth as a bent plate can be (least change of slope, a thin plate solve), so a reflection
+    runs over it in even bands. Its edges, `keep` rows of points in from them and everything ahead of `behind` stay where they are, so it still
+    meets the glass, the windows and the front of the roof on the same line and at the same slope."""
+    import numpy as np
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bm.verts.ensure_lookup_table()
+    n = len(bm.verts)
+    fixed = np.array([v.is_boundary or v.co.x >= behind * INCH for v in bm.verts])
+    edge = np.array([v.is_boundary for v in bm.verts])
+    pairs = np.array([(e.verts[0].index, e.verts[1].index) for e in bm.edges])
+    near = edge.copy()
+    for _ in range(keep):
+        grow = near.copy()
+        grow[pairs[near[pairs[:, 0]], 1]] = True
+        grow[pairs[near[pairs[:, 1]], 0]] = True
+        near = grow
+    fixed |= near
+    p = np.array([v.co[:] for v in bm.verts])
+    # Each edge pulls by the inverse of its length, so the rows that crowd toward the glass do not drag the points along the sheet.
+    w = 1 / np.linalg.norm(p[pairs[:, 0]] - p[pairs[:, 1]], axis=1)
+    w /= w.mean()
+    deg = np.bincount(np.r_[pairs[:, 0], pairs[:, 1]], weights=np.r_[w, w], minlength=n)
+
+    def lap(x):
+        out = -deg[:, None] * x
+        np.add.at(out, pairs[:, 0], w[:, None] * x[pairs[:, 1]])
+        np.add.at(out, pairs[:, 1], w[:, None] * x[pairs[:, 0]])
+        return out
+
+    free = ~fixed
+    # Solve L(L(p)) = 0 on the free points, the rest held: conjugate gradients on A = L L, which is symmetric.
+    def A(x):
+        y = np.zeros_like(p)
+        y[free] = x
+        return lap(lap(y))[free]
+    held = p.copy()
+    held[free] = 0
+    b = -lap(lap(held))[free]
+    x = p[free].copy()
+    r = b - A(x)
+    d = r.copy()
+    rr = (r * r).sum(0)
+    for _ in range(4000):
+        q = A(d)
+        a = rr / (d * q).sum(0)
+        x += a * d
+        r -= a * q
+        new = (r * r).sum(0)
+        if np.sqrt(new.max()) < 1e-10:
+            break
+        d = r + new / rr * d
+        rr = new
+    moved = np.abs(x - p[free]).max() / INCH
+    print(f"{o.name}: faired {free.sum()} points, moved at most {moved:.3f} in")
+    for v, c in zip(np.array(bm.verts)[free], x):
+        v.co = Vector(c)
+    bm.to_mesh(o.data)
+    bm.free()
+
+
 def apply(o):
     """Bake the modifiers, smooth the faces and keep real edges crisp."""
     bpy.context.view_layer.objects.active = o
@@ -100,6 +162,8 @@ for shape in guides["shapes"]:
         for rows in part:
             skin(bm, rows, shape.get("closed", False))
         o = finish(bm, f"{shape['file']}{i or ''}", mat, not shape.get("closed"))
+        if shape.get("fair") and i == 0:
+            fair(o, *shape["fair"])
         if shape.get("sheet"):
             m = o.modifiers.new("Thickness", "SOLIDIFY")
             m.thickness, m.offset, m.use_even_offset, m.use_rim = shape["sheet"] * INCH, -1, False, True

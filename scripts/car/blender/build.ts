@@ -18,10 +18,10 @@ const sub = (a: P3, b: P3): P3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross
 const unit = (a: P3): P3 => { const l = Math.hypot(...a); return [a[0] / l, a[1] / l, a[2] / l]; }, add = (a: P3, b: P3, k: number): P3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
 
 // ---- roof: rows at an angle from upright, each from the windshield back to the arc. Both sheets share their points where they meet. ----
-const RAIL = 57.6, angles = range(0, RAIL, 96), low = range(RAIL, FOOT_ANGLE - 0.4, 40).slice(1), split = windowAt(RAIL)[0];
+const RAIL = 57.6, angles = range(0, RAIL, 160), low = range(RAIL, FOOT_ANGLE - 0.4, 60).slice(1), split = windowAt(RAIL)[0];
 /** Where the windshield opening crosses an angle. */
 const front = (a: number) => header(solve((t) => angleOf(header(t)), a, 0, 1))[0];
-const back = range(0, 1, 70).map((t) => 1 - (1 - t) ** 1.25), fore = range(0, 1, 60);
+const back = range(0, 1, 120).map((t) => 1 - (1 - t) ** 1.25), fore = range(0, 1, 60);
 const rearRow = (a: number) => { const x0 = Math.min(split, windowAt(a)[0]), x1 = arcAt(a)[0]; return back.map((t) => cabinPoint(mix(x0, x1, t), a)); };
 const roofFront = whole(angles.map((a) => fore.map((t) => cabinPoint(mix(front(a), split, t), a)))), roofRear = whole([...angles, ...low].map(rearRow));
 /** A narrow strip of sheet off an edge. */
@@ -71,7 +71,7 @@ const molding = range(0, 1, 150).map((q) => (q <= TAIL ? section(q) : RIBS.map((
 
 const guides = {
   shapes: [
-    { file: "bodyRoof", color: ROOF_MARK, sheet: 0.05, parts: [[roofFront, roofRear], [strip(brow.map(({ h, y }): P3 => [h[0] - 0.03, y, h[2]]), (p, i) => [p[0], p[1] - Math.max(0.2, brow[i].y - brow[i].h[1] + 0.1), p[2]])], [strip(rail, under)], [strip(rail.map(flip), under)]] },
+    { file: "bodyRoof", color: ROOF_MARK, sheet: 0.05, fair: [-18, 3], parts: [[roofFront, roofRear], [strip(brow.map(({ h, y }): P3 => [h[0] - 0.03, y, h[2]]), (p, i) => [p[0], p[1] - Math.max(0.2, brow[i].y - brow[i].h[1] + 0.1), p[2]])], [strip(rail, under)], [strip(rail.map(flip), under)]] },
     { file: "bodyRoofPost", color: PAINT_MARK, sheet: 0.05, parts: [[post]] },
     { file: "bodyRearWindow", color: C.glass, sheet: 0.22, parts: [[pane]] },
     { file: "rearMolding", color: C.chrome, closed: true, parts: [[whole(molding)]] },

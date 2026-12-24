@@ -173,14 +173,17 @@ export const FOOT_ANGLE = angleOf(rearArc(1));
 export const arcAt = (a: number): P3 => rearArc(solve((q) => angleOf(rearArc(q)), a, 0, 1));
 /** Rear edge of the quarter window at an angle. */
 export const windowAt = (a: number): P3 => windowRear(solve((v) => angleOf(windowRear(v)), a, 0, 1));
+/** The smaller of two values, rounded over about `w` where they cross, so a line drawn from it has no corner. */
+const softMin = (p: number, q: number, w: number) => -w * Math.log(Math.exp(-p / w) + Math.exp(-q / w));
 const rolls = new Map<number, { from: number; to: number; drop: number }>();
-/** Over its last 16 inches the roof bends down onto the arc, so it runs into the glass on the same curve the glass wraps on. */
+/** Over its last 16 inches the roof bends down onto the arc, so it runs into the glass on the same curve the glass wraps on. The bend starts with no
+ * curvature and grows, so a reflection passes from the flat of the roof into it without a break. */
 const rollAt = (a: number) => {
   let r = rolls.get(a);
-  if (!r) { const e = arcAt(Math.min(a, FOOT_ANGLE)), from = e[0] + Math.min(16, Math.max(0.5, 0.8 * (windowAt(a)[0] - e[0]))); r = { from, to: e[0], drop: Math.hypot(e[1] - AXIS, e[2]) - softReach(e[0], Math.min(a, FOOT_ANGLE)) }; rolls.set(a, r); }
+  if (!r) { const e = arcAt(Math.min(a, FOOT_ANGLE)), from = e[0] + softMin(16, Math.max(0.5, 0.8 * (windowAt(a)[0] - e[0])), 2.5); r = { from, to: e[0], drop: Math.hypot(e[1] - AXIS, e[2]) - softReach(e[0], Math.min(a, FOOT_ANGLE)) }; rolls.set(a, r); }
   return r;
 };
-export const cabinReach = (x: number, a: number) => { if (x > -14) return plainReach(x, a); const r = rollAt(a); return softReach(x, a) + r.drop * clamp((r.from - x) / (r.from - r.to)) ** 2; };
+export const cabinReach = (x: number, a: number) => { if (x > -14) return plainReach(x, a); const r = rollAt(a); const k = clamp((r.from - x) / (r.from - r.to)); return softReach(x, a) + r.drop * k * k * k * (2 - k); };
 /** Point of the cabin's outer surface on the right side, `inset` inches in. */
 export const cabinPoint = (x: number, a: number, inset = 0): P3 => { const r = cabinReach(x, a) - inset, t = (a * Math.PI) / 180; return [x, AXIS + r * Math.cos(t), r * Math.sin(t)]; };
 /** Roof height at a place, between the drip rails. */
