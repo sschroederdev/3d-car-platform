@@ -88,20 +88,44 @@ function brightwork() {
   const gapF = doorFront(41.3), gapR = doorRear(41.3), cut = (x: number, y: number) => [[gapF, doorFront] as const, [gapR, doorRear] as const].reduce((a, [g, line]) => a + (line(y) - g) * Math.max(0, 1 - Math.abs(x - g) / 4), 0);
   const belt = (a: number, b: number, n: number) => molding(range(a, b, n).map((x) => cap.map(([dz, dy]): P3 => { const y = mix(innerY(x), corner[1] + 0.5, rise(x)) + dy; return [x + cut(x, y), y, mix(innerZ(x), corner[2], rise(x)) + dz]; })), [0, 0.4, 1]);
   // Two ribs under the rear window, with a lip up under its seal. Around the corner the belt cap takes on the same section, so one runs into the other.
-  const reveal = ribs([[-1.18, -0.78, 0.3], [-0.72, -0.34, 0.22], [-0.32, -0.02, 0.08]]), across = range(-1, 1, 160).map((t) => Math.sign(t) * (1 - (1 - Math.abs(t)) ** 1.8));
-  const revealRow = (t: number): P3[] => {
+  const reveal = ribs([[-1.18, -0.78, 0.3], [-0.72, -0.34, 0.22], [-0.32, -0.02, 0.08]], 24), across = range(-1, 1, 160).map((t) => Math.sign(t) * (1 - (1 - Math.abs(t)) ** 1.8));
+  /** Where the reveal runs at t, and its frame: `u` up the glass, `n` off the body, `d` toward the right corner. */
+  const revealAt = (t: number) => {
     const p = v3(rearBase(t)), d = v3(rearBase(t + 0.004)).sub(v3(rearBase(t - 0.004))).normalize(), up = v3(rearTop(Math.max(-1, Math.min(1, t)))).sub(p), n = d.clone().cross(up).normalize();
     if (n.x > 0) n.negate();
     const u = n.clone().cross(d);
     if (u.y < 0) u.negate();
-    return reveal.map(([a, b]) => p.clone().addScaledVector(u, a).addScaledVector(n, b).toArray() as unknown as P3);
+    return { p, d, u, n };
   };
+  const revealRow = (t: number): P3[] => { const { p, u, n } = revealAt(t); return reveal.map(([a, b]) => p.clone().addScaledVector(u, a).addScaledVector(n, b).toArray() as unknown as P3); };
+  // The belt runs on into the reveal as one sweep. Its path bends through the corner over a few inches either side, and its section turns
+  // and changes shape over the last 8 in of the belt and the first 4 in under the glass. Every blend eases in and out with no step in
+  // curvature, which chrome would show as a crease in the reflections.
+  const LEAD = 8, TAIL = 4, BEND = 4, ease = (k: number) => { const t = Math.max(0, Math.min(1, k)); return t * t * t * (t * (6 * t - 15) + 10); };
+  const lane: { t: number; s: number }[] = [];
+  for (const t of range(1, 0.7, 600)) { const q = lane[lane.length - 1]; lane.push({ t, s: q ? q.s + v3(rearBase(t)).distanceTo(v3(rearBase(q.t))) : 0 }); }
+  /** t on the reveal a distance s from the corner. */
+  const tUnder = (s: number) => { const k = Math.max(1, lane.findIndex((q) => q.s >= s)); return mix(lane[k - 1].t, lane[k].t, (s - lane[k - 1].s) / (lane[k].s - lane[k - 1].s)); };
+  const T0 = tUnder(TAIL);
   const beltEnd = (() => {
-    const last = revealRow(1), run = cap.map((p, i) => (i ? Math.hypot(p[0] - cap[i - 1][0], p[1] - cap[i - 1][1]) : 0)).reduce<number[]>((a, l) => [...a, (a[a.length - 1] ?? 0) + l], []);
-    const even = last.map((_, i): P2 => { const w = (run[run.length - 1] * i) / (last.length - 1), k = Math.max(1, run.findIndex((r) => r >= w - 1e-9)), t = (w - run[k - 1]) / (run[k] - run[k - 1]); return [mix(cap[k - 1][0], cap[k][0], t), mix(cap[k - 1][1], cap[k][1], t)]; });
-    return molding(range(gapR - GAP, corner[0], 60).map((x) => {
-      const o: P3 = [x, mix(innerY(x), corner[1], rise(x)), mix(innerZ(x), corner[2], rise(x))], k = Math.max(0, Math.min(1, (corner[0] + 8 - x) / 8)), w = k * k * (3 - 2 * k);
-      return even.map(([dz, dy], i) => { const a: P3 = [x + cut(x, o[1] + dy), o[1] + dy, o[2] + dz], b: P3 = [last[i][0] + x - corner[0], last[i][1] + o[1] - corner[1], last[i][2] + o[2] - corner[2]]; return between(a, b, w); });
+    // Both sections as [across, off the body]: across runs out from the glass, off the body is up on the belt.
+    const fine2 = reveal.map(([a, b]): P2 => [-a, b]);
+    const runOf = (q: readonly P2[]) => q.reduce<number[]>((a, p, i) => [...a, i ? a[i - 1] + Math.hypot(p[0] - q[i - 1][0], p[1] - q[i - 1][1]) : 0], []);
+    const rr = runOf(fine2), rc = runOf(cap);
+    const capFine = rr.map((r): P2 => { const w = (r / rr[rr.length - 1]) * rc[rc.length - 1], k = Math.max(1, rc.findIndex((c) => c >= w - 1e-9)), t = (w - rc[k - 1]) / (rc[k] - rc[k - 1]); return [mix(cap[k - 1][0], cap[k][0], t), mix(cap[k - 1][1], cap[k][1], t)]; });
+    const on = (x: number) => v3([x, mix(innerY(x), corner[1], rise(x)), mix(innerZ(x), corner[2], rise(x))]);
+    const c = v3(corner), inB = c.clone().sub(on(corner[0] + 0.02)).normalize(), outR = revealAt(1).d.negate();
+    const basis = (t: THREE.Vector3, a: THREE.Vector3, n: THREE.Vector3) => new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(t, a, n));
+    const qBelt = basis(v3([-1, 0, 0]), v3([0, 0, 1]), v3([0, 1, 0]));
+    const S = [...range(-(gapR - GAP - corner[0]), -LEAD, 48), ...range(-LEAD, TAIL, 160).slice(1)];
+    return molding(S.map((s) => {
+      const t = s > 0 ? tUnder(s) : 1, r = revealAt(t), belt = s > 0 ? c.clone().addScaledVector(inB, s) : on(corner[0] - s), under = s > 0 ? r.p : c.clone().addScaledVector(outR, s);
+      const p = belt.lerp(under, ease((s + BEND) / (2 * BEND))), w = ease((s + LEAD) / (LEAD + TAIL)), q = qBelt.clone().slerp(basis(r.d.clone().negate(), r.u.clone().negate(), r.n), w);
+      const A = v3([0, 1, 0]).applyQuaternion(q), N = v3([0, 0, 1]).applyQuaternion(q);
+      return fine2.map(([ra, rb], i): P3 => {
+        const a = mix(capFine[i][0], ra, w), b = mix(capFine[i][1], rb, w), o = p.clone().addScaledVector(A, a).addScaledVector(N, b);
+        return [o.x + (s < 0 ? cut(o.x, o.y) : 0), o.y, o.z];
+      });
     }), [0, 0.4, 1]);
   })();
   const windows = range(0.02, 1, 18).map((v): P3 => { const p = windowRear(v); return [p[0], p[1], p[2] + 0.15]; });
@@ -125,7 +149,7 @@ function brightwork() {
     return (n.x * out < 0 ? n.negate() : n).toArray() as unknown as P3;
   }, profile);
   const step: P2[] = [[-0.45, -0.1], [-0.45, 0.12], [-0.36, 0.24], [-0.2, 0.32], [0, 0.34], [0.2, 0.3], [0.36, 0.2], [0.45, 0.06], [0.45, -0.1]];
-  part(s, "standin_body_glass_trim", "chrome", [0, 26, 0], [ink(C.chrome, glass(windshieldBase, header, "low", step, 1, range(-1.035, 1.035, 60)), glass(windshieldBase, header, "high", step, 1), molding(across.map(revealRow), [-1, 0.5, 0])), solid("rearMolding", "blender")]);
+  part(s, "standin_body_glass_trim", "chrome", [0, 26, 0], [ink(C.chrome, glass(windshieldBase, header, "low", step, 1, range(-1.035, 1.035, 60)), glass(windshieldBase, header, "high", step, 1), molding(across.map((t) => revealRow(t * T0)), [-1, 0.5, 0])), solid("rearMolding", "blender")]);
 
   grille();
   // Bumpers, with their guards. The rear ones are drawn facing forward and turned around.
