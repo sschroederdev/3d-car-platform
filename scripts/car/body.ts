@@ -123,7 +123,7 @@ export const windowRear = along([[-15, 56.2, 25.6], [-20, 55.7, 25.8], [-25, 54.
 const TOP: P2 = [-54, 56.2], FOOT: P2 = [-35.6, 45.2], FOOT_Z = 29.6, RUN = Math.hypot(TOP[0] - FOOT[0], TOP[1] - FOOT[1]);
 /** The arc, from the center of the roof (0) to the foot of the right post (1). */
 export const rearArc = (q: number): P3 => {
-  const a = Math.abs(q), b1 = 3 * a * (1 - a) ** 2, b2 = 3 * a * a * (1 - a), b3 = a ** 3, A = 22, B = 11.5;
+  const a = Math.abs(q), b1 = 3 * a * (1 - a) ** 2, b2 = 3 * a * a * (1 - a), b3 = a ** 3, A = 19, B = 11.5;
   const k = (b2 * (RUN - B) + b3 * RUN) / RUN, z = b1 * A + b2 * (FOOT_Z - 0.2 * B) + b3 * FOOT_Z;
   return [mix(TOP[0], FOOT[0], k), mix(TOP[1], FOOT[1], k), (q < 0 ? -1 : 1) * z];
 };
