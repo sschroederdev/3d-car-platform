@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PAINT_MARK, ROOF_MARK, angleOf, arcAt, between, cabinPoint, glassEdge, header, mix, range, rearArc, rearGlassAt, roofOver, solve, windowAt, windowRear, ARC_END, FOOT_ANGLE, AXIS, cabinReach } from "../body";
-import { REAR_SEAL_RADIUS, REAR_SEAL_SINK, rearSealLine } from "../body-trim";
+import { GUTTER_OFF, REAR_SEAL_RADIUS, REAR_SEAL_SINK, quarterGutter, rearSealLine } from "../body-trim";
 import { C, type P2, type P3 } from "../kit";
 
 const flip = ([x, y, z]: P3): P3 => [x, y, -z];
@@ -44,14 +44,30 @@ const post = [...range(TOP_Y, FOOT_Y, 12), ...range(FOOT_Y, 41.9, 16).slice(1), 
 const RIBS: P2[] = [[-0.16, -0.2]];
 for (const [a, b, h] of [[-0.16, 0.3, 0.2], [0.34, 1.26, 0.27], [1.3, 1.72, 0.2]]) for (const t of range(0, Math.PI, 12)) RIBS.push([(a + b) / 2 - (Math.cos(t) * (b - a)) / 2, 0.05 + h * Math.sin(t) ** 0.8]);
 RIBS.push([1.72, -0.2]);
-// Its foot runs a little past the end of the arc, under the gutter of the quarter window.
-const molding = range(0, 1.008, 150).map((q) => {
-  const p = rearArc(q), a = angleOf(p), e = 0.02, d = unit(sub(rearArc(Math.min(1.01, q + e)), rearArc(q - e)));
+/** The molding's cross section at a place along the arc, as points on the roof's surface going up from the edge. */
+const section = (q: number): P3[] => {
+  const p = rearArc(q), a = angleOf(p), e = 0.02, d = unit(sub(rearArc(Math.min(1.06, q + e)), rearArc(q - e)));
   // Off the roof at this place. The points either side may lie across the center line.
   const on2 = (x: number, at: number): P3 => (at < 0 ? flip(cabinPoint(x, -at)) : cabinPoint(x, at)), x0 = p[0] + 0.4;
   const n0 = unit(cross(sub(on2(x0, a + 0.5), on2(x0, a - 0.5)), sub(on2(x0 + 0.3, a), on2(x0 - 0.3, a)))), up = unit(cross(n0, d)), out: P3 = up[0] < 0 ? [-up[0], -up[1], -up[2]] : up;
   return RIBS.map(([u, lift]) => { const s = add(p, out, u), at = angleOf(s), on = u < 0 ? s : cabinPoint(s[0], at); return add(on, n0, lift); });
-});
+};
+// Its foot runs in under the tall bead of the quarter window's gutter (body-trim.ts), whose outer wall comes down onto the body there, and
+// ends short of the gutter's middle, cut along the gutter rather than square across the molding, so no corner of it shows past the wall.
+const dot = (a: P3, b: P3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], gutter = quarterGutter();
+/** How far a point lies across the gutter from its middle, in the gutter profile's own across direction. */
+const acrossGutter = (p: P3) => {
+  let best = Infinity, at = 0;
+  for (let i = 0; i + 1 < gutter.length; i++) {
+    const a = gutter[i], d = sub(gutter[i + 1], a), t = Math.max(0, Math.min(1, dot(sub(p, a), d) / dot(d, d))), r = sub(p, add(a, d, t));
+    if (Math.hypot(...r) < best) { best = Math.hypot(...r); const dir = unit(d), n = unit(add(GUTTER_OFF, dir, -dot(GUTTER_OFF, dir))); at = dot(r, cross(n, dir)); }
+  }
+  return at;
+};
+/** Where each line of points along the molding reaches the cut, 0.15 in short of the gutter's middle. */
+const TAIL = 0.93, side = Math.sign(acrossGutter(section(TAIL)[RIBS.length >> 1])), CUT = side * 0.15;
+const ends = RIBS.map((_, j) => { let lo = TAIL, hi = 1.06; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if ((acrossGutter(section(m)[j]) - CUT) * side > 0) lo = m; else hi = m; } return (lo + hi) / 2; });
+const molding = range(0, 1, 150).map((q) => (q <= TAIL ? section(q) : RIBS.map((_, j) => section(mix(TAIL, ends[j], (q - TAIL) / (1 - TAIL)))[j])));
 
 const guides = {
   shapes: [

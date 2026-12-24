@@ -63,6 +63,10 @@ const ribs = (list: readonly (readonly [number, number, number])[], n = 8, foot 
 const bead = (w: number, h: number) => ribs([[-w / 2, w / 2, h - 0.05]], 10);
 const offSide = (x: number, y: number): P3 => [(sideZ(x - 0.5, y) - sideZ(x + 0.5, y)), (sideZ(x, y - 0.5) - sideZ(x, y + 0.5)), 1];
 const length = (a: P3, b: P3) => v3(a).distanceTo(v3(b));
+/** Line of the gutter along the rear edge of the quarter window, and the way its profile stands off that line. The rear roof molding
+ * (blender/build.ts) ends inside it. */
+export const quarterGutter = () => range(0.02, 1, 18).map((v): P3 => { const p = windowRear(v); return [p[0], p[1], p[2] + 0.15]; });
+export const GUTTER_OFF: P3 = [0, 0.5, 1];
 
 function brightwork() {
   // Side molding: two ribs with a groove between, 1.7 in tall at the front and slimmer toward the tail. Behind the door the skin steps out
@@ -104,19 +108,36 @@ function brightwork() {
       return even.map(([dz, dy], i) => { const a: P3 = [x + cut(x, o[1] + dy), o[1] + dy, o[2] + dz], b: P3 = [last[i][0] + x - corner[0], last[i][1] + o[1] - corner[1], last[i][2] + o[2] - corner[2]]; return between(a, b, w); });
     }), [0, 0.4, 1]);
   })();
-  const windows = range(0.02, 1, 18).map((v): P3 => { const p = windowRear(v); return [p[0], p[1], p[2] + 0.15]; });
+  const windows = quarterGutter();
   // Its lower end runs on down behind the belt molding.
   windows.push(between(windows[windows.length - 2], windows[windows.length - 1], 1.5));
   const drip = [...range(18.3, windowRear(0)[0] + 0.5, 26).map((x): P3 => [x, railY(x) - 0.1, railZ(x) + 0.2]), ...windows], gutter: P2[] = [[-0.42, -0.1], [-0.42, 0.2], [-0.34, 0.42], [-0.18, 0.5], [-0.02, 0.44], [0.04, 0.3], [0.02, 0.16], [0.14, 0.1], [0.34, 0.12], [0.42, -0.1]];
+  // From a little above where the rear roof molding (blender/build.ts) runs in under the gutter down past the post panel, the outer wall of the
+  // gutter's bead runs down onto the body, so one does not look into the hollow under the gutter there. Higher up it stays as it was.
+  const offAt = (i: number): P3 => (i > 26 ? GUTTER_OFF : [0, 0.1, 1]), seated = (i: number): P2[] => {
+    if (i <= 26) return gutter;
+    const d = v3(drip[Math.min(i + 1, drip.length - 1)]).sub(v3(drip[i - 1])).normalize(), o = v3(offAt(i)), n = o.addScaledVector(d, -o.dot(d)).normalize(), u = n.clone().cross(d);
+    const from = v3(drip[i]).addScaledVector(u, -0.42).addScaledVector(n, 0.3).toArray() as unknown as P3, down = n.clone().negate().toArray() as unknown as P3;
+    const below = ["standin_body_roof", "standin_body_roof_post__rh"].flatMap((p) => spot(p, from, down) ?? []).map((h) => h.p.distanceTo(v3(from)) - 0.3);
+    const gap = below.length ? Math.min(...below) : 0, k = Math.max(0, Math.min(1, (49.5 - drip[i][1]) / 1.5));
+    return [[-0.42, -mix(0.1, Math.max(0.1, gap + 0.06), k)], ...gutter.slice(1)];
+  };
   const post = range(-0.05, 1, 10).map((v): P3 => { const p = between(windshieldBase(1), header(1), v); return [p[0] - 0.4, p[1], p[2] + 0.15]; });
   const upright = (low: number, high: number, w: number) => sweep(range(0, 1, 6).map((t): P3 => { const x = mix(low, high, t), y = mix(42, railY(high) - 0.4, t); return [x, y, glassZ(y)]; }), () => [0, 0.36, 1], [[-w / 2, -0.15], [-w / 2, 0.16], [-w / 2 + 0.1, 0.26], [w / 2 - 0.1, 0.26], [w / 2, 0.16], [w / 2, -0.15]]);
   const vent = ([[28.9, 42.4], [25.2, 46.9], [21.5, 51.4], [17.9, 55.8]] as P2[]).map(([x, y]): P3 => [x, y, glassZ(y)]);
   // Chrome over the panel at the foot of the post.
   const sheet = entries.find((e) => e.name === "standin_body_roof_post__rh")!.geometry.clone(), up = sheet.getAttribute("position"), un = sheet.getAttribute("normal");
-  for (let i = 0; i < up.count; i++) up.setXYZ(i, up.getX(i) + un.getX(i) * 0.05, up.getY(i) + un.getY(i) * 0.05, up.getZ(i) + un.getZ(i) * 0.05);
+  // A point the sheet holds twice across a soft crease moves along the mean of both normals, so the chrome stays closed there; its edges stay square.
+  const same = new Map<string, number[]>(), key = (i: number) => [up.getX(i), up.getY(i), up.getZ(i)].map((v) => v.toFixed(4)).join();
+  for (let i = 0; i < up.count; i++) same.set(key(i), [...(same.get(key(i)) ?? []), i]);
+  const normalOf = (i: number) => new THREE.Vector3(un.getX(i), un.getY(i), un.getZ(i)), moved = Array.from({ length: up.count }, (_, i) => {
+    const n = normalOf(i), d = same.get(key(i))!.map(normalOf).filter((m) => m.dot(n) > 0.5).reduce((a, m) => a.add(m), new THREE.Vector3()).normalize();
+    return [up.getX(i) + d.x * 0.05, up.getY(i) + d.y * 0.05, up.getZ(i) + d.z * 0.05] as const;
+  });
+  moved.forEach(([x, y, z], i) => up.setXYZ(i, x, y, z));
   // Small "Victoria" on the door belt.
   const tiny = (side: 1 | -1) => strokes(VICTORIA, (u, v) => { const x = side === 1 ? -2.4 + u : 0.2 - u; return [x, innerY(x) - 0.95 + v * 0.9, side * (innerZ(x) + 0.8 - v * 0.28)]; }, 0.035);
-  const frames = [belt(33.4, gapF + GAP, 8), belt(gapF - GAP, gapR + GAP, 30), beltEnd, sweep(drip, (i) => [0, i > 26 ? 0.5 : 0.1, 1], gutter), sweep(post, () => [0.35, 0.3, 1], ribs([[-0.55, 0.05, 0.26], [0.05, 0.6, 0.32]])), upright(11.2, 11.2, 0.62), upright(-16.3, -15.2, 0.55), sweep(vent, () => [0, 0.36, 1], bead(0.5, 0.3)), sheet];
+  const frames = [belt(33.4, gapF + GAP, 8), belt(gapF - GAP, gapR + GAP, 30), beltEnd, sweep(drip, offAt, seated), sweep(post, () => [0.35, 0.3, 1], ribs([[-0.55, 0.05, 0.26], [0.05, 0.6, 0.32]])), upright(11.2, 11.2, 0.62), upright(-16.3, -15.2, 0.55), sweep(vent, () => [0, 0.36, 1], bead(0.5, 0.3)), sheet];
   bothSides(s, "standin_body_window_trim", "chrome", [0, 14, 30], ink(C.chrome, ...frames), { need: "Photo of the molding at the foot of the rear roof post, and the height of the belt molding.", value: 2 });
   part(s, "standin_body_belt_script", "chrome", [0, 14, -34], ink(C.chrome, ...tiny(-1)), { need: "Length of the small Victoria script on the door belt and its distance from the door edge.", value: 3 });
   part(s, "standin_body_belt_script__rh", "chrome", [0, 14, 34], ink(C.chrome, ...tiny(1)));
