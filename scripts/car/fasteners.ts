@@ -1,6 +1,7 @@
 // Bolts, nuts, studs and washers in inch sizes, for parts that are fasteners of their own. Heads and nuts follow the standard hex sizes for
 // each diameter. Threads are drawn as a plain shank: at the size of an engine they would only add weight to the file.
-import { C, cyl, hex, ink, lathe, crisp, ring, v3, type Geo, type P3 } from "./kit";
+import { C, cyl, fuse, hex, ink, lathe, crisp, plain, ring, turn, v3, type Geo, type P3 } from "./kit";
+import { Quaternion, Vector3 } from "three";
 
 /** Diameter, width across the flats, head height, nut height, washer outside diameter. */
 const SIZE = {
@@ -32,3 +33,15 @@ export function nut(at: P3, dir: P3, size: Size, o: { under?: Under; past?: numb
 }
 /** Threaded rod between two points. */
 export const stud = (a: P3, b: P3, size: Size): Geo => ink(C.steel, cyl(a, b, SIZE[size][0] / 2 - 0.006, SIZE[size][0] / 2 - 0.006, 14));
+/** Cotter pin through `at`: two legs side by side along `dir`, the eye at the near end. `side` is square to it. */
+export function cotter(at: P3, dir: P3, side: P3, r = 0.045, reach = 0.5): Geo {
+  const b = v3(side).normalize(), pt = (t: number, k: number): P3 => { const p = along(at, dir, t); return [p[0] + b.x * k * r, p[1] + b.y * k * r, p[2] + b.z * k * r]; };
+  return ink(C.bright, fuse([cyl(pt(-reach - 0.05, -1), pt(reach - 0.05, -1), r, r, 6), cyl(pt(-reach - 0.05, 1), pt(reach * 0.6, 1), r, r, 6), ring(pt(-reach - 0.12, 0), b.toArray() as unknown as P3, r * 1.1, r * 2.7, r * 2, 12)]));
+}
+/** Castle nut with its cotter pin: seat, direction, thread diameter, width across the flats and full height. The stud ends level with the crown. */
+export function castle(at: P3, dir: P3, d: number, af: number, h: number): Geo {
+  const low = h * 0.62, q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), v3(dir).normalize());
+  const crown = Array.from({ length: 6 }, (_, i) => turn(plain([(d / 2 + af / 2) / 2, (low + h) / 2, 0], [af / 2 - d / 2 - 0.02, h - low, af * 0.3]), "y", (i * Math.PI) / 3 + Math.PI / 6).applyQuaternion(q).translate(...at));
+  const [x, z] = [new Vector3(1, 0, 0), new Vector3(0, 0, 1)].map((v) => v.applyQuaternion(q).toArray() as unknown as P3);
+  return fuse([ink(C.bright, hex(at, dir, af, low), ...crown), cotter(along(at, dir, (low + h) / 2), x, z, 0.04, af * 0.62)]);
+}

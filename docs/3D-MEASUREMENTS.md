@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 739 parts in the list, 304 have a shape in the 3D model and 435 do not. 66 of the shapes are built to at least one published size. 166 follow a published description, with an estimated size. 72 are estimated from the parts around them. No shape is exact in every detail.
+Of 739 parts in the list, 329 have a shape in the 3D model and 410 do not. 67 of the shapes are built to at least one published size. 195 follow a published description, with an estimated size. 67 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -87,13 +87,18 @@ Five sets of photos settle the most:
 | Front brake backing plate | Outside diameter of the plate and a photo of its back. |
 | Rear brake drum, 10 in | Depth and outside diameter of a drum. |
 | Parking brake cable (not in the parts list) | Photo from below of the route of the parking brake cables. The route shown is a guess. |
-| Upper ball joint | Photo of the joint from below with a ruler, and the stud diameter. |
-| Lower ball joint | Photo of the joint with a ruler, and the stud diameter. |
+| Upper ball joint | Photo of the joint from above and from below, with a ruler. |
+| Upper ball joint assembly to arm nut | Photo from above. The figures show one bolt, but the text says nuts, so there may be more. |
+| Lower ball joint | Photo of the joint from the front and from below, with a ruler. |
+| Lower ball joint assembly to arm nut | Photo from below. The figures show one bolt, but the text says nuts, so there may be more. |
 | Spindle arm | Length of the arm from the spindle to the tie rod hole, and how far it drops. |
 | Upper control arm shaft kit | Length of the shaft and the distance between its two bolts. |
 | Front shock absorber, tube type | Closed and open length, and tube diameter. |
+| Front shock absorber lower mounting plate | Photo of the lower end of the shock from below. |
 | Stabilizer bar frame bushing | Diameter of the stabilizer bar. |
+| Stabilizer link bracket (not in the parts list) | Photo from the front with a ruler. |
 | Rear leaf spring (not in the parts list) | Distance from the front eye to the axle, and the thickness of one leaf. |
+| Rear spring clip nuts (not in the parts list) | Photo of the spring plate from below. |
 | Rear shock (not in the parts list) | Closed and open length, and tube diameter. |
 | Steering box worm and shaft | Overall length of the shaft, and the angle of the column. |
 | Steering gear upper housing cap bolts | Ford calls this the upper housing cap, but the model puts the cap and its shims at the lower end of the worm. Photo of the box to say which end it is on. |
@@ -212,15 +217,36 @@ Five sets of photos settle the most:
 | Parking brake lever retainer clip | Photo of the parking brake lever on a rear shoe. |
 | Brake hose rear (not in the parts list) | Length of the hose between the frame and the axle. |
 | Front coil spring insulator | Thickness of the pad. |
-| Ball joint washer kit, upper and lower | Outside and inside diameter of the washers. |
+| Upper ball joint cover | Diameter and thickness, when a joint is apart. |
+| Upper ball joint dust shield | Diameter and thickness, when a joint is apart. |
+| Upper ball joint seal | Diameter and thickness, when a joint is apart. |
+| Upper ball joint seal retainer | Diameter and thickness, when a joint is apart. |
+| Upper ball joint stud nut | Thread size of the stud. |
+| Lower ball joint cover | Diameter and thickness, when a joint is apart. |
+| Lower ball joint seal | Diameter and thickness, when a joint is apart. |
+| Lower ball joint seal retainer | Diameter and thickness, when a joint is apart. |
+| Lower ball joint stud nut | Thread size of the stud. |
+| Upper arm inner shaft shim | How many shims are at each bolt on your car, and their thickness. |
+| Upper arm inner shaft to frame bolt | Thread size and length. |
+| Upper arm inner shaft to frame nut | Thread size. |
+| Upper arm bushing washer, basic 3090 | Outside diameter. |
+| Suspension arm bushing washer, basic 3091 | Outside diameter. |
+| Upper arm inner shaft end nut | Thread size. |
 | Upper control arm inner bushing, front | Outside diameter and length. |
 | Upper control arm inner bushing, rear | Outside diameter and length. |
 | Lower control arm inner bushing | Outside diameter and length. |
-| Upper control arm bumper | Photo showing where it bolts on. |
-| Lower control arm bumper | Photo showing where it bolts on. |
-| Stabilizer bar end link kit | Length of the link bolt and its spacer. |
+| Upper control arm bumper | Its height, and how far it sits from the front edge of the arm. |
+| Upper arm rubber bumper nut | Photo of the end of the arm from above. |
+| Lower control arm bumper | Its height, and how far it sits from the front edge of the arm. |
+| Lower arm rubber bumper nut | Photo from below. |
+| Shock absorber stud nuts | Thread size. |
+| Stabilizer bar end link kit | Length of the spacer. |
+| Stabilizer link bolt and lock nut | Length and thread size of the bolt. |
 | Rear shackle (not in the parts list) | Photo of the shackle from the side, and its length between bolts. |
-| Rear u bolts (not in the parts list) | Thickness of the spring plate. |
+| Rear spring clip (U-bolt) | Thread size. |
+| Rear spring clip plate | Thickness of the plate, and a photo from below. |
+| Rear spring insulating pad | Thickness of a pad. |
+| Rear spring insulating pad retainer | Photo from the side. |
 | Rear axle bumper (not in the parts list) | Photo of the rubber above the axle. |
 | Steering wheel nut | Thread size of the shaft. |
 | Steering box worm gear | Number stamped on the gear. |
@@ -346,8 +372,18 @@ Five sets of photos settle the most:
 | Water pump, 223 six | Fits the 223 six. The model shows the V8, which has its own pump. |
 | Clutch disc, 223 six | Fits the 223 six. The model shows the V8, which has a 10 in disc. |
 | 1954 brake overhaul kit | A kit. The parts in it are shown one by one under their own names. |
+| Ball joint washer kit, upper and lower | A kit from a parts seller. The covers, seals and retainers on the ball joint studs are shown one by one. |
 | Spindle arm to spindle nut | The spindle arm bolts also hold the brake carrier plate (p. 71), so these nuts are drawn as the brake backing plate nuts. |
 | Upper and lower control arm bushing kit | A kit. Its upper and lower bushings are shown one by one. |
+| Upper ball joint to spindle nut | The same nut as "Upper ball joint stud nut", listed again in Ford's torque table or figure 6. It is drawn there. |
+| Lower ball joint to spindle nut | The same nut as "Lower ball joint stud nut", listed again in Ford's torque table or figure 6. It is drawn there. |
+| Upper ball joint to upper arm nuts | The same nut as "Upper ball joint assembly to arm nut", listed again in Ford's torque table or figure 6. It is drawn there. |
+| Lower ball joint to lower arm nuts | The same nut as "Lower ball joint assembly to arm nut", listed again in Ford's torque table or figure 6. It is drawn there. |
+| Upper arm inner shaft to frame bracket nuts | The same nut as "Upper arm inner shaft to frame nut", listed again in Ford's torque table or figure 6. It is drawn there. |
+| Upper arm inner shaft to upper arm nuts | The same nut as "Upper arm inner shaft end nut", listed again in Ford's torque table or figure 6. It is drawn there. |
+| Upper arm bumper nut | The same nut as "Upper arm rubber bumper nut", listed again in Ford's torque table or figure 6. It is drawn there. |
+| Lower arm bumper nut | The same nut as "Lower arm rubber bumper nut", listed again in Ford's torque table or figure 6. It is drawn there. |
+| Suspension arm bushing nut | The same nut as "Upper arm inner shaft end nut", listed again in Ford's torque table or figure 6. It is drawn there. |
 | Idler arm, power steering | Only for power steering. The model shows manual steering. |
 | Steering box rebuild kit | A kit. The bearings and races in the box are shown one by one. |
 | Generator pulley, bracket and armature, 223 six | Pulley, bracket and armature of the 223 six. This car has the 239 V8. |
@@ -498,16 +534,16 @@ Five sets of photos settle the most:
 | Heater water valve (fresh air heater) | Listed from the shop manual or the parts tables, with no published size yet. |
 | Gear shift to steering column clamp | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Gear shift tube bracket to cap | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Differential pinion shaft (spider) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Differential pinion gears | Listed from the shop manual or the parts tables, with no published size yet. |
-| Differential side gear thrust washers | Listed from the shop manual or the parts tables, with no published size yet. |
-| Differential pinion gear thrust washers | Listed from the shop manual or the parts tables, with no published size yet. |
-| Rear axle driving gear and pinion | Listed from the shop manual or the parts tables, with no published size yet. |
-| Axle bearing retainer plate to housing lock nuts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Differential bearing cap screws | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Differential bearing adjusting nut lock screws, passenger car | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Carrier to housing stud nuts, station wagon and Courier | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Pinion flange to pinion nut, station wagon and Courier | A fastener. It gets a shape once its size is read from the parts book or measured. |
+| Differential pinion shaft (spider) | No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off. |
+| Differential pinion gears | No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off. |
+| Differential side gear thrust washers | No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off. |
+| Differential pinion gear thrust washers | No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off. |
+| Rear axle driving gear and pinion | No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off. |
+| Axle bearing retainer plate to housing lock nuts | No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off. |
+| Differential bearing cap screws | No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off. |
+| Differential bearing adjusting nut lock screws, passenger car | No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off. |
+| Carrier to housing stud nuts, station wagon and Courier | No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off. |
+| Pinion flange to pinion nut, station wagon and Courier | No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off. |
 | Clutch disc, Police Interceptor V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Transmission main shaft bearing outer snap ring | Listed from the shop manual or the parts tables, with no published size yet. |
 | Main shaft speedometer drive gear snap ring, overdrive | Listed from the shop manual or the parts tables, with no published size yet. |
@@ -721,58 +757,23 @@ Five sets of photos settle the most:
 | Idler arm bushing, power steering | Listed from the shop manual or the parts tables, with no published size yet. |
 | Pump to control valve pressure hose | Listed from the shop manual or the parts tables, with no published size yet. |
 | Control valve to pump return hose | Listed from the shop manual or the parts tables, with no published size yet. |
-| Wheel nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Lower ball joint to spindle nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Upper ball joint to spindle nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Upper ball joint to upper arm nuts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Lower ball joint to lower arm nuts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Upper arm inner shaft to frame bracket nuts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Upper arm inner shaft to upper arm nuts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Lower arm to frame front crossmember nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Lower arm to frame No. 2 crossmember nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Upper arm bumper nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Lower arm bumper nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Shock absorber mounting plate to lower arm bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Shock absorber stud nuts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Rear spring clip (U-bolt) nuts | A fastener. It gets a shape once its size is read from the parts book or measured. |
+| Wheel nut | No picture shows a bare wheel. Needs a photo of a wheel with its cover off. |
+| Lower arm to frame front crossmember nut | Needs a close photo of figure 6 (shop manual supplement, p. 67), or of the front inner end of the lower arm. |
+| Lower arm to frame No. 2 crossmember nut | Needs a close photo of figure 6 (shop manual supplement, p. 67), or of the rear inner end of the lower arm. |
+| Shock absorber mounting plate to lower arm bolts | Only listed in a torque table. Needs a photo of the lower end of the front shock from below. |
+| Rear spring clip (U-bolt) nuts | Hidden by the plate in figure 19 (shop manual supplement, p. 73). Needs a photo of the spring plate from below. |
 | Frame assembly, box type | Listed from the shop manual or the parts tables, with no published size yet. |
 | Tubular crossmember, engine support | Listed from the shop manual or the parts tables, with no published size yet. |
 | Body mounting bracket | Listed from the shop manual or the parts tables, with no published size yet. |
 | Frame capping strip, Victoria and Skyliner | Listed from the shop manual or the parts tables, with no published size yet. |
 | X type crossmember, Sunliner | Listed from the shop manual or the parts tables, with no published size yet. |
-| Upper arm inner shaft shim | Listed from the shop manual or the parts tables, with no published size yet. |
-| Upper arm inner shaft to frame bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Upper arm bushing washer, basic 3090 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Suspension arm bushing washer, basic 3091 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Suspension arm bushing nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Upper ball joint cover | Listed from the shop manual or the parts tables, with no published size yet. |
-| Upper ball joint dust shield | Listed from the shop manual or the parts tables, with no published size yet. |
-| Upper ball joint seal | Listed from the shop manual or the parts tables, with no published size yet. |
-| Upper ball joint seal retainer | Listed from the shop manual or the parts tables, with no published size yet. |
-| Lower ball joint cover | Listed from the shop manual or the parts tables, with no published size yet. |
-| Lower ball joint seal | Listed from the shop manual or the parts tables, with no published size yet. |
-| Lower ball joint seal retainer | Listed from the shop manual or the parts tables, with no published size yet. |
-| Front shock absorber lower mounting plate | Listed from the shop manual or the parts tables, with no published size yet. |
-| Lower arm leg bolt spacer | Listed from the shop manual or the parts tables, with no published size yet. |
-| Lower ball joint stud nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Lower ball joint assembly to arm nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Lower arm rubber bumper nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Lower arm front and rear leg bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Lower arm front bolt shim | Listed from the shop manual or the parts tables, with no published size yet. |
-| Coil spring insulator retaining ring | Listed from the shop manual or the parts tables, with no published size yet. |
-| Upper arm inner shaft end nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Front fender apron shield | Listed from the shop manual or the parts tables, with no published size yet. |
-| Upper ball joint stud nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Upper ball joint assembly to arm nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Upper arm rubber bumper nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Upper arm inner shaft to frame nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Stabilizer bar frame bracket | Listed from the shop manual or the parts tables, with no published size yet. |
-| Stabilizer bar reinforcing plate | Listed from the shop manual or the parts tables, with no published size yet. |
-| Stabilizer bar to frame bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Stabilizer link bolt and lock nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Rear spring clip (U-bolt) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Rear spring clip plate | Listed from the shop manual or the parts tables, with no published size yet. |
-| Rear spring insulating pad | Listed from the shop manual or the parts tables, with no published size yet. |
-| Rear spring insulating pad retainer | Listed from the shop manual or the parts tables, with no published size yet. |
-| Rear spring center bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Rear spring leaf insert, wax impregnated fabric | Listed from the shop manual or the parts tables, with no published size yet. |
+| Lower arm leg bolt spacer | Figure 6 (shop manual supplement, p. 67) shows it, too small in the scan to place. Needs a close photo of figure 6, or of the inner ends of the lower arm. |
+| Lower arm front and rear leg bolt | Figure 6 (shop manual supplement, p. 67) shows it, too small in the scan to tell which side of the crossmember each piece goes. Needs a close photo of figure 6, or of the inner ends of the lower arm. |
+| Lower arm front bolt shim | Only described in the text (shop manual supplement, p. 69). Needs a photo of the front inner end of the lower arm. |
+| Coil spring insulator retaining ring | Only described in the text (shop manual supplement, p. 69). Needs a photo of the top of the front spring, or of the ring when the spring is out. |
+| Front fender apron shield | Only described in the text (shop manual supplement, p. 69). Needs a photo of the inner fender above the upper arm, from the wheel side. |
+| Stabilizer bar frame bracket | Figure 14 (shop manual supplement, p. 71) shows only its edge. The strap drawn with the rubber stands in for it. Needs a photo of the bar where it bolts to the frame, from below. |
+| Stabilizer bar reinforcing plate | Only described in the text (shop manual supplement, p. 71). Needs a photo of the bar where it bolts to the frame, from below. |
+| Stabilizer bar to frame bolt | Only described in the text (shop manual supplement, p. 71). Needs a photo of the bar where it bolts to the frame, from below. |
+| Rear spring center bolt | Only described in the text (shop manual supplement, p. 73). Needs a photo of the spring plate from below, or of a spring off the car. |
+| Rear spring leaf insert, wax impregnated fabric | Only described in the text (shop manual supplement, p. 73). Needs a photo of the ends of the rear spring leaves. |
