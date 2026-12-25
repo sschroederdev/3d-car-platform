@@ -32,6 +32,7 @@ data/<vehicle>/
   parts/<system>.json        Part[], every system_id equals <system>
   connections/<system>.json  Connection[]
   walkthroughs/<id>.json     Walkthrough, one service guide per file (see docs/WALKTHROUGHS.md)
+  scan-checks.json           which unverified values a model has compared with the scanned page, and the result (scripts only; not in the app)
   profile.json               CarProfile: the owner's own car, its codes and the parts each one decides (see below)
 ```
 Add a system by dropping files into `parts/` and `connections/`; `src/data.ts` (Vite `import.meta.glob`) and `scripts/read-vehicle.ts` (fs) collect them with no code change. One file per system keeps parallel edits conflict-free. Endpoints are `partId:pin` when the part has `pins`, else `partId`. Once there is a diagram or a wire, the SVG must hold exactly the electrical parts and the wire connections.

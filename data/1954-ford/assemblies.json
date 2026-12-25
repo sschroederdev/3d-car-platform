@@ -72,9 +72,6 @@
       "susp_shock_plate_bolt",
       "susp_shock_stud_nut",
       "susp_shock_mounting_plate",
-      "susp_shock_mount_bolt",
-      "susp_shock_mount_bushing",
-      "susp_shock_mount_spacer",
       "susp_coil_spring_retaining_ring",
       "susp_fender_apron_shield"
     ],
@@ -138,6 +135,7 @@
       "susp_lower_ball_joint_attach_nut",
       "susp_lower_arm_bumper_nut",
       "susp_lower_arm_leg_bolt",
+      "susp_lower_arm_bolt_spacer",
       "susp_lower_arm_front_shim"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/suspension.json. Not yet checked against the parts book.",

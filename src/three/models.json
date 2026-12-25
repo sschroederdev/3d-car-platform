@@ -645,7 +645,6 @@
       "standin_body_roof_post",
       "standin_body_trunk_lid",
       "standin_body_rear_panel",
-      "standin_body_windshield",
       "standin_body_rear_window",
       "standin_body_vent_glass__rh",
       "standin_body_vent_glass",
@@ -692,6 +691,8 @@
       "body_fender_emblem_v8",
       "body_trunk_emblem",
       "standin_body_rear_window_seal",
+      "standin_body_windshield",
+      "standin_body_windshield_corners",
       "body_windshield_seal_hardtop",
       "body_cowl_lace",
       "body_roof_rail_seal_hardtop__rh",
@@ -700,6 +701,10 @@
       "body_door_seals_hardtop",
       "body_vent_window_seals_hardtop__rh",
       "body_vent_window_seals_hardtop",
+      "body_vent_window_front_edge_seals__rh",
+      "body_vent_window_front_edge_seals",
+      "body_belt_weatherstrips__rh",
+      "body_belt_weatherstrips",
       "body_vent_window_back_edge_seals__rh",
       "body_vent_window_back_edge_seals",
       "body_door_glass_channel_lh",
@@ -2174,9 +2179,6 @@
         "need": "Height of the lower edge of the trunk lid above the ground.",
         "value": 3
       },
-      "standin_body_windshield": {
-        "sourced": "56.0 in wide and 44 degrees from upright, one piece. Ford gives this for the Customline sedan, so a Crestline may differ."
-      },
       "standin_body_rear_window": {
         "sourced": "56.9 in wide and 43 degrees from upright, as published. Ford gives this for the Customline sedan, so a Crestline may differ."
       },
@@ -2260,6 +2262,13 @@
         "need": "Cross section of the rear window seal.",
         "value": 2
       },
+      "standin_body_windshield": {
+        "sourced": "56.0 in wide and 44 degrees from upright, one piece. Ford gives this for the Customline sedan, so a Crestline may differ."
+      },
+      "standin_body_windshield_corners": {
+        "need": "Photo of a lower corner of the windshield opening.",
+        "value": 3
+      },
       "body_windshield_seal_hardtop": {
         "sourced": "Fits the 56.0 in wide glass. Ford gives this for the Customline sedan, so a Crestline may differ.",
         "need": "Length around the windshield opening.",
@@ -2279,6 +2288,14 @@
       },
       "body_vent_window_seals_hardtop": {
         "need": "Height and length of the vent window.",
+        "value": 3
+      },
+      "body_vent_window_front_edge_seals": {
+        "need": "Photo of the vent window front edge against the windshield post.",
+        "value": 3
+      },
+      "body_belt_weatherstrips": {
+        "need": "Photo of the belt weatherstrip on the door and quarter panel.",
         "value": 3
       },
       "body_vent_window_back_edge_seals": {
@@ -2860,9 +2877,7 @@
       "susp_lower_ball_joint_seal": "Listed from the shop manual or the parts tables, with no published size yet.",
       "susp_lower_ball_joint_retainer": "Listed from the shop manual or the parts tables, with no published size yet.",
       "susp_shock_mounting_plate": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_shock_mount_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_shock_mount_bushing": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_shock_mount_spacer": "Listed from the shop manual or the parts tables, with no published size yet.",
+      "susp_lower_arm_bolt_spacer": "Listed from the shop manual or the parts tables, with no published size yet.",
       "susp_lower_ball_joint_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "susp_lower_ball_joint_attach_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "susp_lower_arm_bumper_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
