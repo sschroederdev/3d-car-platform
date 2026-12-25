@@ -6,8 +6,8 @@ export const NEEDS_PICTURE: { what: string; picture: string; /** As named in con
     picture: "From below, the left lower arm where it bolts to the frame, with the road draft tube and the side of the oil pan in view. It settles how far back the engine sits.",
   },
   {
-    what: "A brake line touches the left exhaust manifold, the steering box and the rear axle", pairs: ["brake_line_kit | standin_exhaust_manifold", "brake_line_kit | steering_gear_housing", "brake_line_kit | standin_rear_axle"],
-    picture: "The brake lines from the master cylinder down past the left side of the engine, and from below along the frame and the rear axle.",
+    what: "The hose and the bolts behind each front wheel cylinder run into the upper end of the spindle", pairs: ["brake_front_wheel_cylinder_hardware | standin_spindle", "brake_front_hose | standin_spindle", "brake_front_hose_bolt | standin_spindle", "brake_front_hose_gasket | standin_spindle"],
+    picture: "From behind a front wheel, turned to full lock: the back of the brake, the hose where it bolts on, and the spindle between the upper and lower arm.",
   },
   {
     what: "The nose of the starter sinks into the block, the bell housing and the flywheel", pairs: ["engine_block_239 | starter", "standin_bell_housing | starter", "standin_flywheel | starter", "engine_block_239 | starter_drive"],

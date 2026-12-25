@@ -1,5 +1,5 @@
 // The light version of the car that the 3D view shows first: the same meshes with the same names, each simplified until it is
-// about 3 mm off at worst, which is around one screen pixel when the whole car is in view. The file in public/models stays as it is and
+// about 3 mm off at worst (0.3 mm on the brakes), which is around one screen pixel when the whole car is in view. The file in public/models stays as it is and
 // is still what the viewer shows close up. Runs inside `vite build` (scripts/vite-plugin.ts), so there is nothing to regenerate by hand.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -12,6 +12,8 @@ import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from "meshoptimizer
 const MAX_ERROR = 0.003, MAX_RELATIVE = 0.1;
 /** Painted panels, outside and in the cabin, are drawn as thin sheet with an inside and an outside. Any looser and the inside pokes through in patches. Wheels are painted too, but thick. */
 const THIN_ERROR = 0.0008, SHINY_ERROR = 0.002;
+/** Brakes are mostly large circles, seen from close by with the wheel off. At 3 mm a drum becomes a polygon. */
+export const ROUND_ERROR = 0.0003, ROUND = /^(brake_|standin_brake_|standin_rear_(brake|backing|shoes)|standin_spindle)/;
 /** How much a change in shading counts against moving the surface. Paint, chrome and glass mirror the studio, so a dent in their shading shows before one in their shape. */
 const NORMAL_WEIGHT = 0.1, SHINY_WEIGHT = 0.5, COLOR_WEIGHT = 1;
 const SHINY = new Set(["paint", "interior", "chrome", "enamel", "glass"]), THIN = new Set(["paint", "interior"]), WHEEL = /^standin_wheel_/;
@@ -34,7 +36,7 @@ export async function lightModel(bytes: Uint8Array): Promise<Uint8Array> {
     const [simple] = MeshoptSimplifier.simplifyWithAttributes(
       new Uint32Array(index.getArray()!), positions, 3, attributes, 6,
       [w, w, w, COLOR_WEIGHT, COLOR_WEIGHT, COLOR_WEIGHT],
-      null, 0, Math.min((THIN.has(finish) && !WHEEL.test(node.getName()) ? THIN_ERROR : shiny ? SHINY_ERROR : MAX_ERROR) / size, MAX_RELATIVE), ["Permissive", "Prune"],
+      null, 0, Math.min((ROUND.test(node.getName()) ? ROUND_ERROR : THIN.has(finish) && !WHEEL.test(node.getName()) ? THIN_ERROR : shiny ? SHINY_ERROR : MAX_ERROR) / size, MAX_RELATIVE), ["Permissive", "Prune"],
     );
     if (!simple.length) continue; // so small that nothing would be left: keep it whole
     index.setArray(new Uint32Array(simple));

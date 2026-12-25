@@ -29,6 +29,7 @@ Web research, 2026-12-04, 2026-12-05 and 2026-12-11. Every fact links to a page 
 | [heater-cooling-pictures-2026-12-25.md](heater-cooling-pictures-2026-12-25.md) | Which picture each heater and cooling part in the 3D model comes from, what the pictures corrected, and the pictures still needed |
 | [carburetor-fuel-pump-pictures-2026-12-25.md](carburetor-fuel-pump-pictures-2026-12-25.md) | Which figure each piece of the carburetor and the fuel pump in the 3D model comes from, what the figures corrected, and the pictures still needed |
 | [parts-list-shapes-2026-12-25.md](parts-list-shapes-2026-12-25.md) | Which picture or page backs each parts list entry added for a shape in the 3D model, and which shapes no picture shows |
+| [brake-pictures-2026-12-25.md](brake-pictures-2026-12-25.md) | Which page or picture each brake part in the 3D model comes from, how sizes were read, what is left out, and the pictures still needed |
 | [sources/](sources/) | Primary source scans Stefan owns: 1954 shop manual supplement 7098-54 (page index in sources/README.md) |
 
 ## Resolved

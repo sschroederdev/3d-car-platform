@@ -21,3 +21,5 @@ export const DASH_X = 26, FIREWALL_X = 35;
 export const CAMBER = 0.75, CASTER = 0.5, TOE_IN = 3 / 32;
 /** Static loaded radius: 13.4 in on the 7.10-15 tires of a Victoria with automatic, 13.10 on 6.70-15 (p. 151). WHEEL_Y is between. */
 export const LOADED_RADIUS = { victoriaAutomatic: 13.4, passenger: 13.1 } as const;
+/** Rear end of the brake master cylinder, just behind the firewall, and its length to the front end: 7.6 in of it stands ahead of the firewall (shop manual supplement, p. 110 fig. 6). */
+export const MASTER = [35.2, 32.5, -13.2] as const, MASTER_LENGTH = 8.35;

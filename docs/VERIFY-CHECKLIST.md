@@ -6,7 +6,7 @@ A model has compared some of these with the scanned page (`scan-checks.json` in 
 
 | Source | Still open | Model read the page and it matches |
 | --- | --- | --- |
-| Ford 7098-54 shop manual supplement | 40 | 1335 |
+| Ford 7098-54 shop manual supplement | 42 | 1335 |
 | Ford 1954 AMA specification sheet | 14 | 0 |
 | Fix Your Ford (Toboldt, 1962) | 0 | 50 |
 | From vendors or forums only | 161 | 0 |
@@ -54,6 +54,8 @@ Ford's own pages; check these first. Scan: research/sources/ (page index in rese
 #### p.99 (scan PDF p.34)
 
 - [ ] **Front brake eccentric and adjusting spring**: no Ford number; check the part's notes. (part brake_front_eccentric)
+- [ ] **Front brake shoe, primary: Web thickness**: 3/16 in. (part brake_front_shoe_primary)
+- [ ] **Front brake shoe, secondary: Web thickness**: 3/16 in. (part brake_front_shoe_secondary)
 
 #### p.101 (scan PDF p.35)
 
