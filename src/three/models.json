@@ -201,15 +201,23 @@
       "cooling_lower_hose",
       "cooling_lower_hose__steel",
       "cooling_thermostat_housing",
-      "cooling_thermostat_housing__steel",
       "cooling_thermostat",
       "cooling_temp_sender",
       "cooling_temp_sender__enamel",
       "cooling_water_pump_v8",
       "cooling_water_pump_v8__steel",
       "cooling_water_pump_v8__iron",
+      "cooling_water_pump_bolt_v8",
+      "cooling_bypass_hose",
+      "cooling_bypass_hose__steel",
       "standin_fan_pulley",
       "cooling_fan_v8",
+      "heater_blower_assembly",
+      "heater_blower_motor_fan",
+      "heater_blower_motor_screw",
+      "heater_blower_release_key",
+      "heater_air_duct_connectors",
+      "standin_heater_box",
       "engine_exhaust_crossover_v8",
       "engine_exhaust_crossover_v8__iron",
       "engine_exhaust_crossover_v8__steel",
@@ -526,7 +534,6 @@
       "standin_wheel_cover_rear",
       "battery",
       "standin_battery_tray",
-      "standin_heater_blower",
       "starter_relay",
       "starter_relay__plastic",
       "starter_relay__steel",
@@ -1507,7 +1514,7 @@
         "value": 1
       },
       "cooling_upper_hose": {
-        "sourced": "1.50 in inside, 11.8 in long, molded L shape."
+        "sourced": "1.50 in inside, 11.8 in long, molded L shape. It rises from the outlet and turns forward to the radiator, to the right of the cap, as in photos of two 1954 Victorias."
       },
       "cooling_lower_hose": {
         "sourced": "1.50 in inside, 10.6 in long, molded S shape. Its upper end is on the pump's inlet beside the fuel pump, as in the shop manual supplement, p. 5, and a photo of a 1954 Victoria.",
@@ -1515,7 +1522,8 @@
         "value": 2
       },
       "cooling_thermostat_housing": {
-        "need": "Photo of the water outlet from the front and from the side.",
+        "sourced": "A short neck, open up and forward to the right: shop manual supplement, p. 5, figure 2. The flange under it is estimated.",
+        "need": "Photo of the water outlet with the hose off, from the front and from the side, showing its bolts.",
         "value": 2
       },
       "cooling_thermostat": {
@@ -1528,13 +1536,53 @@
         "value": 2
       },
       "cooling_water_pump_v8": {
-        "sourced": "4 in impeller. One pump on the V8. The inlet runs down the left side, as in a photo of a 1954 Victoria.",
+        "sourced": "4 in impeller. One pump on the V8. Shaft 7.4 in above the crankshaft, plug beside it and the inlet down the left side: shop manual supplement, p. 5, figures 1 and 2, and a photo of a 1954 Victoria.",
         "need": "Photo of the front of the engine with the fan off, and the distance between pump shaft and crankshaft.",
         "value": 1
+      },
+      "cooling_water_pump_bolt_v8": {
+        "sourced": "The two long upper ones, through sleeves to the engine: shop manual supplement, p. 5, figures 1 and 2. The size is estimated from Ford's torque figure.",
+        "need": "How many there are below, and where: photo of the pump with the fan and pulley off.",
+        "value": 2
+      },
+      "cooling_bypass_hose": {
+        "sourced": "From the top of the water pump back to the intake manifold, a clamp at each end: shop manual supplement, p. 5, figure 2, and photos of two 1954 Victorias.",
+        "need": "Inside diameter and length of the hose.",
+        "value": 3
       },
       "cooling_fan_v8": {
         "sourced": "Three unequally spaced blades, 18.50 in across.",
         "need": "Angles between the blades, and blade width.",
+        "value": 2
+      },
+      "heater_blower_assembly": {
+        "sourced": "Across the car behind the battery, motor toward the engine, outlet low at the back: shop manual supplement, p. 113, figure 2. Photos of two 1954 Victorias show the same. Sizes are read off the photos, to about an inch.",
+        "need": "Diameter and width of the blower housing, and its distance from the battery and the firewall.",
+        "value": 2
+      },
+      "heater_blower_motor_fan": {
+        "sourced": "The motor, with openings around the end of its shaft: shop manual supplement, p. 113, figure 2. The fan inside the housing is not drawn.",
+        "need": "Photo of the blower with its motor and fan pulled out, and the length and diameter of the motor.",
+        "value": 3
+      },
+      "heater_blower_motor_screw": {
+        "sourced": "Four, around the motor: shop manual supplement, p. 113, figure 2 and the text beside it.",
+        "need": "Size of one screw.",
+        "value": 3
+      },
+      "heater_blower_release_key": {
+        "sourced": "Under the blower, toward the battery: shop manual supplement, p. 113, figure 2.",
+        "need": "Photo from below the blower, with the key and the slide it holds.",
+        "value": 3
+      },
+      "heater_air_duct_connectors": {
+        "sourced": "A round one with folds on the fender side and a square one on the firewall side: shop manual supplement, p. 113, figure 2.",
+        "need": "Diameter of the round one, and a photo of where it meets the fender.",
+        "value": 3
+      },
+      "standin_heater_box": {
+        "sourced": "Against the right side of the firewall behind the blower: photos of two 1954 Victorias. Drawn only as far down as they show it.",
+        "need": "Photo of the heater box on the firewall from above and from the right, and how far down it reaches.",
         "value": 2
       },
       "engine_exhaust_crossover_v8": {
@@ -2122,9 +2170,6 @@
       "standin_battery_tray": {
         "need": "Photo of the battery tray and of what holds the battery down.",
         "value": 3
-      },
-      "standin_heater_blower": {
-        "sourced": "Behind the battery on the right, read off a photo of a 1954 Victoria. The size is estimated."
       },
       "starter_relay": {
         "sourced": "Behind the battery and a little below it on the right, can upright: shop manual supplement, p. 106, figure 3. Its size is estimated.",
@@ -2903,6 +2948,8 @@
     },
     "notModeled": {
       "engine_valve_chamber_cover_bolt_239": "Ford's table has a line for the valve chamber cover and one for the push rod chamber cover, with the same torque. This engine has one such cover that we know of, so its bolts are drawn once, as the push rod chamber cover bolts.",
+      "heater_water_valve": "No picture we have shows it. The manual only names two kinds (shop manual supplement, p. 113). Needs a photo of the right side of the firewall behind the blower, with the heater hoses and where they end.",
+      "cooling_water_outlet_bolt_v8": "Only listed in a torque table, and the hose or the pipe hides the bolts in every picture. Needs a photo of the water outlet with the upper hose off.",
       "fuel_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump.",
       "cooling_water_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump.",
       "clutch_disc_six": "Fits the 223 six. The model shows the V8, which has a 10 in disc.",
@@ -3058,15 +3105,8 @@
       "brake_booster_mounting_bolt": "Only with power brakes. This car has manual brakes.",
       "brake_booster_mounting_bracket": "Only with power brakes. This car has manual brakes.",
       "brake_booster_control_valve_body_bolt": "Only with power brakes. This car has manual brakes.",
-      "cooling_water_outlet_bolt_v8": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "cooling_water_pump_bolt_v8": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "cooling_radiator_15qt": "Listed from the shop manual or the parts tables, with no published size yet.",
       "cooling_fan_belt_eaa": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "heater_blower_assembly": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "heater_blower_motor_fan": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "heater_blower_motor_screw": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "heater_blower_release_key": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "heater_water_valve": "Listed from the shop manual or the parts tables, with no published size yet.",
       "trans_shift_column_clamp_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "trans_shift_tube_bracket_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "axle_diff_pinion_shaft": "No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off.",

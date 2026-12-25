@@ -412,6 +412,7 @@
       "cooling_water_pump_v8",
       "cooling_fan_v8",
       "cooling_fan_belt_v8",
+      "cooling_bypass_hose",
       "cooling_water_pump_bolt_v8"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/cooling.json. Not yet checked against the parts book.",
@@ -1393,6 +1394,7 @@
       "heater_blower_motor_fan",
       "heater_blower_motor_screw",
       "heater_blower_release_key",
+      "heater_air_duct_connectors",
       "heater_water_valve"
     ],
     "notes": "Two heater models: recirculating and fresh air.",

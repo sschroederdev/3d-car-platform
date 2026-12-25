@@ -6,7 +6,7 @@ A model has compared some of these with the scanned page (`scan-checks.json` in 
 
 | Source | Still open | Model read the page and it matches |
 | --- | --- | --- |
-| Ford 7098-54 shop manual supplement | 12 | 1339 |
+| Ford 7098-54 shop manual supplement | 15 | 1338 |
 | Ford 1954 AMA specification sheet | 5 | 0 |
 | Fix Your Ford (Toboldt, 1962) | 0 | 50 |
 | From vendors or forums only | 106 | 0 |
@@ -20,6 +20,7 @@ Ford's own pages; check these first. Scan: research/sources/ (page index in rese
 
 #### p.5 (scan PDF p.3)
 
+- [ ] **Water bypass hose, 239 V8**: no Ford number; check the part's notes. (part cooling_bypass_hose)
 - [ ] **Oil dipstick and tube, 239 V8**: no Ford number; check the part's notes. (part engine_oil_dipstick)
 
 #### p.52 (scan PDF p.11)
@@ -35,6 +36,11 @@ Ford's own pages; check these first. Scan: research/sources/ (page index in rese
 - [ ] **Power brake booster rear body**: part number 2329. (part brake_booster_rear_body) _Scan is unclear: last two digits blurred: 2329 is the best reading._
 - [ ] **Power brake booster ring**: part number 22421. (part brake_booster_ring_22421) _Scan is unclear: digits partly blurred: 22421 is the best reading._
 - [ ] **Power brake booster ring**: part number 77196. (part brake_booster_ring_77196) _Scan is unclear: last digit blurred: 77196 or 77198._
+
+#### p.113 (scan PDF p.42)
+
+- [ ] **Assembly: Heater (1954)**: 6 parts grouped. (assembly asm_heater)
+- [ ] **Heater air duct connectors**: no Ford number; check the part's notes. (part heater_air_duct_connectors)
 
 #### p.151 (scan PDF p.48)
 
@@ -186,7 +192,7 @@ Inferred or grouped by hand; the source_ref says how.
 - [ ] **Assembly: Cylinder heads and covers**: 10 parts grouped. (assembly asm_cylinder_heads_239) Source: Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.
 - [ ] **Assembly: Engine, 239 V8**: 5 parts grouped. (assembly asm_engine_239) Source: Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.
 - [ ] **Assembly: Exhaust**: 4 parts grouped. (assembly asm_exhaust_v8) Source: Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.
-- [ ] **Assembly: Water pump and fan, 239 V8**: 4 parts grouped. (assembly asm_fan_drive_v8) Source: Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/cooling.json. Not yet checked against the parts book.
+- [ ] **Assembly: Water pump and fan, 239 V8**: 5 parts grouped. (assembly asm_fan_drive_v8) Source: Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/cooling.json. Not yet checked against the parts book.
 - [ ] **Assembly: Front brake, each side**: 13 parts grouped. (assembly asm_front_brake) Source: Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/brakes.json. Not yet checked against the parts book.
 - [ ] **Assembly: Front brake hose**: 4 parts grouped. (assembly asm_front_brake_hose) Source: Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/brakes.json. Not yet checked against the parts book.
 - [ ] **Assembly: Front door, hardtop**: 4 parts grouped. (assembly asm_front_door) Source: Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/body.json. Not yet checked against the parts book.
@@ -1030,7 +1036,6 @@ Ford's own pages; check these first. Scan: research/sources/ (page index in rese
 
 #### p.113 (scan PDF p.42)
 
-- [ ] **Assembly: Heater (1954)**: 5 parts grouped. (assembly asm_heater)
 - [ ] **Heater (1954): quantity of heater\_blower\_motor\_screw**: 4. (assembly asm_heater)
 - [ ] **Heater blower assembly**: no Ford number; check the part's notes. (part heater_blower_assembly)
 - [ ] **Heater blower motor and fan assembly**: no Ford number; check the part's notes. (part heater_blower_motor_fan)

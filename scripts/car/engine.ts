@@ -17,7 +17,10 @@ const CAM_Y = 4.73; // height at which a 56-link, 0.375 in pitch chain closes ar
 /** Eccentric on the nose of the camshaft that works the fuel pump: center of its width, center and radius. */
 export const PUMP_CAM = { x: 11.12, y: CAM_Y, z: -0.17, r: 1.1 };
 const CHAIN_X = 10.45, PITCH = 0.375, R_CAM = (40 * PITCH) / (2 * Math.PI), R_CRANK = (20 * PITCH) / (2 * Math.PI);
-export const BELT_X = 14.6, FAN_Y = 6.3, GEN_Y = 0.9, GEN_PULLEY = 1.45;
+/** The fan shaft is 7.4 in above the crank: figures 1 and 2 of the shop manual supplement, p. 5. */
+export const BELT_X = 14.6, FAN_Y = 7.4, GEN_Y = 0.9, GEN_PULLEY = 1.45;
+/** Upper bolts of the water pump, one on each side: the left one shows in figure 1, the right one in figure 2. */
+export const PUMP_BOLT: P2 = [2.45, 9.45];
 const CRANK_PULLEY = 2.95, FAN_PULLEY = CRANK_PULLEY / 0.97;
 
 
@@ -296,7 +299,10 @@ function frontEnd() {
 
   /** Edge of the front cover, open at the bottom where the oil pan closes it. */
   const coverEdge = (e: number) => [...both([[4.0 + e, -3.0 - e], [4.3 + e, 0], [4.0 + e, 5.4], [2.9 + e, 8.0 + e]]), ...both([[3.3, -3.0 - e], [3.6, 0], [3.3, 5.0], [2.4, 7.3]]).reverse()];
-  part("engine", "standin_timing_cover", "engine", [29, -6, 0], [solid("timingCover", notBolt), ink(C.block, slab(coverEdge(0), "x", 9.64, 0.37), slab(rrect(2.85, 10.5, 0.5, 4, 11.07, 0), "y", -3.32, 0.7, { holes: [rrect(1.9, 8.4, 0.3, 4, 10.87, 0)] }))]);
+  part("engine", "standin_timing_cover", "engine", [29, -6, 0], [
+    solid("timingCover", (b) => notBolt(b) && !b.startsWith("Boss")), ink(C.block, slab(coverEdge(0), "x", 9.64, 0.37), slab(rrect(2.85, 10.5, 0.5, 4, 11.07, 0), "y", -3.32, 0.7, { holes: [rrect(1.9, 8.4, 0.3, 4, 10.87, 0)] }),
+      ...[-1, 1].map((k) => ring([11.0, PUMP_BOLT[1], k * PUMP_BOLT[0]], "x", 0.17, 0.4, 2.2, 20))), // sleeves for the long water pump bolts
+  ]);
   part("engine", "engine_front_cover_gasket_239", "felt", [25, -6, 0], ink(C.gasket, slab(coverEdge(0.03), "x", 9.59, 0.055)), { sourced: "Between the front cover and the block: Fix Your Ford, Fig. A-1.", need: "Outline of the front cover.", value: 3 });
   part("engine", "engine_front_cover_bolt_239", "steel", [33, -6, 0], [-1, 1].flatMap((s) => ([[3.65, -2.2], [3.95, 0.6], [3.8, 3.2], [3.45, 5.9]] as P2[]).map(([z, y]) => bolt([10.25, y, s * z], [1, 0, 0], "3/8", 1.25, "lock"))), { need: `${BY_TORQUE} How many there are, and where: photo of the front of the engine from low down.`, value: 2 });
   // A deep rim with the belt groove around it, and a web set back inside the rim with openings in it.
