@@ -6,7 +6,8 @@
     "nodes": [
       "engine_block_239",
       "engine_block_239__iron",
-      "engine_block_239__steel",
+      "engine_main_bearing_cap_bolt_239",
+      "engine_rear_main_side_seals_239",
       "engine_crankshaft_239",
       "engine_crankshaft_239__iron",
       "engine_main_bearings_239",
@@ -14,6 +15,8 @@
       "engine_connecting_rods_239__iron",
       "engine_connecting_rods_239__rh",
       "engine_connecting_rods_239__iron__rh",
+      "engine_rod_nut_239",
+      "engine_rod_nut_239__rh",
       "engine_rod_bearings_239",
       "engine_rod_bearings_239__rh",
       "engine_piston_pins_239",
@@ -23,9 +26,11 @@
       "engine_piston_rings_239",
       "engine_piston_rings_239__rh",
       "engine_heads_239",
-      "engine_heads_239__steel",
       "engine_heads_239__rh",
-      "engine_heads_239__steel__rh",
+      "engine_head_bolt_239",
+      "engine_head_bolt_239__rh",
+      "engine_head_gasket_239",
+      "engine_head_gasket_239__rh",
       "spark_plugs",
       "spark_plugs__plastic",
       "spark_plugs__rh",
@@ -36,20 +41,32 @@
       "engine_valves_exhaust_239__rh",
       "engine_valve_springs_239",
       "engine_valve_springs_239__rh",
+      "engine_valve_stem_seals_239",
+      "engine_valve_stem_seals_239__rh",
       "engine_rocker_arms_239",
       "engine_rocker_arms_239__iron",
       "engine_rocker_arms_239__rh",
       "engine_rocker_arms_239__iron__rh",
+      "engine_rocker_adjusting_screw_239",
+      "engine_rocker_adjusting_screw_239__rh",
+      "engine_rocker_adjusting_nut_239",
+      "engine_rocker_adjusting_nut_239__rh",
+      "engine_rocker_shaft_bolt_239",
+      "engine_rocker_shaft_bolt_239__rh",
+      "engine_rocker_cover_stud_239",
+      "engine_rocker_cover_stud_239__rh",
+      "engine_rocker_shaft_plugs_239",
+      "engine_rocker_shaft_plugs_239__rh",
       "engine_rocker_cover_gaskets",
       "engine_rocker_cover_gaskets__rh",
       "engine_rocker_covers_239",
-      "engine_rocker_covers_239__steel",
       "engine_rocker_covers_239__rh",
-      "engine_rocker_covers_239__steel__rh",
+      "engine_rocker_cover_nut_239",
+      "engine_rocker_cover_nut_239__rh",
       "standin_exhaust_manifold",
-      "standin_exhaust_manifold__steel",
       "standin_exhaust_manifold__rh",
-      "standin_exhaust_manifold__steel__rh",
+      "engine_exhaust_manifold_bolt_239",
+      "engine_exhaust_manifold_bolt_239__rh",
       "engine_cam_239",
       "engine_cam_239__iron",
       "engine_tappets_239",
@@ -57,37 +74,56 @@
       "engine_tappets_239__rh",
       "standin_pushrods__rh",
       "engine_intake_manifold_239",
-      "engine_intake_manifold_239__steel",
+      "engine_intake_manifold_bolt_239",
+      "engine_intake_manifold_bolt_239__rh",
+      "engine_push_rod_chamber_cover_239",
+      "engine_push_rod_chamber_cover_239__felt",
+      "engine_pushrod_cover_bolt_239",
       "engine_breather_screen",
       "standin_oil_filler_cap",
       "engine_cam_sprocket",
-      "engine_cam_sprocket__iron",
       "engine_cam_sprocket__enamel",
       "standin_crank_sprocket",
       "engine_timing_chain",
+      "engine_fuel_pump_eccentric_239",
+      "engine_cam_sprocket_bolt_239",
+      "engine_cam_thrust_plate_239",
+      "engine_cam_thrust_plate_screw_239",
+      "engine_cam_thrust_washer_239",
+      "engine_cam_bearings_239",
+      "engine_cam_rear_plug_239",
+      "engine_crank_oil_slinger_239",
       "standin_timing_cover",
-      "standin_timing_cover__steel",
+      "engine_front_cover_gasket_239",
+      "engine_front_cover_bolt_239",
       "engine_crank_pulley_239",
-      "engine_crank_pulley_239__steel",
+      "engine_crank_pulley_bolt_239",
       "cooling_fan_belt_v8",
       "standin_oil_pan",
-      "standin_oil_pan__steel",
+      "engine_oil_pan_gasket_239",
+      "engine_oil_pan_bolt_239",
+      "engine_oil_pan_drain_plug_239",
       "engine_oil_pump_239",
       "engine_oil_pump_239__steel",
+      "engine_oil_pump_inlet_tube_239",
+      "engine_oil_pump_inlet_tube_239__rubber",
+      "engine_oil_pump_tube_nut_239",
+      "engine_oil_pump_bolt_239",
+      "engine_oil_pump_cover_bolt_239",
       "engine_oil_filter_adapter",
       "engine_oil_filter_adapter__steel",
       "engine_oil_filter_239",
       "engine_oil_filter_239__steel",
       "standin_road_draft_tube",
-      "standin_road_draft_tube__steel",
+      "engine_breather_cover_bolt_239",
       "engine_oil_pressure_sender",
       "engine_oil_pressure_sender__enamel",
       "engine_mount_front_v8",
       "engine_mount_front_v8__rubber",
-      "engine_mount_front_v8__steel",
       "engine_mount_front_v8__rh",
       "engine_mount_front_v8__rubber__rh",
-      "engine_mount_front_v8__steel__rh",
+      "engine_mount_front_fasteners_v8",
+      "engine_mount_front_fasteners_v8__rh",
       "carburetor",
       "carburetor__iron",
       "carburetor__felt",
@@ -128,7 +164,7 @@
       "engine_muffler__iron",
       "standin_flywheel",
       "standin_flywheel__iron",
-      "standin_flywheel__enamel",
+      "engine_flywheel_bolt_239",
       "clutch_disc_v8",
       "clutch_disc_v8__lining",
       "clutch_disc_v8__iron",
@@ -602,6 +638,15 @@
         "need": "Block length front to rear, deck height (crank center to head surface) and photos of both sides with the accessories off.",
         "value": 2
       },
+      "engine_main_bearing_cap_bolt_239": {
+        "sourced": "Five main bearings, with a bolt on each side of every cap.",
+        "need": "Bolt size is estimated from Ford's torque figure. Diameter and length of one bolt, only if the pan is ever off.",
+        "value": 3
+      },
+      "engine_rear_main_side_seals_239": {
+        "need": "Length and thickness of one new seal.",
+        "value": 3
+      },
       "engine_crankshaft_239": {
         "sourced": "Stroke 3.10 in, 2.498 in main journals and 2.188 in crankpins, five main bearings.",
         "need": "Photo of the crank end on and from the side, only if the engine is ever apart.",
@@ -612,6 +657,11 @@
       },
       "engine_connecting_rods_239": {
         "sourced": "6.322 in between centers."
+      },
+      "engine_rod_nut_239": {
+        "sourced": "Two bolts to each of the eight rods. The 3/8 in size comes from a parts seller's nut set for these engines.",
+        "need": "Size of one nut, only if the pan is ever off.",
+        "value": 3
       },
       "engine_rod_bearings_239": {
         "sourced": "Inside diameter fits the 2.188 in crankpin.",
@@ -634,6 +684,16 @@
         "need": "Length and height of a head, and a photo of the exhaust side.",
         "value": 2
       },
+      "engine_head_bolt_239": {
+        "sourced": "7/16-14, ten to a head: five 4.06 in long under the rocker cover and five 2.13 in long below the exhaust ports, as listed for engines up to 1955.",
+        "need": "Photo of the row of bolts under the exhaust ports.",
+        "value": 3
+      },
+      "engine_head_gasket_239": {
+        "sourced": "One to a head, clamped by ten bolts, with a hole for each 3.50 in bore.",
+        "need": "Photo of an old or new gasket lying flat, with a ruler next to it.",
+        "value": 2
+      },
       "spark_plugs": {
         "sourced": "Champion H-10, 14 mm thread. Low on the head below the exhaust ports, as in the shop manual supplement, p. 5.",
         "need": "Photo of the side of the engine showing the angle of the plugs.",
@@ -650,10 +710,40 @@
         "need": "Outside diameter and wire thickness of one spring.",
         "value": 3
       },
+      "engine_valve_stem_seals_239": {
+        "sourced": "An O ring on each of the 16 valve stems, under the spring retainer.",
+        "need": "Thickness of one ring.",
+        "value": 3
+      },
       "engine_rocker_arms_239": {
         "sourced": "Arms on shafts with a 1.43 to 1 ratio.",
         "need": "Photo with a rocker cover off.",
         "value": 2
+      },
+      "engine_rocker_adjusting_screw_239": {
+        "sourced": "One in the push rod end of each of the 16 arms.",
+        "need": "Diameter and length of one screw.",
+        "value": 3
+      },
+      "engine_rocker_adjusting_nut_239": {
+        "sourced": "One on each adjusting screw.",
+        "need": "Size of one nut.",
+        "value": 3
+      },
+      "engine_rocker_shaft_bolt_239": {
+        "sourced": "Bolts through the shaft supports, and a nut on the stud where one takes a bolt's place: Fix Your Ford, Fig. A-2.",
+        "need": "Bolt size is estimated from Ford's torque figure. How many supports a shaft has: a photo with a rocker cover off.",
+        "value": 2
+      },
+      "engine_rocker_cover_stud_239": {
+        "sourced": "Two to a cover, up from the rocker shaft supports.",
+        "need": "Diameter and length of one stud.",
+        "value": 3
+      },
+      "engine_rocker_shaft_plugs_239": {
+        "sourced": "A cup plug in each end of both shafts.",
+        "need": "Outside diameter of a rocker shaft.",
+        "value": 3
       },
       "engine_rocker_cover_gaskets": {
         "need": "Trace of an old gasket on paper.",
@@ -664,8 +754,18 @@
         "need": "Length, width and height of a rocker cover.",
         "value": 1
       },
+      "engine_rocker_cover_nut_239": {
+        "sourced": "Two cap nuts with flat washers on each cover: Fix Your Ford, Fig. A-2.",
+        "need": "Width of one nut across its flats.",
+        "value": 3
+      },
       "standin_exhaust_manifold": {
         "sourced": "The left manifold empties at the front, the right one at the rear, right under the rocker covers: shop manual supplement, p. 5."
+      },
+      "engine_exhaust_manifold_bolt_239": {
+        "sourced": "3/8-16, 1 in long, as sold for the stock manifolds.",
+        "need": "Photo of each exhaust manifold: how many bolts, and where. Two to a port is an estimate, and sellers list 14 for the engine.",
+        "value": 2
       },
       "engine_cam_239": {
         "sourced": "0.331 in valve lift and the valve timing set the lobes. Its height follows from the 56-link chain."
@@ -678,6 +778,21 @@
         "sourced": "One two-barrel carburetor and intake ports stacked one above the other, as published.",
         "need": "Photo from above with the air cleaner off.",
         "value": 1
+      },
+      "engine_intake_manifold_bolt_239": {
+        "sourced": "Through the manifold flanges into the inner face of each head.",
+        "need": "Bolt size is estimated from Ford's torque figure. How many there are: photo from above with the air cleaner off.",
+        "value": 2
+      },
+      "engine_push_rod_chamber_cover_239": {
+        "sourced": "Over the tappets, under the intake manifold, with the oil filler pipe at its front end: Fix Your Ford, Fig. A-1.",
+        "need": "Length and width of the cover, only if the manifold is ever off.",
+        "value": 3
+      },
+      "engine_pushrod_cover_bolt_239": {
+        "sourced": "Bolts with flat washers down through the top of the cover: Fix Your Ford, Fig. A-1.",
+        "need": "Size and number of the bolts. The figure shows one bolt and a place for a second.",
+        "value": 3
       },
       "engine_breather_screen": {
         "need": "Where it sits on this engine, and its diameter.",
@@ -694,18 +809,103 @@
       "engine_timing_chain": {
         "sourced": "56 links, 0.375 in pitch, 1.00 in wide."
       },
+      "engine_fuel_pump_eccentric_239": {
+        "sourced": "Ahead of the sprocket on the camshaft: Fix Your Ford, p. 15.",
+        "need": "Diameter and throw of the eccentric, only if the front cover is ever off.",
+        "value": 3
+      },
+      "engine_cam_sprocket_bolt_239": {
+        "sourced": "One bolt with a washer holds the eccentric and the sprocket.",
+        "need": "Bolt size is estimated from Ford's torque figure.",
+        "value": 3
+      },
+      "engine_cam_thrust_plate_239": {
+        "sourced": "Screwed to the front of the block behind the sprocket. Ford's torque table lists its screws.",
+        "need": "Photo of the front of the block with the sprockets off.",
+        "value": 3
+      },
+      "engine_cam_thrust_plate_screw_239": {
+        "need": "Bolt size is estimated from Ford's torque figure. How many there are: two is an estimate.",
+        "value": 3
+      },
+      "engine_cam_thrust_washer_239": {
+        "sourced": "At the front end of the camshaft, with its chamfer to the rear against the journal: Fix Your Ford, p. 16.",
+        "need": "Thickness of the washer.",
+        "value": 3
+      },
+      "engine_cam_bearings_239": {
+        "sourced": "Five, one to each camshaft journal: Fix Your Ford, Fig. A-6.",
+        "need": "Inside diameter and width of one bearing.",
+        "value": 3
+      },
+      "engine_cam_rear_plug_239": {
+        "sourced": "Closes the camshaft bore behind the rear bearing: Fix Your Ford, p. 17.",
+        "need": "Diameter of the plug.",
+        "value": 3
+      },
+      "engine_crank_oil_slinger_239": {
+        "sourced": "On the crankshaft ahead of the sprocket, behind the front cover: Fix Your Ford, p. 15.",
+        "need": "Diameter of the slinger.",
+        "value": 3
+      },
+      "engine_front_cover_gasket_239": {
+        "sourced": "Between the front cover and the block: Fix Your Ford, Fig. A-1.",
+        "need": "Outline of the front cover.",
+        "value": 3
+      },
+      "engine_front_cover_bolt_239": {
+        "need": "Bolt size is estimated from Ford's torque figure. How many there are, and where: photo of the front of the engine from low down.",
+        "value": 2
+      },
       "engine_crank_pulley_239": {
         "sourced": "Six timing marks on this pulley: a wide one at top dead center, then 2, 4, 6, 8 and 10 degrees before it. Sized so the fan turns at 0.97 of crank speed.",
         "need": "Outside diameter of the crank, fan and generator pulleys.",
         "value": 1
       },
+      "engine_crank_pulley_bolt_239": {
+        "sourced": "One bolt into the end of the crankshaft.",
+        "need": "Bolt size is estimated from Ford's torque figure. Width of its head across the flats.",
+        "value": 3
+      },
       "cooling_fan_belt_v8": {
         "sourced": "44.0 in around the outside, 0.38 in wide, 38 degree V."
+      },
+      "engine_oil_pan_gasket_239": {
+        "sourced": "One piece around the edge of the pan: Fix Your Ford, Fig. A-1.",
+        "need": "Length and width of the pan's edge.",
+        "value": 2
+      },
+      "engine_oil_pan_bolt_239": {
+        "sourced": "Bolts with lock washers all around the edge: Fix Your Ford, Fig. A-1.",
+        "need": "Bolt size is estimated from Ford's torque figure. How many there are: 20 is an estimate from the figure. Photo of the pan from below.",
+        "value": 2
+      },
+      "engine_oil_pan_drain_plug_239": {
+        "sourced": "Threaded plug with a gasket under its head: Fix Your Ford, Fig. A-1.",
+        "need": "Where the plug sits in the pan, and its size.",
+        "value": 2
       },
       "engine_oil_pump_239": {
         "sourced": "Outside the block at the left rear, drawing oil through a tube into the side of the front sump: shop manual supplement, p. 5.",
         "need": "Photo of the lower left side of the engine with the pump and filter in view.",
         "value": 1
+      },
+      "engine_oil_pump_inlet_tube_239": {
+        "sourced": "From the pump forward into the side of the pan, sealed at the pump by an O ring: shop manual supplement, p. 5, and Fix Your Ford, p. 14.",
+        "need": "Outside diameter of the tube.",
+        "value": 2
+      },
+      "engine_oil_pump_tube_nut_239": {
+        "need": "Which end of the tube the nut is on, and its width across the flats.",
+        "value": 3
+      },
+      "engine_oil_pump_bolt_239": {
+        "need": "Bolt size is estimated from Ford's torque figure. How many there are: two is an estimate.",
+        "value": 3
+      },
+      "engine_oil_pump_cover_bolt_239": {
+        "need": "Bolt size is estimated from Ford's torque figure. How many there are: four is an estimate.",
+        "value": 3
       },
       "engine_oil_filter_adapter": {
         "need": "Whether this car has the canister or a spin-on adapter, and its diameter.",
@@ -719,6 +919,11 @@
       "standin_road_draft_tube": {
         "sourced": "Crankcase ventilation outlet low on the left side, with the tube straight down: shop manual supplement, p. 5."
       },
+      "engine_breather_cover_bolt_239": {
+        "sourced": "One bolt through the cover at the top of the draft tube: shop manual supplement, p. 5 and 155.",
+        "need": "Size of the bolt.",
+        "value": 3
+      },
       "engine_oil_pressure_sender": {
         "need": "Photo showing where it screws in.",
         "value": 2
@@ -727,6 +932,11 @@
         "sourced": "Two mounts in front, one at the transmission. The arms reach forward from the timing cover: shop manual supplement, p. 5.",
         "need": "Distance from the front crossmember to the crank pulley, and the size of the rubber.",
         "value": 1
+      },
+      "engine_mount_front_fasteners_v8": {
+        "sourced": "Bolts to the engine and nuts to the frame, all with lock washers: Fix Your Ford, p. 17.",
+        "need": "Photo of one front mount from the side: how many bolts and nuts, and their sizes.",
+        "value": 2
       },
       "carburetor": {
         "sourced": "Two barrels, Holley-Ford AA-1 with a manual choke, 1 1/4 in throttle bores. Outline read off a photo of the same type.",
@@ -821,6 +1031,11 @@
       },
       "standin_flywheel": {
         "sourced": "146 teeth with a 3/8 in face."
+      },
+      "engine_flywheel_bolt_239": {
+        "sourced": "7/16-20, 1 in long, as sold for the flywheels of these engines.",
+        "need": "Circle the bolts sit on. Six of them is an estimate.",
+        "value": 3
       },
       "clutch_disc_v8": {
         "sourced": "10 in outside, 6.75 in inside, two facings 0.125 in thick, 10 splines."
@@ -1574,6 +1789,7 @@
       }
     },
     "notModeled": {
+      "engine_valve_chamber_cover_bolt_239": "Ford's table has a line for the valve chamber cover and one for the push rod chamber cover, with the same torque. This engine has one such cover that we know of, so its bolts are drawn once, as the push rod chamber cover bolts.",
       "fuel_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump.",
       "cooling_water_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump.",
       "clutch_disc_six": "Fits the 223 six. The model shows the V8, which has a 10 in disc.",
@@ -1914,40 +2130,6 @@
       "road_lamp": "Listed from the shop manual or the parts tables, with no published size yet.",
       "horn_high_pitch": "Listed from the shop manual or the parts tables, with no published size yet.",
       "horn_low_pitch": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_main_bearing_cap_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_head_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_oil_pan_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_flywheel_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_exhaust_manifold_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_intake_manifold_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_oil_pump_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_oil_pump_cover_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_front_cover_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_valve_chamber_cover_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_cam_sprocket_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_crank_pulley_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_rod_nut_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_cam_thrust_plate_screw_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_rocker_shaft_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_rocker_adjusting_nut_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_rocker_cover_nut_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_oil_pump_tube_nut_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_breather_cover_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_pushrod_cover_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_flywheel_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_head_gasket_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_rocker_adjusting_screw_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_rocker_shaft_plugs_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_valve_stem_seals_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_oil_pump_inlet_tube_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_fuel_pump_eccentric_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_crank_oil_slinger_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_cam_thrust_washer_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_cam_bearings_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_cam_rear_plug_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_push_rod_chamber_cover_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_rear_main_side_seals_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_mount_front_fasteners_v8": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "engine_oil_pump_intermediate_shaft_239": "Listed from the shop manual or the parts tables, with no published size yet.",
       "engine_exhaust_heat_control_valve_v8": "Listed from the shop manual or the parts tables, with no published size yet.",
       "carb_v8_spark_control_valve": "Listed from the shop manual or the parts tables, with no published size yet.",

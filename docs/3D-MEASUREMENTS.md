@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 717 parts in the list, 147 have a shape in the 3D model and 570 do not. 50 of the shapes are built to at least one published size. 34 follow a published description, with an estimated size. 63 are estimated from the parts around them. No shape is exact in every detail.
+Of 722 parts in the list, 185 have a shape in the 3D model and 537 do not. 55 of the shapes are built to at least one published size. 60 follow a published description, with an estimated size. 70 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -52,12 +52,22 @@ Five sets of photos settle the most:
 |---|---|
 | Cylinder block, 239 V8 | Block length front to rear, deck height (crank center to head surface) and photos of both sides with the accessories off. |
 | Cylinder heads, 239 V8 | Length and height of a head, and a photo of the exhaust side. |
+| Cylinder head gasket, 239 V8 | Photo of an old or new gasket lying flat, with a ruler next to it. |
 | Rocker arms and shafts, 239 V8 | Photo with a rocker cover off. |
+| Rocker shaft to cylinder head bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many supports a shaft has: a photo with a rocker cover off. |
 | Rocker arm cover gasket set, Y-block | Trace of an old gasket on paper. |
+| Exhaust manifold bolts, 239 V8 | Photo of each exhaust manifold: how many bolts, and where. Two to a port is an estimate, and sellers list 14 for the engine. |
+| Intake manifold bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are: photo from above with the air cleaner off. |
 | Crankcase breather screen, Y-block | Where it sits on this engine, and its diameter. |
+| Cylinder front cover bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are, and where: photo of the front of the engine from low down. |
+| Oil pan gasket, 239 V8 | Length and width of the pan's edge. |
+| Oil pan to cylinder block bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are: 20 is an estimate from the figure. Photo of the pan from below. |
+| Oil pan drain plug and gasket, 239 V8 | Where the plug sits in the pan, and its size. |
+| Oil pump inlet tube and O-ring seal, 239 V8 | Outside diameter of the tube. |
 | Spin-on oil filter adapter kit | Whether this car has the canister or a spin-on adapter, and its diameter. |
 | Oil filter, 239 V8 | Diameter and length of the oil filter can. |
 | Oil pressure sending unit | Photo showing where it screws in. |
+| Engine front support fasteners, V8 | Photo of one front mount from the side: how many bolts and nuts, and their sizes. |
 | Gas tank straps | Width and spacing of the two straps. |
 | Gas tank sending unit, 6 V | Flange diameter and bolt circle. |
 | Thermostat housing, Y-block | Photo of the water outlet from the front and from the side. |
@@ -115,18 +125,45 @@ Five sets of photos settle the most:
 ## Small things, when a part is off the car anyway
 | Part | What would make it exact |
 |---|---|
+| Main bearing cap bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. Diameter and length of one bolt, only if the pan is ever off. |
+| Rear main bearing cap side seals, 239 V8 | Length and thickness of one new seal. |
 | Crankshaft, 239 V8 | Photo of the crank end on and from the side, only if the engine is ever apart. |
+| Connecting rod nuts, 239 V8 | Size of one nut, only if the pan is ever off. |
 | Connecting rod bearings, Y-block | Width of one old insert. |
 | Pistons, 239 V8 | Height of a piston and pin center to top, only if the engine is ever apart. |
+| Cylinder head bolts, 239 V8 | Photo of the row of bolts under the exhaust ports. |
 | Spark plugs | Photo of the side of the engine showing the angle of the plugs. |
 | Valve springs, 239 V8 | Outside diameter and wire thickness of one spring. |
+| Valve stem seals (O-rings), 239 V8 | Thickness of one ring. |
+| Rocker arm adjusting screw, 239 V8 | Diameter and length of one screw. |
+| Valve rocker arm adjusting nuts, 239 V8 | Size of one nut. |
+| Rocker arm cover studs, 239 V8 | Diameter and length of one stud. |
+| Rocker arm shaft end plugs, 239 V8 | Outside diameter of a rocker shaft. |
+| Rocker arm cover nuts, 239 V8 | Width of one nut across its flats. |
 | Valve tappets, 239 V8 | Length and foot diameter of one tappet. |
+| Valve push rod chamber cover and gasket, 239 V8 | Length and width of the cover, only if the manifold is ever off. |
+| Valve pushrod chamber cover bolts, 239 V8 | Size and number of the bolts. The figure shows one bolt and a place for a second. |
 | Camshaft sprocket | Tooth count. |
+| Fuel pump eccentric, 239 V8 | Diameter and throw of the eccentric, only if the front cover is ever off. |
+| Camshaft sprocket bolt, 239 V8 | Bolt size is estimated from Ford's torque figure. |
+| Camshaft thrust plate, 239 V8 | Photo of the front of the block with the sprockets off. |
+| Camshaft thrust plate screws, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are: two is an estimate. |
+| Camshaft thrust washer, 239 V8 | Thickness of the washer. |
+| Camshaft bearings, 239 V8 | Inside diameter and width of one bearing. |
+| Camshaft rear bearing bore plug, 239 V8 | Diameter of the plug. |
+| Crankshaft front oil slinger, 239 V8 | Diameter of the slinger. |
+| Cylinder front cover gasket, 239 V8 | Outline of the front cover. |
+| Damper (pulley) to crankshaft bolt, 239 V8 | Bolt size is estimated from Ford's torque figure. Width of its head across the flats. |
+| Oil pump to oil pan tube nut, 239 V8 | Which end of the tube the nut is on, and its width across the flats. |
+| Oil pump to cylinder block bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are: two is an estimate. |
+| Oil pump cover plate bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are: four is an estimate. |
+| Crankcase ventilation outlet cover bolt, 239 V8 | Size of the bolt. |
 | Fuel filter | Diameter and height of one element. |
 | Sending unit float | Diameter and length of the float. |
 | Gas filler neck grommet | Hole size in the rear panel. |
 | Gas cap | Diameter of the cap. |
 | Thermostat | Flange diameter. |
+| Flywheel bolts, 239 V8 | Circle the bolts sit on. Six of them is an estimate. |
 | Bell housing (not in the parts list) | Photo of the clutch housing from below and from the left. |
 | Front hub | Overall length of the hub. |
 | Spindle to brake backing plate upper nuts | Thread size of the upper bolts. |
@@ -222,6 +259,7 @@ Five sets of photos settle the most:
 ## Parts without a shape
 | Part | Why |
 |---|---|
+| Valve chamber cover bolts, 239 V8 | Ford's table has a line for the valve chamber cover and one for the push rod chamber cover, with the same torque. This engine has one such cover that we know of, so its bolts are drawn once, as the push rod chamber cover bolts. |
 | Fuel pump, 223 six | Fits the 223 six. The model shows the V8, which has its own pump. |
 | Water pump, 223 six | Fits the 223 six. The model shows the V8, which has its own pump. |
 | Clutch disc, 223 six | Fits the 223 six. The model shows the V8, which has a 10 in disc. |
@@ -562,40 +600,6 @@ Five sets of photos settle the most:
 | Road light (each side) | Listed from the shop manual or the parts tables, with no published size yet. |
 | Horn, high pitch (catalog numbers) | Listed from the shop manual or the parts tables, with no published size yet. |
 | Horn, low pitch (catalog numbers) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Main bearing cap bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Cylinder head bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Oil pan to cylinder block bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Flywheel bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Exhaust manifold bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Intake manifold bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Oil pump to cylinder block bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Oil pump cover plate bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Cylinder front cover bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Valve chamber cover bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Camshaft sprocket bolt, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Damper (pulley) to crankshaft bolt, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Connecting rod nuts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Camshaft thrust plate screws, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Rocker shaft to cylinder head bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Valve rocker arm adjusting nuts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Rocker arm cover nuts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Oil pump to oil pan tube nut, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Crankcase ventilation outlet cover bolt, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Valve pushrod chamber cover bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Flywheel, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Cylinder head gasket, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Rocker arm adjusting screw, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Rocker arm shaft end plugs, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Valve stem seals (O-rings), 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Oil pump inlet tube and O-ring seal, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fuel pump eccentric, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Crankshaft front oil slinger, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Camshaft thrust washer, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Camshaft bearings, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Camshaft rear bearing bore plug, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Valve push rod chamber cover and gasket, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Rear main bearing cap side seals, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Engine front support fasteners, V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Oil pump intermediate shaft, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Exhaust gas control (heat riser) valve, V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Spark control valve, 239 V8 carburetor | Listed from the shop manual or the parts tables, with no published size yet. |

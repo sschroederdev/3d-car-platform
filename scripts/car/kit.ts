@@ -246,17 +246,18 @@ export function ink(color: number, ...gs: Geo[]): Geo {
 }
 
 /** A part built in SolidCraft (scripts/car/solidcraft/), in inches and in the frame it was designed in. Reads the plain GLB that `npm run gen:solids` writes. */
-export function solid(name: string): Geo {
+/** A SolidCraft part. `keep` picks bodies by their name in the design, so one drawing can be shared out to several parts (an arm and its nut). */
+export function solid(name: string, keep: (body: string) => boolean = () => true): Geo {
   const b = readFileSync(new URL(`./solidcraft/${name}.glb`, import.meta.url)), end = 20 + b.readUInt32LE(12), j = JSON.parse(b.toString("utf8", 20, end));
   const read = (i: number) => {
     const a = j.accessors[i], v = j.bufferViews[a.bufferView], n = a.count * ({ SCALAR: 1, VEC3: 3 } as Record<string, number>)[a.type], from = end + 8 + (v.byteOffset ?? 0) + (a.byteOffset ?? 0);
     const bytes = b.buffer.slice(b.byteOffset + from, b.byteOffset + from + n * (a.componentType === 5123 ? 2 : 4));
     return a.componentType === 5126 ? new Float32Array(bytes) : a.componentType === 5123 ? new Uint16Array(bytes) : new Uint32Array(bytes);
   };
-  type Node = { mesh?: number; children?: number[]; matrix?: number[]; translation?: P3; rotation?: [number, number, number, number]; scale?: P3 };
+  type Node = { name?: string; mesh?: number; children?: number[]; matrix?: number[]; translation?: P3; rotation?: [number, number, number, number]; scale?: P3 };
   const walk = (i: number, parent: THREE.Matrix4): Geo[] => {
     const n: Node = j.nodes[i], own = n.matrix ? new THREE.Matrix4().fromArray(n.matrix) : new THREE.Matrix4().compose(v3(n.translation ?? [0, 0, 0]), new THREE.Quaternion(...(n.rotation ?? [0, 0, 0, 1])), v3(n.scale ?? [1, 1, 1]));
-    const m = parent.clone().multiply(own), primitives: { attributes: Record<string, number>; indices: number; material: number }[] = n.mesh === undefined ? [] : j.meshes[n.mesh].primitives;
+    const m = parent.clone().multiply(own), primitives: { attributes: Record<string, number>; indices: number; material: number }[] = n.mesh === undefined || !keep(n.name ?? "") ? [] : j.meshes[n.mesh].primitives;
     return [...primitives.map((p) => {
       const g = new THREE.BufferGeometry(), [r, gr, bl] = j.materials[p.material].pbrMetallicRoughness.baseColorFactor;
       for (const [k, at] of [["position", "POSITION"], ["normal", "NORMAL"]]) g.setAttribute(k, new THREE.Float32BufferAttribute(read(p.attributes[at]), 3));
