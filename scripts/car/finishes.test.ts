@@ -67,7 +67,7 @@ for (const [want, names] of Object.entries(WANT)) it(`gives the ${want} parts th
 });
 
 it("keeps body paint on the outside of the car only", () => {
-  const outside = /^standin_(body_(front_fender|door|quarter_panel|hood|front_panel|cowl|roof|roof_post|trunk_lid|rear_panel|door_opening)|headlamp_ring|wheel_(front|rear))(__rh)?$/;
+  const outside = /^standin_(body_(front_fender|door|quarter_panel|hood|front_panel|cowl|roof|roof_post|trunk_lid|rear_panel|door_opening|windshield_corners)|headlamp_ring|wheel_(front|rear))(__rh)?$/;
   expect(meshes.filter((m) => m.finish === "paint" && !outside.test(m.name)).map((m) => m.name)).toEqual([]);
 });
 

@@ -23,6 +23,7 @@ Web research, 2026-12-04, 2026-12-05 and 2026-12-11. Every fact links to a page 
 | [fix-your-ford-1962.md](fix-your-ford-1962.md) | Fix Your Ford (Toboldt, 1962), part 1: page index, 239 V8 procedures, cross-check against Ford's figures. Scan kept out of the repo (copyrighted) |
 | [geometry-7098-54.md](geometry-7098-54.md) | Frame stations, alignment, spring and tire geometry read from 7098-54 (pp.64-73, 151, 153) for the 3D model, 2026-12-15 |
 | [manual-pass-2026-12-15.md](manual-pass-2026-12-15.md) | Second pass over every scanned 7098-54 page (2026-12-15): what went into the parts, specs, fasteners and assemblies, page by page, and what stayed unreadable |
+| [suspension-pictures-2026-12-25.md](suspension-pictures-2026-12-25.md) | Which manual figure each piece of suspension hardware in the 3D model comes from, what those figures corrected, and the pictures still needed |
 | [sources/](sources/) | Primary source scans Stefan owns: 1954 shop manual supplement 7098-54 (page index in sources/README.md) |
 
 ## Resolved
@@ -57,7 +58,8 @@ Found in the 2026-12-15 pass ([manual-pass-2026-12-15.md](manual-pass-2026-12-15
 - Horn current: 12-14 A at 6.2-7.2 V (7098-54 p.159) vs 16 A (AMA sheet)
 - Headlight spacing: 29 5/16 in each side of center, so 58 5/8 in (7098-54 p.159) vs 58 11/16 in wall screen dimension (p.108)
 - Starter drive table prints FAG-11001-B where the starter table prints FAC-11001-B (p.158), likely a misprint
-- Fig. 6 on 7098-54 p.67 labels 3069 a cover, 3048 a bushing and 3056 the upper inner shaft, while vendor listings in the data use B4A-3069 (lower arm inner bushing), B4A-3048 (ball joint washer kit) and B4A-3047-B (upper shaft kit)
+- Fig. 6 on 7098-54 p.67 labels 3069 a cover, 3048 a bushing and 3056 the upper inner shaft, while vendor listings in the data use B4A-3069 (lower arm inner bushing), B4A-3048 (ball joint washer kit) and B4A-3047-B (upper shaft kit). Re-read enlarged 2026-12-25: the figure draws bushing 3048 at both lower arm legs on bolt 3057, so 3048 is Ford's basic number for the lower arm bushing there. Settle with the parts book
+- Interceptor carburetor fuel level tolerance (7098-54 p.159), brake lining wear limit (p.151) and four power brake booster numbers (p.101) are too blurred to settle; best readings are in `data/1954-ford/scan-checks.json`
 - Ford two-barrel main jet: No. 50 normal (Fix Your Ford p.121, all 1938-54) vs 56 for EBU-9510 (7098-54 p.157). Ford's used
 - Carburetor power valve: closed until vacuum drops to 8 1/2 in Hg (Fix Your Ford p.119) vs opens at 6-7 in (7098-54). Ford's used
 

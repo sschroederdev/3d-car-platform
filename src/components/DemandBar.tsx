@@ -1,4 +1,6 @@
 import { useState } from "react";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
 import { track } from "../lib/analytics";
 
 // Demand tests from the success metric. Links come from env so they can point at any form or checkout.
@@ -9,14 +11,13 @@ export function DemandBar() {
   const [clicked, setClicked] = useState(false);
   if (!SIGNUP && !PREORDER) return null;
   return (
-    <div className="demand">
+    <Box sx={{ display: "flex", flexWrap: "wrap", gap: 4, alignItems: "center", justifyContent: "space-between", px: 4, py: 2, bgcolor: "grey.100", borderTop: 1, borderColor: "divider" }}>
       {SIGNUP && (
         <a href={SIGNUP} target="_blank" rel="noreferrer" onClick={() => track("signup_click")}>
           Email me when 1952-53 cars are added
         </a>
       )}
-      <button
-        type="button"
+      <Button
         onClick={() => {
           track("preorder_click");
           setClicked(true);
@@ -24,7 +25,7 @@ export function DemandBar() {
         }}
       >
         {clicked && !PREORDER ? "Not for sale yet" : "$15 printable color diagram"}
-      </button>
-    </div>
+      </Button>
+    </Box>
   );
 }

@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
 import { vehicle } from "../data";
 import { KbEntryView } from "../components/kb/KbEntryView";
 import { SerialDecoder } from "../components/kb/SerialDecoder";
-import "../components/parts/parts.css";
+import { Page, Section } from "../ui/Page";
+import { SearchField } from "../ui/SearchField";
 
 // shortcut: "common problem" is the kb-problem- id prefix until KbEntry gets a category field.
 const isProblem = (id: string) => id.startsWith("kb-problem-");
@@ -24,15 +27,12 @@ export function Kb() {
   const view = (e: (typeof entries)[number]) => <KbEntryView key={e.id} entry={e} open={!!query || e.id === target} />;
 
   return (
-    <main className="page">
-      <h1>Knowledge</h1>
-      <input type="search" aria-label="Search knowledge" placeholder="Search, e.g. firing order" value={q} onChange={(e) => setQ(e.target.value)} />
-      {entries.length === 0 && <p>No entries match "{q.trim()}".</p>}
-      {problems.length > 0 && <h2>Common problems</h2>}
-      {problems.map(view)}
-      {reference.length > 0 && <h2>Reference</h2>}
-      {reference.map(view)}
+    <Page title="Knowledge">
+      <Box sx={{ mt: 6 }}><SearchField label="Search knowledge" placeholder="Search, e.g. firing order" value={q} onChange={setQ} /></Box>
+      {entries.length === 0 && <Typography color="textSecondary" sx={{ mt: 6 }}>No entries match "{q.trim()}".</Typography>}
+      {problems.length > 0 && <Section title="Common problems">{problems.map(view)}</Section>}
+      {reference.length > 0 && <Section title="Reference">{reference.map(view)}</Section>}
       <SerialDecoder />
-    </main>
+    </Page>
   );
 }

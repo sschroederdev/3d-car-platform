@@ -1,4 +1,13 @@
 import { useMemo, useState } from "react";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Checkbox from "@mui/material/Checkbox";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import List from "@mui/material/List";
+import ListItemButton from "@mui/material/ListItemButton";
+import NativeSelect from "@mui/material/NativeSelect";
+import Paper from "@mui/material/Paper";
+import Typography from "@mui/material/Typography";
 import { vehicle as v, diagramUrl } from "../data";
 import { buildIndex, highlightConnection, highlightGroup, highlightPart } from "../lib/graph";
 import { search, wireLabel } from "../lib/search";
@@ -6,6 +15,8 @@ import { track } from "../lib/analytics";
 import { Diagram } from "../components/Diagram";
 import { InfoPanel } from "../components/InfoPanel";
 import { DemandBar } from "../components/DemandBar";
+import { SearchField } from "../ui/SearchField";
+import "./wiring.css";
 
 export function Wiring() {
   const idx = useMemo(() => buildIndex(v), []);
@@ -37,33 +48,31 @@ export function Wiring() {
   };
 
   return (
-    <>
-      <header>
-        <h1>{v.name} wiring</h1>
-        <input type="search" aria-label="Search wires, parts and circuits" placeholder="Search, e.g. tail lamp" value={query} onChange={(e) => setQuery(e.target.value)} />
+    <Box sx={{ flex: 1, display: "flex", flexDirection: "column", height: { md: "100dvh" } }}>
+      <Box component="header" sx={{ position: "relative", px: 6, py: 4, bgcolor: "background.paper", borderBottom: 1, borderColor: "divider" }}>
+        <Typography variant="h1" sx={{ mb: 4 }}>{v.name} wiring</Typography>
+        <SearchField label="Search wires, parts and circuits" placeholder="Search, e.g. tail lamp" value={query} onChange={setQuery} />
         {hits.length > 0 && (
-          <ul className="hits">
-            {hits.map((h) => (
-              <li key={h.kind + h.id}><button type="button" onClick={() => select(h.id)}>{h.label}</button></li>
-            ))}
-          </ul>
+          <Paper sx={{ position: "absolute", left: 24, right: 24, zIndex: 5, mt: 1, maxHeight: "50vh", overflow: "auto", border: 1, borderColor: "divider", borderRadius: 1.5, boxShadow: "0 8px 24px rgba(0, 0, 0, 0.06)" }}>
+            <List sx={{ p: 1 }}>{hits.map((h) => <ListItemButton key={h.kind + h.id} component="button" type="button" nativeButton onClick={() => select(h.id)} sx={{ width: "100%", border: 0, bgcolor: "transparent", font: "inherit" }}>{h.label}</ListItemButton>)}</List>
+          </Paper>
         )}
-        <div className="toolbar">
-          <label><input type="checkbox" checked={isolate} onChange={(e) => setIsolate(e.target.checked)} /> Isolate circuit</label>
-          {selected && <button type="button" onClick={() => setSelected(null)}>Clear</button>}
+        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center", mt: 2 }}>
+          <FormControlLabel control={<Checkbox checked={isolate} onChange={(e) => setIsolate(e.target.checked)} />} label="Isolate circuit" />
+          {selected && <Button onClick={() => setSelected(null)}>Clear</Button>}
           {history.length > 1 && (
-            <select aria-label="Recently selected" value="" onChange={(e) => e.target.value && select(e.target.value)}>
+            <NativeSelect value="" onChange={(e) => e.target.value && select(e.target.value)} slotProps={{ input: { "aria-label": "Recently selected" } }}>
               <option value="">History</option>
               {history.map((id) => <option key={id} value={id}>{labelOf(id)}</option>)}
-            </select>
+            </NativeSelect>
           )}
-        </div>
-      </header>
-      <main>
+        </Box>
+      </Box>
+      <Box component="main" sx={{ flex: 1, minHeight: 0, display: "flex", flexDirection: { xs: "column", md: "row" } }}>
         <Diagram url={diagramUrl} highlight={highlight} isolate={isolate} onSelect={select} label={labelOf} />
         {selected && <InfoPanel v={v} id={selected} onSelect={select} />}
-      </main>
+      </Box>
       <DemandBar />
-    </>
+    </Box>
   );
 }

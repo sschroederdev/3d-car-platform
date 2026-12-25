@@ -303,18 +303,34 @@
       "standin_lower_arm",
       "susp_upper_ball_joint__rh",
       "susp_upper_ball_joint__iron__rh",
-      "susp_upper_ball_joint__rubber__rh",
       "susp_upper_ball_joint",
       "susp_upper_ball_joint__iron",
-      "susp_upper_ball_joint__rubber",
+      "susp_upper_ball_joint_attach_nut__rh",
+      "susp_upper_ball_joint_attach_nut",
       "susp_lower_ball_joint__rh",
       "susp_lower_ball_joint__iron__rh",
-      "susp_lower_ball_joint__rubber__rh",
       "susp_lower_ball_joint",
       "susp_lower_ball_joint__iron",
-      "susp_lower_ball_joint__rubber",
-      "susp_ball_joint_washer_kit__rh",
-      "susp_ball_joint_washer_kit",
+      "susp_lower_ball_joint_attach_nut__rh",
+      "susp_lower_ball_joint_attach_nut",
+      "susp_upper_ball_joint_cover__rh",
+      "susp_upper_ball_joint_cover",
+      "susp_upper_ball_joint_dust_shield__rh",
+      "susp_upper_ball_joint_dust_shield",
+      "susp_upper_ball_joint_seal__rh",
+      "susp_upper_ball_joint_seal",
+      "susp_upper_ball_joint_retainer__rh",
+      "susp_upper_ball_joint_retainer",
+      "susp_upper_ball_joint_nut__rh",
+      "susp_upper_ball_joint_nut",
+      "susp_lower_ball_joint_cover__rh",
+      "susp_lower_ball_joint_cover",
+      "susp_lower_ball_joint_seal__rh",
+      "susp_lower_ball_joint_seal",
+      "susp_lower_ball_joint_retainer__rh",
+      "susp_lower_ball_joint_retainer",
+      "susp_lower_ball_joint_nut__rh",
+      "susp_lower_ball_joint_nut",
       "susp_spindle_arm__rh",
       "susp_spindle_arm",
       "standin_spindle__rh",
@@ -323,6 +339,18 @@
       "standin_spindle__steel",
       "susp_upper_arm_shaft_kit__rh",
       "susp_upper_arm_shaft_kit",
+      "susp_upper_arm_shim__rh",
+      "susp_upper_arm_shim",
+      "susp_upper_arm_shaft_bolt__rh",
+      "susp_upper_arm_shaft_bolt",
+      "susp_upper_arm_shaft_frame_nut__rh",
+      "susp_upper_arm_shaft_frame_nut",
+      "susp_arm_bushing_washer_3090__rh",
+      "susp_arm_bushing_washer_3090",
+      "susp_arm_bushing_washer_3091__rh",
+      "susp_arm_bushing_washer_3091",
+      "susp_upper_arm_shaft_end_nut__rh",
+      "susp_upper_arm_shaft_end_nut",
       "susp_upper_arm_bushing_front__rh",
       "susp_upper_arm_bushing_front__steel__rh",
       "susp_upper_arm_bushing_front",
@@ -339,16 +367,24 @@
       "susp_upper_arm_bumper__steel__rh",
       "susp_upper_arm_bumper",
       "susp_upper_arm_bumper__steel",
+      "susp_upper_arm_bumper_nut__rh",
+      "susp_upper_arm_bumper_nut",
       "susp_lower_arm_bumper__rh",
       "susp_lower_arm_bumper__steel__rh",
       "susp_lower_arm_bumper",
       "susp_lower_arm_bumper__steel",
+      "susp_lower_arm_bumper_nut__rh",
+      "susp_lower_arm_bumper_nut",
       "susp_front_shock__rh",
       "susp_front_shock__steel__rh",
       "susp_front_shock__rubber__rh",
       "susp_front_shock",
       "susp_front_shock__steel",
       "susp_front_shock__rubber",
+      "susp_shock_stud_nut__rh",
+      "susp_shock_stud_nut",
+      "susp_shock_mounting_plate__rh",
+      "susp_shock_mounting_plate",
       "standin_stabilizer_bar",
       "susp_stabilizer_frame_bushing__rh",
       "susp_stabilizer_frame_bushing__steel__rh",
@@ -358,6 +394,10 @@
       "susp_stabilizer_end_link_kit__rubber__rh",
       "susp_stabilizer_end_link_kit",
       "susp_stabilizer_end_link_kit__rubber",
+      "susp_stabilizer_link_bolt__rh",
+      "susp_stabilizer_link_bolt",
+      "standin_stabilizer_link_bracket__rh",
+      "standin_stabilizer_link_bracket",
       "standin_frame",
       "standin_rear_leaf_spring__rh",
       "standin_rear_leaf_spring__felt__rh",
@@ -367,12 +407,16 @@
       "standin_rear_shackle__rubber__rh",
       "standin_rear_shackle",
       "standin_rear_shackle__rubber",
-      "standin_rear_u_bolts__rh",
-      "standin_rear_u_bolts__rubber__rh",
-      "standin_rear_u_bolts__steel__rh",
-      "standin_rear_u_bolts",
-      "standin_rear_u_bolts__rubber",
-      "standin_rear_u_bolts__steel",
+      "susp_rear_spring_clip__rh",
+      "susp_rear_spring_clip",
+      "susp_rear_spring_clip_plate__rh",
+      "susp_rear_spring_clip_plate",
+      "susp_rear_spring_insulating_pad__rh",
+      "susp_rear_spring_insulating_pad",
+      "susp_rear_spring_pad_retainer__rh",
+      "susp_rear_spring_pad_retainer",
+      "standin_rear_spring_clip_nuts__rh",
+      "standin_rear_spring_clip_nuts",
       "standin_rear_shock__rh",
       "standin_rear_shock__steel__rh",
       "standin_rear_shock__rubber__rh",
@@ -645,7 +689,6 @@
       "standin_body_roof_post",
       "standin_body_trunk_lid",
       "standin_body_rear_panel",
-      "standin_body_windshield",
       "standin_body_rear_window",
       "standin_body_vent_glass__rh",
       "standin_body_vent_glass",
@@ -692,6 +735,8 @@
       "body_fender_emblem_v8",
       "body_trunk_emblem",
       "standin_body_rear_window_seal",
+      "standin_body_windshield",
+      "standin_body_windshield_corners",
       "body_windshield_seal_hardtop",
       "body_cowl_lace",
       "body_roof_rail_seal_hardtop__rh",
@@ -700,6 +745,10 @@
       "body_door_seals_hardtop",
       "body_vent_window_seals_hardtop__rh",
       "body_vent_window_seals_hardtop",
+      "body_vent_window_front_edge_seals__rh",
+      "body_vent_window_front_edge_seals",
+      "body_belt_weatherstrips__rh",
+      "body_belt_weatherstrips",
       "body_vent_window_back_edge_seals__rh",
       "body_vent_window_back_edge_seals",
       "body_door_glass_channel_lh",
@@ -1428,15 +1477,68 @@
         "sourced": "A beam to the second crossmember carries the spring, and a long leg runs forward to the front crossmember. The pivots are 20.7 in apart and 7.1 in from the center of the car: shop manual supplement, p. 66 and 67."
       },
       "susp_upper_ball_joint": {
-        "need": "Photo of the joint from below with a ruler, and the stud diameter.",
+        "sourced": "Drawn from shop manual supplement figure 5 and 6: a round body with a hexagon on top, standing in the end of the arm, and a lug on its inner side for the bolt.",
+        "need": "Photo of the joint from above and from below, with a ruler.",
+        "value": 2
+      },
+      "susp_upper_ball_joint_attach_nut": {
+        "sourced": "Drawn from shop manual supplement figure 5 and 6: bolt 24523-S down through the arm and the joint, with nut 33800-S and lock washer 34847-S. 28-45 lb-ft: p. 70.",
+        "need": "Photo from above. The figures show one bolt, but the text says nuts, so there may be more.",
         "value": 2
       },
       "susp_lower_ball_joint": {
-        "need": "Photo of the joint with a ruler, and the stud diameter.",
+        "sourced": "Drawn from shop manual supplement figure 5 and 6, with its grease fitting on the front.",
+        "need": "Photo of the joint from the front and from below, with a ruler.",
         "value": 2
       },
-      "susp_ball_joint_washer_kit": {
-        "need": "Outside and inside diameter of the washers.",
+      "susp_lower_ball_joint_attach_nut": {
+        "sourced": "Drawn from shop manual supplement figure 5 and 6: bolt 351761-S down through the arm, with nut 33846-S and lock washer 34809-S showing under it. 65-90 lb-ft: p. 69.",
+        "need": "Photo from below. The figures show one bolt, but the text says nuts, so there may be more.",
+        "value": 2
+      },
+      "susp_upper_ball_joint_cover": {
+        "sourced": "Drawn from shop manual supplement figure 6: first on the stud.",
+        "need": "Diameter and thickness, when a joint is apart.",
+        "value": 3
+      },
+      "susp_upper_ball_joint_dust_shield": {
+        "sourced": "Drawn from shop manual supplement figure 6: between the cover and the seal.",
+        "need": "Diameter and thickness, when a joint is apart.",
+        "value": 3
+      },
+      "susp_upper_ball_joint_seal": {
+        "sourced": "Drawn from shop manual supplement figure 6. Rubber, pressed into the retainer: p. 70.",
+        "need": "Diameter and thickness, when a joint is apart.",
+        "value": 3
+      },
+      "susp_upper_ball_joint_retainer": {
+        "sourced": "Drawn from shop manual supplement figure 6: holds the seal against the spindle.",
+        "need": "Diameter and thickness, when a joint is apart.",
+        "value": 3
+      },
+      "susp_upper_ball_joint_nut": {
+        "sourced": "Drawn from shop manual supplement figure 5 and 7: castle nut with a cotter pin. 80 lb-ft, then on to the next pin hole: p. 70.",
+        "need": "Thread size of the stud.",
+        "value": 3
+      },
+      "susp_lower_ball_joint_cover": {
+        "sourced": "Drawn from shop manual supplement figure 6: first on the stud.",
+        "need": "Diameter and thickness, when a joint is apart.",
+        "value": 3
+      },
+      "susp_lower_ball_joint_seal": {
+        "sourced": "Drawn from shop manual supplement figure 6. Rubber, pressed into the retainer: p. 69.",
+        "need": "Diameter and thickness, when a joint is apart.",
+        "value": 3
+      },
+      "susp_lower_ball_joint_retainer": {
+        "sourced": "Drawn from shop manual supplement figure 6: holds the seal against the spindle.",
+        "need": "Diameter and thickness, when a joint is apart.",
+        "value": 3
+      },
+      "susp_lower_ball_joint_nut": {
+        "sourced": "Drawn from shop manual supplement figure 5 and 7: castle nut with a cotter pin. 100 lb-ft, then on to the next pin hole: p. 69.",
+        "need": "Thread size of the stud.",
         "value": 3
       },
       "susp_spindle_arm": {
@@ -1448,8 +1550,39 @@
         "sourced": "Spindle 1.25 in at the inner bearing and 0.75 in at the outer one, leaning 7 degrees 7 minutes. The spindle arm is a separate part bolted on."
       },
       "susp_upper_arm_shaft_kit": {
+        "sourced": "Drawn from shop manual supplement figure 6 and 17: a round shaft that widens into a pad at each of its two bolts. The bolts are 0.66 of the distance between the arm's eyes apart, as measured in figure 17.",
         "need": "Length of the shaft and the distance between its two bolts.",
         "value": 2
+      },
+      "susp_upper_arm_shim": {
+        "sourced": "Drawn from shop manual supplement figure 6 and 17: a stack of thin shims behind the shaft at each bolt, their edges showing above it. 1/8 and 1/32 in thick, 9/16 in at most: p. 72 and 73.",
+        "need": "How many shims are at each bolt on your car, and their thickness.",
+        "value": 3
+      },
+      "susp_upper_arm_shaft_bolt": {
+        "sourced": "Drawn from shop manual supplement figure 6 and 17: bolt 351759-S from the frame side through the shim and the shaft, its end showing past the nut.",
+        "need": "Thread size and length.",
+        "value": 3
+      },
+      "susp_upper_arm_shaft_frame_nut": {
+        "sourced": "Drawn from shop manual supplement figure 17: nut and lock washer on the engine side of the shaft. 65-90 lb-ft: p. 70.",
+        "need": "Thread size.",
+        "value": 3
+      },
+      "susp_arm_bushing_washer_3090": {
+        "sourced": "Drawn from shop manual supplement figure 6 and 17: inside bushing 3087 only, the rear one.",
+        "need": "Outside diameter.",
+        "value": 3
+      },
+      "susp_arm_bushing_washer_3091": {
+        "sourced": "Drawn from shop manual supplement figure 5, 6 and 17: outside the bushing at each end of the upper arm shaft. The same washer goes on the lower arm bolts, which are not drawn yet.",
+        "need": "Outside diameter.",
+        "value": 3
+      },
+      "susp_upper_arm_shaft_end_nut": {
+        "sourced": "Drawn from shop manual supplement figure 5, 6 and 17: nut 33947-S and lock washer 34811-S on each end. 60-75 lb-ft: p. 69.",
+        "need": "Thread size.",
+        "value": 3
       },
       "susp_upper_arm_bushing_front": {
         "need": "Outside diameter and length.",
@@ -1464,13 +1597,23 @@
         "value": 3
       },
       "susp_upper_arm_bumper": {
-        "sourced": "Hangs under the outer end of the upper arm: shop manual supplement, p. 67.",
-        "need": "Photo showing where it bolts on.",
+        "sourced": "Drawn from shop manual supplement figure 5, 6 and 7: a tapered rubber hanging under the arm just inboard of the ball joint. Figure 6 calls it bushing 3025.",
+        "need": "Its height, and how far it sits from the front edge of the arm.",
+        "value": 3
+      },
+      "susp_upper_arm_bumper_nut": {
+        "sourced": "Drawn from shop manual supplement figure 5 and 6: nut 33800-S and lock washer 34847-S on top of the arm. 20-35 lb-ft: p. 70.",
+        "need": "Photo of the end of the arm from above.",
         "value": 3
       },
       "susp_lower_arm_bumper": {
-        "sourced": "Stands on the lower arm beside the spring: shop manual supplement, p. 67.",
-        "need": "Photo showing where it bolts on.",
+        "sourced": "Drawn from shop manual supplement figure 5 and 6: a tall rubber with a round top, standing on the lower arm inboard of the ball joint.",
+        "need": "Its height, and how far it sits from the front edge of the arm.",
+        "value": 3
+      },
+      "susp_lower_arm_bumper_nut": {
+        "sourced": "Drawn from shop manual supplement figure 6: nut 33800-S and lock washer 34847-S under the arm. 20-35 lb-ft: p. 69.",
+        "need": "Photo from below.",
         "value": 3
       },
       "susp_front_shock": {
@@ -1478,13 +1621,34 @@
         "need": "Closed and open length, and tube diameter.",
         "value": 2
       },
+      "susp_shock_stud_nut": {
+        "sourced": "Drawn from shop manual supplement figure 5 and 17: one nut on the upper stud, over a washer and a rubber, with the flats at the tip of the stud showing above it. 20-35 lb-ft: p. 152.",
+        "need": "Thread size.",
+        "value": 3
+      },
+      "susp_shock_mounting_plate": {
+        "sourced": "Drawn from shop manual supplement figure 6: a round plate with a hole in the middle, part 18072, under the lower arm.",
+        "need": "Photo of the lower end of the shock from below.",
+        "value": 2
+      },
       "susp_stabilizer_frame_bushing": {
         "need": "Diameter of the stabilizer bar.",
         "value": 2
       },
       "susp_stabilizer_end_link_kit": {
-        "need": "Length of the link bolt and its spacer.",
+        "sourced": "Drawn from shop manual supplement figure 5, 7 and 14: four rubbers, four washers and a spacer, close to the ball joint.",
+        "need": "Length of the spacer.",
         "value": 3
+      },
+      "susp_stabilizer_link_bolt": {
+        "sourced": "Drawn from shop manual supplement figure 5, 7 and 14: the head on top, the lock nut at the bottom. 20-35 lb-ft: p. 71.",
+        "need": "Length and thread size of the bolt.",
+        "value": 3
+      },
+      "standin_stabilizer_link_bracket": {
+        "sourced": "Drawn from shop manual supplement figure 5 and 14: a plate with curled edges on the front of the lower arm, dipping under the link.",
+        "need": "Photo from the front with a ruler.",
+        "value": 2
       },
       "standin_frame": {
         "sourced": "Victoria and Skyliner frame, 178.8 in long: widths, hole positions, body brackets, spring eye and rail heights as printed in the shop manual supplement, p. 66. The curves between those points are scaled off the drawing. It rides 12 in up: the rear spring's front eye hangs 3 1/8 in under the main top of the frame (p. 66), the spring lies nearly flat under the axle (0.38 in load opening, p. 153) and the wheels stand at their static loaded radius (p. 151). Only the drop from the axle to the spring is estimated.",
@@ -1500,10 +1664,30 @@
         "need": "Photo of the shackle from the side, and its length between bolts.",
         "value": 3
       },
-      "standin_rear_u_bolts": {
-        "sourced": "Spring plate, pads in retainers, and two clips looped over the axle: shop manual supplement, p. 73.",
-        "need": "Thickness of the spring plate.",
+      "susp_rear_spring_clip": {
+        "sourced": "Drawn from shop manual supplement figure 19 (p. 73): two round clips over the axle tube, about a sixth as thick as the tube, their legs going down past the spring into the plate.",
+        "need": "Thread size.",
         "value": 3
+      },
+      "susp_rear_spring_clip_plate": {
+        "sourced": "Drawn from shop manual supplement figure 19 (p. 73): a plate under the spring that reaches inward and carries the lower end of the shock.",
+        "need": "Thickness of the plate, and a photo from below.",
+        "value": 3
+      },
+      "susp_rear_spring_insulating_pad": {
+        "sourced": "Drawn from shop manual supplement figure 19 (p. 73): one above and one below the spring.",
+        "need": "Thickness of a pad.",
+        "value": 3
+      },
+      "susp_rear_spring_pad_retainer": {
+        "sourced": "Drawn from shop manual supplement figure 19 (p. 73): channels that hold the pads.",
+        "need": "Photo from the side.",
+        "value": 3
+      },
+      "standin_rear_spring_clip_nuts": {
+        "sourced": "The plate hides these nuts in every picture so far. Their size and shape are not from a picture.",
+        "need": "Photo of the spring plate from below.",
+        "value": 2
       },
       "standin_rear_shock": {
         "sourced": "Stands on the inner end of the spring plate and leans forward and inward to the rear crossmember: shop manual supplement, p. 66 and 73.",
@@ -2174,9 +2358,6 @@
         "need": "Height of the lower edge of the trunk lid above the ground.",
         "value": 3
       },
-      "standin_body_windshield": {
-        "sourced": "56.0 in wide and 44 degrees from upright, one piece. Ford gives this for the Customline sedan, so a Crestline may differ."
-      },
       "standin_body_rear_window": {
         "sourced": "56.9 in wide and 43 degrees from upright, as published. Ford gives this for the Customline sedan, so a Crestline may differ."
       },
@@ -2260,6 +2441,13 @@
         "need": "Cross section of the rear window seal.",
         "value": 2
       },
+      "standin_body_windshield": {
+        "sourced": "56.0 in wide and 44 degrees from upright, one piece. Ford gives this for the Customline sedan, so a Crestline may differ."
+      },
+      "standin_body_windshield_corners": {
+        "need": "Photo of a lower corner of the windshield opening.",
+        "value": 3
+      },
       "body_windshield_seal_hardtop": {
         "sourced": "Fits the 56.0 in wide glass. Ford gives this for the Customline sedan, so a Crestline may differ.",
         "need": "Length around the windshield opening.",
@@ -2279,6 +2467,14 @@
       },
       "body_vent_window_seals_hardtop": {
         "need": "Height and length of the vent window.",
+        "value": 3
+      },
+      "body_vent_window_front_edge_seals": {
+        "need": "Photo of the vent window front edge against the windshield post.",
+        "value": 3
+      },
+      "body_belt_weatherstrips": {
+        "need": "Photo of the belt weatherstrip on the door and quarter panel.",
         "value": 3
       },
       "body_vent_window_back_edge_seals": {
@@ -2453,8 +2649,18 @@
       "cooling_water_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump.",
       "clutch_disc_six": "Fits the 223 six. The model shows the V8, which has a 10 in disc.",
       "brake_overhaul_kit_1954": "A kit. The parts in it are shown one by one under their own names.",
+      "susp_ball_joint_washer_kit": "A kit from a parts seller. The covers, seals and retainers on the ball joint studs are shown one by one.",
       "susp_spindle_arm_nut": "The spindle arm bolts also hold the brake carrier plate (p. 71), so these nuts are drawn as the brake backing plate nuts.",
       "susp_control_arm_bushing_kit": "A kit. Its upper and lower bushings are shown one by one.",
+      "susp_upper_ball_joint_spindle_nut": "The same nut as \"Upper ball joint stud nut\", listed again in Ford's torque table or figure 6. It is drawn there.",
+      "susp_lower_ball_joint_spindle_nut": "The same nut as \"Lower ball joint stud nut\", listed again in Ford's torque table or figure 6. It is drawn there.",
+      "susp_upper_ball_joint_arm_nut": "The same nut as \"Upper ball joint assembly to arm nut\", listed again in Ford's torque table or figure 6. It is drawn there.",
+      "susp_lower_ball_joint_arm_nut": "The same nut as \"Lower ball joint assembly to arm nut\", listed again in Ford's torque table or figure 6. It is drawn there.",
+      "susp_upper_shaft_frame_nut": "The same nut as \"Upper arm inner shaft to frame nut\", listed again in Ford's torque table or figure 6. It is drawn there.",
+      "susp_upper_shaft_arm_nut": "The same nut as \"Upper arm inner shaft end nut\", listed again in Ford's torque table or figure 6. It is drawn there.",
+      "susp_upper_bumper_nut": "The same nut as \"Upper arm rubber bumper nut\", listed again in Ford's torque table or figure 6. It is drawn there.",
+      "susp_lower_bumper_nut": "The same nut as \"Lower arm rubber bumper nut\", listed again in Ford's torque table or figure 6. It is drawn there.",
+      "susp_arm_shaft_nut": "The same nut as \"Upper arm inner shaft end nut\", listed again in Ford's torque table or figure 6. It is drawn there.",
       "steering_idler_arm_power": "Only for power steering. The model shows manual steering.",
       "steering_box_rebuild_kit": "A kit. The bearings and races in the box are shown one by one.",
       "generator_parts_six": "Pulley, bracket and armature of the 223 six. This car has the 239 V8.",
@@ -2605,16 +2811,16 @@
       "heater_water_valve": "Listed from the shop manual or the parts tables, with no published size yet.",
       "trans_shift_column_clamp_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "trans_shift_tube_bracket_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "axle_diff_pinion_shaft": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "axle_diff_pinion_gears": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "axle_diff_side_gear_thrust_washers": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "axle_diff_pinion_gear_thrust_washers": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "axle_ring_gear_pinion": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "axle_bearing_retainer_lock_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "axle_diff_bearing_cap_screw": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "axle_diff_adjusting_nut_lock_screw": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "axle_carrier_stud_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "axle_pinion_flange_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
+      "axle_diff_pinion_shaft": "No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off.",
+      "axle_diff_pinion_gears": "No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off.",
+      "axle_diff_side_gear_thrust_washers": "No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off.",
+      "axle_diff_pinion_gear_thrust_washers": "No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off.",
+      "axle_ring_gear_pinion": "No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off.",
+      "axle_bearing_retainer_lock_nut": "No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off.",
+      "axle_diff_bearing_cap_screw": "No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off.",
+      "axle_diff_adjusting_nut_lock_screw": "No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off.",
+      "axle_carrier_stud_nut": "No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off.",
+      "axle_pinion_flange_nut": "No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off.",
       "clutch_disc_interceptor": "Listed from the shop manual or the parts tables, with no published size yet.",
       "trans_mainshaft_bearing_snap_ring": "Listed from the shop manual or the parts tables, with no published size yet.",
       "trans_speedo_drive_gear_snap_ring": "Listed from the shop manual or the parts tables, with no published size yet.",
@@ -2828,63 +3034,26 @@
       "steering_ps_idler_arm_bushing": "Listed from the shop manual or the parts tables, with no published size yet.",
       "steering_ps_pressure_hose": "Listed from the shop manual or the parts tables, with no published size yet.",
       "steering_ps_return_hose": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "wheel_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_lower_ball_joint_spindle_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_upper_ball_joint_spindle_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_upper_ball_joint_arm_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_lower_ball_joint_arm_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_upper_shaft_frame_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_upper_shaft_arm_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_lower_arm_front_crossmember_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_lower_arm_no2_crossmember_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_upper_bumper_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_lower_bumper_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_shock_plate_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_shock_stud_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_rear_spring_clip_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
+      "wheel_nut": "No picture shows a bare wheel. Needs a photo of a wheel with its cover off.",
+      "susp_lower_arm_front_crossmember_nut": "Needs a close photo of figure 6 (shop manual supplement, p. 67), or of the front inner end of the lower arm.",
+      "susp_lower_arm_no2_crossmember_nut": "Needs a close photo of figure 6 (shop manual supplement, p. 67), or of the rear inner end of the lower arm.",
+      "susp_shock_plate_bolt": "Only listed in a torque table. Needs a photo of the lower end of the front shock from below.",
+      "susp_rear_spring_clip_nut": "Hidden by the plate in figure 19 (shop manual supplement, p. 73). Needs a photo of the spring plate from below.",
       "frame_assembly_box": "Listed from the shop manual or the parts tables, with no published size yet.",
       "frame_engine_support_crossmember": "Listed from the shop manual or the parts tables, with no published size yet.",
       "frame_body_mounting_bracket": "Listed from the shop manual or the parts tables, with no published size yet.",
       "frame_capping_strip": "Listed from the shop manual or the parts tables, with no published size yet.",
       "frame_x_crossmember_sunliner": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_upper_arm_shim": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_upper_arm_shaft_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_arm_bushing_washer_3090": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_arm_bushing_washer_3091": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_arm_shaft_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_upper_ball_joint_cover": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_upper_ball_joint_dust_shield": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_upper_ball_joint_seal": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_upper_ball_joint_retainer": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_lower_ball_joint_cover": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_lower_ball_joint_seal": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_lower_ball_joint_retainer": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_shock_mounting_plate": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_shock_mount_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_shock_mount_bushing": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_shock_mount_spacer": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_lower_ball_joint_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_lower_ball_joint_attach_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_lower_arm_bumper_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_lower_arm_leg_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_lower_arm_front_shim": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_coil_spring_retaining_ring": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_upper_arm_shaft_end_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_fender_apron_shield": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_upper_ball_joint_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_upper_ball_joint_attach_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_upper_arm_bumper_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_upper_arm_shaft_frame_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_stabilizer_bracket": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_stabilizer_reinforcing_plate": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_stabilizer_frame_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_stabilizer_link_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_rear_spring_clip": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_rear_spring_clip_plate": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_rear_spring_insulating_pad": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_rear_spring_pad_retainer": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_rear_spring_center_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_rear_spring_leaf_insert": "Listed from the shop manual or the parts tables, with no published size yet."
+      "susp_lower_arm_bolt_spacer": "Figure 6 (shop manual supplement, p. 67) shows it, too small in the scan to place. Needs a close photo of figure 6, or of the inner ends of the lower arm.",
+      "susp_lower_arm_leg_bolt": "Figure 6 (shop manual supplement, p. 67) shows it, too small in the scan to tell which side of the crossmember each piece goes. Needs a close photo of figure 6, or of the inner ends of the lower arm.",
+      "susp_lower_arm_front_shim": "Only described in the text (shop manual supplement, p. 69). Needs a photo of the front inner end of the lower arm.",
+      "susp_coil_spring_retaining_ring": "Only described in the text (shop manual supplement, p. 69). Needs a photo of the top of the front spring, or of the ring when the spring is out.",
+      "susp_fender_apron_shield": "Only described in the text (shop manual supplement, p. 69). Needs a photo of the inner fender above the upper arm, from the wheel side.",
+      "susp_stabilizer_bracket": "Figure 14 (shop manual supplement, p. 71) shows only its edge. The strap drawn with the rubber stands in for it. Needs a photo of the bar where it bolts to the frame, from below.",
+      "susp_stabilizer_reinforcing_plate": "Only described in the text (shop manual supplement, p. 71). Needs a photo of the bar where it bolts to the frame, from below.",
+      "susp_stabilizer_frame_bolt": "Only described in the text (shop manual supplement, p. 71). Needs a photo of the bar where it bolts to the frame, from below.",
+      "susp_rear_spring_center_bolt": "Only described in the text (shop manual supplement, p. 73). Needs a photo of the spring plate from below, or of a spring off the car.",
+      "susp_rear_spring_leaf_insert": "Only described in the text (shop manual supplement, p. 73). Needs a photo of the ends of the rear spring leaves."
     }
   }
 }

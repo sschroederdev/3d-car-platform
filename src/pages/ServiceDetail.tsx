@@ -1,13 +1,23 @@
 import { lazy, Suspense, useEffect, useState } from "react";
+import Alert from "@mui/material/Alert";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Checkbox from "@mui/material/Checkbox";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import LinearProgress from "@mui/material/LinearProgress";
+import Typography from "@mui/material/Typography";
+import { styled } from "@mui/material/styles";
+import { Box as Cube, Printer, TriangleAlert } from "lucide-react";
 import { vehicle } from "../data";
 import { href } from "../lib/router";
 import { loadDone, partIdsOf, saveDone } from "../lib/walkthroughs";
 import type { Part, ServiceStep, Walkthrough } from "../lib/types";
-import { Badge } from "../components/parts/Badge";
 import { Source } from "../components/Source";
 import { KbBody } from "../components/kb/KbEntryView";
-import "../components/parts/parts.css";
-import "../components/services/services.css";
+import { MONO } from "../theme";
+import { Page, Section } from "../ui/Page";
+import { SpecTable } from "../ui/SpecTable";
+import { Facts, Src } from "../ui/styles";
 import { LoadError } from "./Viewer3D";
 
 // three.js lives in its own chunk, fetched only when someone opens the 3D walk-through.
@@ -15,43 +25,55 @@ const StepView = lazy(() => import("../three/StepView"));
 
 const partsById = new Map(vehicle.parts.map((p) => [p.id, p]));
 const query = () => new URLSearchParams(location.hash.split("?")[1]);
+const caution = <TriangleAlert size={18} strokeWidth={1.5} aria-hidden />;
+
+const Parts = styled("ul")(({ theme }) => ({
+  listStyle: "none", display: "flex", flexWrap: "wrap", gap: theme.spacing(0, 5), margin: 0, padding: 0,
+  "& li": { display: "inline-flex", alignItems: "center" },
+  "& a": { display: "inline-flex", alignItems: "center", minHeight: 36 },
+  "& a.in3d": { justifyContent: "center", width: 32, color: theme.palette.text.secondary },
+  "& a.in3d:hover": { color: theme.palette.text.primary },
+  "@media print": { "& a.in3d": { display: "none" } },
+}));
+
+const Bullets = styled("ul")({ margin: 0, paddingLeft: 20, "& li + li": { marginTop: 4 } });
 
 function PartLinks({ ids }: { ids: string[] }) {
   const parts = ids.map((id) => partsById.get(id)).filter((p): p is Part => !!p);
   return (
-    <ul className="svc-parts">
+    <Parts>
       {parts.map((p) => (
         <li key={p.id}>
           <a href={href.part(p.id)}>{p.name}</a>
-          {p.geometry_node && <a className="svc-3d" href={href.viewer3dPart(p.geometry_node)} aria-label={`${p.name} in 3D`}>3D</a>}
+          {p.geometry_node && <a className="in3d" href={href.viewer3dPart(p.geometry_node)} aria-label={`${p.name} in 3D`}><Cube size={16} strokeWidth={1.5} aria-hidden /></a>}
         </li>
       ))}
-    </ul>
+    </Parts>
   );
 }
 
 function Step({ w, step, n, done, onToggle, onShow3d }: { w: Walkthrough; step: ServiceStep; n: number; done: boolean; onToggle: () => void; onShow3d?: () => void }) {
   const specs = (step.spec_refs ?? []).map((i) => w.specs[i]);
   return (
-    <li className={`svc-step${done ? " done" : ""}`}>
-      <label className="svc-check">
-        <input type="checkbox" checked={done} onChange={onToggle} />
-        <span className="svc-n">{n}</span>
-        <span className="svc-title">{step.title}</span>
-      </label>
-      <div className="svc-body">
+    <Box component="li" sx={{ borderTop: 1, borderColor: "divider", pt: 3, pb: 5, breakInside: "avoid" }}>
+      <Box component="label" sx={{ display: "flex", alignItems: "center", gap: 2, minHeight: 44, cursor: "pointer", color: done ? "text.secondary" : "text.primary" }}>
+        <Checkbox checked={done} onChange={onToggle} sx={{ ml: -2.5 }} />
+        <Box component="span" sx={{ fontFamily: MONO, fontSize: 14, minWidth: 24, color: "text.secondary" }}>{n}</Box>
+        <Typography component="span" variant="h3">{step.title}</Typography>
+      </Box>
+      <Box sx={{ pl: { xs: 0, sm: 17.5 }, pt: 1 }}>
         <KbBody body={step.text} />
-        {step.caution && <p className="svc-caution"><strong>Caution:</strong> {step.caution}</p>}
+        {step.caution && <Alert severity="warning" icon={caution} sx={{ mb: 3, maxWidth: "68ch" }}>{step.caution}</Alert>}
         {specs.length > 0 && (
-          <dl className="svc-inline-specs">
-            {specs.map((s) => <div key={s.label}><dt>{s.label}</dt><dd className="svc-val">{s.value}</dd></div>)}
-          </dl>
+          <Facts sx={{ mt: 0, mb: 3, maxWidth: "68ch", borderTop: 1, borderColor: "divider", "& dt, & dd": { py: 1.5 }, "& dd": { fontWeight: 500, fontVariantNumeric: "tabular-nums" } }}>
+            {specs.map((s) => <Box key={s.label} sx={{ display: "contents" }}><dt>{s.label}</dt><dd>{s.value}</dd></Box>)}
+          </Facts>
         )}
         {(step.part_ids?.length ?? 0) > 0 && <PartLinks ids={step.part_ids!} />}
-        {onShow3d && <button type="button" className="svc-show3d" onClick={onShow3d}>Show this step in 3D</button>}
-        <p className="src">{step.source_ref ? <>Source: <Source text={step.source_ref} /></> : "General shop practice, not from a factory source."}</p>
-      </div>
-    </li>
+        {onShow3d && <Button size="small" className="chrome" onClick={onShow3d} startIcon={<Cube size={16} strokeWidth={1.5} aria-hidden />} sx={{ my: 2 }}>Show this step in 3D</Button>}
+        <Src>{step.source_ref ? <>Source: <Source text={step.source_ref} /></> : "General shop practice, not from a factory source."}</Src>
+      </Box>
+    </Box>
   );
 }
 
@@ -69,14 +91,7 @@ export function ServiceDetail({ id }: { id: string }) {
   }, [id, current, in3d, oneAtATime]);
   useEffect(() => saveDone(id, done), [id, done]);
 
-  if (!w) {
-    return (
-      <main className="page">
-        <h1>Walkthrough not found</h1>
-        <p>No walkthrough with id "{id}". <a href={href.services}>All walkthroughs</a></p>
-      </main>
-    );
-  }
+  if (!w) return <Page title="Walkthrough not found" intro={<>No walkthrough with id "{id}". <a href={href.services}>All walkthroughs</a></>} />;
 
   if (current > w.steps.length - 1) setCurrent(w.steps.length - 1);
   const system = vehicle.systems.find((s) => s.id === w.system_id);
@@ -87,75 +102,63 @@ export function ServiceDetail({ id }: { id: string }) {
   const last = w.steps.length - 1;
 
   return (
-    <main className="page svc">
-      <p className="svc-crumb"><a href={href.services}>Service walkthroughs</a> / {system?.name ?? w.system_id}</p>
-      <h1>{w.title}</h1>
-      {w.status === "draft" && <p className="svc-caution" role="note"><strong>Draft:</strong> this guide has not been checked against the manual yet.</p>}
-      <p>{w.summary}</p>
-      <dl className="svc-facts">
+    <Page wide={in3d} title={w.title} crumb={<><a href={href.services}>Service walkthroughs</a> / {system?.name ?? w.system_id}</>} intro={w.summary}>
+      {w.status === "draft" && <Alert severity="warning" icon={caution} role="note" sx={{ mt: 5 }}>Draft: this guide has not been checked against the manual yet.</Alert>}
+      <Facts sx={{ mt: 6, borderTop: 1, borderColor: "divider" }}>
         <dt>Applies to</dt><dd>{w.applies_to}</dd>
         <dt>Difficulty</dt><dd>{w.difficulty}</dd>
         {w.interval && (<><dt>Interval</dt><dd>{w.interval}</dd></>)}
-      </dl>
+      </Facts>
 
-      <div className="svc-cols">
-        <section aria-label="Tools"><h2>Tools</h2><ul>{w.tools.map((t) => <li key={t}>{t}</li>)}</ul></section>
-        {w.supplies.length > 0 && <section aria-label="Supplies"><h2>Supplies</h2><ul>{w.supplies.map((t) => <li key={t}>{t}</li>)}</ul></section>}
-      </div>
+      <Box sx={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", columnGap: 8 }}>
+        <Section title="Tools" label="Tools"><Bullets>{w.tools.map((t) => <li key={t}>{t}</li>)}</Bullets></Section>
+        {w.supplies.length > 0 && <Section title="Supplies" label="Supplies"><Bullets>{w.supplies.map((t) => <li key={t}>{t}</li>)}</Bullets></Section>}
+      </Box>
 
-      <h2>Parts involved</h2>
-      <PartLinks ids={partIdsOf(w)} />
+      <Section title="Parts involved"><PartLinks ids={partIdsOf(w)} /></Section>
 
-      <h2>Specifications</h2>
-      <p className="svc-note">Values marked unverified were read off a scan of the factory manual and still need checking against the page.</p>
-      <table className="svc-specs">
-        <tbody>
-          {w.specs.map((s) => (
-            <tr key={s.label}>
-              <th scope="row">{s.label}</th>
-              <td>
-                <span className="svc-val">{s.value}</span>
-                {s.notes && <span className="svc-spec-note">{s.notes}</span>}
-                <span className="svc-spec-src"><Badge c={s.confidence} /> <Source text={s.source_ref} /></span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <Section title="Specifications">
+        <Typography variant="body2" color="textSecondary" sx={{ mb: 3 }}>Values marked unverified were read off a scan of the factory manual and still need checking against the page.</Typography>
+        <SpecTable specs={w.specs} />
+      </Section>
 
-      <div className="svc-steps-head">
-        <h2>Steps</h2>
-        <span className="count" aria-live="polite">{done.size} of {w.steps.length} done</span>
-        <div className="toolbar">
-          <button type="button" aria-pressed={in3d} onClick={() => setIn3d(!in3d)}>Walk through in 3D</button>
-          <label><input type="checkbox" checked={single} disabled={in3d} onChange={(e) => setOneAtATime(e.target.checked)} /> One step at a time</label>
-          <button type="button" onClick={() => setDone(new Set())} disabled={!done.size}>Clear ticks</button>
-          <button type="button" onClick={() => print()}>Print</button>
-        </div>
-      </div>
-      <div className={in3d ? "svc-walk" : undefined}>
-        {in3d && (
-          <LoadError>
-            <Suspense fallback={<p className="svc-note">Loading the 3D model...</p>}>
-              <StepView w={w} index={current} />
-            </Suspense>
-          </LoadError>
+      <Section title="Steps">
+        <Box className="chrome" sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 2, mb: 4 }}>
+          <Button variant={in3d ? "contained" : "outlined"} aria-pressed={in3d} onClick={() => setIn3d(!in3d)} startIcon={<Cube size={18} strokeWidth={1.5} aria-hidden />}>Walk through in 3D</Button>
+          <Button onClick={() => print()} startIcon={<Printer size={18} strokeWidth={1.5} aria-hidden />}>Print</Button>
+          <FormControlLabel sx={{ ml: 0, mr: "auto" }} control={<Checkbox checked={single} disabled={in3d} onChange={(e) => setOneAtATime(e.target.checked)} />} label="One step at a time" />
+          <Button variant="text" onClick={() => setDone(new Set())} disabled={!done.size}>Clear ticks</Button>
+        </Box>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 4, mb: 4 }}>
+          <LinearProgress aria-label="Steps done" variant="determinate" value={(done.size / w.steps.length) * 100} sx={{ flex: 1 }} />
+          <Typography variant="body2" color="textSecondary" aria-live="polite" sx={{ fontVariantNumeric: "tabular-nums" }}>{done.size} of {w.steps.length} done</Typography>
+        </Box>
+        <Box sx={in3d ? { display: "grid", gap: 6, gridTemplateColumns: { md: "minmax(0, 3fr) minmax(0, 2fr)" }, alignItems: "start" } : undefined}>
+          {in3d && (
+            <Box className="chrome" sx={{ position: { md: "sticky" }, top: 16, minWidth: 0 }}>
+              <LoadError>
+                <Suspense fallback={<Typography variant="body2" color="textSecondary">Loading the 3D model</Typography>}>
+                  <StepView w={w} index={current} />
+                </Suspense>
+              </LoadError>
+            </Box>
+          )}
+          <Box component="ol" sx={{ listStyle: "none", m: 0, p: 0, minWidth: 0 }}>
+            {shown.map((i) => <Step key={i} w={w} step={w.steps[i]} n={i + 1} done={done.has(i)} onToggle={() => toggle(i)} onShow3d={in3d ? undefined : () => show3d(i)} />)}
+          </Box>
+        </Box>
+        {single && (
+          <Box className="chrome" sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 4, pt: 4, borderTop: 1, borderColor: "divider" }}>
+            <Button onClick={() => setCurrent((c) => c - 1)} disabled={current === 0}>Previous</Button>
+            <Typography variant="body2" color="textSecondary">Step {current + 1} of {w.steps.length}</Typography>
+            <Button variant="contained" onClick={() => { setDone((d) => new Set(d).add(current)); setCurrent((c) => Math.min(c + 1, last)); }} disabled={current === last && done.has(last)}>
+              {current === last ? "Mark done" : "Done, next"}
+            </Button>
+          </Box>
         )}
-        <ol className="svc-steps">
-          {shown.map((i) => <Step key={i} w={w} step={w.steps[i]} n={i + 1} done={done.has(i)} onToggle={() => toggle(i)} onShow3d={in3d ? undefined : () => show3d(i)} />)}
-        </ol>
-      </div>
-      {single && (
-        <div className="toolbar svc-pager">
-          <button type="button" onClick={() => setCurrent((c) => c - 1)} disabled={current === 0}>Previous</button>
-          <span>Step {current + 1} of {w.steps.length}</span>
-          <button type="button" onClick={() => { setDone((d) => new Set(d).add(current)); setCurrent((c) => Math.min(c + 1, last)); }} disabled={current === last && done.has(last)}>
-            {current === last ? "Mark done" : "Done, next"}
-          </button>
-        </div>
-      )}
+      </Section>
 
-      <p className="src">Sources: <Source text={w.source_ref} /></p>
-    </main>
+      <Src sx={{ mt: 8 }}>Sources: <Source text={w.source_ref} /></Src>
+    </Page>
   );
 }

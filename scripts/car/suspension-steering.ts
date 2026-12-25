@@ -3,6 +3,7 @@
 // 15 x 5 rim, 6.70-15 tire, 18 in steering wheel 15 in left of center. How high the frame rides, the ball joints and the linkage are estimated.
 import { C, arc, ball, beam, bothSides, box, circle, crisp, cyl, deg, fuse, hex, ink, lathe, notModeled, part, pipe, ring, rod, skin, slab, solid, spring, turn, v3, type Geo, type P2, type P3 } from "./kit";
 import * as THREE from "three";
+import { bolt, castle, nut } from "./fasteners";
 import { LOWER, UPPER } from "./solidcraft/chassis-parts";
 import { REAR_SHOCK, REAR_SPRING, ROD, STEER, TIE } from "./solidcraft/running-gear-parts";
 import { CASTER, TRACK_F, WHEEL_Y, XF, XR } from "./layout";
@@ -31,20 +32,34 @@ function front() {
   bothSides(s, "standin_upper_arm", "chassis", [0, 9, 24], swung(solid("upperArm"), SHAFT, HIGH), { sourced: "Pressed steel wishbone on a shaft bolted to the frame: shop manual supplement, p. 67. The size is estimated." });
   bothSides(s, "standin_lower_arm", "chassis", [0, -12, 14], swung(solid("lowerArm"), PIVOT, LOW), { sourced: "A beam to the second crossmember carries the spring, and a long leg runs forward to the front crossmember. The pivots are 20.7 in apart and 7.1 in from the center of the car: shop manual supplement, p. 66 and 67." });
 
-  // Ball joint: riveted plate, socket, dust boot, tapered stud and castle nut. `up` is the way the stud points.
-  const ballJoint = (at: P3, up: 1 | -1) => {
-    const d: P3 = [0, up, up === 1 ? -lean : lean], y = (h: number): P3 => [at[0], at[1] + up * h, at[2] + d[2] * h];
-    const plate: P2[] = [[-1.9, -1.5], [1.9, -1.5], [1.5, 0.7], [0.7, 1.5], [-0.7, 1.5], [-1.5, 0.7]];
-    return [
-      ink(C.cast, slab(plate, "y", up === 1 ? 0.68 : -0.82, 0.16, { bevel: 0.04 }).translate(at[0], at[1], at[2]), lathe([[0, -0.75], [0.7, -0.65], [1.05, -0.25], [1.12, 0.4], [1.12, 0.95], [0.75, 1.05]], at, d, 26)),
-      ink(C.steel, ...([[-1.35, -1.0], [1.35, -1.0], [0, 1.15]] as const).map(([x, z]) => cyl([at[0] + x, at[1] + up * 0.55, at[2] + z], [at[0] + x, at[1] + up * 1.0, at[2] + z], 0.2, 0.2, 10)),
-        cyl(y(0.9), y(2.0), 0.4, 0.32, 16), cyl(y(2.0), y(2.75), 0.28, 0.28, 14), cyl(y(-0.75), y(-1.05), 0.13, 0.1, 8)),
-      ink(C.rubber, lathe([[1.05, 0.9], [1.12, 1.1], [0.8, 1.45], [0.5, 1.55]], at, d, 24)), ink(C.bright, hex(y(2.3), d, 0.85, 0.45)),
-    ];
+  // Shapes and places below follow the pictures in the shop manual supplement: figures 5 to 7 (p. 67 and 68), 14 (p. 71) and 17 (p. 72). Lengths are scaled
+  // off figure 5, about 64 to the inch between the two ball joints. A part no picture shows is left out, with the picture it needs in not-modeled.ts.
+  const FIG = (n: string) => `Drawn from shop manual supplement figure ${n}`, UP: P3 = [0, 1, 0], DOWN: P3 = [0, -1, 0];
+  /** Drawn on an arm lying flat, then swung with it. The metal of the upper arm's top runs from 0.58 to 0.75 over the pivot line, the lower arm's from 0.2 to 0.4. */
+  const onUpper = (...g: Geo[]) => g.map((q) => swung(q, SHAFT, HIGH)), onLower = (...g: Geo[]) => g.map((q) => swung(q, PIVOT, LOW));
+  const reach = (from: P3, to: P3) => Math.hypot(to[1] - from[1], to[2] - from[2]), upZ = reach(SHAFT, HIGH), lowZ = reach(PIVOT, LOW), upX = HIGH[0] - SHAFT[0];
+  /** Heights along a ball stud, from the center of the ball toward its nut. `up` is the way the stud points. */
+  const studLine = (at: P3, up: 1 | -1) => { const d: P3 = [0, up, up === 1 ? -lean : lean]; return { d, y: (h: number): P3 => [at[0], at[1] + up * h, at[2] + d[2] * h] }; };
+  const studOf = (y: (h: number) => P3) => ink(C.steel, cyl(y(0.5), y(2.0), 0.4, 0.32, 16), cyl(y(2.0), y(2.93), 0.27, 0.27, 14));
+  const high = studLine(HIGH, -1), low = studLine(LOW, 1), UB = upZ - 0.92, LB = lowZ - 1.33; // the bolts sit inboard of the studs
+  bothSides(s, "susp_upper_ball_joint", "steel", [0, 4, 30], [studOf(high.y), ink(C.cast, lathe(crisp([[0, -0.7], [0.72, -0.7], [0.92, -0.62], [0.92, -0.36], [0.84, -0.3], [0.84, 0.6], [0, 0.6]]), HIGH, high.d, 30), hex(high.y(-1.23), high.d, 1.0, 0.56)),
+    ...onUpper(ink(C.cast, beam([[upX, -0.6, UB - 0.42], [upX, -0.6, upZ - 0.4]], 1.0, 0.3, true)))], { sourced: `${FIG("5 and 6")}: a round body with a hexagon on top, standing in the end of the arm, and a lug on its inner side for the bolt.`, need: "Photo of the joint from above and from below, with a ruler.", value: 2 });
+  bothSides(s, "susp_upper_ball_joint_attach_nut", "steel", [0, 12, 30], onUpper(bolt([upX, 0.75, UB], UP, "3/8", 2.0), nut([upX, -0.75, UB], DOWN, "3/8", { under: "lock" })), { sourced: `${FIG("5 and 6")}: bolt 24523-S down through the arm and the joint, with nut 33800-S and lock washer 34847-S. 28-45 lb-ft: p. 70.`, need: "Photo from above. The figures show one bolt, but the text says nuts, so there may be more.", value: 2 });
+  bothSides(s, "susp_lower_ball_joint", "steel", [0, -3, 24], [studOf(low.y), ink(C.cast, lathe(crisp([[0, -1.5], [0.6, -1.5], [0.9, -1.2], [0.9, 0.6], [0, 0.6]]), LOW, low.d, 30)), ink(C.bright, cyl([LOW[0] + 0.88, LOW[1] - 0.15, LOW[2]], [LOW[0] + 1.02, LOW[1] - 0.15, LOW[2]], 0.16, 0.16, 6), ball([LOW[0] + 1.12, LOW[1] - 0.15, LOW[2]], 0.12, [1, 1, 1], 10)),
+    ...onLower(ink(C.cast, beam([[0, -1.55, LB - 0.45], [0, -1.55, lowZ - 0.4]], 1.1, 0.35, true)))], { sourced: `${FIG("5 and 6")}, with its grease fitting on the front.`, need: "Photo of the joint from the front and from below, with a ruler.", value: 2 });
+  bothSides(s, "susp_lower_ball_joint_attach_nut", "steel", [0, -9, 24], onLower(bolt([0, 0.4, LB], UP, "1/2", 2.65), nut([0, -1.73, LB], DOWN, "1/2", { under: "lock" })), { sourced: `${FIG("5 and 6")}: bolt 351761-S down through the arm, with nut 33846-S and lock washer 34809-S showing under it. 65-90 lb-ft: p. 69.`, need: "Photo from below. The figures show one bolt, but the text says nuts, so there may be more.", value: 2 });
+
+  // On each stud between the joint and the spindle, in the order of figure 6: cover, dust shield (upper joint only), seal, retainer.
+  const stack = (which: "upper" | "lower", at: P3, up: 1 | -1) => {
+    const { d, y } = studLine(at, up), top = which === "upper", turned = (p: P2[]) => lathe(crisp(p), at, d, 30), o = (k: number): P3 => [0, up * k, 34], need = { need: "Diameter and thickness, when a joint is apart.", value: 3 as const };
+    bothSides(s, `susp_${which}_ball_joint_cover`, "steel", o(3), ink(C.steel, turned([[0.44, 0.74], [0.86, 0.74], [0.86, 0.5], [0.9, 0.5], [0.9, 0.8], [0.44, 0.8], [0.44, 0.74]])), { sourced: `${FIG("6")}: first on the stud.`, ...need });
+    if (top) bothSides(s, "susp_upper_ball_joint_dust_shield", "steel", o(5), ink(C.steel, turned([[0.44, 0.82], [0.88, 0.82], [0.88, 0.87], [0.44, 0.87], [0.44, 0.82]])), { sourced: `${FIG("6")}: between the cover and the seal.`, ...need });
+    bothSides(s, `susp_${which}_ball_joint_seal`, "rubber", o(7), ink(C.rubber, turned([[0.41, 0.89], [0.74, 0.89], [0.78, 1.3], [0.41, 1.3], [0.41, 0.89]])), { sourced: `${FIG("6")}. Rubber, pressed into the retainer: p. ${top ? 70 : 69}.`, ...need });
+    bothSides(s, `susp_${which}_ball_joint_retainer`, "steel", o(9), ink(C.steel, turned([[0.44, 1.32], [0.8, 1.32], [0.8, 1.0], [0.85, 1.0], [0.85, 1.38], [0.44, 1.38], [0.44, 1.32]])), { sourced: `${FIG("6")}: holds the seal against the spindle.`, ...need });
+    bothSides(s, `susp_${which}_ball_joint_nut`, "steel", o(16), castle(y(2.3), d, 0.5625, 0.875, 0.55), { sourced: `${FIG("5 and 7")}: castle nut with a cotter pin. ${top ? "80 lb-ft, then on to the next pin hole: p. 70" : "100 lb-ft, then on to the next pin hole: p. 69"}.`, need: "Thread size of the stud.", value: 3 });
   };
-  bothSides(s, "susp_upper_ball_joint", "steel", [0, 4, 30], ballJoint(HIGH, -1), { need: "Photo of the joint from below with a ruler, and the stud diameter.", value: 2 });
-  bothSides(s, "susp_lower_ball_joint", "steel", [0, -3, 24], ballJoint(LOW, 1), { need: "Photo of the joint with a ruler, and the stud diameter.", value: 2 });
-  bothSides(s, "susp_ball_joint_washer_kit", "rubber", [0, 3, 37], [LOW, HIGH].map((p, i) => ink(C.gasket, ring([p[0], p[1] + (i ? -1.62 : 1.62), p[2] + (i ? 1.62 : -1.62) * lean], [0, 1, -lean], 0.42, 0.78, 0.12, 22))), { need: "Outside and inside diameter of the washers.", value: 3 });
+  stack("upper", HIGH, -1); stack("lower", LOW, 1);
+  notModeled.susp_ball_joint_washer_kit = "A kit from a parts seller. The covers, seals and retainers on the ball joint studs are shown one by one.";
 
   // Spindle: upper and lower eyes, the axle stub and the steering arm behind it.
   const hub: P3 = [XF, WHEEL_Y, TRACK_F / 2];
@@ -57,38 +72,53 @@ function front() {
   ], { sourced: "Spindle 1.25 in at the inner bearing and 0.75 in at the outer one, leaning 7 degrees 7 minutes. The spindle arm is a separate part bolted on." });
 
   // Inner pivots.
-  bothSides(s, "susp_upper_arm_shaft_kit", "steel", [0, 22, 4], [
-    ink(C.steel, cyl([SHAFT[0] - 6.3, SHAFT[1], SHAFT[2]], [SHAFT[0] + 6.3, SHAFT[1], SHAFT[2]], 0.45, 0.45, 18), box([SHAFT[0], SHAFT[1], SHAFT[2]], [7.4, 1.2, 1.15], 0.25), ...[-1, 1].map((k) => hex([SHAFT[0] + k * 5.95, SHAFT[1], SHAFT[2]], [k, 0, 0], 1.1, 0.45))),
-    ink(C.bright, ...[-1, 1].flatMap((k) => [hex([SHAFT[0] + k * 2.65, SHAFT[1], SHAFT[2] - 0.55], [0, 0, -1], 0.9, 0.4), cyl([SHAFT[0] + k * 2.65, SHAFT[1], SHAFT[2] - 0.5], [SHAFT[0] + k * 2.65, SHAFT[1], SHAFT[2] + 2.9], 0.27, 0.27, 12)])),
-  ], { need: "Length of the shaft and the distance between its two bolts.", value: 2 });
+  const [SX, SY, SZ] = SHAFT, SEAT = UPPER.eyes + 1.03, STUDS = [-0.66, 0.66].map((k) => k * UPPER.eyes), INBOARD: P3 = [0, 0, -1]; // SEAT is the outer face of a bushing
+  bothSides(s, "susp_upper_arm_shaft_kit", "steel", [0, 22, 4], ink(C.steel, cyl([SX - 5.95, SY, SZ], [SX + 5.95, SY, SZ], 0.45, 0.45, 18), cyl([SX - 6.86, SY, SZ], [SX + 6.86, SY, SZ], 0.3, 0.3, 14), ...STUDS.map((x) => box([SX + x, SY, SZ], [1.0, 1.2, 1.15], 0.25))), { sourced: `${FIG("6 and 17")}: a round shaft that widens into a pad at each of its two bolts. The bolts are 0.66 of the distance between the arm's eyes apart, as measured in figure 17.`, need: "Length of the shaft and the distance between its two bolts.", value: 2 });
+  bothSides(s, "susp_upper_arm_shim", "steel", [0, 26, 10], ink(C.bright, ...STUDS.flatMap((x) => [0.125, 1 / 32, 1 / 32, 1 / 32].map((t, i, all) => slab([[-0.46, 0.75], [0.46, 0.75], [0.46, -0.45], [0.27, -0.45], [0.27, 0], ...arc(0, 0, 0.27, 0, Math.PI, 8).slice(1, -1), [-0.27, 0], [-0.27, -0.45], [-0.46, -0.45]], "z", 14.599 - all.slice(0, i + 1).reduce((a, b) => a + b, 0), t - 0.003).translate(SX + x, SY, 0)))), { sourced: `${FIG("6 and 17")}: a stack of thin shims behind the shaft at each bolt, their edges showing above it. 1/8 and 1/32 in thick, 9/16 in at most: p. 72 and 73.`, need: "How many shims are at each bolt on your car, and their thickness.", value: 3 });
+  bothSides(s, "susp_upper_arm_shaft_bolt", "steel", [0, 26, 18], STUDS.map((x) => bolt([SX + x, SY, 14.8], [0, 0, 1], "1/2", 2.35)), { sourced: `${FIG("6 and 17")}: bolt 351759-S from the frame side through the shim and the shaft, its end showing past the nut.`, need: "Thread size and length.", value: 3 });
+  bothSides(s, "susp_upper_arm_shaft_frame_nut", "steel", [0, 26, -6], STUDS.map((x) => nut([SX + x, SY, SZ - 0.575], INBOARD, "1/2", { under: "lock" })), { sourced: `${FIG("17")}: nut and lock washer on the engine side of the shaft. 65-90 lb-ft: p. 70.`, need: "Thread size.", value: 3 });
+  bothSides(s, "susp_arm_bushing_washer_3090", "steel", [-4, 22, 4], ink(C.steel, ring([SX - UPPER.eyes + 1.05, SY, SZ], "x", 0.46, 0.95, 0.09, 32)), { sourced: `${FIG("6 and 17")}: inside bushing 3087 only, the rear one.`, need: "Outside diameter.", value: 3 });
+  bothSides(s, "susp_arm_bushing_washer_3091", "steel", [0, 22, 0], ink(C.steel, ...[-1, 1].map((k) => ring([SX + k * (SEAT + 0.06), SY, SZ], "x", 0.32, 0.95, 0.11, 32))), { sourced: `${FIG("5, 6 and 17")}: outside the bushing at each end of the upper arm shaft. The same washer goes on the lower arm bolts, which are not drawn yet.`, need: "Outside diameter.", value: 3 });
+  bothSides(s, "susp_upper_arm_shaft_end_nut", "steel", [0, 22, -4], [-1, 1].map((k) => nut([SX + k * (SEAT + 0.12), SY, SZ], [k, 0, 0], "5/8", { under: "lock" })), { sourced: `${FIG("5, 6 and 17")}: nut 33947-S and lock washer 34811-S on each end. 60-75 lb-ft: p. 69.`, need: "Thread size.", value: 3 });
   const bush = (at: P3, w: number, r: number, k: number) => [ink(C.steel, ring(at, "x", r * 0.78, r, w, 24), ring(at, "x", 0.46, 0.58, w + 0.3, 18)), ink(C.rubber, ring(at, "x", 0.58, r * 0.78, w + 0.1, 24), ring([at[0] + k * (w / 2 + 0.12), at[1], at[2]], "x", 0.5, r * 1.15, 0.22, 24))];
   bothSides(s, "susp_upper_arm_bushing_front", "rubber", [12, 15, 4], bush([SHAFT[0] + UPPER.eyes, SHAFT[1], SHAFT[2]], 1.6, 0.98, 1), { need: "Outside diameter and length.", value: 3 });
   bothSides(s, "susp_upper_arm_bushing_rear", "rubber", [-12, 15, 4], bush([SHAFT[0] - UPPER.eyes, SHAFT[1], SHAFT[2]], 1.6, 0.98, -1), { need: "Outside diameter and length.", value: 3 });
   bothSides(s, "susp_lower_arm_inner_bushing", "rubber", [0, -7, -2], [...bush([XF + LOWER.front, PIVOT[1], PIVOT[2]], 2.0, 1.08, 1), ...bush([XF + LOWER.rear, PIVOT[1], PIVOT[2]], 2.0, 1.08, -1), ink(C.steel, ...[LOWER.front, LOWER.rear].flatMap((x) => [rod([XF + x, PIVOT[1], PIVOT[2]], "x", 0.31, 5.4, 12), hex([XF + x + (x > 0 ? -2.7 : 2.7), PIVOT[1], PIVOT[2]], [x > 0 ? -1 : 1, 0, 0], 0.94, 0.45)]))], { need: "Outside diameter and length.", value: 3 });
-  const bumper = (at: P3, d: P3, r: number, h: number) => [ink(C.rubber, lathe([[0, 0], [r, 0], [r * 1.02, h * 0.3], [r * 0.8, h * 0.72], [r * 0.4, h * 0.97], [0, h]], at, d, 22)), ink(C.steel, ring(at, d, 0, r * 1.15, 0.12, 22), cyl(tuple(v3(at).addScaledVector(v3(d), -0.9)), at, 0.19, 0.19, 10))];
-  bothSides(s, "susp_upper_arm_bumper", "rubber", [0, -3, 8], bumper([XF - 1.4, 19.9, 20.4], [0, -1, 0.1], 0.75, 1.7), { sourced: "Hangs under the outer end of the upper arm: shop manual supplement, p. 67.", need: "Photo showing where it bolts on.", value: 3 });
-  bothSides(s, "susp_lower_arm_bumper", "rubber", [0, 6, -4], bumper([XF + 0.2, 9.75, 21.6], [0, 1, 0], 0.9, 2.1), { sourced: "Stands on the lower arm beside the spring: shop manual supplement, p. 67.", need: "Photo showing where it bolts on.", value: 3 });
+  /** Rubber bumper standing on an arm, with its stud through the arm. */
+  const bumper = (at: P3, d: P3, profile: P2[], stem: number) => [ink(C.rubber, lathe(profile, at, d, 26)), ink(C.steel, cyl([at[0], at[1] - d[1] * stem, at[2]], at, 0.18, 0.18, 12))];
+  const upBump: P3 = [upX, 0.58, upZ - 2.05], lowBump: P3 = [0.2, 0.4, 14.6];
+  bothSides(s, "susp_upper_arm_bumper", "rubber", [0, -3, 8], onUpper(...bumper(upBump, DOWN, [[0, 0], [0.56, 0], [0.58, 1.5], [0.3, 2.8], [0.2, 2.9], [0, 2.92]], 0.6)), { sourced: `${FIG("5, 6 and 7")}: a tapered rubber hanging under the arm just inboard of the ball joint. Figure 6 calls it bushing 3025.`, need: "Its height, and how far it sits from the front edge of the arm.", value: 3 });
+  bothSides(s, "susp_upper_arm_bumper_nut", "steel", [0, 15, 24], onUpper(nut([upBump[0], 0.75, upBump[2]], UP, "3/8", { under: "lock", past: 0.08 })), { sourced: `${FIG("5 and 6")}: nut 33800-S and lock washer 34847-S on top of the arm. 20-35 lb-ft: p. 70.`, need: "Photo of the end of the arm from above.", value: 3 });
+  bothSides(s, "susp_lower_arm_bumper", "rubber", [0, 6, -4], onLower(...bumper(lowBump, UP, [[0, 0], [0.5, 0], [0.62, 0.35], [0.64, 1.2], [0.5, 2.2], [0.3, 2.62], [0, 2.72]], 0.66)), { sourced: `${FIG("5 and 6")}: a tall rubber with a round top, standing on the lower arm inboard of the ball joint.`, need: "Its height, and how far it sits from the front edge of the arm.", value: 3 });
+  bothSides(s, "susp_lower_arm_bumper_nut", "steel", [0, -16, 14], onLower(nut([lowBump[0], 0.2, lowBump[2]], DOWN, "3/8", { under: "lock", past: 0.08 })), { sourced: `${FIG("6")}: nut 33800-S and lock washer 34847-S under the arm. 20-35 lb-ft: p. 69.`, need: "Photo from below.", value: 3 });
 
   // Tube shock through the middle of the spring. Piston 1.0 to 1.18 in, so the tube is a little wider.
   const a: P3 = [XF, 8.0, 17.35], dir = v3([XF, 22, 16.95]).sub(v3(a)).normalize(), at = (t: number) => tuple(v3(a).addScaledVector(dir, t)), D = tuple(dir);
   bothSides(s, "susp_front_shock", "enamel", [0, -20, 9], [
-    ink(0x4a5a66, lathe(crisp([[0, 0.9], [0.9, 0.95], [0.95, 1.2], [0.95, 7.2], [0, 7.2]]), a, D, 24), lathe(crisp([[1.1, 5.6], [1.1, 11.8], [0.4, 12.1], [0, 12.1]]), a, D, 24)), ink(C.bright, cyl(at(7), at(12), 0.27, 0.27, 14)),
-    ink(C.steel, cyl(at(12), at(14.2), 0.2, 0.2, 12), hex(at(13.6), D, 0.6, 0.35), cyl([XF - 1.4, a[1], a[2]], [XF + 1.4, a[1], a[2]], 0.22, 0.22, 12), slab(circle(XF, a[2], 1.75, 24), "y", 8.15, 0.14), ring(a, "x", 0.5, 0.7, 1.1, 20)),
-    ink(C.rubber, ring(a, "x", 0.22, 0.5, 1.2, 18), lathe([[0.25, 12.5], [0.75, 12.6], [0.75, 12.9], [0.25, 13.0]], a, D, 18), lathe([[0.25, 13.1], [0.75, 13.2], [0.75, 13.4], [0.25, 13.5]], a, D, 18)),
+    ink(0x4a5a66, lathe(crisp([[0, 0.9], [0.9, 0.95], [0.95, 1.2], [0.95, 7.2], [0, 7.2]]), a, D, 24), lathe(crisp([[1.1, 5.6], [1.1, 11.1], [0.4, 11.4], [0, 11.4]]), a, D, 24)), ink(C.bright, cyl(at(7), at(11.4), 0.27, 0.27, 14)),
+    ink(C.steel, cyl(at(11.3), at(13.5), 0.18, 0.18, 12), hex(at(13.5), D, 0.24, 0.3), ring(at(11.6), D, 0.2, 0.8, 0.07, 26), ring(at(12.72), D, 0.2, 0.7, 0.07, 26), cyl([XF - 1.4, a[1], a[2]], [XF + 1.4, a[1], a[2]], 0.22, 0.22, 12), ring(a, "x", 0.5, 0.7, 1.1, 20)),
+    ink(C.rubber, ring(a, "x", 0.22, 0.5, 1.2, 18), lathe([[0.2, 11.64], [0.75, 11.7], [0.75, 12.0], [0.2, 12.05]], a, D, 22), ring(at(12.15), D, 0.2, 0.7, 0.2, 22), lathe([[0.2, 12.25], [0.72, 12.25], [0.72, 12.5], [0.6, 12.68], [0.2, 12.68]], a, D, 22)),
   ], { sourced: "Direct acting tube shock. Ford gives a 1.0 to 1.18 in piston.", need: "Closed and open length, and tube diameter.", value: 2 });
+  bothSides(s, "susp_shock_stud_nut", "steel", [0, 14, 9], nut(at(12.76), D, "3/8"), { sourced: `${FIG("5 and 17")}: one nut on the upper stud, over a washer and a rubber, with the flats at the tip of the stud showing above it. 20-35 lb-ft: p. 152.`, need: "Thread size.", value: 3 });
+  bothSides(s, "susp_shock_mounting_plate", "steel", [0, -28, 9], ink(DARK, slab(circle(XF, a[2], 1.7, 32), "y", 8.15, 0.14, { holes: [circle(XF, a[2], 0.62, 24)] })), { sourced: `${FIG("6")}: a round plate with a hole in the middle, part 18072, under the lower arm.`, need: "Photo of the lower end of the shock from below.", value: 2 });
 
   // Stabilizer bar ahead of the arms, with its links and frame bushings.
-  const barY = 13.2, link: P3 = [XF + 4.8, 0, 17.4];
-  const barHalf: P3[] = [[link[0] - 0.8, barY + 0.2, link[2]], [link[0] + 2, barY + 0.1, 17.5], [XF + 9.8, barY, 17.4], [XF + 10.85, barY, 16.7], [XF + 11, barY, 15.6], [XF + 11, barY, 14.4]];
+  const barY = 13.2, eyeY = 13.5, yokeY = 9.4, link: P3 = [XF + 3.7, 0, 22.2];
+  const barHalf: P3[] = [[link[0] - 0.7, eyeY, link[2] + 0.45], [link[0], eyeY, link[2]], [XF + 9.9, barY + 0.05, 18.1], [XF + 10.85, barY, 17.1], [XF + 11, barY, 15.6], [XF + 11, barY, 14.4]];
   part(s, "standin_stabilizer_bar", "chassis", [18, 0, 0], ink(DARK, pipe([...barHalf, ...[...barHalf].reverse().map(([x, y, z]): P3 => [x, y, -z])], 0.36, 60, 12, true, 0.3)));
   bothSides(s, "susp_stabilizer_frame_bushing", "rubber", [18, 8, 0], [ink(C.rubber, box([XF + 11, barY + 0.1, 15.6], [1.5, 1.5, 1.6], 0.35, 2)),
     ink(C.steel, slab([...arc(0, 0.05, 0.92, 0, -Math.PI, 12), [-0.92, 0.95], [-1.75, 0.95], [-1.75, 0.83], [-0.82, 0.83], ...arc(0, 0.05, 0.82, -Math.PI, 0, 12), [0.82, 0.83], [1.75, 0.83], [1.75, 0.95], [0.92, 0.95]], "z", -0.55, 1.1).translate(XF + 11, barY, 15.6))], { need: "Diameter of the stabilizer bar.", value: 2 });
-  const grommet = (y: number) => lathe([[0.2, -0.28], [0.62, -0.28], [0.7, 0], [0.62, 0.28], [0.2, 0.28]], [link[0], y, link[2]], "y", 18), washer = (y: number) => ring([link[0], y, link[2]], "y", 0.2, 0.68, 0.08, 18);
-  const ys = [7.9, 10.6, 12.8, 13.95];
-  bothSides(s, "susp_stabilizer_end_link_kit", "steel", [12, -4, 8], [ink(C.rubber, ...ys.map(grommet)),
-    ink(C.steel, ...ys.flatMap((y) => [washer(y - 0.33), washer(y + 0.33)]), cyl([link[0], 7.1, link[2]], [link[0], 14.7, link[2]], 0.16, 0.16, 10), cyl([link[0], 11.0, link[2]], [link[0], 12.4, link[2]], 0.28, 0.28, 12), hex([link[0], 14.35, link[2]], "y", 0.56, 0.3), hex([link[0], 7.2, link[2]], "y", 0.56, 0.3))],
-  { need: "Length of the link bolt and its spacer.", value: 3 });
+  // Link, top to bottom in figures 5 and 14: bolt head, washer, rubber, bar, rubber, washer, spacer, washer, rubber, bracket on the arm, rubber, washer, nut.
+  const cushion = (y: number) => lathe([[0.2, -0.2], [0.55, -0.2], [0.62, 0], [0.55, 0.2], [0.2, 0.2]], [link[0], y, link[2]], "y", 22), washer = (y: number) => ring([link[0], y, link[2]], "y", 0.2, 0.62, 0.08, 24);
+  const ys = [yokeY - 0.26, yokeY + 0.26, eyeY - 0.5, eyeY + 0.5], on = (y: number): P3 => [link[0], y, link[2]];
+  bothSides(s, "susp_stabilizer_end_link_kit", "steel", [12, -4, 8], [ink(C.rubber, ...ys.map(cushion)), ink(C.steel, washer(ys[0] - 0.24), washer(ys[1] + 0.24), washer(ys[2] - 0.24), washer(ys[3] + 0.24), cyl(on(ys[1] + 0.28), on(ys[2] - 0.28), 0.25, 0.25, 16))],
+    { sourced: `${FIG("5, 7 and 14")}: four rubbers, four washers and a spacer, close to the ball joint.`, need: "Length of the spacer.", value: 3 });
+  bothSides(s, "susp_stabilizer_link_bolt", "steel", [12, 8, 8], [bolt(on(ys[3] + 0.28), UP, "3/8", ys[3] - ys[0] + 1.1), nut(on(ys[0] - 0.28), DOWN, "3/8")], { sourced: `${FIG("5, 7 and 14")}: the head on top, the lock nut at the bottom. 20-35 lb-ft: p. 71.`, need: "Length and thread size of the bolt.", value: 3 });
+  const curl: P2[] = [[-1.05, 0.0], [-1.0, 0.3], [-0.85, 0.38], [-0.7, 0.3], [-0.4, 0.02], [0, -0.06], [0.4, 0.02], [0.7, 0.3], [0.85, 0.38], [1.0, 0.3], [1.05, 0.0]];
+  bothSides(s, "standin_stabilizer_link_bracket", "chassis", [12, -6, 6], ink(DARK, slab([...curl, ...[...curl].reverse().map(([z, y]): P2 => [z * 0.93, y - 0.11])].map(([z, y]): P2 => [z, y]), "x", XF + 2.2, 2.4).translate(0, yokeY + 0.06, link[2])), { sourced: `${FIG("5 and 14")}: a plate with curled edges on the front of the lower arm, dipping under the link.`, need: "Photo from the front with a ruler.", value: 2 });
   notModeled.susp_control_arm_bushing_kit = "A kit. Its upper and lower bushings are shown one by one.";
+  for (const [id, as] of [["susp_upper_ball_joint_spindle_nut", "Upper ball joint stud nut"], ["susp_lower_ball_joint_spindle_nut", "Lower ball joint stud nut"], ["susp_upper_ball_joint_arm_nut", "Upper ball joint assembly to arm nut"], ["susp_lower_ball_joint_arm_nut", "Lower ball joint assembly to arm nut"],
+    ["susp_upper_shaft_frame_nut", "Upper arm inner shaft to frame nut"], ["susp_upper_shaft_arm_nut", "Upper arm inner shaft end nut"], ["susp_upper_bumper_nut", "Upper arm rubber bumper nut"], ["susp_lower_bumper_nut", "Lower arm rubber bumper nut"], ["susp_arm_shaft_nut", "Upper arm inner shaft end nut"]]) notModeled[id] = `The same nut as "${as}", listed again in Ford's torque table or figure 6. It is drawn there.`;
 }
 
 function frameAndRear() {
@@ -99,7 +129,13 @@ function frameAndRear() {
   const axle: P3 = [XR, WHEEL_Y, REAR_SPRING.z], eye: P3 = [XR + REAR_SPRING.rear[0], WHEEL_Y + REAR_SPRING.rear[1], REAR_SPRING.z];
   bothSides(s, "standin_rear_leaf_spring", "chassis", [0, -6, 14], solid("rearSpring").translate(...axle), { sourced: "53 x 2 in, five leaves with waxed fabric between their ends, nearly flat under load, below the axle: shop manual supplement, p. 73 and 153. Front eye where the frame drawing on p. 66 puts it.", need: "Distance from the front eye to the axle, and the thickness of one leaf.", value: 2 });
   bothSides(s, "standin_rear_shackle", "steel", [-12, 0, 14], solid("rearShackle").translate(...eye), { need: "Photo of the shackle from the side, and its length between bolts.", value: 3 });
-  bothSides(s, "standin_rear_u_bolts", "chassis", [0, -14, 14], solid("springClamp").translate(...axle), { sourced: "Spring plate, pads in retainers, and two clips looped over the axle: shop manual supplement, p. 73.", need: "Thickness of the spring plate.", value: 3 });
+  // The clamp under the axle, as figure 19 shows it.
+  const clamp = (keep: RegExp) => solid("springClamp", (b) => keep.test(b)).translate(...axle), FIG19 = "Drawn from shop manual supplement figure 19 (p. 73)";
+  bothSides(s, "susp_rear_spring_clip", "steel", [0, 14, 14], clamp(/^UClip/), { sourced: `${FIG19}: two round clips over the axle tube, about a sixth as thick as the tube, their legs going down past the spring into the plate.`, need: "Thread size.", value: 3 });
+  bothSides(s, "susp_rear_spring_clip_plate", "chassis", [0, -14, 14], clamp(/^Plate/), { sourced: `${FIG19}: a plate under the spring that reaches inward and carries the lower end of the shock.`, need: "Thickness of the plate, and a photo from below.", value: 3 });
+  bothSides(s, "susp_rear_spring_insulating_pad", "rubber", [0, 4, 14], clamp(/^Pad/), { sourced: `${FIG19}: one above and one below the spring.`, need: "Thickness of a pad.", value: 3 });
+  bothSides(s, "susp_rear_spring_pad_retainer", "chassis", [0, 8, 14], clamp(/^Retainer/), { sourced: `${FIG19}: channels that hold the pads.`, need: "Photo from the side.", value: 3 });
+  bothSides(s, "standin_rear_spring_clip_nuts", "steel", [0, -20, 14], clamp(/^Nut/), { sourced: "The plate hides these nuts in every picture so far. Their size and shape are not from a picture.", need: "Photo of the spring plate from below.", value: 2 });
   const a: P3 = [XR + 3.15, WHEEL_Y - 4.5, REAR_SPRING.z - 2.9], b = v3([X_EAR, FRAME_Y + 9, 8.6]), d = b.clone().sub(v3(a));
   bothSides(s, "standin_rear_shock", "enamel", [-8, -10, 8], solid("rearShock").scale(1, d.length() / REAR_SHOCK, 1).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())).translate(...a), { sourced: "Stands on the inner end of the spring plate and leans forward and inward to the rear crossmember: shop manual supplement, p. 66 and 73.", need: "Closed and open length, and tube diameter.", value: 2 });
   bothSides(s, "standin_rear_axle_bumper", "rubber", [0, 4, 14], ink(C.rubber, lathe([[0, 0], [1.1, 0], [1.15, 0.5], [0.85, 1.2], [0.4, 1.6], [0, 1.65]], [XR, FRAME_Y + 6.6, 19.95], [0, -1, 0], 28)), { need: "Photo of the rubber above the axle.", value: 3 });

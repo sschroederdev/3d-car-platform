@@ -2,7 +2,7 @@ import { Box3, Color, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Triangle, 
 import { expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import models from "../../src/three/models.json";
-import { body, doorFront, doorRear, glassZ, mix, range, rearGlassAt, ventOutline, windshieldAt } from "./body";
+import { body, doorFront, doorRear, glassZ, mix, range, rearGlassAt, ventOutline, windshieldAt, roundLoop, WS_GLASS_CORNER } from "./body";
 import { rearSealLine, trim } from "./body-trim";
 import { cabin } from "./cabin";
 import { EXTERIOR } from "./colors";
@@ -77,14 +77,10 @@ it("seats both faces of the side glass in the roof rail seals", () => {
 });
 
 it("keeps the windshield seal in contact with all four pane edges", () => {
-  for (const u of range(0, 1, 24)) {
-    for (const side of [-1, 1]) {
-      for (const [x, y, z] of [windshieldAt(u, side), windshieldAt((side + 1) / 2, 2 * u - 1)]) {
-        const crossings = hits(["body_windshield_seal_hardtop"], [x + 2, y, z], [-1, 0, 0]);
-        expect(crossings.some(h => h.distance < 2)).toBe(true);
-        expect(crossings.some(h => h.distance > 2)).toBe(true);
-      }
-    }
+  for (const [v, t] of roundLoop(WS_GLASS_CORNER, 96)) {
+    const [x, y, z] = windshieldAt(v, t), crossings = hits(["body_windshield_seal_hardtop"], [x + 2, y, z], [-1, 0, 0]);
+    expect(crossings.some(h => h.distance < 2)).toBe(true);
+    expect(crossings.some(h => h.distance > 2)).toBe(true);
   }
 });
 
@@ -109,13 +105,13 @@ function welded(name: string) {
 const pane = welded("standin_body_rear_window");
 /** Edges of the pane's outer face where it turns down into its thickness: the visible edge of the glass. */
 const rim = (() => {
-  const inside = new Vector3(-40, 40, 0), out: [Vector3, Vector3][] = [];
-  for (const e of pane.edges) {
-    if (e.faces.length !== 2) continue;
-    const [n0, n1] = e.faces.map((i) => pane.tris[i].getNormal(new Vector3())), away = e.a.clone().add(e.b).multiplyScalar(0.5).sub(inside).normalize();
-    if (n0.dot(n1) < Math.cos(Math.PI / 4) && Math.max(n0.dot(away), n1.dot(away)) > 0.6) out.push([e.a, e.b]);
-  }
-  return out;
+  // The outer face is everything reached from its middle without turning a corner of 45 degrees or more; the rim is where that stops.
+  const normals = pane.tris.map((t) => t.getNormal(new Vector3())), middle = new Vector3(...rearGlassAt(0.5, 0)), next = pane.tris.map((): number[] => []);
+  const turns = (e: (typeof pane.edges)[number]) => normals[e.faces[0]].dot(normals[e.faces[1]]) < Math.cos(Math.PI / 4), pairs = pane.edges.filter((e) => e.faces.length === 2);
+  for (const e of pairs) if (!turns(e)) { next[e.faces[0]].push(e.faces[1]); next[e.faces[1]].push(e.faces[0]); }
+  const gap = (t: Triangle) => t.closestPointToPoint(middle, new Vector3()).distanceTo(middle), gaps = pane.tris.map(gap), face = new Set([gaps.indexOf(Math.min(...gaps))]);
+  for (const i of face) for (const j of next[i]) face.add(j);
+  return pairs.filter((e) => turns(e) && e.faces.filter((i) => face.has(i)).length === 1).map((e): [Vector3, Vector3] => [e.a, e.b]);
 })();
 const toRim = (p: Vector3) => {
   let best = Infinity; const q = new Vector3();
