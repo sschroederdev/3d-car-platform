@@ -4,7 +4,7 @@
 // None of it comes from another 3D model.
 import { Color } from "three";
 import { EXTERIOR, INTERIOR } from "./colors";
-import { bothSides, part, solid, type P2, type P3 } from "./kit";
+import { bothSides, ink, part, skin, solid, type P2, type P3 } from "./kit";
 import { HEIGHT } from "./layout";
 
 const s = "body";
@@ -297,10 +297,13 @@ export function floorAt(x: number, z: number) {
 /** Firewall, as the distance along the car at a height and a distance from the center. */
 export const firewallX = (y: number, z: number) => curve([20, 35], [28, 35.2], [36, 36.2], [42, 39.5], [45, 41])(y) - Math.max(0, Math.abs(z) - 20) * 0.35;
 
+/** bodyFirewall.glb has an opening for a heater duct where the pictures of the car show none. This closes it until the panel is drawn again in SolidCraft. */
+const closedHole = () => ink(PAINT, ...[0.005, 0.045].map((out) => skin([35.4, 37, 37.3, 37.6, 37.9, 38.2, 38.5, 38.8, 40, 41.4].map((y) => [2.5, 4.4, 6.3].map((z): P3 => [firewallX(y, z) + 0.28 * Math.max(0, 1 - Math.abs(y - 37.9) / 0.9) + out, y, z])))));
+
 /** Sheet metal under and inside the body, and the openings the doors close against. Shapes and sizes are estimates that fit the frame, the engine and the wheels. */
 function inner() {
   part(s, "standin_body_floor", "chassis", [0, -20, 0], solid("bodyFloor"), { need: "Height of the floor above the ground at the front seat, and width and height of the tunnel there.", value: 3 });
-  part(s, "standin_body_firewall", "enamel", [4, 6, 0], painted("bodyFirewall", (x) => x < 0));
+  part(s, "standin_body_firewall", "enamel", [4, 6, 0], [painted("bodyFirewall", (x) => x < 0), closedHole()]);
   bothSides(s, "standin_body_door_opening", "paint", [0, -6, 22], painted("bodyDoorOpening"));
   bothSides(s, "standin_body_inner_fender", "chassis", [0, 10, 12], solid("bodyInnerFender"), { need: "Photo into the front wheel opening with the wheel off, to see the shape of the inner fender.", value: 3 });
   part(s, "standin_body_radiator_support", "chassis", [26, 0, 0], solid("bodyRadiatorSupport"));

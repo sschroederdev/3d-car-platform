@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 739 parts in the list, 329 have a shape in the 3D model and 410 do not. 67 of the shapes are built to at least one published size. 195 follow a published description, with an estimated size. 67 are estimated from the parts around them. No shape is exact in every detail.
+Of 741 parts in the list, 336 have a shape in the 3D model and 405 do not. 67 of the shapes are built to at least one published size. 203 follow a published description, with an estimated size. 66 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -78,9 +78,12 @@ Five sets of photos settle the most:
 | Gas tank sending unit, 6 V | Flange diameter and bolt circle. |
 | Fuel line, fuel pump to carburetor, 239 V8 | Photo of the front left of the engine showing the line from the pump up to the carburetor. |
 | Lower radiator hose | Photo of the lower hose from the left front, showing its bends and where it meets the radiator. |
-| Thermostat housing, Y-block | Photo of the water outlet from the front and from the side. |
+| Thermostat housing, Y-block | Photo of the water outlet with the hose off, from the front and from the side, showing its bolts. |
 | Temperature sender, 6 V | Photo showing where it screws in. |
+| Water pump to cylinder block or front cover bolts, 239 V8 | How many there are below, and where: photo of the pump with the fan and pulley off. |
 | Cooling fan, 239 V8 | Angles between the blades, and blade width. |
+| Heater blower assembly | Diameter and width of the blower housing, and its distance from the battery and the firewall. |
+| Heater box (not in the parts list) | Photo of the heater box on the firewall from above and from the right, and how far down it reaches. |
 | Exhaust crossover pipe, V8 | Photo of the front of the engine with the pipe in view. |
 | Muffler and tail pipe | Muffler length and diameter, and a photo of the tail pipe route over the axle. |
 | Front brake drum, 10 in | Depth and outside diameter of a drum. |
@@ -198,6 +201,11 @@ Five sets of photos settle the most:
 | Fuel line clips (not in the parts list) | How many clips hold the line to the frame, and where. |
 | Fuel line fittings (not in the parts list) | Thread size of the fittings at the tank, pump and carburetor. |
 | Thermostat | Flange diameter. |
+| Water bypass hose, 239 V8 | Inside diameter and length of the hose. |
+| Heater blower motor and fan assembly | Photo of the blower with its motor and fan pulled out, and the length and diameter of the motor. |
+| Heater blower motor mounting screw | Size of one screw. |
+| Heater blower lock (release) key | Photo from below the blower, with the key and the slide it holds. |
+| Heater air duct connectors | Diameter of the round one, and a photo of where it meets the fender. |
 | Flywheel bolts, 239 V8 | Circle the bolts sit on. Six of them is an estimate. |
 | Bell housing (not in the parts list) | Photo of the clutch housing from below and from the left. |
 | Front hub | Overall length of the hub. |
@@ -381,6 +389,8 @@ Five sets of photos settle the most:
 | Part | Why |
 |---|---|
 | Valve chamber cover bolts, 239 V8 | Ford's table has a line for the valve chamber cover and one for the push rod chamber cover, with the same torque. This engine has one such cover that we know of, so its bolts are drawn once, as the push rod chamber cover bolts. |
+| Heater water valve (fresh air heater) | No picture we have shows it. The manual only names two kinds (shop manual supplement, p. 113). Needs a photo of the right side of the firewall behind the blower, with the heater hoses and where they end. |
+| Water outlet connection bolts, 239 V8 | Only listed in a torque table, and the hose or the pipe hides the bolts in every picture. Needs a photo of the water outlet with the upper hose off. |
 | Fuel pump, 223 six | Fits the 223 six. The model shows the V8, which has its own pump. |
 | Water pump, 223 six | Fits the 223 six. The model shows the V8, which has its own pump. |
 | Clutch disc, 223 six | Fits the 223 six. The model shows the V8, which has a 10 in disc. |
@@ -536,15 +546,8 @@ Five sets of photos settle the most:
 | Power brake booster to mounting bracket bolt | Only with power brakes. This car has manual brakes. |
 | Power brake booster mounting bracket | Only with power brakes. This car has manual brakes. |
 | Power brake booster control valve body bolt | Only with power brakes. This car has manual brakes. |
-| Water outlet connection bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Water pump to cylinder block or front cover bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Radiator, 15 quart system | Listed from the shop manual or the parts tables, with no published size yet. |
 | Fan belt, EAA-8620-B | Listed from the shop manual or the parts tables, with no published size yet. |
-| Heater blower assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Heater blower motor and fan assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Heater blower motor mounting screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Heater blower lock (release) key | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Heater water valve (fresh air heater) | Listed from the shop manual or the parts tables, with no published size yet. |
 | Gear shift to steering column clamp | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Gear shift tube bracket to cap | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Differential pinion shaft (spider) | No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off. |
