@@ -81,6 +81,7 @@
       "engine_pushrod_cover_bolt_239",
       "engine_breather_screen",
       "standin_oil_filler_cap",
+      "engine_oil_dipstick",
       "engine_cam_sprocket",
       "engine_cam_sprocket__enamel",
       "standin_crank_sprocket",
@@ -706,6 +707,7 @@
       "standin_body_radiator_support",
       "standin_body_rear_wheelhouse__rh",
       "standin_body_rear_wheelhouse",
+      "standin_body_radiator_panel",
       "standin_body_side_trim__rh",
       "standin_body_side_trim",
       "standin_body_window_trim__rh",
@@ -1015,7 +1017,14 @@
         "value": 2
       },
       "standin_oil_filler_cap": {
-        "sourced": "At the front of the valley beside the water outlet: shop manual supplement, p. 5."
+        "sourced": "Between the water outlet and the front end of the right rocker cover: shop manual supplement, p. 5, figs. 1 and 2, and a photo of a 1954 Victoria.",
+        "need": "Diameter and height of the cap.",
+        "value": 2
+      },
+      "engine_oil_dipstick": {
+        "sourced": "Rod with a loop handle in a tube, ahead of the right rocker cover: shop manual supplement, p. 5, figs. 1 and 2.",
+        "need": "Photo of the right front of the engine from the side, following the dipstick tube down to where it enters.",
+        "value": 1
       },
       "engine_cam_sprocket": {
         "sourced": "Cast iron, cut for the 1.00 in wide, 0.375 in pitch chain. The tooth count is estimated.",
@@ -1074,8 +1083,8 @@
         "value": 2
       },
       "engine_crank_pulley_239": {
-        "sourced": "Six timing marks on this pulley: a wide one at top dead center, then 2, 4, 6, 8 and 10 degrees before it. Sized so the fan turns at 0.97 of crank speed.",
-        "need": "Outside diameter of the crank, fan and generator pulleys.",
+        "sourced": "Six timing marks on this pulley: a wide one at top dead center, then 2, 4, 6, 8 and 10 degrees before it. Belt groove, broad front face and a web set back inside the rim with openings in it: shop manual supplement, p. 5 (fig. 2) and p. 40 (fig. 5). Sized so the fan turns at 0.97 of crank speed.",
+        "need": "Outside diameter of the crank, fan and generator pulleys. How many openings the crank pulley has: three are drawn, the pictures show parts of two.",
         "value": 1
       },
       "engine_crank_pulley_bolt_239": {
@@ -1086,6 +1095,11 @@
       "cooling_fan_belt_v8": {
         "sourced": "44.0 in around the outside, 0.38 in wide, 38 degree V."
       },
+      "standin_oil_pan": {
+        "sourced": "Reaches forward under the front cover, deep in front and shallow behind: shop manual supplement, p. 5. Its outline is read off figure 1, good to about half an inch.",
+        "need": "Depth of the pan at the front and at the rear, and its width.",
+        "value": 2
+      },
       "engine_oil_pan_gasket_239": {
         "sourced": "One piece around the edge of the pan: Fix Your Ford, Fig. A-1.",
         "need": "Length and width of the pan's edge.",
@@ -1093,12 +1107,12 @@
       },
       "engine_oil_pan_bolt_239": {
         "sourced": "Bolts with lock washers all around the edge: Fix Your Ford, Fig. A-1.",
-        "need": "Bolt size is estimated from Ford's torque figure. How many there are: 20 is an estimate from the figure. Photo of the pan from below.",
+        "need": "Bolt size is estimated from Ford's torque figure. How many there are: 22 is an estimate from the figure. Photo of the pan from below.",
         "value": 2
       },
       "engine_oil_pan_drain_plug_239": {
-        "sourced": "Threaded plug with a gasket under its head: Fix Your Ford, Fig. A-1.",
-        "need": "Where the plug sits in the pan, and its size.",
+        "sourced": "Threaded plug with a gasket under its head, in the rear wall of the deep part of the pan: Fix Your Ford, Fig. A-1.",
+        "need": "How high the plug sits in the pan, and its size.",
         "value": 2
       },
       "engine_oil_pump_239": {
@@ -1145,8 +1159,8 @@
         "value": 2
       },
       "engine_mount_front_v8": {
-        "sourced": "Two mounts in front, one at the transmission. The arms reach forward from the timing cover: shop manual supplement, p. 5.",
-        "need": "Distance from the front crossmember to the crank pulley, and the size of the rubber.",
+        "sourced": "Two mounts in front, one at the transmission. The arms come down ahead of the oil pan and reach forward from the timing cover: shop manual supplement, p. 5. In its figure 1 they end about 1.4 in higher against the engine than drawn, so the front of the engine probably sits lower in the car.",
+        "need": "Side photo of one front mount on the frame. Distance from the front crossmember to the crank pulley, and the size of the rubber.",
         "value": 1
       },
       "engine_mount_front_fasteners_v8": {
@@ -1164,8 +1178,8 @@
         "value": 3
       },
       "fuel_air_cleaner": {
-        "sourced": "Dry type, as standard. Tall can with a smaller lid, read off the engine picture in the shop manual supplement, p. 5.",
-        "need": "Diameter and height, and whether the car has the dry or the oil bath type.",
+        "sourced": "Dry type, as standard. Tall can with a smaller lid standing clear of it, dished in the middle: shop manual supplement, p. 5, and photos of a 1954 Victoria.",
+        "need": "Diameter and height, and the gap between its lid and the hood. In the manual's picture the can is about 0.4 in taller than drawn, which would touch the hood where the engine now sits.",
         "value": 1
       },
       "fuel_pump_v8": {
@@ -1193,12 +1207,12 @@
         "value": 3
       },
       "fuel_tank": {
-        "sourced": "28.5 x 23 in over the flange, 26.5 x 21 in without it, 7.5 in deep, measured by two sellers on the reproduction tank.",
-        "need": "Where the filler neck leaves the tank, and how far the tank sits behind the axle.",
+        "sourced": "28.5 x 23 in over the flange, 26.5 x 21 in without it, 7.5 in deep, measured by two sellers on the reproduction tank. Left of the middle of the car, ribbed underneath, filler on the middle: photos of a 1954 Victoria from below.",
+        "need": "How far the tank sits behind the axle.",
         "value": 1
       },
       "fuel_tank_straps": {
-        "sourced": "One pair.",
+        "sourced": "One pair, running front to rear under the tank: photos of a 1954 Victoria from below.",
         "need": "Width and spacing of the two straps.",
         "value": 2
       },
@@ -1298,7 +1312,7 @@
         "value": 2
       },
       "engine_muffler": {
-        "sourced": "2 in pipes and one reverse-flow muffler.",
+        "sourced": "2 in pipes and one reverse-flow muffler. The tail pipe dips under the well in the trunk floor.",
         "need": "Muffler length and diameter, and a photo of the tail pipe route over the axle.",
         "value": 2
       },
@@ -2369,12 +2383,17 @@
         "sourced": "56.9 in wide and 43 degrees from upright, as published. Ford gives this for the Customline sedan, so a Crestline may differ."
       },
       "standin_body_floor": {
-        "need": "Height of the floor above the ground at the front seat, and width and height of the tunnel there.",
+        "need": "Height of the floor above the ground at the front seat, and width and height of the tunnel there. Depth of the well on the right of the trunk floor.",
         "value": 3
       },
       "standin_body_inner_fender": {
         "need": "Photo into the front wheel opening with the wheel off, to see the shape of the inner fender.",
         "value": 3
+      },
+      "standin_body_radiator_panel": {
+        "sourced": "Black panel from the radiator to the front panel, with the hood latch opening in the middle and a cloth seal clipped along its rear edge: photos of a 1954 Victoria and a 1954 Skyliner with the hood up. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Height of its rear and front edges, and photos of it from above and from below.",
+        "value": 2
       },
       "standin_body_side_trim": {
         "need": "Height of the molding on the door and at the tail lamp, and a straight-on photo of the wedge behind the door and of the stone shield.",
@@ -2573,7 +2592,8 @@
         "value": 2
       },
       "standin_cabin_panel_knobs": {
-        "need": "Photo of the knobs with their lettering, and the distance between them. What each knob does was partly guessed.",
+        "sourced": "Wipers, lights, then right of the gauges choke and lighter: lettering read off photos of a 1954 Victoria. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Photo of the two knobs under the bright strip with their lettering, and the distance between all six.",
         "value": 3
       },
       "standin_cabin_radio": {

@@ -6,7 +6,7 @@ A model has compared some of these with the scanned page (`scan-checks.json` in 
 
 | Source | Still open | Model read the page and it matches |
 | --- | --- | --- |
-| Ford 7098-54 shop manual supplement | 13 | 1338 |
+| Ford 7098-54 shop manual supplement | 14 | 1338 |
 | Ford 1954 AMA specification sheet | 5 | 0 |
 | Fix Your Ford (Toboldt, 1962) | 0 | 50 |
 | From vendors or forums only | 106 | 0 |
@@ -17,6 +17,10 @@ A model has compared some of these with the scanned page (`scan-checks.json` in 
 ### Ford 7098-54 shop manual supplement
 
 Ford's own pages; check these first. Scan: research/sources/ (page index in research/sources/README.md). Book page, with the scan PDF page beside it.
+
+#### p.5 (scan PDF p.3)
+
+- [ ] **Oil dipstick and tube, 239 V8**: no Ford number; check the part's notes. (part engine_oil_dipstick)
 
 #### p.52 (scan PDF p.11)
 
@@ -206,7 +210,7 @@ Inferred or grouped by hand; the source_ref says how.
 - [ ] **Assembly: Ignition**: 8 parts grouped. (assembly asm_ignition) Source: Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/electrical.json. Not yet checked against the parts book.
 - [ ] **Assembly: Light switches**: 3 parts grouped. (assembly asm_light_switches) Source: Grouped by function, from the part names in parts/electrical.json. Not yet checked against the parts book.
 - [ ] **Assembly: Lower control arm**: 20 parts grouped. (assembly asm_lower_control_arm) Source: Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/suspension.json. Not yet checked against the parts book.
-- [ ] **Assembly: Lubrication**: 14 parts grouped. (assembly asm_lubrication_239) Source: Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.
+- [ ] **Assembly: Lubrication**: 15 parts grouped. (assembly asm_lubrication_239) Source: Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.
 - [ ] **Assembly: Rear quarter window, hardtop**: 3 parts grouped. (assembly asm_quarter_window) Source: Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/body.json. Not yet checked against the parts book.
 - [ ] **Assembly: Radiator and hoses**: 3 parts grouped. (assembly asm_radiator) Source: Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/cooling.json. Not yet checked against the parts book.
 - [ ] **Assembly: Crankshaft, rods and pistons**: 15 parts grouped. (assembly asm_rotating_assembly_239) Source: Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.

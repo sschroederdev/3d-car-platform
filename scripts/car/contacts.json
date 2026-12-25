@@ -163,6 +163,7 @@
   "engine_mount_front_v8 | standin_timing_cover": 0.26,
   "engine_oil_filter_239 | engine_oil_filter_adapter": 0.65,
   "engine_oil_pan_bolt_239 | standin_oil_pan": 0.13,
+  "engine_oil_pan_bolt_239 | standin_timing_cover": 0.34,
   "engine_oil_pump_239 | engine_oil_pump_bolt_239": 0.25,
   "engine_oil_pump_239 | engine_oil_pump_cover_bolt_239": 0.32,
   "engine_oil_pump_239 | standin_bell_housing": 0.25,
