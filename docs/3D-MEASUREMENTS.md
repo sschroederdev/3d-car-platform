@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 834 parts in the list, 493 have a shape in the 3D model and 341 do not. 100 of the shapes are built to at least one published size. 289 follow a published description, with an estimated size. 104 are estimated from the parts around them. No shape is exact in every detail.
+Of 834 parts in the list, 493 have a shape in the 3D model and 341 do not. 103 of the shapes are built to at least one published size. 286 follow a published description, with an estimated size. 104 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -41,7 +41,6 @@ Five sets of photos settle the most:
 | Brake line kit, 6 pieces | The front half is left out because no picture shows it. Photos of the lines from the master cylinder down to the frame, across to both front wheels, and along the left rail. |
 | Frame assembly, box type | Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground. |
 | Steering gear housing | Photo of the box on the frame from above. |
-| Steering arm to idler arm rod (drag link) | Photo of the steering linkage from below. |
 | Starter relay | Photo of the right inner fender showing the relay and the marks at its terminals. |
 | Voltage regulator | Length, width and height of the cover, and a photo of the terminals with their marks. |
 | Headlamp switch | Photo of the instrument panel straight on. |
@@ -138,8 +137,9 @@ Five sets of photos settle the most:
 | Steering column tube and shift lever | Photo of the column from the driver's door. Black to match your car. The levers and the bowl still follow photos of other 1954 Victorias. |
 | Steering wheel | Photo straight on, and the thickness of the rim. |
 | Horn ring | Photo straight on. Taken from photos of two 1954 Victorias: check the bell and the half ring on your car. |
-| Steering arm (pitman arm) | Length of the arm between centers. |
-| Idler arm kit, manual steering | Length of the arm between centers. |
+| Steering arm (pitman arm) | Photo from below of the steering box and this arm: whether it points straight ahead like the idler arm. |
+| Steering arm to idler arm rod (drag link) | Photo of the steering linkage from below on a car with manual steering: the rod on that car has a power cylinder on it. |
+| Idler arm kit, manual steering | Photo from below of the idler arm on a car with manual steering. |
 | Outer tie rod end | Length from the center of the stud to the end of the thread. |
 | Tie rod adjusting sleeve | Length of the sleeve. |
 | Wheel | Photo of a wheel with its cover off, from the front and from the back. |
@@ -447,7 +447,8 @@ Five sets of photos settle the most:
 ## Parts that run into each other until a picture shows where they go
 | In the model | Picture needed |
 |---|---|
-| The oil filter runs into the steering box | From below, between the engine and the left frame rail: the steering box and the oil filter in one photo. The photos from below that placed the engine show the pivot of the idler arm on the other rail about 2 in farther back than the model has it, and its arm about 7 in long, so the box and the arms of the steering linkage are probably off. |
+| The oil filter runs into the steering box | From below, between the engine and the left frame rail: the steering box and the oil filter in one photo. The photos from below now place the idler arm and the steering arm's ball, and the box against the rail with its shaft over that arm, which moved it 1.3 in back. The filter still reaches into it, so either the filter or the size of the box (not printed anywhere) is off. |
+| The exhaust pipe from the right manifold runs into the idler arm's bracket | From below on the right, behind the front crossmember: the exhaust pipe coming down from the right manifold and the idler arm bracket on the rail. The bracket sits where photos from below a 1954 Victoria put it; the pipe's bend is drawn from the engine figure alone. |
 | The hose and the bolts behind each front wheel cylinder run into the upper end of the spindle | From behind a front wheel, turned to full lock: the back of the brake, the hose where it bolts on, and the spindle between the upper and lower arm. |
 | The nose of the starter sinks into the block and the converter housing | The starter from below where it meets the engine, best with the starter off so the opening shows. |
 | The painted base of the front seat reaches up into the cushion, and the carpet over the hump into its underside | The front seat from the side with the door open, from the floor to the top of the cushion. |

@@ -2228,8 +2228,8 @@
         "value": 3
       },
       "steering_pitman_arm": {
-        "sourced": "On splines at the lower end of the sector shaft, pointing forward. Ford calls it the steering arm: shop manual supplement, p. 74.",
-        "need": "Length of the arm between centers.",
+        "sourced": "On splines at the lower end of the sector shaft, pointing forward. Ford calls it the steering arm: shop manual supplement, p. 74. 7.5 in between centers: its ball mirrors the idler arm's, the pivot and the ball measured in photos from below a 1954 Victoria (Sakowski Motors DSCI3825, 3826). The box stays against the left rail, so this arm turns out 2.5 in toward the wheel; how far is not seen in any picture.",
+        "need": "Photo from below of the steering box and this arm: whether it points straight ahead like the idler arm.",
         "value": 2
       },
       "steering_pitman_arm_nut": {
@@ -2243,17 +2243,17 @@
         "value": 3
       },
       "steering_arm_to_idler_rod": {
-        "sourced": "Rod from the steering arm to the idler arm, its ends bent up, with the spindle connecting rods bolted to it near the middle: shop manual supplement, p. 74 and p. 97, where it carries power steering.",
-        "need": "Photo of the steering linkage from below.",
-        "value": 1
+        "sourced": "Rod from the steering arm to the idler arm, 26.8 in between its end studs, its ends bent up, with the spindle connecting rods bolted to it 8 in apart: the pivot and the ball measured in photos from below a 1954 Victoria (Sakowski Motors DSCI3825, 3826), and shop manual supplement, p. 74 and p. 97.",
+        "need": "Photo of the steering linkage from below on a car with manual steering: the rod on that car has a power cylinder on it.",
+        "value": 2
       },
       "steering_drag_link_seals": {
         "need": "Outside diameter of one seal.",
         "value": 3
       },
       "steering_idler_arm_kit": {
-        "sourced": "Arm on a bracket bolted to the right rail, with a bushing above and below: shop manual supplement, p. 74 and p. 97.",
-        "need": "Length of the arm between centers.",
+        "sourced": "Arm on a bracket bolted to the right rail, with a bushing above and below: shop manual supplement, p. 74 and p. 97. 7.0 in between centers, the pivot and the ball measured in photos from below a 1954 Victoria (Sakowski Motors DSCI3825, 3826).",
+        "need": "Photo from below of the idler arm on a car with manual steering.",
         "value": 2
       },
       "steering_idler_arm_nut": {
