@@ -73,11 +73,11 @@ export const inCabin = (node: string) => /^(standin_(cabin|steering_(wheel|colum
 /** Node name without its suffixes: "brake_front_drum__rh" is the RH twin of "brake_front_drum", "coil__plastic" the plastic of "coil". */
 export const baseNode = (node: string) => node.split("__")[0];
 
-/** Part for a 3D node: explicit geometry_node wins, else a part whose id equals the node name. When a whole unit points at the shape of one of its pieces, the piece keeps its own name. */
-export function partForNode<P extends Pick<Part, "id" | "geometry_node">>(node: string, parts: P[]): P | undefined {
+/** Part for a 3D node: explicit geometry_node wins, else a part whose id equals the node name or that lists it in more_nodes. When a whole unit points at the shape of one of its pieces, the piece keeps its own name. */
+export function partForNode<P extends Pick<Part, "id" | "geometry_node" | "more_nodes">>(node: string, parts: P[]): P | undefined {
   const n = baseNode(node);
   const claims = parts.filter((p) => p.geometry_node === n);
-  return claims.find((p) => p.id === n) ?? claims[0] ?? parts.find((p) => p.id === n);
+  return claims.find((p) => p.id === n) ?? claims[0] ?? parts.find((p) => p.id === n || p.more_nodes?.includes(n));
 }
 
 /** First model (in the given order) whose node list holds the node. */
