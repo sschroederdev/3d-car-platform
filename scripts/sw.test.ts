@@ -9,6 +9,8 @@ function loadWorker(site: Record<string, () => Response>) {
   const store = new Map<string, Response>();
   const path = (k: string | { url: string }) => (typeof k === "string" ? k : new URL(k.url).pathname);
   const cache = {
+    keys: async () => [...store.keys()].map((k) => ({ url: `https://car.test${k}` })),
+    delete: async (k: { url: string }) => store.delete(path(k)),
     match: async (k: string) => store.get(path(k))?.clone(),
     put: async (k: string, res: Response) => void store.set(path(k), new Response(await res.text())),
     addAll: async (urls: string[]) => void (await Promise.all(urls.map(async (u) => cache.put(u, await fetch(u))))),
@@ -59,4 +61,18 @@ test("a fetched asset is cached even when the page reads it straight away", asyn
   expect(await reply).toBe("code");
   await Promise.all(waits);
   expect(store.has("/assets/new-f6.js")).toBe(true);
+});
+
+test("a new version of a model file replaces the old one, and only that one", async () => {
+  const { store, handlers } = loadWorker({ "/": () => html(""), "/assets/car-light-bbbbbbbb.bin": () => asset("new car") });
+  for (const f of ["car-light-aaaaaaaa", "car-full-aaaaaaaa"]) store.set(`/assets/${f}.bin`, asset("old"));
+  const waits: Promise<unknown>[] = [];
+  handlers.fetch({
+    request: { method: "GET", mode: "cors", url: "https://car.test/assets/car-light-bbbbbbbb.bin" },
+    respondWith: (p: Promise<Response>) => waits.push(p),
+    waitUntil: (p: Promise<unknown>) => waits.push(p),
+  });
+  await waits[0];
+  await Promise.all(waits);
+  expect([...store.keys()].sort()).toEqual(["/assets/car-full-aaaaaaaa.bin", "/assets/car-light-bbbbbbbb.bin"]);
 });

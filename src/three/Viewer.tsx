@@ -1,26 +1,35 @@
-import { useEffect, useMemo, useState } from "react";
+import { memo, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import Accordion from "@mui/material/Accordion";
+import AccordionDetails from "@mui/material/AccordionDetails";
+import AccordionSummary from "@mui/material/AccordionSummary";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import FormControl from "@mui/material/FormControl";
+import InputLabel from "@mui/material/InputLabel";
+import NativeSelect from "@mui/material/NativeSelect";
+import OutlinedInput from "@mui/material/OutlinedInput";
+import ToggleButton from "@mui/material/ToggleButton";
+import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
+import Typography from "@mui/material/Typography";
+import { styled } from "@mui/material/styles";
+import { ChevronDown } from "lucide-react";
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { Box3, DirectionalLight, Group, MathUtils, Mesh, MeshStandardMaterial, NeutralToneMapping, Object3D, PerspectiveCamera, PMREMGenerator, Sphere, Vector3, type Texture } from "three";
-import { vehicle } from "../data";
+import { Box3, DirectionalLight, Group, MathUtils, Mesh, MeshStandardMaterial, NeutralToneMapping, Object3D, PerspectiveCamera, PMREMGenerator, Sphere, Vector3, type LoadingManager, type Texture } from "three";
+import catalog from "virtual:catalog";
 import { href } from "../lib/router";
-import { addDetail, hasDetail } from "./detail";
 import { disposeStudio, studioScene } from "./studio";
-import { boxUv } from "./uv";
 import { baseNode, explodeBySystem, explodeCar, groupBySystem, inCabin, isBody, modelForNode, partForNode, type Vec3 } from "./logic";
-import MODEL_DATA from "./models.json";
-import "./viewer.css";
+import MODELS from "virtual:car-models";
+import { MODEL_FILES, modelFile } from "./file";
+import { fullShape, lightShape, mmPerPixel, useDetailLevel, wantsFull, wear } from "./detailLevel";
+import { drawMerged, mergeMeshes, type Merged } from "./merge";
+import { FordNumbers } from "../ui/FordNumber";
+import { Panel, Stage } from "../ui/Stage";
 
-// Written by scripts/gen-standin.ts (stand-ins) and scripts/import-model.ts (third-party models).
 type ModelId = string;
-export const MODELS = MODEL_DATA as Record<ModelId, {
-  label: string; url: string; note?: string; nodes: string[];
-  /** What each shape is based on. A modeled part without `sourced` is an estimate. */
-  parts?: Record<string, { sourced?: string; need?: string }>;
-  attribution?: { title: string; author: string; authorUrl?: string; source: string; license: string; licenseUrl: string };
-}>;
 // The exact car, on the owner's machine only. It replaces the stand-in's exterior; the parts inside stay.
 const LOCAL_CAR = __LOCAL_CAR__ ? "/local-models/crestline.glb" : null;
 const SEE_THROUGH = 0.12;
@@ -56,14 +65,22 @@ function lightCabin(mat: MeshStandardMaterial, env: Texture | null) {
   mat.needsUpdate = true;
 }
 
-export function Model({ scene, meshes, shown, offsets, selected, exploded, seeThrough, bodyOnly, onSelect, focus, gone }: {
-  scene: Object3D; meshes: Mesh[]; shown: Mesh[]; offsets: Record<string, Vec3>; selected: string | null; exploded: boolean; seeThrough: boolean; bodyOnly: boolean; onSelect: (n: string | null) => void;
+const target = new Vector3();
+
+export function Model({ scene, meshes, merged, full, shown, offsets, selected, exploded, seeThrough, bodyOnly, onSelect, focus, gone }: {
+  scene: Object3D; meshes: Mesh[]; merged: Merged[]; full: boolean; shown: Mesh[]; offsets: Record<string, Vec3>; selected: string | null; exploded: boolean; seeThrough: boolean; bodyOnly: boolean; onSelect: (n: string | null) => void;
   /** Base nodes picked together (a service step), in place of `selected`. Empty picks nothing and fades nothing. */
   focus?: Set<string>;
   /** Meshes that are off the car and out of the picture. */
   gone?: Set<string>;
 }) {
-  const get = useThree((s) => s.get);
+  const get = useThree((s) => s.get), invalidate = useThree((s) => s.invalidate);
+  // What should be on show, apart from whether the mesh itself or a merged one (merge.ts) draws it.
+  const visible = useRef(new Set<Mesh>()), moving = useRef(false);
+  const draw = useCallback((together: boolean) => {
+    if (together) drawMerged(merged, (m) => visible.current.has(m));
+    else { merged.forEach((s) => { s.mesh.visible = false; }); meshes.forEach((m) => { m.visible = visible.current.has(m); }); }
+  }, [merged, meshes]);
   useEffect(() => {
     const on = new Set(shown);
     // Hidden meshes are still hit by the raycaster, so that goes too.
@@ -71,16 +88,17 @@ export function Model({ scene, meshes, shown, offsets, selected, exploded, seeTh
   }, [meshes, shown]);
   // The shadows hold still with the car, so they are drawn again only when a part moves, fades or appears.
   useEffect(() => { const { shadowMap } = get().gl; shadowMap.autoUpdate = false; return () => { shadowMap.autoUpdate = true; }; }, [get]);
-  useEffect(() => { shown.forEach((m) => {
+  useEffect(() => { visible.current.clear(); shown.forEach((m) => {
     const finish = m.userData.finish as MeshStandardMaterial, own = finish.opacity;
     const picked = focus ? focus.size > 0 : !!selected;
     const on = focus ? !focus.size || focus.has(baseNode(m.name)) : !selected || baseNode(m.name) === baseNode(selected!);
     const faded = seeThrough && isBody(m.name) && !(picked && on);
     const base = faded ? Math.min(own, SEE_THROUGH) : picked && on ? Math.max(own, 0.7) : own; // glass too, or a picked window stays invisible
     // The simple parts inside were not shaped for the exact car, so they stay out of sight until it is opened up.
-    m.visible = !gone?.has(m.name) && (!m.userData.inside || seeThrough || exploded || picked);
+    const drawn = !gone?.has(m.name) && (!m.userData.inside || seeThrough || exploded || picked);
+    if (drawn) visible.current.add(m);
     // A faded body lets taps reach the parts inside. Hidden meshes are still hit by the raycaster too.
-    m.raycast = m.visible && !(isBody(m.name) && (seeThrough || (picked && !bodyOnly))) ? Mesh.prototype.raycast : () => {};
+    m.raycast = drawn && !(isBody(m.name) && (seeThrough || (picked && !bodyOnly))) ? Mesh.prototype.raycast : () => {};
     m.material = lookOf(finish, inCabin(m.name), get().scene.environment, {
       transparent: !on || base < 1,
       opacity: on ? base : Math.min(base, isBody(m.name) && !bodyOnly ? 0.05 : 0.15),
@@ -89,16 +107,32 @@ export function Model({ scene, meshes, shown, offsets, selected, exploded, seeTh
     });
     m.castShadow = on && base === 1;
     m.receiveShadow = true;
-  }); get().gl.shadowMap.needsUpdate = true; }, [get, shown, selected, exploded, seeThrough, bodyOnly, focus, gone]);
+  });
+  // Merged meshes hold the light version at rest, so parts on the move and a car shown in full are drawn one by one.
+  moving.current = true;
+  draw(false);
+  get().gl.shadowMap.needsUpdate = true;
+  invalidate();
+  }, [get, invalidate, draw, shown, selected, exploded, seeThrough, bodyOnly, focus, gone, full]);
 
-  const target = new Vector3();
-  useFrame((_, dt) => shown.forEach((m) => {
-    target.copy(m.userData.base);
-    if (exploded) target.add(new Vector3(...offsets[m.name]));
-    if (m.position.distanceToSquared(target) < 1e-8) return;
-    m.position.lerp(target, Math.min(1, dt * 8));
-    get().gl.shadowMap.needsUpdate = true;
-  }));
+  // Frames are only drawn on demand, so motion asks for the next one until every part is in place.
+  useFrame((_, dt) => {
+    if (!moving.current) return;
+    const step = Math.min(1, Math.min(dt, 1 / 30) * 8), { gl } = get();
+    let left = false;
+    for (const m of shown) {
+      target.copy(m.userData.base);
+      if (exploded) { const o = offsets[m.name]; target.x += o[0]; target.y += o[1]; target.z += o[2]; }
+      const far = m.position.distanceToSquared(target);
+      if (far === 0) continue;
+      if (far < 1e-6) m.position.copy(target);
+      else { m.position.lerp(target, step); left = true; }
+      gl.shadowMap.needsUpdate = true;
+    }
+    if (left) { invalidate(); return; }
+    moving.current = false;
+    if (!full) draw(true);
+  });
 
   return (
     <primitive
@@ -125,8 +159,8 @@ function targetBounds(meshes: Mesh[], offsets: Record<string, Vec3>, exploded: b
 }
 
 /** `view`, when given, is the direction to look from (toward the framed parts); otherwise the camera keeps its current angle. */
-export function Controls({ frame, offsets, exploded, inside, pad, view }: { frame: Mesh[]; offsets: Record<string, Vec3>; exploded: boolean; inside: boolean; pad: number; view?: Vec3 }) {
-  const { camera, gl, size, get } = useThree();
+export function Controls({ frame, offsets, exploded, inside, pad, view, onNear }: { frame: Mesh[]; offsets: Record<string, Vec3>; exploded: boolean; inside: boolean; pad: number; view?: Vec3; onNear: (near: boolean) => void }) {
+  const { camera, gl, size, get, invalidate } = useThree(), dpr = useThree((s) => s.viewport.dpr);
   const controls = useMemo(() => {
     const c = new OrbitControls(camera, gl.domElement);
     // Orbiting a point just ahead of the eye turns the head; the minus makes the view follow the finger.
@@ -134,6 +168,18 @@ export function Controls({ frame, offsets, exploded, inside, pad, view }: { fram
     return c;
   }, [camera, gl, inside]);
   useEffect(() => () => controls.dispose(), [controls]);
+  // Every move of the camera draws one frame, and decides whether it is close enough to need the full model.
+  const near = useRef(false);
+  const look = useCallback(() => {
+    const mm = inside ? 0 : mmPerPixel(camera.position.distanceTo(controls.target), (camera as PerspectiveCamera).fov, size.height * dpr);
+    if (wantsFull(mm, near.current) !== near.current) onNear(near.current = !near.current);
+    invalidate();
+  }, [camera, controls, size, dpr, inside, onNear, invalidate]);
+  useEffect(() => {
+    controls.addEventListener("change", look);
+    look();
+    return () => controls.removeEventListener("change", look);
+  }, [controls, look]);
   useEffect(() => {
     if (!inside) return;
     const cam = get().camera as PerspectiveCamera;
@@ -158,7 +204,8 @@ export function Controls({ frame, offsets, exploded, inside, pad, view }: { fram
     cam.position.copy(center).addScaledVector(dir, pad * Math.max(radius / Math.sin(hfov / 2), tall / Math.sin(vfov / 2)));
     controls.target.copy(center);
     controls.update();
-  }, [camera, controls, frame, offsets, exploded, inside, size, pad, view]);
+    look();
+  }, [camera, controls, frame, offsets, exploded, inside, size, pad, view, look]);
   return null;
 }
 
@@ -208,17 +255,28 @@ export function Studio({ scene, floor }: { scene: Object3D; floor: boolean }) {
 }
 
 const pretty = (n: string) => { const s = n.replace(/^standin_((body_(?!shell))|cabin_)?/, "").replace(/_/g, " ").replace(/ [lr][hfr]$/, (x) => x.toUpperCase()); return s[0].toUpperCase() + s.slice(1); };
-const label = (n: string) => (partForNode(n, vehicle.parts)?.name ?? pretty(baseNode(n))) + (n.endsWith("__rh") ? " (RH)" : "");
+const label = (n: string) => (partForNode(n, catalog.parts)?.name ?? pretty(baseNode(n))) + (n.endsWith("__rh") ? " (RH)" : "");
 const withoutUrl = (s = "unknown") => s.replace(/ \(http.*\)$/, "");
-const inData = (n: string) => !!partForNode(n, vehicle.parts);
+const inData = (n: string) => !!partForNode(n, catalog.parts);
 
-/** Load a model, and on the owner's machine the exact car over it, as one scene with one list of meshes. */
+/** Reads a model file, unpacking it first when the build has gzipped it. */
+class CarLoader extends GLTFLoader {
+  constructor(manager?: LoadingManager) { super(manager); this.setMeshoptDecoder(MeshoptDecoder); }
+  override load(url: string, onLoad: (g: GLTF) => void, _onProgress?: unknown, onError?: (e: unknown) => void) {
+    modelFile(url).then((bytes) => this.parseAsync(bytes, "")).then(onLoad, onError);
+  }
+}
+
+/** The merged meshes of a loaded file, kept with it. */
+const mergedOf = new WeakMap<Object3D, Merged[]>();
+
+/** Load a model, and on the owner's machine the exact car over it, as one scene with one list of meshes. `near` asks for the full version. */
 // eslint-disable-next-line react-refresh/only-export-components -- shared with StepView
-export function useCar(model: ModelId) {
-  const exact = model === "car" ? LOCAL_CAR : null;
+export function useCar(model: ModelId, near: boolean) {
+  const exact = model === "car" ? LOCAL_CAR : null, files = MODEL_FILES[model];
   // Imported models are meshopt-compressed by scripts/optimize-glb.ts.
-  const gltfs = useLoader(GLTFLoader, exact ? [MODELS[model].url, exact] : [MODELS[model].url], (l) => l.setMeshoptDecoder(MeshoptDecoder));
-  const { scene, meshes } = useMemo(() => {
+  const gltfs = useLoader(CarLoader, exact ? [files.light, exact] : [files.light]);
+  const { scene, meshes, merged } = useMemo(() => {
     const scene = new Group(), kept = new Map<string, Mesh>();
     gltfs.forEach((g, i) => {
       scene.add(g.scene);
@@ -230,25 +288,33 @@ export function useCar(model: ModelId) {
         else m.userData.inside = true;
       }
       for (const m of found) {
-        // The file's material stays as it is, for the copies lookOf makes of it.
-        // Surface detail (detail.ts) sits on UVs in meters, made here from the positions (uv.ts).
-        if (!m.userData.finish) {
-          const mat = m.userData.finish = m.material as MeshStandardMaterial;
-          if (hasDetail(mat.name)) {
-            if (!m.geometry.getAttribute("uv")) { const g = boxUv(m.geometry, m.scale); m.geometry.dispose(); m.geometry = g; }
-            if (!mat.roughnessMap) addDetail(mat);
-          }
+        if (!m.userData.shape) {
+          // Without a second file (the dev server), the one there is counts as full.
+          const shape = files.full ? m.userData.light = lightShape(m) : fullShape(m);
+          wear(m, shape);
         }
+        // Another view may have left it anywhere, in either version.
+        wear(m, m.userData.light ?? m.userData.shape);
+        m.position.copy(m.userData.base);
         kept.set(m.name, m);
       }
     });
-    return { scene, meshes: [...kept.values()] };
-  }, [gltfs]);
-  return { exact, gltfs, scene, meshes };
+    const meshes = [...kept.values()];
+    let merged = mergedOf.get(gltfs[0].scene);
+    if (!merged) mergedOf.set(gltfs[0].scene, merged = exact ? [] : mergeMeshes(meshes, (m) => m.parent?.name ?? ""));
+    scene.add(...merged.map((s) => s.mesh));
+    return { scene, meshes, merged };
+  }, [gltfs, files, exact]);
+  const load = useMemo(() => (files.full ? () => new CarLoader().loadAsync(files.full!) : undefined), [files]);
+  const { full, loading } = useDetailLevel(meshes, near, load);
+  useLayoutEffect(() => { for (const m of meshes) if (m.userData.light) wear(m, (full && m.userData.full) || m.userData.light); }, [meshes, full]);
+  // A car with only one version is merged in that version, so it never has to be drawn apart for being full.
+  return { exact, gltfs, scene, meshes, merged, full: full && !!files.full, loading };
 }
 
 function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: string | null; onModel: (m: ModelId) => void }) {
-  const { exact, gltfs, scene, meshes } = useCar(model);
+  const [near, setNear] = useState(false);
+  const { exact, gltfs, scene, meshes, merged, full, loading } = useCar(model, near);
   const bySystem = useMemo(() => groupBySystem(meshes.map((m) => {
     const ancestors: string[] = [];
     m.traverseAncestors((a) => ancestors.push(a.name));
@@ -264,8 +330,6 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
   }, [meshes, bySystem, system]);
   const offsets = useMemo(() => {
     const systemOf = Object.fromEntries(Object.entries(bySystem).flatMap(([id, ns]) => ns.map((n) => [n, id])));
-    // The loader caches the meshes, so they may still sit where an earlier exploded view left them.
-    meshes.forEach((m) => { m.position.copy(m.userData.base ??= m.position.clone()); });
     const centers = Object.fromEntries(shown.map((m) => [m.name, new Box3().setFromObject(m).getCenter(new Vector3()).toArray()]));
     const own = Object.fromEntries(shown.filter((m) => m.userData.out).map((m) => [m.name, m.userData.out as Vec3]));
     // The whole car comes apart in layers (body, engine, chassis); one system on its own spreads out part by part.
@@ -273,96 +337,120 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
       : explodeCar(Object.keys(centers), systemOf, own);
     for (const n of ON_SHELL) if (n in out) out[n] = out.standin_body_shell;
     return out;
-  }, [meshes, shown, bySystem, scene, system]);
+  }, [shown, bySystem, scene, system]);
 
   const [exploded, setExploded] = useState(false);
   const [seeThrough, setSeeThrough] = useState(false);
   const [inside, setInside] = useState(false);
   const goInside = () => { setInside(!inside); setSystem(""); setSelected(null); setExploded(false); setSeeThrough(false); };
+  const pickPart = useCallback((n: string) => { setInside(false); setSelected(n); }, []);
   const pickSystem = (id: string) => { setSystem(id); setInside(false); setSelected(null); setSeeThrough(false); };
   const frame = useMemo(() => (selected ? shown.filter((m) => baseNode(m.name) === baseNode(selected)) : shown), [shown, selected]);
-  const part = selected ? partForNode(selected, vehicle.parts) : undefined;
+  const part = selected ? partForNode(selected, catalog.parts) : undefined;
   const { parts: basisOf } = MODELS[model], basis = selected ? basisOf?.[baseNode(selected)] : undefined;
   const hasBody = shown.some((m) => isBody(m.name)), hasCabin = !!exact || meshes.some((m) => m.name.startsWith("standin_cabin_"));
   const credit = MODELS[model].attribution;
   const stated = exact ? (gltfs[1].asset.extras as Record<string, string> | undefined) : undefined;
 
   return (
-    <main className="v3d">
-      <h1 className="sr-only">3D viewer</h1>
-      <div className="v3d-stage">
-        <div className="v3d-canvas">
-          <Canvas shadows camera={{ position: HOME, fov: FOV }} dpr={[1, 2]} gl={{ toneMapping: NeutralToneMapping }} onPointerMissed={() => setSelected(null)}>
+    <>
+      <Box sx={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
+        <Stage note={loading ? "Loading fine detail" : undefined}>
+          <Canvas frameloop="demand" shadows camera={{ position: HOME, fov: FOV }} dpr={[1, 2]} gl={{ toneMapping: NeutralToneMapping }} onPointerMissed={() => setSelected(null)}>
             <Studio scene={scene} floor={!exploded && !system} />
-            <Model scene={scene} meshes={meshes} shown={shown} offsets={offsets} selected={selected} exploded={exploded} seeThrough={seeThrough} bodyOnly={system === "body"} onSelect={inside ? () => {} : setSelected} />
-            <Controls frame={frame} offsets={offsets} exploded={exploded} inside={inside} pad={selected ? 3 : 1} />
+            <Model scene={scene} meshes={meshes} merged={merged} full={full} shown={shown} offsets={offsets} selected={selected} exploded={exploded} seeThrough={seeThrough} bodyOnly={system === "body"} onSelect={inside ? () => {} : setSelected} />
+            <Controls frame={frame} offsets={offsets} exploded={exploded} inside={inside} pad={selected ? 3 : 1} onNear={setNear} />
           </Canvas>
-        </div>
+        </Stage>
         {credit && (
-          <p className="v3d-credit">
+          <Typography variant="caption" color="textSecondary" sx={{ px: 5, py: 2, borderTop: 1, borderColor: "divider" }}>
             Based on <a href={credit.source}>{credit.title}</a> by {credit.authorUrl ? <a href={credit.authorUrl}>{credit.author}</a> : credit.author},
             licensed under <a href={credit.licenseUrl}>{credit.license}</a>. Changed here: fewer polygons and a compressed file.
-          </p>
+          </Typography>
         )}
         {__LOCAL_CAR__ && stated && (
-          <p className="v3d-credit">
+          <Typography variant="caption" color="textSecondary" sx={{ px: 5, py: 2, borderTop: 1, borderColor: "divider" }}>
             Model file: "{stated.title}" by {withoutUrl(stated.author)}. It states the license {withoutUrl(stated.license)}, which is not verified. Shown on this computer only.
-          </p>
+          </Typography>
         )}
-      </div>
-      <section className="v3d-panel">
+      </Box>
+      <Panel>
         {Object.keys(MODELS).length > 1 && (
-          <div className="v3d-buttons" role="group" aria-label="Model">
-            {Object.keys(MODELS).map((id) => (
-              <button key={id} type="button" aria-pressed={id === model} onClick={() => onModel(id)}>{MODELS[id].label}</button>
-            ))}
-          </div>
+          <ToggleButtonGroup exclusive aria-label="Model" value={model} onChange={(_, id: ModelId | null) => id && onModel(id)}>
+            {Object.keys(MODELS).map((id) => <ToggleButton key={id} value={id}>{MODELS[id].label}</ToggleButton>)}
+          </ToggleButtonGroup>
         )}
         {Object.keys(bySystem).length > 1 && (
-          <label className="v3d-system">
-            Show
-            <select value={system} onChange={(e) => pickSystem(e.target.value)}>
+          <FormControl fullWidth>
+            <InputLabel htmlFor="v3d-system" shrink>Show</InputLabel>
+            <NativeSelect id="v3d-system" value={system} onChange={(e) => pickSystem(e.target.value)} input={<OutlinedInput notched label="Show" />}>
               <option value="">Whole car</option>
-              {vehicle.systems.filter((s) => bySystem[s.id]).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-            </select>
-          </label>
+              {catalog.systems.filter((s) => bySystem[s.id]).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+            </NativeSelect>
+          </FormControl>
         )}
-        <div aria-live="polite">
+        <Box sx={{ display: "grid", gridAutoFlow: "column", gridAutoColumns: "1fr", gap: 2 }}>
+          {hasCabin && <ToggleButton value="inside" selected={inside} onChange={goInside}>Interior</ToggleButton>}
+          {hasBody && <ToggleButton value="through" selected={seeThrough} onChange={() => { setInside(false); setSeeThrough(!seeThrough); }}>See-through</ToggleButton>}
+          <ToggleButton value="exploded" selected={exploded} onChange={() => { setInside(false); setExploded(!exploded); }}>Exploded</ToggleButton>
+        </Box>
+        <Box aria-live="polite" sx={{ display: "grid", gap: 2, "& p": { m: 0, fontSize: 14, lineHeight: "20px", color: "text.secondary" } }}>
           {selected
             ? <>
-              <h2>{part ? <a href={href.part(part.id)}>{label(selected)}</a> : label(selected)}</h2>
+              <Typography variant="h2">{label(selected)}</Typography>
+              {part && <Box sx={{ display: "flex", flexWrap: "wrap", gap: 3, mb: 1, fontSize: 16 }}><FordNumbers list={part.ford_numbers} /></Box>}
               {basisOf && !part && <p>Shown for context. It is not in the parts list.</p>}
               {basisOf && <p>{basis?.sourced ? `Published: ${basis.sourced} The rest of the size and shape is estimated.`
                 : "Size and shape are estimated. No published figures were found."}</p>}
               {basis?.need && <p>To make it exact: {basis.need}</p>}
+              <Box sx={{ display: "flex", gap: 2, mt: 2 }}>
+                {part && <Button variant="contained" href={href.part(part.id)}>Part details</Button>}
+                <Button onClick={() => setSelected(null)}>Clear</Button>
+              </Box>
             </>
             : inside ? <p>Drag to look around.</p>
-            : <p>Drag to turn, pinch or scroll to zoom. {hasBody && !system && !seeThrough && !exploded ? <>Turn on <span className="v3d-term">See-through</span> to tap the parts inside.</> : "Tap a part to see its name."}</p>}
-        </div>
-        <div className="v3d-buttons">
-          {hasCabin && <button type="button" aria-pressed={inside} onClick={goInside}>Interior</button>}
-          {hasBody && <button type="button" aria-pressed={seeThrough} onClick={() => { setInside(false); setSeeThrough(!seeThrough); }}>See-through</button>}
-          <button type="button" aria-pressed={exploded} onClick={() => { setInside(false); setExploded(!exploded); }}>Exploded</button>
-        </div>
-        <details className="sys">
-          <summary>Parts in this model</summary>
-          <ul className="v3d-nodes">
-            {shown.filter((m) => inData(m.name) && baseNode(m.name) === m.name).map((m) => (
-              <li key={m.name}>
-                <button type="button" aria-pressed={m.name === selected} onClick={() => { setInside(false); setSelected(m.name); }}>{label(m.name)}</button>
-              </li>
-            ))}
-          </ul>
-        </details>
-        <p className="v3d-note">{exact ? inside ? "This cabin has no gauges, radio or pedals." : "The parts inside are simple stand-ins. Their shapes and placement are approximate." : MODELS[model].note}</p>
-      </section>
-    </main>
+            : <p>Drag to turn, pinch or scroll to zoom. {hasBody && !system && !seeThrough && !exploded ? "Turn on See-through to tap the parts inside." : "Tap a part to see its name."}</p>}
+        </Box>
+        <PartPicker meshes={shown} selected={selected} onPick={pickPart} />
+        <Typography variant="caption" color="textSecondary">{exact ? inside ? "This cabin has no gauges, radio or pedals." : "The parts inside are simple stand-ins. Their shapes and placement are approximate." : MODELS[model].note}</Typography>
+      </Panel>
+    </>
   );
 }
+
+const Names = styled("ul")(({ theme }) => ({
+  listStyle: "none", margin: 0, padding: 0,
+  "& li": { contentVisibility: "auto", containIntrinsicSize: "auto 36px" },
+  "& button": { width: "100%", minHeight: 36, padding: theme.spacing(2, 3), border: 0, borderRadius: 8, background: "none", font: "inherit", fontSize: 14, lineHeight: "20px", color: "inherit", textAlign: "left", cursor: "pointer" },
+  "& button:hover": { background: theme.palette.action.hover },
+  "& button[aria-pressed=true]": { background: theme.palette.secondary.main },
+  "@media (pointer: coarse)": { "& button": { minHeight: 44 } },
+}));
+
+/** Every named part in view, for finding one that is hard to tap. */
+const PartPicker = memo(function PartPicker({ meshes, selected, onPick }: { meshes: Mesh[]; selected: string | null; onPick: (name: string) => void }) {
+  const names = useMemo(() => meshes.filter((m) => inData(m.name) && baseNode(m.name) === m.name).map((m) => ({ id: m.name, text: label(m.name) })).sort((a, b) => a.text.localeCompare(b.text)), [meshes]);
+  const [open, setOpen] = useState(false);
+  return (
+    <Accordion expanded={open} onChange={(_, e) => setOpen(e)} slotProps={{ transition: { unmountOnExit: true, timeout: 0 } }} sx={{ borderTop: 1, borderColor: "divider" }}>
+      <AccordionSummary expandIcon={<ChevronDown size={18} strokeWidth={1.5} aria-hidden />} sx={{ minHeight: 48 }}>
+        <Typography component="span" sx={{ fontWeight: 500, flex: 1 }}>Parts in view</Typography>
+        <Typography component="span" variant="body2" color="textSecondary" sx={{ lineHeight: "24px", pr: 2 }}>{names.length}</Typography>
+      </AccordionSummary>
+      <AccordionDetails sx={{ mx: -3, pb: 3 }}>
+        <Names>{names.map((n) => <li key={n.id}><button type="button" aria-pressed={n.id === selected} onClick={() => onPick(n.id)}>{n.text}</button></li>)}</Names>
+      </AccordionDetails>
+    </Accordion>
+  );
+});
 
 export default function Viewer() {
   const [preselect, setPreselect] = useState(() => new URLSearchParams(location.hash.split("?")[1]).get("part"));
   const [model, setModel] = useState<ModelId>(() => (preselect && modelForNode(preselect, MODELS)) || "car");
   const pickModel = (m: ModelId) => { setPreselect(null); setModel(m); };
-  return <ModelView key={model} model={model} preselect={preselect} onModel={pickModel} />;
+  return (
+    <Suspense fallback={<><Stage note="Loading the car" busy /><Panel /></>}>
+      <ModelView key={model} model={model} preselect={preselect} onModel={pickModel} />
+    </Suspense>
+  );
 }

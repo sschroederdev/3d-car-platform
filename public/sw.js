@@ -1,5 +1,5 @@
 // Hand-written service worker. Bump VERSION when the shell list or caching rules change; old caches are deleted on activate.
-const VERSION = "v4";
+const VERSION = "v5";
 const CACHE = `crp-${VERSION}`;
 const SHELL = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
 
@@ -8,8 +8,17 @@ const isHtml = (res) => (res.headers.get("Content-Type") || "").includes("text/h
 // Clone before returning: once the page starts reading the response it can no longer be copied.
 const save = (e, key, res) => {
   const copy = res.clone();
-  e.waitUntil(caches.open(CACHE).then((c) => c.put(key, copy)));
+  e.waitUntil(caches.open(CACHE).then((c) => c.put(key, copy).then(() => dropOldModels(c, key))));
 };
+
+// A model file is megabytes and gets a new name whenever the car changes, so only the newest of each is kept.
+const modelName = (url) => (new URL(url, location.origin).pathname.match(/^\/assets\/(.+)-[\w-]{8}\.bin$/) || [])[1];
+async function dropOldModels(cache, key) {
+  const url = typeof key === "string" ? key : key.url, name = modelName(url);
+  if (!name) return;
+  const old = (await cache.keys()).filter((k) => modelName(k.url) === name && k.url !== url);
+  await Promise.all(old.map((k) => cache.delete(k)));
+}
 
 // The first visit loads its files before this worker runs, so install follows the hashed names from index.html itself.
 async function addAssets(cache, text) {
