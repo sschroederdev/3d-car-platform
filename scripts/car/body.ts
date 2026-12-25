@@ -109,7 +109,8 @@ export const DOOR_BOTTOM = 12.3;
 type Line = (t: number) => P3;
 /** A bowed line that stays in one plane, so it can be one station of a loft. */
 const bow = (c: P3, e: P3, k: number): Line => (t) => { const a = Math.abs(t) ** k; return [mix(c[0], e[0], a), mix(c[1], e[1], a), e[2] * t]; };
-export const windshieldBase = bow([39.9, 44.7, 0], [30.9, 42.9, 30.4], 2.4), header = bow([26.7, 58.1, 0], [18.3, 56.9, 25.2], 2.4);
+export const windshieldBase = bow([39.9, 44.7, 0], [30.9, 42.9, 30.4], 2.4);
+export const header = bow([26.7, 58.1, 0], [18.3, 56.9, 25.2], 2.4);
 export const rearBase = bow([-65.5, 43.6, 0], [-47.4, 41.9, 30.4], 3.8);
 export const railY = curve([18.3, 56.8], [0, 56.6], [-15, 56.3], [-30, 56], [-42, 56], [-48.8, 56.2]), railZ = curve([18.3, 25.2], [0, 25.6], [-15, 25.5], [-30, 24.9], [-42, 23.8], [-48.8, 22.5]);
 const roofY = curve([26.7, 58.1], [25, 58.9], [22, 59.9], [18, 60.7], [12, 61.5], [4, 62], [-9, HEIGHT], [-21, 62.1], [-31, 61.65], [-38, 60.95], [-43, 60.1], [-48, 58.85], [-54, 56.2], [-58, 53.9]);
@@ -222,7 +223,38 @@ export const lidWidth = (v: number) => {
   return v < 0.12 ? 1 - 0.26 * turn((0.12 - v) / 0.12) : v > 0.86 ? 1 - 0.3 * turn((v - 0.86) / 0.14) : 1;
 };
 /** Inset pane from base to header. */
-export const windshieldAt = (v: number, t: number): P3 => { const p = between(windshieldBase(t * 0.975), header(t * 0.975), mix(0.02, 0.98, v)), b = 0.7 * Math.sin(Math.PI * v); return [p[0] + b * 0.7, p[1] + b * 0.7, p[2]]; };
+export const windshieldAt = (v: number, t: number): P3 => {
+  // Full in the middle, flat to the opening at the posts, so its side edges run along the posts.
+  const p = between(windshieldBase(t * 0.975), header(t * 0.975), mix(0.02, 0.98, v)), b = 0.7 * Math.sin(Math.PI * v) * (1 - t ** 6);
+  return [p[0] + b * 0.7, p[1] + b * 0.7, p[2]];
+};
+/** The windshield opening itself, v from the base (0) to the header (1). */
+export const windshieldOpening = (v: number, t: number): P3 => between(windshieldBase(t), header(t), v);
+/** Corner radius of the windshield opening, about 4 in, as shares of its height (v) and of its width (s = (t + 1) / 2). The glass corners are
+ * 0.6 in less. Estimated from photos. */
+export const WS_CORNER: P2 = [4 / 18.8, 4 / 56], WS_GLASS_CORNER: P2 = [3.4 / 18, 3.4 / 54.6];
+/** Closed loop in (v, t) around a unit parameter square with elliptic quarter turns of radius r (in v and in s = (t + 1) / 2) at its corners,
+ * sampled evenly: along v = 0 with t rising, then t = 1, v = 1 and t = -1. */
+export function roundLoop(r: P2, n: number): P2[] {
+  const [rv, rs] = r, centers: P2[] = [[rv, 1 - rs], [1 - rv, 1 - rs], [1 - rv, rs], [rv, rs]], start = [Math.PI, Math.PI / 2, 0, -Math.PI / 2];
+  const at = (c: P2, q: number): P2 => [c[0] + Math.cos(q) * rv, c[1] + Math.sin(q) * rs];
+  const pieces: ((u: number) => P2)[] = [], lens: number[] = [];
+  centers.forEach((c, k) => {
+    const a = at(centers[(k + 3) % 4], start[k]), b = at(c, start[k]);
+    pieces.push((u) => [mix(a[0], b[0], u), mix(a[1], b[1], u)]); lens.push(Math.hypot(b[0] - a[0], b[1] - a[1]));
+    pieces.push((u) => at(c, start[k] - (u * Math.PI) / 2)); lens.push((Math.PI / 4) * (rv + rs));
+  });
+  const total = lens.reduce((x, y) => x + y), loop: P2[] = [];
+  for (let i = 0; i < n; i++) {
+    let d = (i / n) * total, k = 0;
+    while (d > lens[k] && k < lens.length - 1) d -= lens[k++];
+    const [v, q] = pieces[k](Math.min(1, d / lens[k]));
+    loop.push([v, 2 * q - 1]);
+  }
+  return loop;
+}
+/** Half the width in t of a rounded parameter square at height v. */
+export const roundHalf = (r: P2, v: number) => { const [rv, rs] = r, d = Math.max(0, rv - Math.min(v, 1 - v)) / rv; return 1 - 2 * rs * (1 - Math.sqrt(Math.max(0, 1 - d * d))); };
 
 /** Rear window glass: v from the top (0) to the base (1), t across. Its edge is rearTop, glassEdge and rearBase exactly: one line that the pane
  * runs out to, the seal is centered on and the roof ends on. Between them it is a straight blend, a little full in the middle. */
@@ -245,7 +277,6 @@ function panels() {
   part(s, "standin_body_trunk_lid", "paint", [-14, 30, 0], painted("bodyTrunkLid"), { sourced: "The opening under it is 50.1 in wide at the top and 44.0 in at the bottom.", need: "Length of the lid over the curve, and its width at the widest point.", value: 3 });
   part(s, "standin_body_rear_panel", "paint", [-14, 6, 0], painted("bodyRearPanel"), { need: "Height of the lower edge of the trunk lid above the ground.", value: 3 });
 
-  part(s, "standin_body_windshield", "glass", [20, 18, 0], solid("bodyWindshield"), { sourced: "56.0 in wide and 44 degrees from upright, one piece." });
   part(s, "standin_body_rear_window", "glass", [-20, 18, 0], solid("bodyRearWindow", "blender"), { sourced: "56.9 in wide and 43 degrees from upright, as published." });
   bothSides(s, "standin_body_vent_glass", "glass", [8, 0, 40], solid("bodyVentGlass"));
   bothSides(s, "standin_body_door_glass", "glass", [0, 6, 44], solid("bodyDoorGlass"));

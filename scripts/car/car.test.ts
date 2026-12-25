@@ -2,7 +2,7 @@ import { Box3, Color, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Triangle, 
 import { expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import models from "../../src/three/models.json";
-import { body, doorFront, doorRear, glassZ, mix, range, rearGlassAt, ventOutline, windshieldAt } from "./body";
+import { body, doorFront, doorRear, glassZ, mix, range, rearGlassAt, ventOutline, windshieldAt, roundLoop, WS_GLASS_CORNER } from "./body";
 import { rearSealLine, trim } from "./body-trim";
 import { cabin } from "./cabin";
 import { EXTERIOR } from "./colors";
@@ -77,14 +77,10 @@ it("seats both faces of the side glass in the roof rail seals", () => {
 });
 
 it("keeps the windshield seal in contact with all four pane edges", () => {
-  for (const u of range(0, 1, 24)) {
-    for (const side of [-1, 1]) {
-      for (const [x, y, z] of [windshieldAt(u, side), windshieldAt((side + 1) / 2, 2 * u - 1)]) {
-        const crossings = hits(["body_windshield_seal_hardtop"], [x + 2, y, z], [-1, 0, 0]);
-        expect(crossings.some(h => h.distance < 2)).toBe(true);
-        expect(crossings.some(h => h.distance > 2)).toBe(true);
-      }
-    }
+  for (const [v, t] of roundLoop(WS_GLASS_CORNER, 96)) {
+    const [x, y, z] = windshieldAt(v, t), crossings = hits(["body_windshield_seal_hardtop"], [x + 2, y, z], [-1, 0, 0]);
+    expect(crossings.some(h => h.distance < 2)).toBe(true);
+    expect(crossings.some(h => h.distance > 2)).toBe(true);
   }
 });
 

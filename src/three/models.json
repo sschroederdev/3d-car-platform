@@ -443,7 +443,6 @@
       "standin_body_roof_post",
       "standin_body_trunk_lid",
       "standin_body_rear_panel",
-      "standin_body_windshield",
       "standin_body_rear_window",
       "standin_body_vent_glass__rh",
       "standin_body_vent_glass",
@@ -492,6 +491,8 @@
       "body_fender_emblem_v8",
       "body_trunk_emblem",
       "standin_body_rear_window_seal",
+      "standin_body_windshield",
+      "standin_body_windshield_corners",
       "body_windshield_seal_hardtop",
       "body_cowl_lace",
       "body_roof_rail_seal_hardtop__rh",
@@ -1298,9 +1299,6 @@
         "need": "Height of the lower edge of the trunk lid above the ground.",
         "value": 3
       },
-      "standin_body_windshield": {
-        "sourced": "56.0 in wide and 44 degrees from upright, one piece. Ford gives this for the Customline sedan, so a Crestline may differ."
-      },
       "standin_body_rear_window": {
         "sourced": "56.9 in wide and 43 degrees from upright, as published. Ford gives this for the Customline sedan, so a Crestline may differ."
       },
@@ -1387,6 +1385,13 @@
       "standin_body_rear_window_seal": {
         "need": "Cross section of the rear window seal.",
         "value": 2
+      },
+      "standin_body_windshield": {
+        "sourced": "56.0 in wide and 44 degrees from upright, one piece. Ford gives this for the Customline sedan, so a Crestline may differ."
+      },
+      "standin_body_windshield_corners": {
+        "need": "Photo of a lower corner of the windshield opening.",
+        "value": 3
       },
       "body_windshield_seal_hardtop": {
         "sourced": "Fits the 56.0 in wide glass. Ford gives this for the Customline sedan, so a Crestline may differ.",

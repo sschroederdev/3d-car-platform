@@ -1,7 +1,7 @@
 ﻿// SolidCraft designs for the body shell. Every panel is sheet metal with real thickness, lofted through stations of the master surface in
 // ../body.ts and cut along the panel gaps read off photos. Sizes without a source there are estimates.
 import { C } from "../kit";
-import { DARK, DOOR_BOTTOM, FRONT_OPENING, HEADLAMP, INNER_MARK, NOSE_R, NOSE_X, PAINT_MARK as PAINT, REAR_OPENING, TAILLAMP, TAILLAMP_R, TAIL_R, YS_STEP, between, curve, doorFront, doorRear, firewallX, floorAt, glassZ, grilleTop, hoodAt, innerY, innerZ, lidAt, lidWidth, lower, mix, noseX, quarterGlassEdge, railY, range, rearBase, section, sideZ, ventOutline, windshieldAt, windshieldBase } from "../body";
+import { DARK, DOOR_BOTTOM, FRONT_OPENING, HEADLAMP, INNER_MARK, NOSE_R, NOSE_X, PAINT_MARK as PAINT, REAR_OPENING, TAILLAMP, TAILLAMP_R, TAIL_R, YS_STEP, between, curve, doorFront, doorRear, firewallX, floorAt, glassZ, grilleTop, hoodAt, innerY, innerZ, lidAt, lidWidth, lower, mix, noseX, quarterGlassEdge, railY, range, rearBase, section, sideZ, ventOutline, windshieldBase } from "../body";
 import { WHEEL_Y, XF, XR } from "../layout";
 import { Design, arc, at, dir, mm, type P2, type P3 } from "./sc";
 
@@ -368,11 +368,6 @@ function wheelhouse() {
 
 // ---- glass ----
 const GLASS = 0.22;
-function windshield() {
-  const d = new Body(0.4);
-  rows(d, "Glass", C.glass, windshieldAt, range(0, 1, 8), WIDE, GLASS);
-  return d;
-}
 /** Flat side glass in its leaning plane. Points are (x, height). */
 function pane(name: string, pts: P2[][]) {
   const d = new Body(0.4), v = unit([0, 14.6, -5.5]), o: P3 = [0, 42, glassZ(42) - 0.1];
@@ -385,7 +380,6 @@ const under = (x: number): P2 => [x, railY(x) - 0.7], quarterEdge = range(0.06, 
 
 export const bodyParts: Record<string, () => Design> = {
   bodyFender: fender, bodyDoor: doorPanel, bodyQuarter: quarter, bodyHood: hood, bodyFrontPanel: frontPanel, bodyGrilleOpening: grilleOpening, bodyCowl: cowl, bodyDoorOpening: doorOpening, bodyFloor: floor, bodyFirewall: firewall, bodyInnerFender: innerFender, bodyRadiatorSupport: radiatorSupport, bodyWheelhouse: wheelhouse, bodyTrunkLid: trunkLid, bodyRearPanel: rearPanel,
-  bodyWindshield: windshield,
   bodyVentGlass: () => pane("Vent", join(...ventOutline, ventOutline[0])),
   bodyDoorGlass: () => pane("Door", join([-16.2, 41], [10.8, 41], under(10.8), under(-3), under(-15.05), [-16.2, 41])),
   bodyQuarterGlass: () => pane("Quarter", [...join([-36.7, 41], [-16.6, 41], [-15.6, quarterEdge[0][1]], quarterEdge[0]), quarterEdge, [quarterEdge[10], [-36.7, 41]]]),

@@ -2,8 +2,9 @@
 // have to follow the body are swept here along the surfaces body.ts exports, and loose pieces are set down on its panels, so they move with it.
 // Widths, bumper heights and overhangs are from Ford's 1954 sheet. The rest is estimated from photos. None of it comes from another 3D model.
 import * as THREE from "three";
+import { EXTERIOR } from "./colors";
 import { C, bothSides, box, cyl, beam, deg, entries, flip, fuse, ink, lathe, mirror, move, notModeled, part, pipe, skin, soft, solid, spring, turn, v3, type Geo, type P2, type P3 } from "./kit";
-import { DARK, FRONT_OPENING, REAR_OPENING, between, bottom, curve, doorFront, doorRear, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, mix, noseX, onSide, quarterGlassEdge, railY, railZ, range, rearBase, rearGlassAt, rearTop, sideZ, ventOutline, windowRear, windshieldAt, windshieldBase } from "./body";
+import { DARK, FRONT_OPENING, REAR_OPENING, between, bottom, curve, doorFront, doorRear, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, mix, noseX, onSide, quarterGlassEdge, railY, railZ, range, rearBase, rearGlassAt, rearTop, sideZ, ventOutline, windowRear, windshieldAt, windshieldBase, windshieldOpening, roundLoop, roundHalf, WS_CORNER, WS_GLASS_CORNER } from "./body";
 
 const s = "body";
 /** Grille lamps, from photos: center of the right parking lamp at the front edge of its ring, and the front of the ring in the middle. */
@@ -165,12 +166,7 @@ function brightwork() {
   bothSides(s, "standin_body_window_trim", "chrome", [0, 14, 30], ink(C.chrome, ...frames), { need: "Photo of the molding at the foot of the rear roof post, and the height of the belt molding.", value: 2 });
   part(s, "standin_body_belt_script", "chrome", [0, 14, -34], ink(C.chrome, ...tiny(-1)), { need: "Length of the small Victoria script on the door belt and its distance from the door edge.", value: 3 });
   part(s, "standin_body_belt_script__rh", "chrome", [0, 14, 34], ink(C.chrome, ...tiny(1)));
-  const fine = range(-1, 1, 60), glass = (low: (t: number) => P3, high: (t: number) => P3, at: "low" | "high", profile: P2[], out: 1 | -1, a = fine) => sweep(a.map((t) => (at === "low" ? low : high)(t)), (i) => {
-    const t = a[i], up = v3(high(t)).sub(v3(low(t))), e = 0.02, line = at === "low" ? low : high, d = v3(line(Math.min(1.05, t + e))).sub(v3(line(Math.max(-1.05, t - e)))), n = d.cross(up).normalize();
-    return (n.x * out < 0 ? n.negate() : n).toArray() as unknown as P3;
-  }, profile);
-  const step: P2[] = [[-0.45, -0.1], [-0.45, 0.12], [-0.36, 0.24], [-0.2, 0.32], [0, 0.34], [0.2, 0.3], [0.36, 0.2], [0.45, 0.06], [0.45, -0.1]];
-  part(s, "standin_body_glass_trim", "chrome", [0, 26, 0], [ink(C.chrome, glass(windshieldBase, header, "low", step, 1, range(-1.035, 1.035, 60)), glass(windshieldBase, header, "high", step, 1), molding(across.map((t) => revealRow(t * T0)), [-1, 0.5, 0])), solid("rearMolding", "blender")]);
+  part(s, "standin_body_glass_trim", "chrome", [0, 26, 0], [ink(C.chrome, gasket(windshieldOpening, WINDSHIELD_REVEAL, [0, 40, 0], WS_CORNER), molding(across.map((t) => revealRow(t * T0)), [-1, 0.5, 0])), solid("rearMolding", "blender")]);
 
   grille();
   // Bumpers, with their guards. The rear ones are drawn facing forward and turned around.
@@ -268,27 +264,11 @@ function sunk(f: (v: number, t: number) => P3, v: number, t: number, depth: numb
   return p.addScaledVector(n, -depth).toArray() as unknown as P3;
 }
 
-/** Rubber gasket around a pane f(v, t): a closed cross section swept along the pane's edge. Each point of `profile` is (out, up) in inches: `out`
- * runs away from the glass in its own plane (negative lies over the glass), `up` along the outward normal of the glass (0 is its outer face).
- * The edge is taken around the pane's parameter square with the corners rounded by `corner` (a share of the side), so the rubber turns each
- * corner on a radius instead of a point, and `inside` is any point in the car, to tell outward from inward. */
-function gasket(f: (v: number, t: number) => P3, profile: P2[], inside: P3, corner = 0.035, n = 900) {
-  // The loop in (v, s = (t + 1) / 2): a unit square with quarter circles of radius `corner` at its corners, sampled evenly along its length.
-  // It runs along v = 0 with t rising, then t = 1, v = 1 and t = -1, the way beadLine does.
-  const r = corner, centers: P2[] = [[r, 1 - r], [1 - r, 1 - r], [1 - r, r], [r, r]], start = [Math.PI, Math.PI / 2, 0, -Math.PI / 2];
-  const pieces: ((u: number) => P2)[] = [], lens: number[] = [];
-  centers.forEach((c, k) => {
-    const a = centers[(k + 3) % 4], dir: P2 = [c[0] - a[0], c[1] - a[1]], off: P2 = [Math.cos(start[k]) * r, Math.sin(start[k]) * r];
-    pieces.push((u) => [a[0] + off[0] + dir[0] * u, a[1] + off[1] + dir[1] * u]); lens.push(Math.hypot(...dir));
-    pieces.push((u) => { const q = start[k] - u * Math.PI / 2; return [c[0] + Math.cos(q) * r, c[1] + Math.sin(q) * r]; }); lens.push(r * Math.PI / 2);
-  });
-  const total = lens.reduce((x, y) => x + y), loop: P2[] = [];
-  for (let i = 0; i < n; i++) {
-    let d = (i / n) * total, k = 0;
-    while (d > lens[k]) d -= lens[k++];
-    const [v, q] = pieces[k](d / lens[k]);
-    loop.push([v, 2 * q - 1]);
-  }
+/** A cross section swept around the edge of a pane f(v, t): rubber or a molding. Each point of `profile` is (out, up) in inches: `out` runs away
+ * from the glass in its own plane (negative lies over the glass), `up` along the outward normal of the glass (0 is its outer face). The edge is
+ * taken around the pane's parameter square with rounded corners (roundLoop), and `inside` is any point in the car, to tell outward from inward. */
+function gasket(f: (v: number, t: number) => P3, profile: P2[], inside: P3, corner: P2, n = 900) {
+  const loop = roundLoop(corner, n);
   const at = (v: number, t: number) => v3(f(Math.min(1, Math.max(0, v)), Math.min(1, Math.max(-1, t))));
   const mid = v3(inside), e = 1e-3, rows = loop.map(([v, t], i) => {
     const p = at(v, t), [nv, nt] = loop[(i + 1) % loop.length], [pv, pt] = loop[(i - 1 + loop.length) % loop.length];
@@ -301,16 +281,43 @@ function gasket(f: (v: number, t: number) => P3, profile: P2[], inside: P3, corn
   });
   return soft(skin([...rows, rows[0]], true));
 }
-/** Cross section of the windshield rubber: a thin lip over the glass, a low rounded crown, and a flange out to the opening, with its body hidden
- * behind the glass. Estimated: the shop manual drawing of the section has not been found yet. */
-const WINDSHIELD_RUBBER: P2[] = [[-0.32, 0.005], [-0.22, 0.07], [-0.05, 0.13], [0.2, 0.15], [0.45, 0.12], [0.68, 0.06], [0.84, -0.02], [0.84, -0.45], [0.3, -0.62], [-0.32, -0.3], [-0.36, -0.1]];
-function windshieldSeal() {
-  return ink(C.rubber, gasket(windshieldAt, WINDSHIELD_RUBBER, [0, 40, 0]));
+/** A pane of glass of thickness `thick` over a rounded parameter square of f(v, t), its outer face on f, its edge a closed wall. */
+function roundedPane(f: (v: number, t: number) => P3, corner: P2, thick: number, inside: P3) {
+  const vs = [...range(0, corner[0], 16), ...range(corner[0], 1 - corner[0], 24).slice(1, -1), ...range(1 - corner[0], 1, 16)], cols = 120;
+  const mid = v3(inside), e = 1e-3, inward = (v: number, t: number) => {
+    const n = v3(f(Math.min(1, v + e), t)).sub(v3(f(Math.max(0, v - e), t))).cross(v3(f(v, Math.min(1, t + e))).sub(v3(f(v, Math.max(-1, t - e))))).normalize();
+    return n.dot(v3(f(v, t)).sub(mid)) > 0 ? n.negate() : n;
+  };
+  const grid = vs.map((v) => { const w = roundHalf(corner, v); return range(-w, w, cols).map((t): [number, number] => [v, t]); });
+  const face = grid.map((r) => r.map(([v, t]) => f(v, t))), back = grid.map((r) => r.map(([v, t]) => v3(f(v, t)).addScaledVector(inward(v, t), thick).toArray() as unknown as P3));
+  const ring = (g: P3[][]) => [...g.map((r) => r[0]).reverse(), ...g[0].slice(1), ...g.slice(1).map((r) => r[r.length - 1]), ...g[g.length - 1].slice(0, -1).reverse()];
+  const a = ring(face), b = ring(back);
+  return fuse([skin(face), flip(skin(back)), skin([[...a, a[0]], [...b, b[0]]])]);
 }
+/** Cross section of the windshield rubber, all of it under the reveal molding. Estimated: the shop manual drawing has not been found yet. */
+const WINDSHIELD_RUBBER: P2[] = [[-0.18, 0.005], [-0.1, 0.06], [0.1, 0.1], [0.45, 0.08], [0.7, 0.02], [0.8, -0.05], [0.8, -0.45], [0.3, -0.6], [-0.2, -0.3], [-0.22, -0.1]];
+/** Cross section of the stainless reveal molding around the windshield, centered on the opening: it reaches in over the edge of the glass and
+ * out onto the body, crowned. Estimated from photos. */
+const WINDSHIELD_REVEAL: P2[] = [[-0.85, -0.02], [-0.85, 0.1], [-0.72, 0.24], [-0.45, 0.33], [-0.1, 0.34], [0.15, 0.26], [0.3, 0.12], [0.34, -0.02], [0.34, -0.2], [-0.85, -0.2]];
+/** Sheet metal filling the four corners of the windshield opening outside its rounded outline, under the molding: the body opening is square at
+ * the corners, so without it the cabin would show past the round. */
+function windshieldCorners() {
+  const [rv, rs] = WS_CORNER, loop = roundLoop([rv * 0.98, rs * 0.98], 900), mid = v3([0, 40, 0]);
+  const outer = loop.map(([v, t]): P2 => {
+    const q = (t + 1) / 2, cv = v < rv ? 0 : v > 1 - rv ? 1 : -1, cs = q < rs ? 0 : q > 1 - rs ? 1 : -1;
+    return cv >= 0 && cs >= 0 ? [cv, cs * 2 - 1] : [v, t];
+  });
+  const sheet = (lift: number) => [loop, outer].map((l) => l.map(([v, t]) => { const p = v3(windshieldOpening(v, t)), n = p.clone().sub(mid).normalize(); return p.addScaledVector(n, lift).toArray() as unknown as P3; }));
+  const close = (r: P3[][]) => r.map((l) => [...l, l[0]]), a = skin(close(sheet(-0.05)), false), b = flip(skin(close(sheet(-0.12)), false));
+  return fuse([a, b]);
+}
+const windshieldSeal = () => ink(C.rubber, gasket(windshieldAt, WINDSHIELD_RUBBER, [0, 40, 0], WS_GLASS_CORNER));
 
 function seals() {
   part(s, "standin_body_rear_window_seal", "rubber", [-20, 18, 0], solid("rearSeal", "blender"), { need: "Cross section of the rear window seal.", value: 2 });
   const rope = (p: P3[], r: number, n = p.length * 3) => ink(C.rubber, pipe(p, r, n, 7));
+  part(s, "standin_body_windshield", "glass", [20, 18, 0], ink(C.glass, roundedPane(windshieldAt, WS_GLASS_CORNER, 0.22, [0, 40, 0])), { sourced: "56.0 in wide and 44 degrees from upright, one piece." });
+  part(s, "standin_body_windshield_corners", "paint", [16, 22, 0], ink(EXTERIOR, windshieldCorners()), { need: "Photo of a lower corner of the windshield opening.", value: 3 });
   part(s, "body_windshield_seal_hardtop", "rubber", [12, 24, 0], windshieldSeal(), { sourced: "Fits the 56.0 in wide glass.", need: "Length around the windshield opening.", value: 2 });
   part(s, "body_cowl_lace", "felt", [4, 26, 0], ink(0x2b2621, pipe(range(-0.95, 0.95, 18).map((t): P3 => { const [x, y, z] = hoodAt(0, t); return [x + 0.4, y - 0.42, z]; }), 0.2, 60, 6)), { need: "Width of the lace.", value: 3 });
   // Follow the inclined glass plane from the vent to the foot of the rear post.

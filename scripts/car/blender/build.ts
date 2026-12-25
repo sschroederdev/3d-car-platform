@@ -7,7 +7,7 @@ import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { PAINT_MARK, ROOF_MARK, angleOf, arcAt, between, cabinPoint, glassEdge, header, mix, range, rearArc, rearGlassAt, roofOver, solve, windowAt, windowRear, ARC_END, FOOT_ANGLE, AXIS, cabinReach } from "../body";
+import { PAINT_MARK, ROOF_MARK, angleOf, arcAt, between, cabinPoint, glassEdge, header, mix, range, rearArc, rearGlassAt, solve, windowAt, windowRear, ARC_END, FOOT_ANGLE, AXIS, cabinReach } from "../body";
 import { GUTTER_OFF, REAR_SEAL_RADIUS, REAR_SEAL_SINK, quarterGutter, rearSealLine } from "../body-trim";
 import { C, type P2, type P3 } from "../kit";
 
@@ -23,10 +23,18 @@ const RAIL = 57.6, angles = range(0, RAIL, 160), low = range(RAIL, FOOT_ANGLE - 
 const front = (a: number) => header(solve((t) => angleOf(header(t)), a, 0, 1))[0];
 const back = range(0, 1, 120).map((t) => 1 - (1 - t) ** 1.25), fore = range(0, 1, 60);
 const rearRow = (a: number) => { const x0 = Math.min(split, windowAt(a)[0]), x1 = arcAt(a)[0]; return back.map((t) => cabinPoint(mix(x0, x1, t), a)); };
-const roofFront = whole(angles.map((a) => fore.map((t) => cabinPoint(mix(front(a), split, t), a)))), roofRear = whole([...angles, ...low].map(rearRow));
+/** The roof is flatter across than the windshield header, which bows down toward the posts, so near the front it is let down to meet the header:
+ * by the whole step at the header, easing out to nothing 9 in back (no change of slope where it ends). */
+const BLEND = 9;
+const lowered = (x: number, a: number): P3 => {
+  const p = cabinPoint(x, a), h = header(solve((t) => angleOf(header(t)), a, 0, 1)), r = (q: P3) => Math.hypot(q[1] - AXIS, q[2]);
+  const step = r(cabinPoint(h[0], a)) - r(h) + 0.03, k = Math.max(0, 1 - (h[0] - x) / BLEND), w = k * k * k * (10 - 15 * k + 6 * k * k), s = (r(p) - step * w) / r(p);
+  return [p[0], AXIS + (p[1] - AXIS) * s, p[2] * s];
+};
+const roofFront = whole(angles.map((a) => fore.map((t) => lowered(mix(front(a), split, t), a)))), roofRear = whole([...angles, ...low].map(rearRow));
 /** A narrow strip of sheet off an edge. */
 const strip = (line: P3[], to: (p: P3, i: number) => P3) => [line, line.map(to)];
-const brow = range(-1, 1, 80).map((t) => ({ h: header(t), y: roofOver(header(t)[0], header(t)[2] * 0.999) - 0.03 }));
+const brow = range(-1, 1, 80).map((t) => ({ h: header(t), y: header(t)[1] - 0.03 }));
 const rail = range(18.2, -15.4, 24).map((x): P3 => { const r = (RAIL * Math.PI) / 180, q = cabinReach(x, RAIL); return [x, AXIS + q * Math.cos(r) + 0.02, q * Math.sin(r)]; }), under = (p: P3): P3 => add(p, unit([0, -0.2, Math.sign(p[2])]), 0.42);
 
 // ---- glass: closer together toward the corners, where its edge turns fastest ----
