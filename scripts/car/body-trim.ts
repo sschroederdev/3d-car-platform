@@ -305,7 +305,8 @@ function windshieldCorners() {
   const [rv, rs] = WS_CORNER, loop = roundLoop([rv * 0.98, rs * 0.98], 900), mid = v3([0, 40, 0]);
   const outer = loop.map(([v, t]): P2 => {
     const q = (t + 1) / 2, cv = v < rv ? 0 : v > 1 - rv ? 1 : -1, cs = q < rs ? 0 : q > 1 - rs ? 1 : -1;
-    return cv >= 0 && cs >= 0 ? [cv, cs * 2 - 1] : [v, t];
+    // At the two lower corners it reaches on down past the base, to the cowl, which falls away below the opening toward the posts.
+    return cv >= 0 && cs >= 0 ? [cv === 0 ? -0.07 : cv, cs * 2 - 1] : [v, t];
   });
   const sheet = (lift: number) => [loop, outer].map((l) => l.map(([v, t]) => { const p = v3(windshieldOpening(v, t)), n = p.clone().sub(mid).normalize(); return p.addScaledVector(n, lift).toArray() as unknown as P3; }));
   const close = (r: P3[][]) => r.map((l) => [...l, l[0]]), a = skin(close(sheet(-0.05)), false), b = flip(skin(close(sheet(-0.12)), false));
