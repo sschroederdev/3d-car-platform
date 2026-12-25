@@ -57,4 +57,4 @@ Sources: Ford 7098-54, the 1954 shop manual supplement (`research/sources/`; pag
 | Number of hold-down nuts, drawn as three | The carburetor base from both sides |
 | Number of valve plate screws in the pump, drawn as two. Which way round the valves sit | The underside of the pump cover, only if the pump is ever apart |
 | Seal round the diaphragm rod | The pump body with the diaphragm out |
-| The pump's mounting face touches a front cover bolt and the front engine mount | The pump and the left front engine mount from the side |
+| The pump's mounting face touches a front cover bolt | The pump from the left front, low down, with the edge of the front cover in view |

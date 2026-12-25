@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 739 parts in the list, 372 have a shape in the 3D model and 367 do not. 69 of the shapes are built to at least one published size. 235 follow a published description, with an estimated size. 68 are estimated from the parts around them. No shape is exact in every detail.
+Of 740 parts in the list, 373 have a shape in the 3D model and 367 do not. 70 of the shapes are built to at least one published size. 235 follow a published description, with an estimated size. 68 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -18,15 +18,16 @@ Five sets of photos settle the most:
 |---|---|
 | Rocker arm covers, 239 V8 | Length, width and height of a rocker cover. |
 | Intake manifold, 239 V8 | Photo from above with the air cleaner off. |
-| Crankshaft pulley, 239 V8 | Outside diameter of the crank, fan and generator pulleys. |
+| Oil dipstick and tube, 239 V8 | Photo of the right front of the engine from the side, following the dipstick tube down to where it enters. |
+| Crankshaft pulley, 239 V8 | Outside diameter of the crank, fan and generator pulleys. How many openings the crank pulley has: three are drawn, the pictures show parts of two. |
 | Oil pump, 239 V8 | Photo of the lower left side of the engine with the pump and filter in view. |
-| Front engine mounts, V8 | Distance from the front crossmember to the crank pulley, and the size of the rubber. |
+| Front engine mounts, V8 | Side photo of one front mount on the frame. Distance from the front crossmember to the crank pulley, and the size of the rubber. |
 | Carburetor main body, 239 V8 | Photos of the carburetor from the left, the front and above with the air cleaner off. The left side is the one the manual does not show. |
 | Carburetor air horn, 239 V8 | Photos of the carburetor from the front, the left and above with the air cleaner off, and the height from its base to the top of the horn. |
-| Air cleaner | Diameter and height, and whether the car has the dry or the oil bath type. |
+| Air cleaner | Diameter and height, and the gap between its lid and the hood. In the manual's picture the can is about 0.4 in taller than drawn, which would touch the hood where the engine now sits. |
 | Fuel pump body, 239 V8 | Photo of the pump from the front with a ruler, and one of the mounting face with the pump off. |
 | Fuel pump cover, 239 V8 | Photo of the pump from above, with both fuel lines in view. |
-| Gas tank | Where the filler neck leaves the tank, and how far the tank sits behind the axle. |
+| Gas tank | How far the tank sits behind the axle. |
 | Fuel line, tank to fuel pump | Photos from underneath of the line along the left rail, where it leaves the tank and where it meets the pump, and the outside diameter of the tube. |
 | Radiator | Height, width and thickness of the core, and the distance from core to fan. |
 | Water pump, 239 V8 | Photo of the front of the engine with the fan off, and the distance between pump shaft and crankshaft. |
@@ -67,10 +68,12 @@ Five sets of photos settle the most:
 | Exhaust manifold bolts, 239 V8 | Photo of each exhaust manifold: how many bolts, and where. Two to a port is an estimate, and sellers list 14 for the engine. |
 | Intake manifold bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are: photo from above with the air cleaner off. |
 | Crankcase breather screen, Y-block | Where it sits on this engine, and its diameter. |
+| Oil filler cap (not in the parts list) | Diameter and height of the cap. |
 | Cylinder front cover bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are, and where: photo of the front of the engine from low down. |
+| Oil pan (not in the parts list) | Depth of the pan at the front and at the rear, and its width. |
 | Oil pan gasket, 239 V8 | Length and width of the pan's edge. |
-| Oil pan to cylinder block bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are: 20 is an estimate from the figure. Photo of the pan from below. |
-| Oil pan drain plug and gasket, 239 V8 | Where the plug sits in the pan, and its size. |
+| Oil pan to cylinder block bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are: 22 is an estimate from the figure. Photo of the pan from below. |
+| Oil pan drain plug and gasket, 239 V8 | How high the plug sits in the pan, and its size. |
 | Oil pump inlet tube and O-ring seal, 239 V8 | Outside diameter of the tube. |
 | Spin-on oil filter adapter kit | Whether this car has the canister or a spin-on adapter, and its diameter. |
 | Oil filter, 239 V8 | Diameter and length of the oil filter can. |
@@ -143,6 +146,7 @@ Five sets of photos settle the most:
 | Quarter panel (not in the parts list) | Length from the door gap to the tail lamp, and height of the wheel opening. |
 | Hood (not in the parts list) | Length of the hood along the center, and its width at the back and at the nose. |
 | Front panel (not in the parts list) | Height of the grille opening at the center and at the ends. |
+| Radiator panel (not in the parts list) | Height of its rear and front edges, and photos of it from above and from below. |
 | Side trim (not in the parts list) | Height of the molding on the door and at the tail lamp, and a straight-on photo of the wedge behind the door and of the stone shield. |
 | Window trim (not in the parts list) | Photo of the molding at the foot of the rear roof post, and the height of the belt molding. |
 | Front bumper (not in the parts list) | Height of the bumper face and distance between the guards. |
@@ -352,7 +356,7 @@ Five sets of photos settle the most:
 | Interior light fuse | Rating and length printed on the fuse. |
 | Trunk lid (not in the parts list) | Length of the lid over the curve, and its width at the widest point. |
 | Rear panel (not in the parts list) | Height of the lower edge of the trunk lid above the ground. |
-| Floor (not in the parts list) | Height of the floor above the ground at the front seat, and width and height of the tunnel there. |
+| Floor (not in the parts list) | Height of the floor above the ground at the front seat, and width and height of the tunnel there. Depth of the well on the right of the trunk floor. |
 | Inner fender (not in the parts list) | Photo into the front wheel opening with the wheel off, to see the shape of the inner fender. |
 | Belt script (not in the parts list) | Length of the small Victoria script on the door belt and its distance from the door edge. |
 | Plate (not in the parts list) | Photo of the plate bracket. |
@@ -380,7 +384,7 @@ Five sets of photos settle the most:
 | Trunk lid seal | Length around the lid. |
 | Fender skirt rubber seal | Whether your car has fender skirts. The seal sits where one would close the opening. |
 | Seat frame (not in the parts list) | Height of the painted skirt under the front seat, and its length. |
-| Panel knobs (not in the parts list) | Photo of the knobs with their lettering, and the distance between them. What each knob does was partly guessed. |
+| Panel knobs (not in the parts list) | Photo of the two knobs under the bright strip with their lettering, and the distance between all six. |
 | Radio (not in the parts list) | Distance between the two radio knobs. |
 | Clock (not in the parts list) | Width and height of the clock. |
 | Glove box (not in the parts list) | Width and height of the glove box door. |
@@ -412,7 +416,6 @@ Five sets of photos settle the most:
 | The sides of the rear seat go into the trim beside it | One end of the rear seat, where the cushion and back meet the side trim and the arm rest. |
 | The back of the speedometer housing and its lamp shield cut through the dash panel | Behind the dash, looking up at the back of the speedometer. Photos from the seat show only its face. |
 | The mounting face of the fuel pump touches a bolt of the front cover | The fuel pump from the left front, low down, with the edge of the front cover and its bolts in view. |
-| The lower tip of the fuel pump's mounting face touches the top of the left front engine mount | The left front engine mount from the side, with the fuel pump above it in view. |
 
 ## Parts without a shape
 | Part | Why |

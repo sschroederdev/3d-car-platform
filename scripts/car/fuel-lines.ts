@@ -19,20 +19,23 @@ export const PUMP_IN = from(PUMP_AT, FRONT_PORT), PUMP_OUT = from(PUMP_AT, SIDE_
 export const CARB_IN = from(CARB_AT, INLET);
 const off = (p: P3, d: P3, k: number): P3 => v3(p).addScaledVector(v3(d).normalize(), k).toArray() as unknown as P3;
 /** Tank outlet, on the front face low on the left. Estimated. */
-export const TANK_OUT: P3 = [-67.0, 13.6, -6.0];
+export const TANK_OUT: P3 = [-67.0, 13.6, -11.0];
 
 /** Tank to pump: forward from the tank, up inside the left rail over the axle, along the inside of the rail, and up to the pump. */
 export const TANK_LINE: P3[] = [
-  [TANK_OUT[0] + 0.3, TANK_OUT[1], TANK_OUT[2]], [TANK_OUT[0] + 1.0, TANK_OUT[1], TANK_OUT[2]], [-65.0, 13.8, -7.2], [-63.4, 15.6, -12.6], [-61.8, 17.9, -16.6], [-59.5, 19.4, -17.9],
+  [TANK_OUT[0] + 0.3, TANK_OUT[1], TANK_OUT[2]], [TANK_OUT[0] + 1.0, TANK_OUT[1], TANK_OUT[2]], [-65.0, 13.9, -11.7], [-63.4, 15.6, -13.9], [-61.8, 17.9, -16.6], [-59.5, 19.4, -17.9],
   [-56, 18.9, -17.75], [-52.5, 17.0, -17.2], [-50, 15.6, -17.0], [-47, 15.0, -17.1], [-44, 14.2, -17.1], [-40, 12.4, -17.1], [-36, 10.6, -17.1], [-32, 9.4, -17.1],
   [-24, 9.2, -17.1], [-10, 9.2, -17.05], [4, 9.2, -17.0], [9, 9.0, -17.0], [12, 7.45, -17.0], [20, 7.45, -16.95], [30, 7.45, -16.9], [35, 7.6, -16.4],
   [38.5, 7.75, -15.0], [41.5, 8.6, -13.8], [44, 9.6, -13.7], [45.5, 11.0, -13.2], [46.6, 11.9, -11.2], [47.6, 12.6, -9.3], [48.8, 13.6, -8.4], [50, 14.4, -8.7], [52, 15.6, -9.9], [55.5, 17.2, -10.3], [58.8, 19.4, -10.2], [61.3, 21.6, -8.9],
   off(PUMP_IN, PORT_DIR(-1), 1.3), off(PUMP_IN, PORT_DIR(-1), 0.3),
 ];
-/** Pump to carburetor: out of the pump, up the front of the left head, back over the rocker cover to the inlet. */
+/**
+ * Pump to carburetor, read off the shop manual supplement, p. 5, figure 1: up close in front of the head, inside the exhaust pipe,
+ * bending back over the front end of the rocker cover, then straight up to the carburetor.
+ */
 export const CARB_LINE: P3[] = [
-  off(PUMP_OUT, PORT_DIR(1), 0.3), off(PUMP_OUT, PORT_DIR(1), 1.0), [60.2, 22.6, -10.2], [61.0, 25.5, -10.4], [61.2, 29.5, -9.8], [60.6, 32.8, -8.4],
-  [58.5, 34.4, -6.6], [54.5, 35.4, -4.6], [51.0, 36.0, -3.3], off(CARB_IN, [1, 0, 0], 1.0), off(CARB_IN, [1, 0, 0], 0.3),
+  off(PUMP_OUT, PORT_DIR(1), 0.3), off(PUMP_OUT, PORT_DIR(1), 0.9), [58.6, 23.6, -9.5], [57.9, 25.8, -8.9], [57.2, 28.3, -7.9], [56.7, 30.7, -7.3],
+  [56.1, 32.4, -6.8], [55.3, 33.6, -6.0], [53.6, 34.6, -4.9], [52.4, 35.7, -3.3], [52.3, 36.6, -1.3], off(CARB_IN, [1, 0, 0], 1.0), off(CARB_IN, [1, 0, 0], 0.3),
 ];
 
 /** Lay geometry built along x (tube) with +z toward the face it is fixed to, onto a point, a tube direction and the face normal. */
