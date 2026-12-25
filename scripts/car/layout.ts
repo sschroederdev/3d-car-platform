@@ -35,3 +35,5 @@ export const CAMBER = 0.75, CASTER = 0.5, TOE_IN = 3 / 32;
 export const LOADED_RADIUS = { victoriaAutomatic: 13.4, passenger: 13.1 } as const;
 /** Top of the bracket the front engine mounts stand on. */
 export const MOUNT_Y = onEngine([19, -5.65, 0])[1];
+/** Rear end of the brake master cylinder, just behind the firewall, and its length to the front end: 7.6 in of it stands ahead of the firewall (shop manual supplement, p. 110 fig. 6). */
+export const MASTER = [35.2, 32.5, -13.2] as const, MASTER_LENGTH = 8.35;

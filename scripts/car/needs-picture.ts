@@ -6,16 +6,12 @@ export const NEEDS_PICTURE: { what: string; picture: string; /** As named in con
     picture: "From below, between the engine and the left frame rail: the steering box and the oil filter in one photo. The photos from below that placed the engine show the pivot of the idler arm on the other rail about 2 in farther back than the model has it, and its arm about 7 in long, so the box and the arms of the steering linkage are probably off.",
   },
   {
-    what: "A brake line touches the steering box and the rear axle", pairs: ["brake_line_kit | steering_gear_housing", "brake_line_kit | standin_rear_axle"],
-    picture: "The brake lines from the master cylinder down past the left side of the engine, and from below along the frame and the rear axle.",
+    what: "The hose and the bolts behind each front wheel cylinder run into the upper end of the spindle", pairs: ["brake_front_wheel_cylinder_hardware | standin_spindle", "brake_front_hose | standin_spindle", "brake_front_hose_bolt | standin_spindle", "brake_front_hose_gasket | standin_spindle"],
+    picture: "From behind a front wheel, turned to full lock: the back of the brake, the hose where it bolts on, and the spindle between the upper and lower arm.",
   },
   {
     what: "The nose of the starter sinks into the block and the converter housing", pairs: ["engine_block_239 | starter", "starter | trans_converter_housing", "engine_block_239 | starter_drive"],
     picture: "The starter from below where it meets the engine, best with the starter off so the opening shows.",
-  },
-  {
-    what: "The steering column touches the arm of a pedal", pairs: ["standin_cabin_pedals | standin_steering_column"],
-    picture: "Under the dash from the driver's door, with the pedal arms and the column where they reach the firewall.",
   },
   {
     what: "The painted base of the front seat reaches up into the cushion, and the carpet over the hump into its underside", pairs: ["standin_cabin_front_seat__vinyl | standin_cabin_seat_frame", "standin_cabin_carpet | standin_cabin_front_seat__vinyl"],

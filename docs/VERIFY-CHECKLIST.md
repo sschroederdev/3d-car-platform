@@ -6,10 +6,10 @@ A model has compared some of these with the scanned page (`scan-checks.json` in 
 
 | Source | Still open | Model read the page and it matches |
 | --- | --- | --- |
-| Ford 7098-54 shop manual supplement | 40 | 1335 |
+| Ford 7098-54 shop manual supplement | 44 | 1335 |
 | Ford 1954 AMA specification sheet | 14 | 0 |
 | Fix Your Ford (Toboldt, 1962) | 0 | 50 |
-| From vendors or forums only | 161 | 0 |
+| From vendors or forums only | 165 | 0 |
 | No document cited | 32 | 0 |
 
 ## Still open
@@ -37,6 +37,14 @@ Ford's own pages; check these first. Scan: research/sources/ (page index in rese
 
 - [ ] **Windshield wiper, each side**: no Ford number; check the part's notes. (part body_wiper)
 
+#### p.60 (scan PDF p.12)
+
+- [ ] **Switch below the selector arm, Fordomatic**: no Ford number; check the part's notes. (part fordomatic_column_switch)
+
+#### p.61 (scan PDF p.13)
+
+- [ ] **Throttle linkage return spring, Fordomatic V8**: no Ford number; check the part's notes. (part trans_throttle_return_spring)
+
 #### p.67 (scan PDF p.17)
 
 - [ ] **Stabilizer link bracket**: no Ford number; check the part's notes. (part susp_stabilizer_link_bracket) Also cited: 7098-54 p.71.
@@ -54,6 +62,8 @@ Ford's own pages; check these first. Scan: research/sources/ (page index in rese
 #### p.99 (scan PDF p.34)
 
 - [ ] **Front brake eccentric and adjusting spring**: no Ford number; check the part's notes. (part brake_front_eccentric)
+- [ ] **Front brake shoe, primary: Web thickness**: 3/16 in. (part brake_front_shoe_primary)
+- [ ] **Front brake shoe, secondary: Web thickness**: 3/16 in. (part brake_front_shoe_secondary)
 
 #### p.101 (scan PDF p.35)
 
@@ -318,6 +328,10 @@ Part numbers and values from reproduction vendors or forum posts. Check against 
 - [ ] **Upper control arm inner bushing, rear**: part number B4A-3087. (part susp_upper_arm_bushing_rear) Also cited: 7098-54 p.67. From rubbertherightway.com.
 - [ ] **Upper control arm shaft kit**: part number B4A-3047-B. (part susp_upper_arm_shaft_kit) Also cited: 7098-54 p.152. From cgfordparts.com.
 - [ ] **Upper ball joint**: part number B5A-3049-A. (part susp_upper_ball_joint) Also cited: 7098-54 p.152, p.67, p.69, p.70. From carpenterv12.store.commercebuild.com, cgfordparts.com.
+- [ ] **Converter housing air duct, Fordomatic V8**: no Ford number; check the part's notes. (part trans_fdm_converter_air_duct_v8) From sakowskimotors.com.
+- [ ] **Oil pan, Fordomatic**: no Ford number; check the part's notes. (part trans_fdm_oil_pan) From sakowskimotors.com.
+- [ ] **Engine rear support, Fordomatic**: no Ford number; check the part's notes. (part trans_fdm_rear_support) From sakowskimotors.com.
+- [ ] **Shift indicator, P R N Dr Lo**: no Ford number; check the part's notes. (part trans_shift_indicator) From sakowskimotors.com.
 - [ ] **Wheel cover**: no Ford number; check the part's notes. (part wheel_cover) From commons.wikimedia.org.
 
 ### No document cited

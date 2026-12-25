@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 828 parts in the list, 488 have a shape in the 3D model and 340 do not. 93 of the shapes are built to at least one published size. 286 follow a published description, with an estimated size. 109 are estimated from the parts around them. No shape is exact in every detail.
+Of 834 parts in the list, 493 have a shape in the 3D model and 341 do not. 100 of the shapes are built to at least one published size. 289 follow a published description, with an estimated size. 104 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -34,10 +34,11 @@ Five sets of photos settle the most:
 | Converter housing, Fordomatic | Photo of the converter housing from the left and from the right. The upper half is drawn round because no picture shows it. |
 | Fordomatic case and bushing assembly | Photo of the case from the left, with the two levers, and from the right. Its sides and top are not in any picture, so they are drawn plain. |
 | Rear axle housing | Photo of the axle from behind: does it have a round cover with bolts at the back? |
-| Front brake shoe, primary | Photo of the assembled brake with the drum off. |
+| Front brake drum, 10 in | Photo of a front drum from the outside and its depth and outside diameter. No picture we have shows one. |
+| Rear brake drum, 10 in | Photo of a rear drum from the outside, and its depth and outside diameter. |
 | Rear brake hardware (not in the parts list) | Photo of a rear brake with the drum off. |
 | Brake master cylinder | Photo of the cylinder on the firewall with a ruler beside it. |
-| Brake line kit, 6 pieces | Photos from underneath showing where each brake line runs. The routes shown are a guess. |
+| Brake line kit, 6 pieces | The front half is left out because no picture shows it. Photos of the lines from the master cylinder down to the frame, across to both front wheels, and along the left rail. |
 | Frame assembly, box type | Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground. |
 | Steering gear housing | Photo of the box on the frame from above. |
 | Steering arm to idler arm rod (drag link) | Photo of the steering linkage from below. |
@@ -102,21 +103,23 @@ Five sets of photos settle the most:
 | Muffler and tail pipe | Muffler length and diameter, and a photo of the tail pipe route over the axle. |
 | Flywheel assembly, Fordomatic (1954) | Outside diameter of the flywheel, and a photo from below with the lower cover off, which would also show where the starter's ring gear sits. |
 | Converter housing lower cover, Fordomatic V8 | Photo of it from straight below with a ruler. |
-| Transmission oil pan (not in the parts list) | A ruler against the pan, front to rear and across. |
+| Oil pan, Fordomatic | A ruler against the pan, front to rear and across. |
 | Fluid filler tube, Fordomatic | Photo of the right side of the engine showing where the tube goes and where it ends. It is drawn only as far as the bracket. |
-| Transmission rear support (not in the parts list) | Photo of the support from the side, between the pan and the crossmember. |
+| Engine rear support, Fordomatic | Photo of the support from the side, between the pan and the crossmember. |
 | Transmission outer manual shift lever, Fordomatic | Photo of the left side of the transmission with both levers. The figure is a sketch from above, so their height and length are estimated. |
 | Transmission outer throttle lever, Fordomatic | Photo of the left side of the transmission with both levers. The figure is a sketch from above, so their height and length are estimated. |
 | Accelerator rod assembly, Fordomatic V8 | Photo of the linkage behind the carburetor from the left, with the air cleaner off. |
 | Accelerator cross shaft assembly, Fordomatic V8 | Photo of the firewall behind the engine, left of the middle, showing this shaft and what holds it. |
 | Shift selector tube, Fordomatic | Photo of the steering column from below the dash and from the engine side. |
 | Selector arm, Fordomatic | Photo of the lower end of the steering column from above, with the hood open. |
-| Neutral start switch (not in the parts list) | Photo of the switch from above, with the wire colors in view. |
-| Front brake drum, 10 in | Depth and outside diameter of a drum. |
+| Switch below the selector arm, Fordomatic | Photo of the switch from above, with the wire colors in view. |
 | Front wheel bearings and cups | Numbers stamped on the bearings, which give their outside sizes. |
 | Front brake backing plate | Outside diameter of the plate and a photo of its back. |
-| Rear brake drum, 10 in | Depth and outside diameter of a drum. |
-| Parking brake cable, rear | Photo from below of the route of the parking brake cables. The route shown is a guess. |
+| Front brake shoe, primary | Photo of a shoe on its own, with the rivets. |
+| Front brake hose, 14-1/4 in | Photo from behind a front wheel, showing the hose from the frame bracket to the brake. |
+| Rear brake carrier plate | Photo of the back of a rear brake. |
+| Parking brake cable, rear | Distance from the loop to the crossmember. |
+| Parking brake cable, rear | Photo from below of the crossmember behind the transmission, showing the lever and where the front cable joins it. Neither is drawn yet. |
 | Upper ball joint | Photo of the joint from above and from below, with a ruler. |
 | Upper ball joint assembly to arm nut | Photo from above. The figures show one bolt, but the text says nuts, so there may be more. |
 | Lower ball joint | Photo of the joint from the front and from below, with a ruler. |
@@ -265,13 +268,13 @@ Five sets of photos settle the most:
 | Heater air duct connectors | Diameter of the round one, and a photo of where it meets the fender. |
 | Flywheel to crankshaft bolts, Fordomatic (1954) | Circle the bolts sit on, and their thread size. |
 | Lower front plate bolts (Fordomatic) | Thread size, and the number of bolts. |
-| Converter air duct (not in the parts list) | Photo of the duct from the left. |
+| Converter housing air duct, Fordomatic V8 | Photo of the duct from the left. |
 | Oil pan to transmission case bolts (Fordomatic) | How many bolts hold the pan (14 is an estimate) and their size. |
 | Fordomatic dipstick tube support bracket (V8) | Photo of this bracket from the right. |
 | Engine rear support to cross member bolts (Fordomatic) | Photo of the crossmember from straight below, to find the second bolt. |
 | Accelerator rod to carburetor throttle lever connecting link, Fordomatic V8 | Length of the link. |
 | Transmission throttle control rod, Fordomatic | Photo of the rod from below, on the left of the converter housing. |
-| Throttle return spring (not in the parts list) | What the lower end of the spring hooks to. |
+| Throttle linkage return spring, Fordomatic V8 | What the lower end of the spring hooks to. |
 | Accelerator cross shaft to accelerator rod connecting link, Fordomatic V8 | Length of the link. |
 | Accelerator pedal rod, Fordomatic V8 | Photo of the hole in the toe board, from inside with the pedal lifted. |
 | Manual shift control rod, Fordomatic | Photo of the rod from below, left of the converter housing. |
@@ -280,17 +283,17 @@ Five sets of photos settle the most:
 | Spindle to brake backing plate lower nuts | Thread size of the lower bolts. |
 | Front brake baffle gasket | Trace of the old gasket on paper. |
 | Adjusting hole cover | Size of the slot in the backing plate. |
-| Front brake anchor pin | Diameter of the pin. |
-| Front shoe retracting spring | Length of one spring, free. |
+| Front brake anchor pin | Diameter of the pin where the shoes rest on it. |
+| Front shoe retracting spring | Color and free length of the springs. |
 | Front brake adjusting screw | Overall length screwed in. |
 | Front adjusting screw spring | Length of the spring, free. |
-| Front shoe hold-down kit | Photo of the pins, springs and cups. |
-| Front wheel cylinder, 1-1/8 in | Length of the cylinder body. |
+| Front shoe hold-down kit | Photo of the pins, springs and cups off the car. |
+| Front brake eccentric and adjusting spring | Photo of the back of the brake, showing the eccentric's nut. |
+| Front wheel cylinder, 1-1/8 in | Outside diameter of the cylinder, and a photo of the back with the bleeder screw. |
 | Wheel cylinder mounting hardware | Bolt size. |
 | Brake hose connector bolt | Thread size and length. |
 | Brake hose clip to frame | Photo of the bracket on the frame. |
 | Rear wheel cylinder, passenger car | Length of the cylinder body. |
-| Parking brake lever retainer clip | Photo of the parking brake lever on a rear shoe. |
 | Rear brake hose, body to axle | Length of the hose between the frame and the axle. |
 | Front coil spring insulator | Thickness of the pad. |
 | Upper ball joint cover | Diameter and thickness, when a joint is apart. |
@@ -330,7 +333,7 @@ Five sets of photos settle the most:
 | Steering box worm bearing race | Outside diameter. |
 | Steering gear to frame bolts | Thread size and length of the bolts. |
 | Steering gear housing cover bolts | How many bolts hold the cover, and their thread size. |
-| Shift indicator (not in the parts list) | Photo of the shift indicator straight on, to check its size and its letters on your car. |
+| Shift indicator, P R N Dr Lo | Photo of the shift indicator straight on, to check its size and its letters on your car. |
 | Upper steering tube bearing kit | Outside and inside diameter. |
 | Horn ring insulator | Diameter and thickness. |
 | Horn button / horn ring spring | Diameter and free length. |
@@ -445,9 +448,8 @@ Five sets of photos settle the most:
 | In the model | Picture needed |
 |---|---|
 | The oil filter runs into the steering box | From below, between the engine and the left frame rail: the steering box and the oil filter in one photo. The photos from below that placed the engine show the pivot of the idler arm on the other rail about 2 in farther back than the model has it, and its arm about 7 in long, so the box and the arms of the steering linkage are probably off. |
-| A brake line touches the left exhaust manifold, the steering box and the rear axle | The brake lines from the master cylinder down past the left side of the engine, and from below along the frame and the rear axle. |
+| The hose and the bolts behind each front wheel cylinder run into the upper end of the spindle | From behind a front wheel, turned to full lock: the back of the brake, the hose where it bolts on, and the spindle between the upper and lower arm. |
 | The nose of the starter sinks into the block and the converter housing | The starter from below where it meets the engine, best with the starter off so the opening shows. |
-| The steering column touches the arm of a pedal | Under the dash from the driver's door, with the pedal arms and the column where they reach the firewall. |
 | The painted base of the front seat reaches up into the cushion, and the carpet over the hump into its underside | The front seat from the side with the door open, from the floor to the top of the cushion. |
 | The sides of the rear seat go into the trim beside it | One end of the rear seat, where the cushion and back meet the side trim and the arm rest. |
 | The back of the speedometer housing and its lamp shield cut through the dash panel | Behind the dash, looking up at the back of the speedometer. Photos from the seat show only its face. |
@@ -461,6 +463,7 @@ Five sets of photos settle the most:
 | Water outlet connection bolts, 239 V8 | Only listed in a torque table, and the hose or the pipe hides the bolts in every picture. Needs a photo of the water outlet with the upper hose off. |
 | Fuel pump, 223 six | Fits the 223 six. The model shows the V8, which has its own pump. |
 | Water pump, 223 six | Fits the 223 six. The model shows the V8, which has its own pump. |
+| Parking brake lever retainer clip | No picture shows the parking brake lever and link inside a rear brake. Needs a photo of a rear brake with the drum off. |
 | 1954 brake overhaul kit | A kit. The parts in it are shown one by one under their own names. |
 | Ball joint washer kit, upper and lower | A kit from a parts seller. The covers, seals and retainers on the ball joint studs are shown one by one. |
 | Spindle arm to spindle nut | The spindle arm bolts also hold the brake carrier plate (p. 71), so these nuts are drawn as the brake backing plate nuts. |

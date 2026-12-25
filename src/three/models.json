@@ -308,15 +308,13 @@
       "standin_brake_front_eccentric__rh",
       "standin_brake_front_eccentric",
       "brake_front_wheel_cylinder__rh",
-      "brake_front_wheel_cylinder__steel__rh",
       "brake_front_wheel_cylinder",
-      "brake_front_wheel_cylinder__steel",
       "brake_front_wheel_cylinder_kit__rh",
-      "brake_front_wheel_cylinder_kit__aluminum__rh",
       "brake_front_wheel_cylinder_kit__steel__rh",
+      "brake_front_wheel_cylinder_kit__aluminum__rh",
       "brake_front_wheel_cylinder_kit",
-      "brake_front_wheel_cylinder_kit__aluminum",
       "brake_front_wheel_cylinder_kit__steel",
+      "brake_front_wheel_cylinder_kit__aluminum",
       "brake_front_wheel_cylinder_hardware__rh",
       "brake_front_wheel_cylinder_hardware",
       "brake_front_hose__rh",
@@ -342,24 +340,23 @@
       "standin_rear_backing_plate",
       "standin_rear_backing_plate__steel",
       "brake_rear_wheel_cylinder__rh",
-      "brake_rear_wheel_cylinder__steel__rh",
       "brake_rear_wheel_cylinder__rubber__rh",
+      "brake_rear_wheel_cylinder__steel__rh",
       "brake_rear_wheel_cylinder",
-      "brake_rear_wheel_cylinder__steel",
       "brake_rear_wheel_cylinder__rubber",
+      "brake_rear_wheel_cylinder__steel",
       "standin_rear_brake_hardware__rh",
       "standin_rear_brake_hardware",
-      "brake_parking_lever_clip__rh",
-      "brake_parking_lever_clip",
-      "standin_parking_brake_cable__rh",
-      "standin_parking_brake_cable__steel__rh",
-      "standin_parking_brake_cable",
-      "standin_parking_brake_cable__steel",
       "brake_master_cylinder",
       "brake_master_cylinder__steel",
       "brake_line_kit",
       "standin_brake_hose_rear",
       "standin_brake_hose_rear__steel",
+      "standin_parking_brake_cable__rh",
+      "standin_parking_brake_cable__enamel__rh",
+      "standin_parking_brake_cable",
+      "standin_parking_brake_cable__enamel",
+      "standin_parking_brake_equalizer",
       "standin_front_coil_spring__rh",
       "standin_front_coil_spring",
       "susp_coil_spring_insulator__rh",
@@ -1765,9 +1762,9 @@
         "value": 1
       },
       "brake_front_drum": {
-        "sourced": "10 in inside, steel disc with a cast iron drum, wide enough for the 2.25 in lining.",
-        "need": "Depth and outside diameter of a drum.",
-        "value": 2
+        "sourced": "10 in inside, steel disc with a cast iron drum, wide enough for the 2 1/4 in lining: shop manual supplement, p. 151. The slot for the feeler gauge is named on p. 100.",
+        "need": "Photo of a front drum from the outside and its depth and outside diameter. No picture we have shows one.",
+        "value": 1
       },
       "brake_front_hub": {
         "sourced": "Five 1/2 in studs on a 4.5 in circle.",
@@ -1780,17 +1777,17 @@
         "value": 2
       },
       "brake_front_backing_plate": {
-        "sourced": "Four bolts in a square, with the shoes leaning 12.5 degrees off it: photo in the shop manual supplement, p. 99.",
+        "sourced": "Rim, step and the two round bosses: photo in the shop manual supplement, p. 99. The brake on it is turned 16 1/2 degrees to the rear, as the text there says.",
         "need": "Outside diameter of the plate and a photo of its back.",
         "value": 2
       },
       "brake_backing_plate_upper_nut": {
-        "sourced": "Two upper nuts, spindle to backing plate, 28-43 lb-ft: shop manual supplement, p. 152.",
+        "sourced": "Two upper bolts, smaller and closer together than the lower ones: photo in the shop manual supplement, p. 99. Nuts 28-43 lb-ft, p. 152. The 3/8 in thread is read from that torque and the size in the photo.",
         "need": "Thread size of the upper bolts.",
         "value": 3
       },
       "brake_backing_plate_lower_nut": {
-        "sourced": "Two lower nuts, spindle to backing plate, 70 lb-ft at least: shop manual supplement, p. 152.",
+        "sourced": "Two lower bolts: photo in the shop manual supplement, p. 99. Nuts 70 lb-ft at least, p. 152. The 1/2 in thread is read from that torque and the size in the photo.",
         "need": "Thread size of the lower bolts.",
         "value": 3
       },
@@ -1799,58 +1796,64 @@
         "value": 3
       },
       "brake_front_adjusting_hole_cover": {
+        "sourced": "Covers the slot in the carrier plate that the adjusting tool goes through: shop manual supplement, p. 100.",
         "need": "Size of the slot in the backing plate.",
         "value": 3
       },
       "brake_front_anchor_pin": {
-        "sourced": "One per wheel, at the top, with a guide plate over the ends of the shoes: shop manual supplement, p. 99.",
-        "need": "Diameter of the pin.",
+        "sourced": "One per wheel, 4.4 in above the wheel center, with a plate over the ends of the shoes: photo in the shop manual supplement, p. 99.",
+        "need": "Diameter of the pin where the shoes rest on it.",
         "value": 3
       },
       "brake_front_shoe_primary": {
-        "sourced": "Lining 10.84 x 2 1/4 x 3/16 in, for a 10 in drum: shop manual supplement, p. 151. Shape of the shoe from the photo on p. 99.",
-        "need": "Photo of the assembled brake with the drum off.",
-        "value": 1
+        "sourced": "Lining 10.84 x 2 1/4 x 3/16 in, for a 10 in drum: shop manual supplement, p. 151. Web 3/16 in thick, and the outline of the shoe with its holes: p. 99.",
+        "need": "Photo of a shoe on its own, with the rivets.",
+        "value": 2
       },
       "brake_front_shoe_secondary": {
-        "sourced": "Lining 10.84 x 2 1/4 x 15/64 in, for a 10 in drum: shop manual supplement, p. 151. Shape of the shoe from the photo on p. 99."
+        "sourced": "Lining 10.84 x 2 1/4 x 15/64 in, for a 10 in drum: shop manual supplement, p. 151. Web 3/16 in thick, and the outline of the shoe with its holes: p. 99."
       },
       "brake_front_retracting_spring": {
-        "sourced": "One from the anchor pin to each shoe: shop manual supplement, p. 99.",
-        "need": "Length of one spring, free.",
+        "sourced": "One from the anchor pin to each shoe: photo in the shop manual supplement, p. 99. The color is not known.",
+        "need": "Color and free length of the springs.",
         "value": 3
       },
       "brake_front_adjusting_screw": {
-        "sourced": "At the bottom, its star wheel toward the front shoe: shop manual supplement, p. 99.",
+        "sourced": "At the bottom, its star wheel toward the front shoe, 3.6 in long as fitted: photo in the shop manual supplement, p. 99.",
         "need": "Overall length screwed in.",
         "value": 3
       },
       "brake_front_adjusting_screw_spring": {
-        "sourced": "Above the adjusting screw, hooked into both shoes: shop manual supplement, p. 99.",
+        "sourced": "Above the adjusting screw, hooked into both shoes: photo in the shop manual supplement, p. 99.",
         "need": "Length of the spring, free.",
         "value": 3
       },
       "brake_front_hold_down_kit": {
-        "need": "Photo of the pins, springs and cups.",
+        "sourced": "A round cup on each shoe, 1.3 in below the wheel center: photo in the shop manual supplement, p. 99.",
+        "need": "Photo of the pins, springs and cups off the car.",
         "value": 3
       },
       "standin_brake_front_eccentric": {
-        "sourced": "Eccentric and adjusting spring on the rear shoe: shop manual supplement, p. 99."
+        "sourced": "Eccentric and adjusting spring on the rear shoe: photo in the shop manual supplement, p. 99. Lock nut 130-230 lb-in, p. 100.",
+        "need": "Photo of the back of the brake, showing the eccentric's nut.",
+        "value": 3
       },
       "brake_front_wheel_cylinder": {
-        "sourced": "1.125 in bore.",
-        "need": "Length of the cylinder body.",
+        "sourced": "1 1/8 in bore: shop manual supplement, p. 151. 2.1 in long: photo in the shop manual supplement, p. 99.",
+        "need": "Outside diameter of the cylinder, and a photo of the back with the bleeder screw.",
         "value": 3
       },
       "brake_front_wheel_cylinder_kit": {
-        "sourced": "Boots, cups, pistons and spring for the 1.125 in bore."
+        "sourced": "Boots and links: photo in the shop manual supplement, p. 99. Pistons for the 1 1/8 in bore."
       },
       "brake_front_wheel_cylinder_hardware": {
         "need": "Bolt size.",
         "value": 3
       },
       "brake_front_hose": {
-        "sourced": "14.25 in long."
+        "sourced": "14.25 in long. A hose curves from the frame to the brake behind each front wheel's center on photos of a 1954 Victoria from below.",
+        "need": "Photo from behind a front wheel, showing the hose from the frame bracket to the brake.",
+        "value": 2
       },
       "brake_front_hose_bolt": {
         "need": "Thread size and length.",
@@ -1861,12 +1864,16 @@
         "value": 3
       },
       "brake_rear_drum": {
-        "sourced": "10 in inside, wide enough for the 1.75 in rear lining.",
-        "need": "Depth and outside diameter of a drum.",
-        "value": 2
+        "sourced": "10 in inside, wide enough for the 1 3/4 in rear lining: shop manual supplement, p. 151.",
+        "need": "Photo of a rear drum from the outside, and its depth and outside diameter.",
+        "value": 1
       },
       "standin_rear_shoes": {
-        "sourced": "Lining 10.84 x 1 3/4 x 3/16 in: shop manual supplement, p. 151."
+        "sourced": "Lining 10.84 x 1 3/4 x 3/16 in: shop manual supplement, p. 151. Web 3/16 in thick, p. 99. The outline is the front shoe's."
+      },
+      "standin_rear_backing_plate": {
+        "need": "Photo of the back of a rear brake.",
+        "value": 2
       },
       "brake_rear_wheel_cylinder": {
         "sourced": "7/8 in bore: shop manual supplement, p. 151.",
@@ -1874,31 +1881,34 @@
         "value": 3
       },
       "standin_rear_brake_hardware": {
-        "sourced": "Follows the front brake.",
+        "sourced": "The front brake's pieces, standing upright.",
         "need": "Photo of a rear brake with the drum off.",
         "value": 1
       },
-      "brake_parking_lever_clip": {
-        "need": "Photo of the parking brake lever on a rear shoe.",
-        "value": 3
-      },
-      "standin_parking_brake_cable": {
-        "need": "Photo from below of the route of the parking brake cables. The route shown is a guess.",
-        "value": 2
-      },
       "brake_master_cylinder": {
-        "sourced": "1.00 in bore, stop light switch on the cylinder.",
+        "sourced": "1.00 in bore: shop manual supplement, p. 151. Four ears, round reservoir and tapered body: photo on p. 110 (fig. 6). The line leaves the front end to the left: p. 101 (fig. 2).",
         "need": "Photo of the cylinder on the firewall with a ruler beside it.",
         "value": 1
       },
       "brake_line_kit": {
-        "sourced": "Six pieces.",
-        "need": "Photos from underneath showing where each brake line runs. The routes shown are a guess.",
+        "sourced": "The rear half only. The block on the left axle tube, the line over the back of the housing and the one along the left rail: photos of a 1954 Victoria from below.",
+        "need": "The front half is left out because no picture shows it. Photos of the lines from the master cylinder down to the frame, across to both front wheels, and along the left rail.",
         "value": 1
       },
       "standin_brake_hose_rear": {
+        "sourced": "From the crossmember ahead of the axle back and to the left, down to the block on the left axle tube: photos of a 1954 Victoria from below.",
         "need": "Length of the hose between the frame and the axle.",
         "value": 3
+      },
+      "standin_parking_brake_cable": {
+        "sourced": "From a loop behind the third crossmember to a bracket on each rail, then in armor under the rail and over the spring to the wheel: photos of a 1954 Victoria from below. Placed to about 2 in.",
+        "need": "Distance from the loop to the crossmember.",
+        "value": 2
+      },
+      "standin_parking_brake_equalizer": {
+        "sourced": "The wire loop and the rod that pulls it through the crossmember: photos of a 1954 Victoria from below.",
+        "need": "Photo from below of the crossmember behind the transmission, showing the lever and where the front cable joins it. Neither is drawn yet.",
+        "value": 2
       },
       "standin_front_coil_spring": {
         "sourced": "0.678 in wire, 9.59 in tall at normal load: shop manual supplement, p. 153. 4.03 in inside."
@@ -3118,6 +3128,7 @@
       "cooling_water_outlet_bolt_v8": "Only listed in a torque table, and the hose or the pipe hides the bolts in every picture. Needs a photo of the water outlet with the upper hose off.",
       "fuel_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump.",
       "cooling_water_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump.",
+      "brake_parking_lever_clip": "No picture shows the parking brake lever and link inside a rear brake. Needs a photo of a rear brake with the drum off.",
       "brake_overhaul_kit_1954": "A kit. The parts in it are shown one by one under their own names.",
       "susp_ball_joint_washer_kit": "A kit from a parts seller. The covers, seals and retainers on the ball joint studs are shown one by one.",
       "susp_spindle_arm_nut": "The spindle arm bolts also hold the brake carrier plate (p. 71), so these nuts are drawn as the brake backing plate nuts.",
