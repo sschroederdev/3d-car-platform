@@ -298,6 +298,9 @@ export function floorAt(x: number, z: number) {
 /** Firewall, as the distance along the car at a height and a distance from the center. */
 export const firewallX = (y: number, z: number) => curve([20, 35], [28, 35.2], [36, 36.2], [42, 39.5], [45, 41])(y) - Math.max(0, Math.abs(z) - 20) * 0.35;
 
+/** bodyFirewall.glb has an opening for a heater duct where the pictures of the car show none. This closes it until the panel is drawn again in SolidCraft. */
+const closedHole = () => ink(PAINT, ...[0.005, 0.045].map((out) => skin([35.4, 37, 37.3, 37.6, 37.9, 38.2, 38.5, 38.8, 40, 41.4].map((y) => [2.5, 4.4, 6.3].map((z): P3 => [firewallX(y, z) + 0.28 * Math.max(0, 1 - Math.abs(y - 37.9) / 0.9) + out, y, z])))));
+
 /** Floor pan of the cabin, from the toe board to the kick up over the rear axle. */
 function cabinFloor(): Geo {
   const xs = [35, 33.6, 32.2, 30.8, 29, 27, 25, 22, 19, ...BEADS.flatMap((a) => [2.2, 1.2, 0.8, 0.4, 0, -0.4, -0.8, -1.2].map((d) => a + d)), -21.5, -24.5, -27.5, -29, -31, -33, -35, -37.5];
@@ -323,7 +326,7 @@ function trunkWell(): Geo {
 /** Sheet metal under and inside the body, and the openings the doors close against. Shapes and sizes are estimates that fit the frame, the engine and the wheels. */
 function inner() {
   part(s, "standin_body_floor", "chassis", [0, -20, 0], [solid("bodyFloor", (b) => !/^(Brace|Front)/.test(b)), cabinFloor(), ink(IRON, ...[-15, 5].map((z) => box([-82, 22.4, z], [20, 0.5, 1.6]))), trunkWell()], { need: "Height of the floor above the ground at the front seat, and width and height of the tunnel there. Depth of the well on the right of the trunk floor.", value: 3 });
-  part(s, "standin_body_firewall", "enamel", [4, 6, 0], painted("bodyFirewall", (x) => x < 0));
+  part(s, "standin_body_firewall", "enamel", [4, 6, 0], [painted("bodyFirewall", (x) => x < 0), closedHole()]);
   bothSides(s, "standin_body_door_opening", "paint", [0, -6, 22], painted("bodyDoorOpening"));
   bothSides(s, "standin_body_inner_fender", "chassis", [0, 10, 12], solid("bodyInnerFender"), { need: "Photo into the front wheel opening with the wheel off, to see the shape of the inner fender.", value: 3 });
   part(s, "standin_body_radiator_support", "chassis", [26, 0, 0], solid("bodyRadiatorSupport"));

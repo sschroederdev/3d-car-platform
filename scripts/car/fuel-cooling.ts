@@ -1,9 +1,11 @@
 // Fuel, cooling and exhaust. Tank outline, hose sizes, fan diameter and pipe diameter are sourced; see each part.
-import { C, arc, beam, box, circle, crisp, cyl, deg, hex, hose, ink, inFrame, lathe, notModeled, part, pipe, plain, ring, rod, skin, slab, soft, solid, spring, turn, v3, type Geo, type P2, type P3 } from "./kit";
+import { C, arc, beam, box, circle, crisp, cyl, deg, hex, hose, ink, inFrame, lathe, notModeled, part, pipe, plain, ring, rod, skin, slab, solid, spring, turn, v3, type Geo, type P2, type P3 } from "./kit";
 import * as THREE from "three";
 import { carburetor } from "./carburetor";
-import { BELT_X, FAN_Y, PUMP_CAM } from "./engine";
+import { BELT_X, FAN_Y, PUMP_BOLT, PUMP_CAM } from "./engine";
+import { bolt } from "./fasteners";
 import { fuelPump } from "./fuel-pump";
+import { heater } from "./heater";
 import { CARB_AT, ENGINE, PUMP_AT, XR } from "./layout";
 import { MUFFLER } from "./solidcraft/running-gear-parts";
 import { fuelLines } from "./fuel-lines";
@@ -63,46 +65,53 @@ function tank() {
  * of the fuel pump and leans forward; a photo of a 1954 Victoria's engine (public/models/README.md) shows the hose clamped on at the same height.
  */
 const INLET = { x: 13.35, y: 2.5 };
-/** The neck as drawn in SolidCraft goes straight down to y 1.3: shorten it and lean it forward below its elbow. */
-function inletNeck() {
-  const g = solid("waterPump", (b) => b === "Leg"), p = g.getAttribute("position"), top = 4.5;
-  for (let i = 0; i < p.count; i++) {
-    const t = Math.max(0, (top - p.getY(i)) / (top - 1.3));
-    if (t) p.setXYZ(i, p.getX(i) + t * (INLET.x - 13.05), top - t * (top - INLET.y), p.getZ(i));
-  }
-  return soft(g);
-}
+/** Inlet neck: out of the pump's chamber to the left, around the plug at shaft height, then down and forward to the hose. The plug and the bend are in the same figure and photo. */
+const inletNeck = () => [
+  pipe([[12.75, FAN_Y - 0.6, -0.6], [12.75, FAN_Y - 0.35, -1.9], [12.78, FAN_Y - 0.55, -2.75], [12.95, FAN_Y - 1.8, -3.1], [13.2, 4.0, -3.16], [INLET.x, INLET.y, -3.16]], 0.9, 40, 24, true),
+  cyl([12.75, FAN_Y - 0.15, -2.6], [12.75, FAN_Y - 0.15, -3.75], 0.62, 0.62, 24), hex([12.75, FAN_Y - 0.15, -3.75], [0, 0, -1], 0.84, 0.32),
+];
+/** The pump was drawn in SolidCraft with its shaft at this height. */
+const PUMP_DRAWN_Y = 6.3;
 
 function cooling() {
   const RX = 66.9; // radiator center
-  const topNeck: P3 = [RX - 2.2, 40.2, 1.5], lowNeck: P3 = [RX - 2.0, 19.35, -8.6], outlet = onEngine([9.6, 14.75, 0.55]), inlet = onEngine([INLET.x, INLET.y + 0.95, -3.16]); // the hose slides up over the neck
+  const NECK_Y = 39.1, NECK_Z = 5; // the upper hose meets the tank low and to the right of the cap: photos of two 1954 Victorias
+  const topNeck: P3 = [RX - 2.2, NECK_Y, NECK_Z], lowNeck: P3 = [RX - 2.0, 19.35, -8.6], outlet = onEngine([8.95, 13.55, 0.4]), inlet = onEngine([INLET.x, INLET.y + 0.95, -3.16]); // the hose slides up over the neck
   const fins = Array.from({ length: 46 }, (_, i) => plain([RX, 21.2 + i * 0.375, 0], [2.3, 0.07, 23]));
   const tubes = Array.from({ length: 24 }, (_, i) => plain([RX, 29.6, -11.2 + i * 0.974], [2.5, 17.4, 0.14]));
   part("cooling", "cooling_radiator", "steel", [20, 0, 0], [
     ink(0x3a3a3c, ...fins), ink(0x6f5a35, ...tubes),
-    solid("radiatorTanks").translate(RX, 38.2, 0),
+    solid("radiatorTanks", (b) => b !== "UpperNeck").translate(RX, 38.2, 0), ink(C.black, cyl([RX - 1.2, NECK_Y, NECK_Z], [RX - 3.1, NECK_Y, NECK_Z], 0.75, 0.75, 28)),
     ink(C.bright, lathe([[0, 0.5], [0.6, 0.48], [1.2, 0.35], [1.35, 0.1], [1.35, -0.15]], [RX + 0.3, 42.75, 1.5], "y", 26), box([RX + 0.3, 42.9, 1.5], [3.3, 0.18, 1.1], 0.08)), // cap with two ears
     ink(C.steel, pipe([[RX + 0.3, 42.45, 0.6], [RX - 0.1, 42.6, -0.6], [RX - 0.2, 42.65, -3], [RX - 0.2, 42.6, -10.5], [RX - 0.2, 41.6, -12.4], [RX - 0.4, 37, -13.5], [RX - 0.4, 22, -13.5]], 0.14, 40, 7)),
   ], { sourced: "Tube and fin, with a pressure cap. Rounded upper tank with pressed bands, read off a photo of a 1954 Victoria. The size is estimated.", need: "Height, width and thickness of the core, and the distance from core to fan.", value: 1 });
   const clamps = (pts: P3[], R: number) => [1, pts.length - 2].flatMap((i) => { const d = v3(pts[i + 1]).sub(v3(pts[i - 1])).toArray() as unknown as P3; return [ring(pts[i], d, R, R + 0.07, 0.45, 24)]; });
-  const upper = hose(outlet, topNeck, [0.75, 0.66, 0], [-1, 0, 0], 11.8), lower = hose(inlet, lowNeck, [0.3, -1, -0.6], [-1, 0.05, 0.2], 10.6);
-  part("cooling", "cooling_upper_hose", "rubber", [10, 12, 0], [ink(C.rubber, pipe(upper, 0.92, 30, 18)), ink(C.steel, ...clamps(upper, 0.93))], { sourced: "1.50 in inside, 11.8 in long, molded L shape." });
+  const upper = hose(outlet, topNeck, [0.5, 1, 0.2], [-1, 0, 0], 11.8), lower = hose(inlet, lowNeck, [0.3, -1, -0.6], [-1, 0.05, 0.2], 10.6);
+  part("cooling", "cooling_upper_hose", "rubber", [10, 12, 0], [ink(C.rubber, pipe(upper, 0.92, 30, 18)), ink(C.steel, ...clamps(upper, 0.93))], { sourced: "1.50 in inside, 11.8 in long, molded L shape. It rises from the outlet and turns forward to the radiator, to the right of the cap, as in photos of two 1954 Victorias." });
   part("cooling", "cooling_lower_hose", "rubber", [10, -10, -4], [ink(C.rubber, pipe(lower, 0.92, 30, 18)), ink(C.steel, ...clamps(lower, 0.93))], { sourced: "1.50 in inside, 10.6 in long, molded S shape. Its upper end is on the pump's inlet beside the fuel pump, as in the shop manual supplement, p. 5, and a photo of a 1954 Victoria.", need: "Photo of the lower hose from the left front, showing its bends and where it meets the radiator.", value: 2 });
 
   inFrame(ENGINE, () => {
-    part("cooling", "cooling_thermostat_housing", "engine", [3, 14, 0], [
-      ink(C.block, slab([...arc(0, 0.0, 1.45, deg(-60), deg(60), 8), [0.6, 2.1], [-0.6, 2.1], ...arc(0, 0, 1.45, deg(120), deg(240), 8), [-0.6, -2.1], [0.6, -2.1]], "y", 12.55, 0.4, { bevel: 0.08 }).translate(8.2, 0, 0),
-        pipe([[8.2, 12.8, 0], [8.3, 13.7, 0.1], [9.0, 14.4, 0.4], [10.4, 15.15, 0.7]], 0.78, 16, 18, false), lathe([[1.3, 0], [1.1, 0.5], [0.8, 1.0]], [8.2, 12.9, 0], "y", 22)),
-      ink(C.steel, ...[-1.75, 1.75].map((z) => hex([8.2, 12.95, z], "y", 0.55, 0.3))),
-    ], { need: "Photo of the water outlet from the front and from the side.", value: 2 });
+    part("cooling", "cooling_thermostat_housing", "engine", [3, 14, 0], ink(C.block,
+      slab([...arc(0, 0.0, 1.45, deg(-60), deg(60), 8), [0.6, 2.1], [-0.6, 2.1], ...arc(0, 0, 1.45, deg(120), deg(240), 8), [-0.6, -2.1], [0.6, -2.1]], "y", 12.55, 0.4, { bevel: 0.08 }).translate(8.2, 0, 0),
+      lathe([[1.3, 0], [1.1, 0.3], [0.8, 0.6]], [8.2, 12.9, 0], "y", 22), pipe([[8.2, 12.8, 0], [8.3, 13.1, 0.05], [8.7, 13.4, 0.25], [9.3, 13.85, 0.55]], 0.73, 20, 24, false), pipe([[8.2, 12.8, 0], [8.3, 13.1, 0.05], [8.7, 13.4, 0.25], [9.3, 13.85, 0.55]], 0.62, 20, 24, false), ring([9.28, 13.835, 0.54], [0.8, 0.6, 0.4], 0.62, 0.76, 0.1, 24)),
+    { sourced: "A short neck, open up and forward to the right: shop manual supplement, p. 5, figure 2. The flange under it is estimated.", need: "Photo of the water outlet with the hose off, from the front and from the side, showing its bolts.", value: 2 });
     part("cooling", "cooling_thermostat", "steel", [3, 8, 0], [ink(C.brass, lathe(crisp([[0.55, 0], [1.05, 0], [1.05, 0.07], [0.55, 0.07]]), [8.2, 12.45, 0], "y", 26), cyl([8.2, 11.4, 0], [8.2, 12.2, 0], 0.36, 0.36, 16), cyl([8.2, 12.42, 0], [8.2, 12.5, 0], 0.56, 0.56, 20)),
       ink(C.steel, spring([8.2, 11.7, 0], [8.2, 12.4, 0], 0.5, 0.04, 4, 10, 5), ...[-1, 1].map((s) => pipe([[8.2, 12.5, s * 0.62], [8.2, 13.0, s * 0.35], [8.2, 13.05, 0]], 0.06, 8, 6)))], { need: "Flange diameter.", value: 3 });
     part("cooling", "cooling_temp_sender", "steel", [3, 5, -13], [ink(C.brass, hex([7.2, 10.7, -3.9], [0, 0, -1], 0.75, 0.35), lathe(crisp([[0, 0.35], [0.36, 0.35], [0.36, 1.0], [0, 1.0]]), [7.2, 10.7, -3.9], [0, 0, -1], 18)), ink(C.black, cyl([7.2, 10.7, -4.9], [7.2, 10.7, -5.05], 0.24, 0.24, 12)), ink(C.brass, cyl([7.2, 10.7, -5.05], [7.2, 10.7, -5.35], 0.08, 0.08, 8))], { sourced: "One prong.", need: "Photo showing where it screws in.", value: 2 });
     // Water pump on the front of the timing cover.
     part("cooling", "cooling_water_pump_v8", "engine", [16, 0, 0], [
-      solid("waterPump", (b) => b !== "Leg"), inletNeck(), ink(C.steel, cyl([11.2, FAN_Y, 0], [BELT_X + 0.9, FAN_Y, 0], 0.32, 0.32, 16)),
+      solid("waterPump", (b) => b === "Pump").translate(0, FAN_Y - PUMP_DRAWN_Y, 0), ink(C.block, ...inletNeck()), ink(C.steel, cyl([11.2, FAN_Y, 0], [BELT_X + 0.9, FAN_Y, 0], 0.32, 0.32, 16)),
       ink(C.cast, lathe(crisp([[0.3, 0], [2.0, 0], [2.0, 0.1], [0.3, 0.1]]), [11.5, FAN_Y, 0], "x", 26), ...Array.from({ length: 6 }, (_, i) => turn(box([11.3, FAN_Y + 1.25, 0], [0.5, 1.4, 0.14], 0.04), "x", (i * Math.PI) / 3, [0, FAN_Y, 0]))),
-    ], { sourced: "4 in impeller. One pump on the V8. The inlet runs down the left side, as in a photo of a 1954 Victoria.", need: "Photo of the front of the engine with the fan off, and the distance between pump shaft and crankshaft.", value: 1 });
+    ], { sourced: "4 in impeller. One pump on the V8. Shaft 7.4 in above the crankshaft, plug beside it and the inlet down the left side: shop manual supplement, p. 5, figures 1 and 2, and a photo of a 1954 Victoria.", need: "Photo of the front of the engine with the fan off, and the distance between pump shaft and crankshaft.", value: 1 });
+    // Only the two upper bolts show in a picture. The lower ones are behind the pulley in all of them.
+    part("cooling", "cooling_water_pump_bolt_v8", "steel", [20, 2, 0], [-1, 1].map((k) => bolt([12.72, PUMP_BOLT[1], k * PUMP_BOLT[0]], [1, 0, 0], "5/16", 3.6)),
+      { sourced: "The two long upper ones, through sleeves to the engine: shop manual supplement, p. 5, figures 1 and 2. The size is estimated from Ford's torque figure.", need: "How many there are below, and where: photo of the pump with the fan and pulley off.", value: 2 });
+    // Bypass: a fitting on the back of the pump's upper lug, a short hose with two clamps, and a nipple on the intake manifold.
+    const by = FAN_Y + 3.5;
+    part("cooling", "cooling_bypass_hose", "rubber", [8, 8, 0], [
+      ink(C.rubber, cyl([11.35, by, 0], [9.95, by, 0], 0.5, 0.5, 24)), ink(C.steel, ring([11.15, by, 0], "x", 0.5, 0.56, 0.32, 24), ring([10.15, by, 0], "x", 0.5, 0.56, 0.32, 24)),
+      ink(C.block, slab([...arc(0.35, by + 0.35, 0.42, deg(-45), deg(135), 8), ...arc(-0.35, by - 0.35, 0.42, deg(135), deg(315), 8)], "x", 11.88, 0.22), cyl([11.9, by, 0], [11.36, by, 0], 0.42, 0.42, 20), cyl([9.94, by, 0], [9.5, by, 0], 0.42, 0.42, 20)),
+    ], { sourced: "From the top of the water pump back to the intake manifold, a clamp at each end: shop manual supplement, p. 5, figure 2, and photos of two 1954 Victorias.", need: "Inside diameter and length of the hose.", value: 3 });
     const R = 2.95 / 0.97;
     part("cooling", "standin_fan_pulley", "enamel", [24, 0, 0], ink(C.black, lathe(crisp([[0.33, 0.5], [0.9, 0.5], [0.9, 0.2], [R - 0.5, -0.1], [R, 0.2], [R - 0.42, 0.03], [R - 0.42, -0.03], [R, -0.2], [R - 0.5, -0.3], [0.33, -0.1]]), [BELT_X, FAN_Y, 0], "x", 36)));
     // Three blades, unequally spaced. The exact angles are not published.
@@ -139,7 +148,7 @@ function exhaust() {
 }
 
 export function fuelAndCooling() {
-  fuelOnEngine(); tank(); fuelLines(); cooling(); exhaust();
+  fuelOnEngine(); tank(); fuelLines(); cooling(); heater(); exhaust();
   notModeled.fuel_pump_six = "Fits the 223 six. The model shows the V8, which has its own pump.";
   notModeled.cooling_water_pump_six = "Fits the 223 six. The model shows the V8, which has its own pump.";
 }

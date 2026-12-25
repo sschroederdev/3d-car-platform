@@ -24,9 +24,6 @@ function engineBay() {
     part(s, "standin_battery_tray", "chassis", [0, -8, 12], ink(C.black, box([0, -0.12, 0], [11, 0.15, 7.7], 0.05), box([0, 0.3, 3.8], [11, 0.9, 0.12], 0.04), box([0, 0.3, -3.8], [11, 0.9, 0.12], 0.04), ...[-5.45, 5.45].map((x) => cyl([x, -0.2, 0], [x, 9.3, 0], 0.14, 0.14, 8)), ...[-1, 1].flatMap((k) => [box([0, 8.68, k * 3.45], [11.1, 0.16, 0.5], 0.03), box([k * 5.35, 8.68, 0], [0.7, 0.16, 6.6], 0.03), hex([k * 5.45, 8.76, 0], "y", 0.5, 0.24)])), { need: "Photo of the battery tray and of what holds the battery down.", value: 3 });
   });
 
-  // Heater blower: behind the battery, with a ribbed duct to the firewall.
-  part(s, "standin_heater_blower", "enamel", [0, 14, 16], solid("heaterBlower").translate(39.2, 36.4, 18.6), { sourced: "Behind the battery on the right, read off a photo of a 1954 Victoria. The size is estimated." });
-
   // Starter relay behind the battery: an upright can on a plate, a large stud to the front and one to the rear, and the small one for the switch.
   inFrame([50.8, 28, APRON], () => part(s, "starter_relay", "enamel", [0, 10, 14], [
     ink(C.black, lathe(crisp([[1.0, -0.4], [1.0, 0.9], [0.9, 1.0], [0, 1.0]]), [0, 0, -1.15], "y", 26), box([0, 0.3, -0.06], [3.4, 1.0, 0.12], 0.04), box([0, 0.3, -0.35], [1.2, 0.9, 0.6], 0.04)), ink(C.bakelite, lathe(crisp([[0, -1.2], [1.0, -1.2], [1.08, -1.1], [1.08, -0.4], [0, -0.4]]), [0, 0, -1.15], "y", 24)),
