@@ -230,9 +230,9 @@ export const windshieldAt = (v: number, t: number): P3 => {
 };
 /** The windshield opening itself, v from the base (0) to the header (1). */
 export const windshieldOpening = (v: number, t: number): P3 => between(windshieldBase(t), header(t), v);
-/** Corner radius of the windshield opening, about 4 in, as shares of its height (v) and of its width (s = (t + 1) / 2). The glass corners are
- * 0.6 in less. Estimated from photos. */
-export const WS_CORNER: P2 = [4 / 18.8, 4 / 56], WS_GLASS_CORNER: P2 = [3.4 / 18, 3.4 / 54.6];
+/** Corner radius of the windshield opening, about 2.2 in, as shares of its height (v) and of its width (s = (t + 1) / 2). The glass corners are
+ * 0.6 in less. Estimated from photos of a 1954 Crestline Victoria (Sakowski Motors listing, front three-quarter views). */
+export const WS_CORNER: P2 = [2.2 / 18.8, 2.2 / 56], WS_GLASS_CORNER: P2 = [1.6 / 18, 1.6 / 54.6];
 /** Closed loop in (v, t) around a unit parameter square with elliptic quarter turns of radius r (in v and in s = (t + 1) / 2) at its corners,
  * sampled evenly: along v = 0 with t rising, then t = 1, v = 1 and t = -1. */
 export function roundLoop(r: P2, n: number): P2[] {

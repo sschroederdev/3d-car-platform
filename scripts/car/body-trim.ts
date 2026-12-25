@@ -294,18 +294,19 @@ function roundedPane(f: (v: number, t: number) => P3, corner: P2, thick: number,
   const a = ring(face), b = ring(back);
   return fuse([skin(face), flip(skin(back)), skin([[...a, a[0]], [...b, b[0]]])]);
 }
-/** Cross section of the windshield rubber, all of it under the reveal molding. Estimated: the shop manual drawing has not been found yet. */
-const WINDSHIELD_RUBBER: P2[] = [[-0.18, 0.005], [-0.1, 0.06], [0.1, 0.1], [0.45, 0.08], [0.7, 0.02], [0.8, -0.05], [0.8, -0.45], [0.3, -0.6], [-0.2, -0.3], [-0.22, -0.1]];
+/** Cross section of the windshield rubber: under the reveal molding but for a thin black line showing over the glass, as on the 1954 photos. Estimated: the shop manual drawing has not been found yet. */
+const WINDSHIELD_RUBBER: P2[] = [[-0.32, 0.005], [-0.26, 0.05], [-0.1, 0.08], [0.1, 0.1], [0.45, 0.08], [0.7, 0.02], [0.8, -0.05], [0.8, -0.45], [0.3, -0.6], [-0.2, -0.3], [-0.22, -0.1]];
 /** Cross section of the stainless reveal molding around the windshield, centered on the opening: it reaches in over the edge of the glass and
  * out onto the body, crowned. Estimated from photos. */
-const WINDSHIELD_REVEAL: P2[] = [[-0.85, -0.02], [-0.85, 0.1], [-0.72, 0.24], [-0.45, 0.33], [-0.1, 0.34], [0.15, 0.26], [0.3, 0.12], [0.34, -0.02], [0.34, -0.2], [-0.85, -0.2]];
+const WINDSHIELD_REVEAL: P2[] = [[-0.62, 0.06], [-0.62, 0.14], [-0.52, 0.25], [-0.35, 0.33], [-0.1, 0.34], [0.15, 0.26], [0.3, 0.12], [0.34, -0.02], [0.34, -0.2], [-0.62, -0.2]];
 /** Sheet metal filling the four corners of the windshield opening outside its rounded outline, under the molding: the body opening is square at
  * the corners, so without it the cabin would show past the round. */
 function windshieldCorners() {
   const [rv, rs] = WS_CORNER, loop = roundLoop([rv * 0.98, rs * 0.98], 900), mid = v3([0, 40, 0]);
   const outer = loop.map(([v, t]): P2 => {
     const q = (t + 1) / 2, cv = v < rv ? 0 : v > 1 - rv ? 1 : -1, cs = q < rs ? 0 : q > 1 - rs ? 1 : -1;
-    return cv >= 0 && cs >= 0 ? [cv, cs * 2 - 1] : [v, t];
+    // At the two lower corners it reaches on down past the base, to the cowl, which falls away below the opening toward the posts.
+    return cv >= 0 && cs >= 0 ? [cv === 0 ? -0.07 : cv, cs * 2 - 1] : [v, t];
   });
   const sheet = (lift: number) => [loop, outer].map((l) => l.map(([v, t]) => { const p = v3(windshieldOpening(v, t)), n = p.clone().sub(mid).normalize(); return p.addScaledVector(n, lift).toArray() as unknown as P3; }));
   const close = (r: P3[][]) => r.map((l) => [...l, l[0]]), a = skin(close(sheet(-0.05)), false), b = flip(skin(close(sheet(-0.12)), false));
