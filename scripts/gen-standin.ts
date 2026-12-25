@@ -15,6 +15,7 @@ import { engine } from "./car/engine";
 import { fuelAndCooling } from "./car/fuel-cooling";
 import { split } from "./car/finishes";
 import { entries, FINISH, info, notModeled } from "./car/kit";
+import { NEEDS_PICTURE } from "./car/needs-picture";
 import { suspensionAndSteering } from "./car/suspension-steering";
 import { wheels } from "./car/wheels";
 import { explainUnmodeled } from "./car/not-modeled";
@@ -86,6 +87,11 @@ ${table(1)}
 ${table(2)}
 ## Small things, when a part is off the car anyway
 ${table(3)}
+## Parts that run into each other until a picture shows where they go
+| In the model | Picture needed |
+|---|---|
+${NEEDS_PICTURE.map((n) => `| ${n.what} | ${n.picture} |`).join("\n")}
+
 ## Parts without a shape
 | Part | Why |
 |---|---|

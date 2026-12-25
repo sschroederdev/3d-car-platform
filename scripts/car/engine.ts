@@ -1,7 +1,7 @@
 // The 239 Y-block. Frame: crankshaft centerline at the middle main bearing, +x to the front, +y up, +z to the car's right.
 // Bore, stroke, bore spacing, rod length, journals, pins, valves, springs, rings, chain, belt length and fan size are sourced.
 // Casting shapes are estimated from photos of Y-blocks. The big ones are built in SolidCraft, see solidcraft/engine-parts.ts. Cylinder numbers: right bank 1-4, left bank 5-8, front to rear.
-import { C, arc, beam, box, circle, crisp, cyl, deg, fuse, gear, hex, ink, inFrame, lathe, mirror, move, notModeled, part, pipe, plain, ring, rod, rrect, skin, slab, solid, spring, turn, type Finish, type Geo, type Info, type P2 } from "./kit";
+import { C, arc, beam, box, circle, crisp, cyl, deg, fuse, gear, hex, ink, inFrame, lathe, mirror, move, notModeled, part, pipe, plain, ring, rod, rrect, skin, slab, solid, spring, turn, type Finish, type Geo, type Info, type P2, type P3 } from "./kit";
 import { bolt, nut, stud } from "./fasteners";
 import { ENGINE } from "./layout";
 import { PLUG, PLUG_TILT } from "./solidcraft/engine-parts";
@@ -305,27 +305,32 @@ function frontEnd() {
   part("cooling", "cooling_fan_belt_v8", "rubber", [8, 0, 0], ink(C.rubber, ...strips.map((s) => skin(s))), { sourced: "44.0 in around the outside, 0.38 in wide, 38 degree V." });
 }
 
+/** Where the oil pump's inlet tube enters the side of the pan. */
+const PICKUP: P3 = [5.5, -5.5, -4.6];
 function bottomEnd() {
-  part("engine", "standin_oil_pan", "enamel", [0, -38, 0], solid("oilPan", (b) => notBolt(b) && b !== "Drain"));
+  part("engine", "standin_oil_pan", "enamel", [0, -38, 0], [solid("oilPan", (b) => notBolt(b) && b !== "Drain" && b !== "Pickup"), ink(C.steel, cyl([PICKUP[0], PICKUP[1], -4.2], PICKUP, 0.75, 0.75, 28))]);
   part("engine", "engine_oil_pan_gasket_239", "felt", [0, -31, 0], ink(C.gasket, slab(rrect(20.06, 10.66, 0.63, 5, -0.3, 0), "y", -3.335, 0.05, { holes: [rrect(18.5, 8.4, 0.3, 4, -0.25, 0)] })), { sourced: "One piece around the edge of the pan: Fix Your Ford, Fig. A-1.", need: "Length and width of the pan's edge.", value: 2 });
   const sides = [8.5, 5.55, 2.6, -0.35, -3.3, -6.25, -9.2].flatMap((x) => [-1, 1].map((s) => [x, s * 4.93] as const)), ends = [-3, 0, 3].flatMap((z) => [[9.36, z], [-9.92, z]] as const);
   part("engine", "engine_oil_pan_bolt_239", "steel", [0, -45, 0], [...sides, ...ends].map(([x, z]) => bolt([x, -3.45, z], [0, -1, 0], "5/16", 0.75, "lock")), { sourced: "Bolts with lock washers all around the edge: Fix Your Ford, Fig. A-1.", need: `${BY_TORQUE} How many there are: 20 is an estimate from the figure. Photo of the pan from below.`, value: 2 });
   part("engine", "engine_oil_pan_drain_plug_239", "steel", [0, -44, 0], [solid("oilPan", (b) => b === "Drain"), ink(C.copper, ring([4.5, -9.22, 0], "y", 0.3, 0.52, 0.06))], { sourced: "Threaded plug with a gasket under its head: Fix Your Ford, Fig. A-1.", need: "Where the plug sits in the pan, and its size.", value: 2 });
 
   // Oil pump: outside the block, low on the left at the rear, with its pickup tube running forward along the pan to the sump.
-  inFrame([-8.0, -1.6, -6.7], () => {
-    part("engine", "engine_oil_pump_239", "iron", [-6, -14, -16], solid("oilPump", (b) => !/Bolt|TubeNut/.test(b)), { sourced: "Outside the block at the left rear, drawing oil through a tube into the side of the front sump: shop manual supplement, p. 5.", need: "Photo of the lower left side of the engine with the pump and filter in view.", value: 1 });
+  // Heights and lengths of the pump, tube and filter are read off the left view of the engine in the shop manual supplement, p. 5, figure 1, laid over this
+  // model by the rocker cover nuts and the edge of the pan: the pump hangs below the block, and the tube runs under the filter.
+  const PUMP: P3 = [-8.0, -3.9, -6.7], FOOT = 1.4, fromPump = (p: P3): P3 => [p[0] - PUMP[0], p[1] - PUMP[1], p[2] - PUMP[2]]; // FOOT: how much higher the flange sits on the block than the pump was drawn
+  inFrame(PUMP, () => {
+    part("engine", "engine_oil_pump_239", "iron", [-6, -14, -16], [solid("oilPump", (b) => !/Bolt|TubeNut|Flange/.test(b)), solid("oilPump", (b) => b === "Flange").translate(0, FOOT, 0), ink(C.cast, box([0, 0.35 + FOOT / 2, 0.68], [2.0, 1.4 + FOOT, 0.94], 0.2))], { sourced: "Outside the block at the left rear, hanging below its lower edge, drawing oil through a tube into the side of the front sump: shop manual supplement, p. 5.", need: "Photo of the lower left side of the engine with the pump and filter in view.", value: 1 });
     part("engine", "engine_oil_pump_inlet_tube_239", "steel", [0, -20, -20], [
-      ink(C.steel, pipe([[2.3, -0.35, -0.2], [3.6, -0.6, -0.35], [5.5, -2.5, -0.55], [8, -3.9, -0.55], [10.4, -4.5, -0.3], [11.6, -4.6, 0.7], [11.9, -4.6, 2.2]], 0.42, 44, 12)), ink(C.rubber, lathe(circle(0.46, 0, 0.06, 8).concat([[0.52, 0]]), [1.93, -0.35, -0.2], "x", 22)),
-    ], { sourced: "From the pump forward into the side of the pan, sealed at the pump by an O ring: shop manual supplement, p. 5, and Fix Your Ford, p. 14.", need: "Outside diameter of the tube.", value: 2 });
+      ink(C.steel, pipe([[2.3, -0.35, -0.2], ...([[-2.8, -4.15, -6.75], [0.4, -4.5, -6.6], [3.0, -5.05, -6.35], [4.6, -5.4, -5.85], [PICKUP[0] - 0.15, PICKUP[1], -5.2], PICKUP] as P3[]).map(fromPump)], 0.42, 44, 12)), ink(C.rubber, lathe(circle(0.46, 0, 0.06, 8).concat([[0.52, 0]]), [1.93, -0.35, -0.2], "x", 22)),
+    ], { sourced: "From the pump forward, under the filter, into the side of the pan just behind the road draft tube, sealed at the pump by an O ring: shop manual supplement, p. 5, and Fix Your Ford, p. 14.", need: "Outside diameter of the tube.", value: 2 });
     part("engine", "engine_oil_pump_tube_nut_239", "steel", [-1, -18, -18], solid("oilPump", (b) => b === "TubeNut"), { need: "Which end of the tube the nut is on, and its width across the flats.", value: 3 });
-    part("engine", "engine_oil_pump_bolt_239", "steel", [-6, -14, -24], [-1.05, 1.05].map((x) => bolt([x, 1.2, 0.9], [0, 0, -1], "5/16", 1.1, "lock")), { need: `${BY_TORQUE} How many there are: two is an estimate.`, value: 3 });
+    part("engine", "engine_oil_pump_bolt_239", "steel", [-6, -14, -24], [-1.05, 1.05].map((x) => bolt([x, 1.2 + FOOT, 0.9], [0, 0, -1], "5/16", 1.1, "lock")), { need: `${BY_TORQUE} How many there are: two is an estimate.`, value: 3 });
     part("engine", "engine_oil_pump_cover_bolt_239", "steel", [-6, -20, -16], circle(0, 0, 1.12, 4).map(([a, b]) => [(a - b) * Math.SQRT1_2, (a + b) * Math.SQRT1_2]).map(([x, z]) => bolt([x, -1.33, z], [0, -1, 0], "5/16", 0.6)), { need: `${BY_TORQUE} How many there are: four is an estimate.`, value: 3 });
   });
-  inFrame([-4.5, -0.9, -5.3], () => {
+  inFrame([-4.5, -0.1, -5.3], () => {
     const dir = [0, -0.34, -0.94] as const;
     part("engine", "engine_oil_filter_adapter", "aluminum", [2, -8, -13], [ink(C.alu, lathe(crisp([[0.4, 0], [1.9, 0], [1.9, 0.55], [1.5, 0.7], [0.4, 0.7]]), [0, 0, 0], dir, 28)), ink(C.steel, lathe(crisp([[0, 0.7], [0.4, 0.7], [0.4, 1.4], [0, 1.4]]), [0, 0, 0], dir, 14))], { need: "Whether this car has the canister or a spin-on adapter, and its diameter.", value: 2 });
-    part("engine", "engine_oil_filter_239", "enamel", [2, -14, -22], [ink(0x8d2a22, lathe(crisp([[0, 0.75], [1.95, 0.75], [2.05, 0.95], [2.05, 5.6], [1.7, 6.3], [0.5, 6.5], [0, 6.5]]), [0, 0, 0], dir, 28)), ink(C.steel, hex([0, -6.5 * 0.34, -6.5 * 0.94], dir, 0.9, 0.45))], { sourced: "On the left side near the rear: shop manual supplement, p. 5.", need: "Diameter and length of the oil filter can.", value: 2 });
+    part("engine", "engine_oil_filter_239", "enamel", [2, -14, -22], [ink(0x8d2a22, lathe(crisp([[0, 0.75], [1.95, 0.75], [2.05, 0.95], [2.05, 5.6], [1.7, 6.3], [0.5, 6.5], [0, 6.5]]), [0, 0, 0], dir, 28)), ink(C.steel, hex([0, -6.5 * 0.34, -6.5 * 0.94], dir, 0.9, 0.45))], { sourced: "On the left side near the rear, above the oil pump's tube. Height read off the left view of the engine in the shop manual supplement, p. 5.", need: "Diameter and length of the oil filter can.", value: 2 });
   });
   part("engine", "standin_road_draft_tube", "enamel", [8, -10, -18], solid("draftTube", (b) => !/^(Bolt|Washer)$/.test(b)).translate(6.5, -0.9, -5.28), { sourced: "Crankcase ventilation outlet low on the left side, with the tube straight down: shop manual supplement, p. 5." });
   part("engine", "engine_breather_cover_bolt_239", "steel", [8, -10, -23], bolt([6.5, -0.05, -6.36], [0, 0, -1], "5/16", 1.3, "flat"), { sourced: "One bolt through the cover at the top of the draft tube: shop manual supplement, p. 5 and 155.", need: "Size of the bolt.", value: 3 });
