@@ -14,6 +14,7 @@
     "optimize:glb": "tsx scripts/optimize-glb.ts",
     "import:model": "tsx scripts/import-model.ts",
     "gen:standin": "tsx scripts/gen-standin.ts",
+    "overlaps": "tsx scripts/check-overlaps.ts",
     "gen:solids": "tsx scripts/car/solidcraft/build.ts",
     "local:car": "tsx scripts/local-car.ts",
     "checklist": "tsx scripts/verify-checklist.ts data/1954-ford docs/VERIFY-CHECKLIST.md"
@@ -43,6 +44,7 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.0",
     "meshoptimizer": "^1.3.0",
+    "three-mesh-bvh": "^0.10.1",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3",
     "typescript-eslint": "^8.74.0",
