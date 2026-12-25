@@ -415,7 +415,9 @@
       "fuel_tank",
       "fuel_cap",
       "fuel_filler_neck_grommet",
-      "fuel_tank_straps"
+      "fuel_tank_straps",
+      "fuel_tank_strap_bolts",
+      "fuel_tank_strap_pads"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/fuel.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -427,9 +429,22 @@
     "parent_id": "asm_fuel_tank",
     "part_ids": [
       "fuel_sending_unit",
-      "fuel_sending_unit_float"
+      "fuel_sending_unit_float",
+      "fuel_sending_unit_screws",
+      "fuel_sending_unit_gasket"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/fuel.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_fuel_lines",
+    "name": "Fuel lines",
+    "system_id": "fuel",
+    "part_ids": [
+      "fuel_line_tank_to_pump",
+      "fuel_line_pump_to_carburetor"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names in parts/fuel.json. Not yet checked against the parts book.",
     "confidence": "unverified"
   },
   {

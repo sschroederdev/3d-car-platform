@@ -92,18 +92,31 @@
       "carburetor__iron",
       "carburetor__felt",
       "carburetor__steel",
+      "carb_v8_mounting_nuts",
       "fuel_air_cleaner",
       "fuel_pump_v8",
       "fuel_pump_v8__felt",
       "fuel_pump_v8__steel",
-      "standin_fuel_pump_bowl",
+      "fuel_pump_v8_sediment_bowl",
+      "fuel_pump_v8_sediment_bowl__felt",
+      "fuel_pump_v8_sediment_bowl__steel",
+      "fuel_pump_v8_mounting_bolts",
+      "fuel_pump_v8_mounting_gasket",
       "fuel_filter",
       "fuel_tank",
       "fuel_tank_straps",
+      "fuel_tank_strap_pads",
+      "fuel_tank_strap_bolts",
       "fuel_sending_unit",
+      "fuel_sending_unit_screws",
+      "fuel_sending_unit_gasket",
       "fuel_sending_unit_float",
       "fuel_filler_neck_grommet",
       "fuel_cap",
+      "fuel_line_tank_to_pump",
+      "fuel_line_pump_to_carburetor",
+      "standin_fuel_line_clips",
+      "standin_fuel_line_fittings",
       "cooling_radiator",
       "cooling_radiator__enamel",
       "cooling_upper_hose",
@@ -747,6 +760,10 @@
         "need": "Photos from the front, left and above, the height from base to air horn, and how many studs hold it.",
         "value": 1
       },
+      "carb_v8_mounting_nuts": {
+        "need": "How many hold-down nuts there are and where. The shop manual says only to tighten them evenly.",
+        "value": 3
+      },
       "fuel_air_cleaner": {
         "sourced": "Dry type, as standard. Tall can with a smaller lid, read off the engine picture in the shop manual supplement, p. 5.",
         "need": "Diameter and height, and whether the car has the dry or the oil bath type.",
@@ -756,6 +773,20 @@
         "sourced": "Mechanical, at the front left of the engine. The 1954 pump sits upside down, with its glass bowl on top and a straight arm.",
         "need": "Photo of the pump from the left side, and whether it has the second (vacuum) chamber.",
         "value": 1
+      },
+      "fuel_pump_v8_sediment_bowl": {
+        "sourced": "Glass bowl on a gasket, held by a wire bail: shop manual supplement, p. 52 and p. 53.",
+        "need": "Diameter and height of the bowl.",
+        "value": 3
+      },
+      "fuel_pump_v8_mounting_bolts": {
+        "sourced": "Two, per the shop manual supplement, p. 52.",
+        "need": "Thread size and length.",
+        "value": 3
+      },
+      "fuel_pump_v8_mounting_gasket": {
+        "need": "Outline of the gasket.",
+        "value": 3
       },
       "fuel_filter": {
         "sourced": "Laminated paper, in the sediment bowl of the pump.",
@@ -768,14 +799,33 @@
         "value": 1
       },
       "fuel_tank_straps": {
-        "sourced": "One pair, with pads and bolts.",
+        "sourced": "One pair.",
         "need": "Width and spacing of the two straps.",
         "value": 2
+      },
+      "fuel_tank_strap_pads": {
+        "sourced": "Sold with the straps.",
+        "need": "Pad material and where the pads sit: under the straps, on top of the tank, or both.",
+        "value": 3
+      },
+      "fuel_tank_strap_bolts": {
+        "sourced": "Sold with the straps.",
+        "need": "Bolt size, and whether the front ends hook into the frame or bolt.",
+        "value": 3
       },
       "fuel_sending_unit": {
         "sourced": "Round, on top of the tank, 6 volt.",
         "need": "Flange diameter and bolt circle.",
         "value": 2
+      },
+      "fuel_sending_unit_screws": {
+        "sourced": "Sold with the sending unit.",
+        "need": "How many screws hold the sending unit, and their size.",
+        "value": 3
+      },
+      "fuel_sending_unit_gasket": {
+        "sourced": "Sold with the sending unit.",
+        "value": 3
       },
       "fuel_sending_unit_float": {
         "need": "Diameter and length of the float.",
@@ -787,6 +837,24 @@
       },
       "fuel_cap": {
         "need": "Diameter of the cap.",
+        "value": 3
+      },
+      "fuel_line_tank_to_pump": {
+        "sourced": "One piece, from the tank to the pump, as Classic Tube sells it for the 1954 Crestline (FDF1005-OE).",
+        "need": "Photos from underneath of the line along the left rail, where it leaves the tank and where it meets the pump, and the outside diameter of the tube.",
+        "value": 1
+      },
+      "fuel_line_pump_to_carburetor": {
+        "sourced": "Steel line from the pump outlet to the carburetor inlet, as Classic Tube sells it for the 1954 239 V8 with the two-barrel (FDC1005-OE).",
+        "need": "Photo of the front left of the engine showing the line from the pump up to the carburetor.",
+        "value": 2
+      },
+      "standin_fuel_line_clips": {
+        "need": "How many clips hold the line to the frame, and where.",
+        "value": 3
+      },
+      "standin_fuel_line_fittings": {
+        "need": "Thread size of the fittings at the tank, pump and carburetor.",
         "value": 3
       },
       "cooling_radiator": {
@@ -2053,9 +2121,7 @@
       "carb_v8_throttle_body_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "carb_v8_air_horn_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "carb_v8_spacer": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_mounting_nuts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "fuel_pump_combination_v8": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_pump_v8_sediment_bowl": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_pump_v8_cover": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_pump_v8_body": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_pump_v8_valves": "Listed from the shop manual or the parts tables, with no published size yet.",
@@ -2067,8 +2133,6 @@
       "fuel_pump_v8_rocker_arm_pin": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_pump_v8_link_bushing": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_pump_v8_cover_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "fuel_pump_v8_mounting_gasket": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_pump_v8_mounting_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "fuel_booster_v8_diaphragm": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_booster_v8_cover": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_booster_v8_spring": "Listed from the shop manual or the parts tables, with no published size yet.",

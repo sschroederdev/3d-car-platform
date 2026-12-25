@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 724 parts in the list, 163 have a shape in the 3D model and 561 do not. 52 of the shapes are built to at least one published size. 48 follow a published description, with an estimated size. 63 are estimated from the parts around them. No shape is exact in every detail.
+Of 730 parts in the list, 173 have a shape in the 3D model and 557 do not. 52 of the shapes are built to at least one published size. 56 follow a published description, with an estimated size. 65 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -25,6 +25,7 @@ Five sets of photos settle the most:
 | Air cleaner | Diameter and height, and whether the car has the dry or the oil bath type. |
 | Fuel pump, 239 V8 | Photo of the pump from the left side, and whether it has the second (vacuum) chamber. |
 | Gas tank | Where the filler neck leaves the tank, and how far the tank sits behind the axle. |
+| Fuel line, tank to fuel pump | Photos from underneath of the line along the left rail, where it leaves the tank and where it meets the pump, and the outside diameter of the tube. |
 | Radiator | Height, width and thickness of the core, and the distance from core to fan. |
 | Water pump, 239 V8 | Photo of the front of the engine with the fan off, and the distance between pump shaft and crankshaft. |
 | Transmission (not in the parts list) | Which transmission is in the car, and a photo of it from the left and from below. |
@@ -60,6 +61,7 @@ Five sets of photos settle the most:
 | Oil pressure sending unit | Photo showing where it screws in. |
 | Gas tank straps | Width and spacing of the two straps. |
 | Gas tank sending unit, 6 V | Flange diameter and bolt circle. |
+| Fuel line, fuel pump to carburetor, 239 V8 | Photo of the front left of the engine showing the line from the pump up to the carburetor. |
 | Thermostat housing, Y-block | Photo of the water outlet from the front and from the side. |
 | Temperature sender, 6 V | Photo showing where it screws in. |
 | Cooling fan, 239 V8 | Angles between the blades, and blade width. |
@@ -124,10 +126,19 @@ Five sets of photos settle the most:
 | Valve springs, 239 V8 | Outside diameter and wire thickness of one spring. |
 | Valve tappets, 239 V8 | Length and foot diameter of one tappet. |
 | Camshaft sprocket | Tooth count. |
+| Carburetor hold down nuts and lockwashers, 239 V8 | How many hold-down nuts there are and where. The shop manual says only to tighten them evenly. |
+| Fuel pump glass sediment bowl, bail and gasket, 239 V8 | Diameter and height of the bowl. |
+| Fuel pump mounting bolts, 239 V8 | Thread size and length. |
+| Fuel pump mounting gasket, 239 V8 | Outline of the gasket. |
 | Fuel filter | Diameter and height of one element. |
+| Gas tank strap pads | Pad material and where the pads sit: under the straps, on top of the tank, or both. |
+| Gas tank strap bolts | Bolt size, and whether the front ends hook into the frame or bolt. |
+| Gas tank sending unit screws | How many screws hold the sending unit, and their size. |
 | Sending unit float | Diameter and length of the float. |
 | Gas filler neck grommet | Hole size in the rear panel. |
 | Gas cap | Diameter of the cap. |
+| Fuel line clips (not in the parts list) | How many clips hold the line to the frame, and where. |
+| Fuel line fittings (not in the parts list) | Thread size of the fittings at the tank, pump and carburetor. |
 | Thermostat | Flange diameter. |
 | Bell housing (not in the parts list) | Photo of the clutch housing from below and from the left. |
 | Front hub | Overall length of the hub. |
@@ -643,9 +654,7 @@ Five sets of photos settle the most:
 | Carburetor throttle body screws and lockwashers, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Carburetor air horn screws and lockwashers, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Carburetor spacer, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor hold down nuts and lockwashers, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Combination fuel pump and vacuum booster, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fuel pump glass sediment bowl, bail and gasket, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Fuel pump cover, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Fuel pump body, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Fuel pump inlet and outlet valves, gasket and plate, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
@@ -657,8 +666,6 @@ Five sets of photos settle the most:
 | Fuel pump rocker arm pin, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Fuel pump link and rocker arm bushing, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Fuel pump cover screws, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Fuel pump mounting gasket, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fuel pump mounting bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Vacuum booster diaphragm, 239 V8 combination pump | Listed from the shop manual or the parts tables, with no published size yet. |
 | Vacuum booster (vacuum pump) cover, 239 V8 combination pump | Listed from the shop manual or the parts tables, with no published size yet. |
 | Vacuum booster spring and spring seat, 239 V8 combination pump | Listed from the shop manual or the parts tables, with no published size yet. |
