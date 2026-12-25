@@ -8,6 +8,8 @@ export const X_FRONT = XF + FRONT_OH, X_REAR = XR - REAR_OH;
 export const WHEEL_Y = (5280 * 12) / 753 / (2 * Math.PI);
 /** Crankshaft center, middle main bearing. Estimated from the hood, the fan and the 53.06 in drive shaft. */
 export const ENGINE = [47, 19.5, 0] as const;
+/** Base of the carburetor on the intake manifold, and the mounting face of the fuel pump on the left of the timing cover, from the crankshaft center. */
+export const CARB_AT = [0.2, 13.2, 0] as const, PUMP_AT = [11.25, 1.2, -3.95] as const;
 /** Rear joint of the drive shaft, and the front one 53.06 in ahead of it. */
 export const REAR_JOINT = [XR + 11, WHEEL_Y + 0.4, 0] as const;
 /** Face of the instrument panel and front of the cabin. Estimated. */

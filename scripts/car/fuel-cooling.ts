@@ -1,53 +1,28 @@
 // Fuel, cooling and exhaust. Tank outline, hose sizes, fan diameter and pipe diameter are sourced; see each part.
 import { C, arc, beam, box, circle, crisp, cyl, deg, hex, hose, ink, inFrame, lathe, notModeled, part, pipe, plain, ring, rod, skin, slab, solid, spring, turn, v3, type Geo, type P2, type P3 } from "./kit";
 import * as THREE from "three";
-import { BELT_X, FAN_Y, PUMP_BOLT } from "./engine";
+import { carburetor } from "./carburetor";
+import { BELT_X, FAN_Y, PUMP_BOLT, PUMP_CAM } from "./engine";
 import { bolt } from "./fasteners";
+import { fuelPump } from "./fuel-pump";
 import { heater } from "./heater";
-import { ENGINE, XR } from "./layout";
+import { CARB_AT, ENGINE, PUMP_AT, XR } from "./layout";
 import { MUFFLER } from "./solidcraft/running-gear-parts";
 import { fuelLines } from "./fuel-lines";
 
 const onEngine = (p: P3): P3 => [p[0] + ENGINE[0], p[1] + ENGINE[1], p[2] + ENGINE[2]];
 
 function fuelOnEngine() {
-  inFrame([0.2 + ENGINE[0], 13.2 + ENGINE[1], 0], () => {
-    part("fuel", "carburetor", "aluminum", [0, 16, 0], [
-      solid("carburetor"),
-      ink(C.steel, rod([-0.3, 0.75, 0], "z", 0.16, 5.2, 10), box([-0.3, 1.25, -2.55], [0.35, 1.5, 0.12], 0.04), cyl([-0.3, 1.9, -2.85], [-0.3, 1.9, -2.4], 0.17, 0.17, 10), box([-0.3, 0.75, 2.5], [0.5, 1.1, 0.12], 0.04),
-        rod([-0.3, 5.0, 0], "z", 0.1, 3.0, 8), box([0.1, 4.8, -1.5], [1.1, 0.2, 0.1], 0.03), pipe([[-0.2, 1.1, 2.6], [0.4, 2.2, 2.5], [0.75, 3.7, 1.9], [0.75, 3.75, 1.5]], 0.07, 12, 6),
-        ...[[2.9, -1.0], [2.9, 1.0], [0.9, -1.55], [0.9, 1.65], [-1.2, -1.45], [-1.2, 1.45]].map(([x, z]) => lathe(crisp([[0.17, 0], [0.17, 0.1], [0, 0.14]]), [x, 3.23, z], "y", 10))),
-      ink(C.brass, turn(rod([-0.3, 5.0, 0], "y", 1.07, 0.06, 24), "z", deg(70), [-0.3, 5.0, 0])),
-      ink(C.copper, spring([-0.3, 2.0, -2.65], [1.4, 1.0, -2.65], 0.14, 0.03, 8, 8, 4)),
-    ], { sourced: "Two barrels, Holley-Ford AA-1 with a manual choke, 1 1/4 in throttle bores. Outline read off a photo of the same type.", need: "Photos from the front, left and above, the height from base to air horn, and how many studs hold it.", value: 1 });
-    part("fuel", "carb_v8_mounting_nuts", "steel", [0, 12, 0], ink(C.steel, ...[[-0.3, 1.75], [-0.3, -1.75], [-1.95, 0]].flatMap(([x, z]) => [hex([x, 0.36, z], "y", 0.55, 0.3), cyl([x, 0.66, z], [x, 0.8, z], 0.13, 0.11, 8), ring([x, 0.31, z], "y", 0.15, 0.33, 0.05, 14)])),
-      { need: "How many hold-down nuts there are and where. The shop manual says only to tighten them evenly.", value: 3 });
+  inFrame(onEngine(CARB_AT), () => {
+    carburetor();
     part("fuel", "fuel_air_cleaner", "enamel", [0, 27, 0], [
       ink(C.black, lathe([[1.36, 0], [1.4, 0.5], [3.9, 0.55], [4.35, 0.7], [4.5, 1.0], [4.5, 3.2], [4.68, 3.25], [4.68, 3.4], [4.5, 3.45], [4.5, 5.0], [4.35, 5.25], [3.8, 5.32], [3.72, 5.4], [3.72, 5.85], [3.95, 5.9], [4.05, 6.05], [3.95, 6.2], [3.2, 6.35], [3.05, 6.6], [1.2, 6.72], [0.9, 6.6], [0, 6.55]], [-0.3, 4.75, 0], "y", 48)),
       ink(C.steel, hex([-0.3, 11.28, 0], "y", 0.5, 0.16)),
     ], { sourced: "Dry type, as standard. Tall can with a smaller lid standing clear of it, dished in the middle: shop manual supplement, p. 5, and photos of a 1954 Victoria.", need: "Diameter and height, and the gap between its lid and the hood. In the manual's picture the can is about 0.4 in taller than drawn, which would touch the hood where the engine now sits.", value: 1 });
   });
   // Pump: on the left of the timing cover, upside down, with the glass bowl that holds the filter on top.
-  inFrame(onEngine([10.9, 1.2, -3.95]), () => {
-    const z = -2.3, seat = 1.5;
-    part("fuel", "fuel_pump_v8", "aluminum", [6, -4, -16], [
-      solid("fuelPump"),
-      ink(C.steel, cyl([0, 0, 0], [0, 2.3, 3.0], 0.26, 0.2, 12)), // the straight arm, up to the cam
-    ], { sourced: "Mechanical, at the front left of the engine. The 1954 pump sits upside down, with its glass bowl on top and a straight arm.", need: "Photo of the pump from the left side, and whether it has the second (vacuum) chamber.", value: 1 });
-    // Glass bowl on its gasket, held by the wire bail and its thumb screw.
-    part("fuel", "fuel_pump_v8_sediment_bowl", "glass", [6, 8, -16], [
-      ink(C.glass, lathe([[1.0, 0], [1.0, 0.75], [0.9, 1.1], [0.6, 1.38], [0.25, 1.48], [0, 1.5]], [0, seat, z], "y", 28)),
-      ink(C.gasket, ring([0, seat - 0.03, z], "y", 0.86, 1.04, 0.06, 28)),
-      ink(C.steel, pipe([[-1.2, 0.95, z], [-1.3, 2.0, z], [-1.15, 3.0, z], [0, 3.4, z], [1.15, 3.0, z], [1.3, 2.0, z], [1.2, 0.95, z]], 0.05, 30, 5), cyl([0, 2.95, z], [0, 3.35, z], 0.22, 0.22, 14), box([0, 3.45, z], [0.8, 0.25, 0.14], 0.06)),
-    ], { sourced: "Glass bowl on a gasket, held by a wire bail: shop manual supplement, p. 52 and p. 53.", need: "Diameter and height of the bowl.", value: 3 });
-    // Two screws through the pump flange into the front cover (p. 52), with the gasket behind the flange.
-    part("fuel", "fuel_pump_v8_mounting_bolts", "steel", [6, -2, -20], ink(C.steel, ...[-1.3, 1.3].flatMap((x) => [hex([x, 0, -0.32], [0, 0, -1], 0.5, 0.3), ring([x, 0, -0.33], "z", 0.17, 0.33, 0.04, 14)])),
-      { sourced: "Two, per the shop manual supplement, p. 52.", need: "Thread size and length.", value: 3 });
-    part("fuel", "fuel_pump_v8_mounting_gasket", "felt", [6, -2, -12], ink(C.gasket, slab([...arc(1.3, 0, 0.55, deg(-90), deg(90), 10), ...arc(-1.3, 0, 0.55, deg(90), deg(270), 10)], "z", 0, 0.04, { holes: [circle(1.3, 0, 0.17, 10), circle(-1.3, 0, 0.17, 10)] })),
-      { need: "Outline of the gasket.", value: 3 });
-    part("fuel", "fuel_filter", "felt", [6, 5, -24], ink(0xd8c79c, slab(Array.from({ length: 40 }, (_, i): P2 => { const a = (i / 40) * Math.PI * 2, r = i % 2 ? 0.78 : 0.66; return [r * Math.cos(a), r * Math.sin(a) + z]; }), "y", seat + 0.03, 1.0, { holes: [circle(0, z, 0.32, 14)] })),
-      { sourced: "Laminated paper, in the sediment bowl of the pump.", need: "Diameter and height of one element.", value: 3 });
-  });
+  const at = onEngine(PUMP_AT);
+  inFrame(at, () => fuelPump({ x: PUMP_CAM.x - PUMP_AT[0], y: PUMP_CAM.y - PUMP_AT[1], z: PUMP_CAM.z - PUMP_AT[2], r: PUMP_CAM.r }));
 }
 
 /** Fuel tank: 28.5 x 23 in over the flange, 26.5 x 21 in body, 7.5 in deep. Wide side across the car. Its middle is left of the car's middle to make room for the

@@ -30,7 +30,7 @@ export const NEEDS_PICTURE: { what: string; picture: string; /** As named in con
     picture: "Behind the dash, looking up at the back of the speedometer. Photos from the seat show only its face.",
   },
   {
-    what: "The fuel pump gasket touches a bolt of the front cover", pairs: ["engine_front_cover_bolt_239 | fuel_pump_v8_mounting_gasket"],
+    what: "The mounting face of the fuel pump touches a bolt of the front cover", pairs: ["engine_front_cover_bolt_239 | fuel_pump_v8_body"],
     picture: "The fuel pump from the left front, low down, with the edge of the front cover and its bolts in view.",
   },
 ];

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { pieceOf, removalOffset, withCompanions } from "./logic";
+import MODELS from "./models.json";
+import { leaderOf, MOVES_WITH, pieceOf, removalOffset, withCompanions } from "./logic";
 
 describe("service step removal", () => {
   it("keeps twins apart and materials together", () => {
@@ -26,5 +27,14 @@ describe("service step removal", () => {
 describe("companions", () => {
   it("takes the tire and hubcap off with the wheel", () => {
     expect(withCompanions(["standin_wheel_front", "coil"])).toEqual(["standin_wheel_front", "standin_tire_front", "standin_wheel_cover_front", "coil"]);
+  });
+  it("takes every piece of the carburetor and the fuel pump along with the whole unit, but not what bolts it down", () => {
+    const pieces = (re: RegExp) => [...new Set(MODELS.car.nodes.map((n) => n.split("__")[0]))].filter((n) => re.test(n)).sort();
+    expect([...MOVES_WITH.carburetor].sort()).toEqual(pieces(/^carb_v8_(?!mounting)/));
+    expect([...MOVES_WITH.fuel_pump_v8].sort()).toEqual(pieces(/^(fuel_pump_v8_(?!mounting)|fuel_filter$)/));
+  });
+  it("moves a piece with the unit only while the unit is what the step names", () => {
+    expect(leaderOf("carb_v8_float", ["carb_v8_mounting_nuts", "carburetor"])).toBe("carburetor");
+    expect(leaderOf("carb_v8_float", ["carb_v8_float"])).toBeUndefined();
   });
 });
