@@ -110,3 +110,31 @@ describe("springs (7098-54 p.153)", () => {
     expect(Math.abs(line - REAR_SPRING.mid - 0.38), "load opening").toBeLessThan(0.1);
   });
 });
+
+describe("suspension hardware against the pictures in 7098-54", () => {
+  it("keeps the upper arm shims within Ford's limit of 9/16 in and at both bolts (p.72 and 73, fig. 17)", () => {
+    const b = box("susp_upper_arm_shim__rh"), bolts = box("susp_upper_arm_shaft_bolt__rh");
+    expect(b.max.z - b.min.z).toBeGreaterThanOrEqual(1 / 32);
+    expect(b.max.z - b.min.z).toBeLessThanOrEqual(9 / 16);
+    expect(b.min.x).toBeLessThan(bolts.min.x + 0.2); expect(b.max.x).toBeGreaterThan(bolts.max.x - 0.2);
+  });
+
+  it("stacks cover, seal, retainer and castle nut along each ball stud (p.67, fig. 6)", () => {
+    for (const [which, k] of [["upper", -1], ["lower", 1]] as const) {
+      const ys = ["cover", ...(k < 0 ? ["dust_shield"] : []), "seal", "retainer", "nut"].map((n) => center(`susp_${which}_ball_joint_${n}__rh`).y * k);
+      expect(ys, which).toEqual([...ys].sort((a, b) => a - b));
+    }
+  });
+
+  it("puts the stabilizer link just inboard of the lower ball joint and outboard of the bumper (p.67, fig. 5)", () => {
+    const z = (n: string) => center(`${n}__rh`).z;
+    expect(z("susp_stabilizer_link_bolt")).toBeLessThan(LOW[2] - 1.5);
+    expect(z("susp_stabilizer_link_bolt")).toBeGreaterThan(z("susp_lower_arm_bumper"));
+  });
+
+  it("loops both rear spring clips over the axle and down through the plate (p.73, fig. 19)", () => {
+    const clip = box("susp_rear_spring_clip__rh"), plate = box("susp_rear_spring_clip_plate__rh");
+    expect(clip.max.y).toBeGreaterThan(WHEEL_Y + 1.5);
+    expect(clip.min.y).toBeLessThan(plate.min.y);
+  });
+});
