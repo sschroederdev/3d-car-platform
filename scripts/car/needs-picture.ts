@@ -2,15 +2,15 @@
 // a spot that merely clears would be a guess. gen-standin.ts puts this list in docs/3D-MEASUREMENTS.md, and overlaps.test.ts checks its names.
 export const NEEDS_PICTURE: { what: string; picture: string; /** As named in contacts.json. */ pairs: string[] }[] = [
   {
-    what: "The road draft tube passes through the inner end of the left lower arm", pairs: ["standin_lower_arm | standin_road_draft_tube", "standin_road_draft_tube | susp_lower_arm_inner_bushing"],
-    picture: "From below, the left lower arm where it bolts to the frame, with the road draft tube and the side of the oil pan in view. It settles how far back the engine sits.",
+    what: "The oil filter runs into the steering box", pairs: ["engine_oil_filter_239 | steering_gear_housing", "engine_oil_filter_239 | steering_sector_shaft"],
+    picture: "From below, between the engine and the left frame rail: the steering box and the oil filter in one photo. The photos from below that placed the engine show the pivot of the idler arm on the other rail about 2 in farther back than the model has it, and its arm about 7 in long, so the box and the arms of the steering linkage are probably off.",
   },
   {
     what: "A brake line touches the left exhaust manifold, the steering box and the rear axle", pairs: ["brake_line_kit | standin_exhaust_manifold", "brake_line_kit | steering_gear_housing", "brake_line_kit | standin_rear_axle"],
     picture: "The brake lines from the master cylinder down past the left side of the engine, and from below along the frame and the rear axle.",
   },
   {
-    what: "The nose of the starter sinks into the block, the bell housing and the flywheel", pairs: ["engine_block_239 | starter", "standin_bell_housing | starter", "standin_flywheel | starter", "engine_block_239 | starter_drive"],
+    what: "The nose of the starter sinks into the block and the converter housing", pairs: ["engine_block_239 | starter", "starter | trans_converter_housing", "engine_block_239 | starter_drive"],
     picture: "The starter from below where it meets the engine, best with the starter off so the opening shows.",
   },
   {

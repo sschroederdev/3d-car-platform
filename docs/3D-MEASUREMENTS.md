@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 743 parts in the list, 383 have a shape in the 3D model and 360 do not. 72 of the shapes are built to at least one published size. 244 follow a published description, with an estimated size. 67 are estimated from the parts around them. No shape is exact in every detail.
+Of 743 parts in the list, 401 have a shape in the 3D model and 342 do not. 72 of the shapes are built to at least one published size. 262 follow a published description, with an estimated size. 67 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -24,14 +24,15 @@ Five sets of photos settle the most:
 | Front engine mounts, V8 | Side photo of one front mount on the frame. Distance from the front crossmember to the crank pulley, and the size of the rubber. |
 | Carburetor main body, 239 V8 | Photos of the carburetor from the left, the front and above with the air cleaner off. The left side is the one the manual does not show. |
 | Carburetor air horn, 239 V8 | Photos of the carburetor from the front, the left and above with the air cleaner off, and the height from its base to the top of the horn. |
-| Air cleaner | Diameter and height, and the gap between its lid and the hood. In the manual's picture the can is about 0.4 in taller than drawn, which would touch the hood where the engine now sits. |
+| Air cleaner | Diameter and height, and the gap between its lid and the hood. |
 | Fuel pump body, 239 V8 | Photo of the pump from the front with a ruler, and one of the mounting face with the pump off. |
 | Fuel pump cover, 239 V8 | Photo of the pump from above, with both fuel lines in view. |
 | Gas tank | How far the tank sits behind the axle. |
 | Fuel line, tank to fuel pump | Photos from underneath of the line along the left rail, where it leaves the tank and where it meets the pump, and the outside diameter of the tube. |
 | Radiator | Height, width and thickness of the core, and the distance from core to fan. |
 | Water pump, 239 V8 | Photo of the front of the engine with the fan off, and the distance between pump shaft and crankshaft. |
-| Transmission (not in the parts list) | Which transmission is in the car, and a photo of it from the left and from below. |
+| Converter housing, Fordomatic | Photo of the converter housing from the left and from the right. The upper half is drawn round because no picture shows it. |
+| Transmission (not in the parts list) | Photo of the case from the left, with the two levers, and from the right. Its sides and top are not in any picture, so they are drawn plain. |
 | Rear axle (not in the parts list) | Photo of the axle from behind: does it have a round cover with bolts at the back? |
 | Front brake shoe, primary | Photo of the assembled brake with the drum off. |
 | Rear brake hardware (not in the parts list) | Photo of a rear brake with the drum off. |
@@ -99,6 +100,18 @@ Five sets of photos settle the most:
 | Heater box (not in the parts list) | Photo of the heater box on the firewall from above and from the right, and how far down it reaches. |
 | Exhaust crossover pipe, V8 | Photo of the front of the engine with the pipe in view. |
 | Muffler and tail pipe | Muffler length and diameter, and a photo of the tail pipe route over the axle. |
+| Flywheel (not in the parts list) | Outside diameter of the flywheel, and a photo from below with the lower cover off, which would also show where the starter's ring gear sits. |
+| Converter housing lower cover, Fordomatic V8 | Photo of it from straight below with a ruler. |
+| Transmission oil pan (not in the parts list) | A ruler against the pan, front to rear and across. |
+| Fluid filler tube, Fordomatic | Photo of the right side of the engine showing where the tube goes and where it ends. It is drawn only as far as the bracket. |
+| Transmission rear support (not in the parts list) | Photo of the support from the side, between the pan and the crossmember. |
+| Transmission outer manual shift lever, Fordomatic | Photo of the left side of the transmission with both levers. The figure is a sketch from above, so their height and length are estimated. |
+| Transmission outer throttle lever, Fordomatic | Photo of the left side of the transmission with both levers. The figure is a sketch from above, so their height and length are estimated. |
+| Accelerator rod assembly, Fordomatic V8 | Photo of the linkage behind the carburetor from the left, with the air cleaner off. |
+| Accelerator cross shaft assembly, Fordomatic V8 | Photo of the firewall behind the engine, left of the middle, showing this shaft and what holds it. |
+| Shift selector tube, Fordomatic | Photo of the steering column from below the dash and from the engine side. |
+| Selector arm, Fordomatic | Photo of the lower end of the steering column from above, with the hood open. |
+| Neutral start switch (not in the parts list) | Photo of the switch from above, with the wire colors in view. |
 | Front brake drum, 10 in | Depth and outside diameter of a drum. |
 | Front wheel bearings and cups | Numbers stamped on the bearings, which give their outside sizes. |
 | Front brake backing plate | Outside diameter of the plate and a photo of its back. |
@@ -119,7 +132,7 @@ Five sets of photos settle the most:
 | Rear shock (not in the parts list) | Closed and open length, and tube diameter. |
 | Steering box worm and shaft | Overall length of the shaft, and the angle of the column. |
 | Steering gear upper housing cap bolts | Ford calls this the upper housing cap, but the model puts the cap and its shims at the lower end of the worm. Photo of the box to say which end it is on. |
-| Steering column (not in the parts list) | Photo of the column from the driver's door. Black to match your car. The levers and the bowl still follow photos of two other 1954 Victorias. |
+| Steering column (not in the parts list) | Photo of the column from the driver's door. Black to match your car. The levers and the bowl still follow photos of other 1954 Victorias. |
 | Steering wheel (not in the parts list) | Photo straight on, and the thickness of the rim. |
 | Horn ring (not in the parts list) | Photo straight on. Taken from photos of two 1954 Victorias: check the bell and the half ring on your car. |
 | Steering arm (pitman arm) | Length of the arm between centers. |
@@ -164,6 +177,7 @@ Five sets of photos settle the most:
 | Roof rail seal, hardtop | Length from the windshield post to the end of the quarter window. |
 | Rear seat (not in the parts list) | Width of the cushion, height of the seat back, and a photo of the covers for their color. |
 | Gauges (not in the parts list) | Width of the chrome frame around both gauges. |
+| Pedals (not in the parts list) | Photo of the pedals on your car, straight on, with a ruler across the brake pad. |
 | Headlamp dimmer (beam control) switch | Photo of the toe board left of the pedals, to place the switch and see its terminals. |
 | Door trim (not in the parts list) | Height of the chrome strip and of the arm rest above the sill, and a photo of the door panel for its cloth and colors. |
 | Dome light | Photos of the lamps on the rear roof posts and of the middle of the headliner, and the diameter of a lamp. The shop manual supplement, p. 107, shows one oblong dome light with its own switch and does not say which bodies have it. |
@@ -249,8 +263,18 @@ Five sets of photos settle the most:
 | Heater blower motor mounting screw | Size of one screw. |
 | Heater blower lock (release) key | Photo from below the blower, with the key and the slide it holds. |
 | Heater air duct connectors | Diameter of the round one, and a photo of where it meets the fender. |
-| Flywheel bolts, 239 V8 | Circle the bolts sit on. Six of them is an estimate. |
-| Bell housing (not in the parts list) | Photo of the clutch housing from below and from the left. |
+| Flywheel to crankshaft bolts, Fordomatic (1954) | Circle the bolts sit on, and their thread size. |
+| Lower front plate bolts (Fordomatic) | Thread size, and the number of bolts. |
+| Converter air duct (not in the parts list) | Photo of the duct from the left. |
+| Oil pan to transmission case bolts (Fordomatic) | How many bolts hold the pan (14 is an estimate) and their size. |
+| Fordomatic dipstick tube support bracket (V8) | Photo of this bracket from the right. |
+| Engine rear support to cross member bolts (Fordomatic) | Photo of the crossmember from straight below, to find the second bolt. |
+| Accelerator rod to carburetor throttle lever connecting link, Fordomatic V8 | Length of the link. |
+| Transmission throttle control rod, Fordomatic | Photo of the rod from below, on the left of the converter housing. |
+| Throttle return spring (not in the parts list) | What the lower end of the spring hooks to. |
+| Accelerator cross shaft to accelerator rod connecting link, Fordomatic V8 | Length of the link. |
+| Accelerator pedal rod, Fordomatic V8 | Photo of the hole in the toe board, from inside with the pedal lifted. |
+| Manual shift control rod, Fordomatic | Photo of the rod from below, left of the converter housing. |
 | Front hub | Overall length of the hub. |
 | Spindle to brake backing plate upper nuts | Thread size of the upper bolts. |
 | Spindle to brake backing plate lower nuts | Thread size of the lower bolts. |
@@ -306,6 +330,7 @@ Five sets of photos settle the most:
 | Steering box worm bearing race | Outside diameter. |
 | Steering gear to frame bolts | Thread size and length of the bolts. |
 | Steering gear housing cover bolts | How many bolts hold the cover, and their thread size. |
+| Shift indicator (not in the parts list) | Photo of the shift indicator straight on, to check its size and its letters on your car. |
 | Upper steering tube bearing kit | Outside and inside diameter. |
 | Horn ring insulator | Diameter and thickness. |
 | Horn button / horn ring spring | Diameter and free length. |
@@ -404,7 +429,6 @@ Five sets of photos settle the most:
 | Heater control (not in the parts list) | Width of the heater control. |
 | Speaker grille (not in the parts list) | Width of the speaker grille. |
 | Parking brake (not in the parts list) | Distance from the steering column. |
-| Pedals (not in the parts list) | Distance between the pedals, and the size of each pad. |
 | Carpet (not in the parts list) | Photo of the carpet or mats, for their color. |
 | Firewall pad (not in the parts list) | Photo of the firewall under the panel, to see what covers it. |
 | Floor mats (not in the parts list) | Photo of the front floor. |
@@ -420,9 +444,9 @@ Five sets of photos settle the most:
 ## Parts that run into each other until a picture shows where they go
 | In the model | Picture needed |
 |---|---|
-| The road draft tube passes through the inner end of the left lower arm | From below, the left lower arm where it bolts to the frame, with the road draft tube and the side of the oil pan in view. It settles how far back the engine sits. |
+| The oil filter runs into the steering box | From below, between the engine and the left frame rail: the steering box and the oil filter in one photo. The photos from below that placed the engine show the pivot of the idler arm on the other rail about 2 in farther back than the model has it, and its arm about 7 in long, so the box and the arms of the steering linkage are probably off. |
 | A brake line touches the left exhaust manifold, the steering box and the rear axle | The brake lines from the master cylinder down past the left side of the engine, and from below along the frame and the rear axle. |
-| The nose of the starter sinks into the block, the bell housing and the flywheel | The starter from below where it meets the engine, best with the starter off so the opening shows. |
+| The nose of the starter sinks into the block and the converter housing | The starter from below where it meets the engine, best with the starter off so the opening shows. |
 | The steering column touches the arm of a pedal | Under the dash from the driver's door, with the pedal arms and the column where they reach the firewall. |
 | The painted base of the front seat reaches up into the cushion, and the carpet over the hump into its underside | The front seat from the side with the door open, from the floor to the top of the cushion. |
 | The sides of the rear seat go into the trim beside it | One end of the rear seat, where the cushion and back meet the side trim and the arm rest. |
@@ -437,7 +461,6 @@ Five sets of photos settle the most:
 | Water outlet connection bolts, 239 V8 | Only listed in a torque table, and the hose or the pipe hides the bolts in every picture. Needs a photo of the water outlet with the upper hose off. |
 | Fuel pump, 223 six | Fits the 223 six. The model shows the V8, which has its own pump. |
 | Water pump, 223 six | Fits the 223 six. The model shows the V8, which has its own pump. |
-| Clutch disc, 223 six | Fits the 223 six. The model shows the V8, which has a 10 in disc. |
 | 1954 brake overhaul kit | A kit. The parts in it are shown one by one under their own names. |
 | Ball joint washer kit, upper and lower | A kit from a parts seller. The covers, seals and retainers on the ball joint studs are shown one by one. |
 | Spindle arm to spindle nut | The spindle arm bolts also hold the brake carrier plate (p. 71), so these nuts are drawn as the brake backing plate nuts. |
@@ -590,8 +613,11 @@ Five sets of photos settle the most:
 | Power brake booster control valve body bolt | Only with power brakes. This car has manual brakes. |
 | Radiator, 15 quart system | Listed from the shop manual or the parts tables, with no published size yet. |
 | Fan belt, EAA-8620-B | Listed from the shop manual or the parts tables, with no published size yet. |
-| Gear shift to steering column clamp | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Gear shift tube bracket to cap | A fastener. It gets a shape once its size is read from the parts book or measured. |
+| Clutch disc, 223 six | Only with the 3-speed or Overdrive. This car has Fordomatic and no clutch. |
+| Clutch disc, 239 V8 | Only with the 3-speed or Overdrive. This car has Fordomatic and no clutch. |
+| Clutch pressure plate, 239 V8 | Only with the 3-speed or Overdrive. This car has Fordomatic and no clutch. |
+| Gear shift to steering column clamp | Only listed in a torque table (shop manual supplement, p. 152). Needs a photo of the lower end of the steering column, from the engine side. |
+| Gear shift tube bracket to cap | Only listed in a torque table (shop manual supplement, p. 152). Needs a photo of the lower end of the steering column, from the engine side. |
 | Differential pinion shaft (spider) | No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off. |
 | Differential pinion gears | No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off. |
 | Differential side gear thrust washers | No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off. |
@@ -602,105 +628,85 @@ Five sets of photos settle the most:
 | Differential bearing adjusting nut lock screws, passenger car | No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off. |
 | Carrier to housing stud nuts, station wagon and Courier | No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off. |
 | Pinion flange to pinion nut, station wagon and Courier | No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off. |
-| Clutch disc, Police Interceptor V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Transmission main shaft bearing outer snap ring | Listed from the shop manual or the parts tables, with no published size yet. |
-| Main shaft speedometer drive gear snap ring, overdrive | Listed from the shop manual or the parts tables, with no published size yet. |
-| Clutch assembly to flywheel cap screws | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Clutch pressure plate, 223 six | Listed from the shop manual or the parts tables, with no published size yet. |
-| Clutch pressure plate, police cars and taxi cabs | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fordomatic stator support assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fordomatic stator clutch retainer assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fordomatic front pump body assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fordomatic front pump drive gear assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fordomatic case and bushing assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fordomatic input shaft assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fordomatic front drum and sun gear assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fordomatic center support assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fordomatic drum and planetary gear assembly (rear brake) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fordomatic output shaft assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fordomatic rear pump body assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fordomatic bushing for 1P-7650-B extension assembly (cast iron) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Converter cover to converter impeller nuts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Converter impeller hub to converter impeller housing bolts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Converter housing to transmission case bolts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Front pump to transmission case bolts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Front servo to transmission case bolts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Rear servo to transmission case bolts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Planetary support to transmission case bolts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Oil distributor to oil distributor sleeve bolts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Upper valve body to lower valve body bolts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Control valve body to transmission case bolts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Pressure regulator assembly to transmission case bolts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Extension assembly to transmission case bolts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Oil pan to transmission case bolts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Case assembly gage hole plugs (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Rear band adjusting screw lock nut (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Front band adjusting screw lock nut (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Detent lever nut (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Inner throttle lever nut (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Front pump cover screws (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Rear pump cover screws (1/4 in) (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Rear pump cover screw (#10-24) (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Governor inspection cover screws (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Converter cover drain plug (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Converter housing to engine bolts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Upper front plate bolts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Starter attaching bolts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Lower front plate bolts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Rear universal joint flange bolts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Cross member to frame bolts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Engine rear support to cross member bolts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Engine rear support to transmission case bolts (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Transmission vent assembly (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Governor valve body to counterweight screws (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Governor valve body cover screws (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Pressure regulator studs and nut (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Pressure regulator cover screws (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Control valve body screws (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Control valve body plug (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Control valve lower body plug (Fordomatic) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Flywheel assembly, Fordomatic (1954) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Flywheel drive plates, Fordomatic (1954) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Flywheel to crankshaft bolts, Fordomatic (1954) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Accelerator rod assembly, Fordomatic V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Accelerator rod to carburetor throttle lever connecting link, Fordomatic V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Accelerator cross shaft assembly, Fordomatic V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Accelerator cross shaft to accelerator rod connecting link, Fordomatic V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Transmission throttle control rod, Fordomatic | Listed from the shop manual or the parts tables, with no published size yet. |
-| Transmission outer throttle lever, Fordomatic | Listed from the shop manual or the parts tables, with no published size yet. |
-| Transmission outer manual shift lever, Fordomatic | Listed from the shop manual or the parts tables, with no published size yet. |
-| Manual shift control rod, Fordomatic | Listed from the shop manual or the parts tables, with no published size yet. |
-| Selector arm, Fordomatic | Listed from the shop manual or the parts tables, with no published size yet. |
-| Shift selector tube, Fordomatic | Listed from the shop manual or the parts tables, with no published size yet. |
-| Accelerator pedal rod, Fordomatic V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Flywheel to crankshaft flange bolt, Fordomatic | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Torque converter, Fordomatic | Listed from the shop manual or the parts tables, with no published size yet. |
-| Converter drain plug, Fordomatic | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Drive plate to converter cover bolt, Fordomatic | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Converter housing, Fordomatic | Listed from the shop manual or the parts tables, with no published size yet. |
-| Converter housing to engine bolt, Fordomatic | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Floor access hole rubber plug, Fordomatic | Listed from the shop manual or the parts tables, with no published size yet. |
-| Converter housing upper cover, Fordomatic V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Converter housing lower cover, Fordomatic V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Converter access plate, Fordomatic six | Listed from the shop manual or the parts tables, with no published size yet. |
-| Converter air duct assembly, Fordomatic six | Listed from the shop manual or the parts tables, with no published size yet. |
-| Transmission linkage splash shield, Fordomatic six | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fluid filler tube, Fordomatic | Listed from the shop manual or the parts tables, with no published size yet. |
-| Rear extension housing dust shield, Fordomatic | Listed from the shop manual or the parts tables, with no published size yet. |
-| Automatic Transmission Fluid, Type A | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor connecting link, Fordomatic six | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fordomatic dipstick tube support bracket (V8) | Listed from the shop manual or the parts tables, with no published size yet. |
+| Clutch disc, Police Interceptor V8 | Only with the 3-speed or Overdrive. This car has Fordomatic and no clutch. |
+| Transmission main shaft bearing outer snap ring | Listed in a table that does not say for which transmission (shop manual supplement, p. 155). |
+| Main shaft speedometer drive gear snap ring, overdrive | Only with Overdrive. This car has Fordomatic. |
+| Clutch assembly to flywheel cap screws | Only with the 3-speed or Overdrive. This car has Fordomatic and no clutch. |
+| Clutch pressure plate, 223 six | Only with the 3-speed or Overdrive. This car has Fordomatic and no clutch. |
+| Clutch pressure plate, police cars and taxi cabs | Only with the 3-speed or Overdrive. This car has Fordomatic and no clutch. |
+| Fordomatic stator support assembly | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Fordomatic stator clutch retainer assembly | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Fordomatic front pump body assembly | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Fordomatic front pump drive gear assembly | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Fordomatic input shaft assembly | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Fordomatic front drum and sun gear assembly | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Fordomatic center support assembly | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Fordomatic drum and planetary gear assembly (rear brake) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Fordomatic output shaft assembly | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Fordomatic rear pump body assembly | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Fordomatic bushing for 1P-7650-B extension assembly (cast iron) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Converter cover to converter impeller nuts (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Converter impeller hub to converter impeller housing bolts (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Converter housing to transmission case bolts (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Front pump to transmission case bolts (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Front servo to transmission case bolts (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Rear servo to transmission case bolts (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Planetary support to transmission case bolts (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Oil distributor to oil distributor sleeve bolts (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Upper valve body to lower valve body bolts (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Control valve body to transmission case bolts (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Pressure regulator assembly to transmission case bolts (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Extension assembly to transmission case bolts (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Case assembly gage hole plugs (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Rear band adjusting screw lock nut (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Front band adjusting screw lock nut (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Detent lever nut (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Inner throttle lever nut (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Front pump cover screws (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Rear pump cover screws (1/4 in) (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Rear pump cover screw (#10-24) (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Governor inspection cover screws (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Converter cover drain plug (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Converter housing to engine bolts (Fordomatic) | Only listed in a torque table (shop manual supplement, p. 156). Needs photos of the edge of the converter housing where it meets the engine. |
+| Upper front plate bolts (Fordomatic) | Only listed in a torque table (shop manual supplement, p. 156). Needs a photo of the top of the converter housing behind the engine. |
+| Starter attaching bolts (Fordomatic) | The bolts of the starter, listed again in the Fordomatic torque table. The one that shows in a picture is drawn with the starter. |
+| Rear universal joint flange bolts (Fordomatic) | Only listed in a torque table (shop manual supplement, p. 156). Needs a photo of the rear universal joint from below. |
+| Cross member to frame bolts (Fordomatic) | Only listed in a torque table (shop manual supplement, p. 156). Needs a photo of one end of the crossmember behind the transmission's oil pan. |
+| Engine rear support to transmission case bolts (Fordomatic) | Only listed in a torque table (shop manual supplement, p. 156). Needs a photo between the oil pan of the transmission and the crossmember behind it. |
+| Transmission vent assembly (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Governor valve body to counterweight screws (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Governor valve body cover screws (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Pressure regulator studs and nut (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Pressure regulator cover screws (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Control valve body screws (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Control valve body plug (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Control valve lower body plug (Fordomatic) | Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides. |
+| Flywheel to crankshaft flange bolt, Fordomatic | The same six bolts as "Flywheel to crankshaft bolts, Fordomatic (1954)", listed again in the removal text (shop manual supplement, p. 62). They are drawn there. |
+| Torque converter, Fordomatic | No picture shows it: figure 7 (shop manual supplement, p. 62) has only its edge in the dark. Needs a photo of the converter with the transmission out, or from below with the lower cover off. |
+| Converter drain plug, Fordomatic | Named in figure 1 (shop manual supplement, p. 59), which shows the holes in the flywheel for reaching it, not the plug. Needs a photo from below with the lower cover off. |
+| Drive plate to converter cover bolt, Fordomatic | Figure 1 (shop manual supplement, p. 59) shows their holes in the drive plates. The bolts end in the converter, which no picture shows. Needs a photo from below with the lower cover off. |
+| Converter housing to engine bolt, Fordomatic | Only described in the text (shop manual supplement, p. 62). Needs photos of the edge of the converter housing where it meets the engine, from the left, from the right and through the floor holes. |
+| Floor access hole rubber plug, Fordomatic | Only described in the text (shop manual supplement, p. 62). Needs a photo of the floor over the transmission with the mat folded back. |
+| Converter housing upper cover, Fordomatic V8 | Only described in the text (shop manual supplement, p. 62). Needs a photo of the top of the converter housing behind the engine. |
+| Converter access plate, Fordomatic six | Only on the 223 six with Fordomatic. This car has the 239 V8. |
+| Converter air duct assembly, Fordomatic six | Listed for the 223 six. The duct in photos of a 1954 V8 with Fordomatic is drawn as its own shape. |
+| Transmission linkage splash shield, Fordomatic six | Only on the 223 six with Fordomatic. This car has the 239 V8. |
+| Rear extension housing dust shield, Fordomatic | Only described in the text (shop manual supplement, p. 63). Needs a photo of the rear end of the transmission where the drive shaft goes in. |
+| Automatic Transmission Fluid, Type A | A fluid. |
+| Carburetor connecting link, Fordomatic six | Only on the 223 six with Fordomatic. This car has the 239 V8. |
+| Flywheel bolts, 239 V8 | The flywheel of a car with a clutch. This car has the Fordomatic one, shown under its own name. |
+| Flywheel, 239 V8 | The flywheel of a car with a clutch. This car has the Fordomatic one, shown under its own name. |
 | Oil pump intermediate shaft, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Exhaust gas control (heat riser) valve, V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Carburetor spacer, 239 V8 | Only described in the text (shop manual supplement, p. 49). Needs a photo of the carburetor base from the side, close enough to show what sits between it and the manifold, or of the spacer when the carburetor is off. |
-| Combination fuel pump and vacuum booster, 239 V8 | Only on cars with Overdrive or Fordomatic (shop manual supplement, p. 52). The model shows the single pump. Needs a photo of the fuel pump from the left front, which tells which one this car has. |
-| Vacuum booster diaphragm, 239 V8 combination pump | Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump. |
-| Vacuum booster (vacuum pump) cover, 239 V8 combination pump | Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump. |
-| Vacuum booster spring and spring seat, 239 V8 combination pump | Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump. |
-| Vacuum booster valves and gaskets, 239 V8 combination pump | Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump. |
-| Diaphragm rod oil seals and gaskets, 239 V8 combination pump | Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump. |
-| Combination pump links and link spacer, 239 V8 | Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump. |
-| Vacuum booster cover screws, 239 V8 combination pump | Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump. |
+| Combination fuel pump and vacuum booster, 239 V8 | On cars with Overdrive or Fordomatic (shop manual supplement, p. 52), so this car probably has it. The model still shows the single pump. Needs a photo of the fuel pump from the left front, which tells which one is fitted. |
+| Vacuum booster diaphragm, 239 V8 combination pump | Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it. |
+| Vacuum booster (vacuum pump) cover, 239 V8 combination pump | Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it. |
+| Vacuum booster spring and spring seat, 239 V8 combination pump | Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it. |
+| Vacuum booster valves and gaskets, 239 V8 combination pump | Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it. |
+| Diaphragm rod oil seals and gaskets, 239 V8 combination pump | Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it. |
+| Combination pump links and link spacer, 239 V8 | Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it. |
+| Vacuum booster cover screws, 239 V8 combination pump | Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it. |
 | Carburetor, Police Interceptor V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Steering linkage cotter pins | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Steering column to instrument panel bracket bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |

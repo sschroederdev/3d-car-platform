@@ -7,6 +7,14 @@ import { notModeled } from "./kit";
 const notFitted: [string, string][] = [
   // Stefan confirmed manual brakes (2026-12-17). The booster is on shop manual supplement p. 101.
   ["brake_booster", "Only with power brakes. This car has manual brakes."],
+  // Stefan confirmed the automatic transmission (2026-12-25).
+  ["clutch_", "Only with the 3-speed or Overdrive. This car has Fordomatic and no clutch."],
+  ["engine_flywheel_", "The flywheel of a car with a clutch. This car has the Fordomatic one, shown under its own name."],
+  ["trans_speedo_drive_gear_snap_ring", "Only with Overdrive. This car has Fordomatic."],
+  ["trans_converter_access_plate", "Only on the 223 six with Fordomatic. This car has the 239 V8."],
+  ["trans_converter_air_duct", "Listed for the 223 six. The duct in photos of a 1954 V8 with Fordomatic is drawn as its own shape."],
+  ["trans_linkage_splash_shield", "Only on the 223 six with Fordomatic. This car has the 239 V8."],
+  ["trans_carb_connecting_link_six", "Only on the 223 six with Fordomatic. This car has the 239 V8."],
 ];
 
 /** Parts no picture we have shows, by part id prefix, with the picture that would settle them. Stefan's rule (2026-12-25): shapes and places come from pictures of the car or its manuals. */
@@ -34,8 +42,27 @@ const noPicture: [string, string][] = [
   ["body_deck_lid_bumper_lock_nut", "Named on p. 115 of the shop manual supplement, shown in figure 2 on p. 116, which is not in the scan. In photos the rubber head hides it. Needs a photo of p. 116, or of a trunk lid bumper from below."],
   ["wheel_nut", "No picture shows a bare wheel. Needs a photo of a wheel with its cover off."],
   ["carb_v8_spacer", "Only described in the text (shop manual supplement, p. 49). Needs a photo of the carburetor base from the side, close enough to show what sits between it and the manifold, or of the spacer when the carburetor is off."],
-  ["fuel_pump_combination_v8", "Only on cars with Overdrive or Fordomatic (shop manual supplement, p. 52). The model shows the single pump. Needs a photo of the fuel pump from the left front, which tells which one this car has."],
-  ["fuel_booster_v8_", "Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump."],
+  ["fuel_pump_combination_v8", "On cars with Overdrive or Fordomatic (shop manual supplement, p. 52), so this car probably has it. The model still shows the single pump. Needs a photo of the fuel pump from the left front, which tells which one is fitted."],
+  ["fuel_booster_v8_", "Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it."],
+  ["trans_flywheel_to_crank_bolt", "The same six bolts as \"Flywheel to crankshaft bolts, Fordomatic (1954)\", listed again in the removal text (shop manual supplement, p. 62). They are drawn there."],
+  ["trans_fordomatic_fluid", "A fluid."],
+  ["trans_torque_converter", "No picture shows it: figure 7 (shop manual supplement, p. 62) has only its edge in the dark. Needs a photo of the converter with the transmission out, or from below with the lower cover off."],
+  ["trans_converter_drain_plug", "Named in figure 1 (shop manual supplement, p. 59), which shows the holes in the flywheel for reaching it, not the plug. Needs a photo from below with the lower cover off."],
+  ["trans_drive_plate_bolt", "Figure 1 (shop manual supplement, p. 59) shows their holes in the drive plates. The bolts end in the converter, which no picture shows. Needs a photo from below with the lower cover off."],
+  ["trans_converter_housing_bolt", "Only described in the text (shop manual supplement, p. 62). Needs photos of the edge of the converter housing where it meets the engine, from the left, from the right and through the floor holes."],
+  ["trans_floor_access_plug", "Only described in the text (shop manual supplement, p. 62). Needs a photo of the floor over the transmission with the mat folded back."],
+  ["trans_converter_housing_upper_cover", "Only described in the text (shop manual supplement, p. 62). Needs a photo of the top of the converter housing behind the engine."],
+  ["trans_extension_dust_shield", "Only described in the text (shop manual supplement, p. 63). Needs a photo of the rear end of the transmission where the drive shaft goes in."],
+  ["trans_shift_column_clamp_bolt", "Only listed in a torque table (shop manual supplement, p. 152). Needs a photo of the lower end of the steering column, from the engine side."],
+  ["trans_shift_tube_bracket_bolt", "Only listed in a torque table (shop manual supplement, p. 152). Needs a photo of the lower end of the steering column, from the engine side."],
+  ["trans_mainshaft_bearing_snap_ring", "Listed in a table that does not say for which transmission (shop manual supplement, p. 155)."],
+  ["trans_fdm_starter_attaching_bolts", "The bolts of the starter, listed again in the Fordomatic torque table. The one that shows in a picture is drawn with the starter."],
+  ["trans_fdm_rear_universal_joint_flange_bolts", "Only listed in a torque table (shop manual supplement, p. 156). Needs a photo of the rear universal joint from below."],
+  ["trans_fdm_cross_member_to_frame_bolts", "Only listed in a torque table (shop manual supplement, p. 156). Needs a photo of one end of the crossmember behind the transmission's oil pan."],
+  ["trans_fdm_engine_rear_support_to_trans_case_bolts", "Only listed in a torque table (shop manual supplement, p. 156). Needs a photo between the oil pan of the transmission and the crossmember behind it."],
+  ["trans_fdm_converter_housing_to_engine_bolts", "Only listed in a torque table (shop manual supplement, p. 156). Needs photos of the edge of the converter housing where it meets the engine."],
+  ["trans_fdm_upper_front_plate_bolts", "Only listed in a torque table (shop manual supplement, p. 156). Needs a photo of the top of the converter housing behind the engine."],
+  ["trans_fdm_", "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides."],
   ["axle_", "No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off."],
 ];
 

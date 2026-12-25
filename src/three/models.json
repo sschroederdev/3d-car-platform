@@ -225,19 +225,37 @@
       "engine_muffler__steel",
       "engine_muffler__iron",
       "standin_flywheel",
-      "standin_flywheel__iron",
-      "engine_flywheel_bolt_239",
-      "clutch_disc_v8",
-      "clutch_disc_v8__lining",
-      "clutch_disc_v8__iron",
-      "standin_pressure_plate",
-      "standin_pressure_plate__iron",
-      "standin_bell_housing",
-      "standin_bell_housing__steel",
-      "standin_bell_housing__rubber",
+      "trans_fordomatic_drive_plates",
+      "trans_fordomatic_flywheel_bolts",
+      "trans_converter_housing",
+      "trans_converter_housing_lower_cover",
+      "trans_fdm_lower_front_plate_bolts",
+      "standin_converter_air_duct",
       "standin_transmission",
-      "standin_transmission__steel",
       "standin_transmission__rubber",
+      "standin_transmission_oil_pan",
+      "trans_fdm_oil_pan_to_trans_case_bolts",
+      "trans_fluid_filler_tube",
+      "trans_fordomatic_dipstick_tube_bracket",
+      "standin_transmission_rear_support",
+      "standin_transmission_rear_support__rubber",
+      "trans_fdm_engine_rear_support_to_cross_member_bolts",
+      "trans_outer_manual_lever",
+      "trans_outer_throttle_lever",
+      "trans_accel_rod_assembly",
+      "trans_carb_connecting_link",
+      "trans_throttle_control_rod",
+      "standin_throttle_return_spring",
+      "trans_accel_cross_shaft",
+      "trans_cross_shaft_to_rod_link",
+      "trans_accel_pedal_rod",
+      "trans_shift_selector_tube",
+      "trans_selector_arm",
+      "trans_selector_arm__rubber",
+      "trans_manual_shift_rod",
+      "standin_neutral_start_switch",
+      "standin_neutral_start_switch__aluminum",
+      "standin_neutral_start_switch__plastic",
       "standin_driveshaft",
       "standin_driveshaft__iron",
       "driveshaft_rear_ujoint",
@@ -486,6 +504,8 @@
       "steering_housing_cap_bolt",
       "steering_housing_cover_bolt",
       "standin_steering_column",
+      "standin_shift_indicator",
+      "standin_shift_indicator_marks",
       "steering_upper_tube_bearing_kit",
       "standin_steering_wheel",
       "standin_horn_ring",
@@ -1206,7 +1226,7 @@
         "value": 2
       },
       "engine_mount_front_v8": {
-        "sourced": "Two mounts in front, one at the transmission. The arms come down ahead of the oil pan and reach forward from the timing cover: shop manual supplement, p. 5. In its figure 1 they end about 1.4 in higher against the engine than drawn, so the front of the engine probably sits lower in the car.",
+        "sourced": "Two mounts in front, one at the transmission. The arms come down ahead of the oil pan and reach forward from the timing cover: shop manual supplement, p. 5. Their height against the engine is read off its figure 1.",
         "need": "Side photo of one front mount on the frame. Distance from the front crossmember to the crank pulley, and the size of the rubber.",
         "value": 1
       },
@@ -1371,7 +1391,7 @@
       },
       "fuel_air_cleaner": {
         "sourced": "Dry type, as standard. Tall can with a smaller lid standing clear of it, dished in the middle: shop manual supplement, p. 5, and photos of a 1954 Victoria.",
-        "need": "Diameter and height, and the gap between its lid and the hood. In the manual's picture the can is about 0.4 in taller than drawn, which would touch the hood where the engine now sits.",
+        "need": "Diameter and height, and the gap between its lid and the hood.",
         "value": 1
       },
       "fuel_pump_v8_body": {
@@ -1601,24 +1621,137 @@
         "value": 2
       },
       "standin_flywheel": {
-        "sourced": "146 teeth with a 3/8 in face."
+        "sourced": "Shop manual supplement 7098-54, p. 59, figures 1 and 2: a pressed wheel with a wavy edge, dished in the middle, and two holes opposite each other for reaching the converter's drain plugs. New for 1954. No teeth show on it in either figure, so the 146 tooth ring gear is on a part no picture shows.",
+        "need": "Outside diameter of the flywheel, and a photo from below with the lower cover off, which would also show where the starter's ring gear sits.",
+        "value": 2
       },
-      "engine_flywheel_bolt_239": {
-        "sourced": "7/16-20, 1 in long, as sold for the flywheels of these engines.",
-        "need": "Circle the bolts sit on. Six of them is an estimate.",
+      "trans_fordomatic_drive_plates": {
+        "sourced": "Shop manual supplement 7098-54, p. 59, figures 1 and 2: two, opposite each other near the edge of the flywheel, each held by three rivets. Three bolts through each drive the converter."
+      },
+      "trans_fordomatic_flywheel_bolts": {
+        "sourced": "Shop manual supplement 7098-54, p. 59, figures 1 and 2: six, one of the holes 0.100 to 0.102 in out of place so the wheel fits one way only. 75-85 lb-ft: p. 62.",
+        "need": "Circle the bolts sit on, and their thread size.",
         "value": 3
       },
-      "clutch_disc_v8": {
-        "sourced": "10 in outside, 6.75 in inside, two facings 0.125 in thick, 10 splines."
+      "trans_converter_housing": {
+        "sourced": "Its underside, the ribs, and the opening for air at the right rear: photos from below a 1954 Victoria (Sakowski Motors DSCI3773, 3825, 3826). The front edge is 11 in behind the middle of the engine, the lowest part 9.5 in below the crankshaft.",
+        "need": "Photo of the converter housing from the left and from the right. The upper half is drawn round because no picture shows it.",
+        "value": 1
       },
-      "standin_bell_housing": {
-        "need": "Photo of the clutch housing from below and from the left.",
+      "trans_converter_housing_lower_cover": {
+        "sourced": "Front edge of the housing's underside with a long recess, a bolt at each end: photos from below a 1954 Victoria (Sakowski Motors DSCI3773, 3825, 3826). Shop manual supplement 7098-54, p. 62, text takes it off after the starter.",
+        "need": "Photo of it from straight below with a ruler.",
+        "value": 2
+      },
+      "trans_fdm_lower_front_plate_bolts": {
+        "sourced": "The two that show in photos from below a 1954 Victoria (Sakowski Motors DSCI3773, 3825, 3826). How many there are above them is not pictured.",
+        "need": "Thread size, and the number of bolts.",
+        "value": 3
+      },
+      "standin_converter_air_duct": {
+        "sourced": "Bolted to the left of the converter housing, its mouth facing back: photos from below a 1954 Victoria (Sakowski Motors DSCI3773, 3825, 3826). The parts data lists such a duct for the six only.",
+        "need": "Photo of the duct from the left.",
         "value": 3
       },
       "standin_transmission": {
-        "sourced": "Rear engine mount on the transmission, over the tubular crossmember of the frame: shop manual supplement, p. 64. Its length follows from the 53.06 in drive shaft.",
-        "need": "Which transmission is in the car, and a photo of it from the left and from below.",
+        "sourced": "Case above the pan: photos from below a 1954 Victoria (Sakowski Motors DSCI3773, 3825, 3826). The extension is long, smooth and tapered, with ribs where the case meets it and the oil seal in its end: Shop manual supplement 7098-54, p. 63, figure 8. Its length follows from the 53.06 in drive shaft and the universal joint in the photos.",
+        "need": "Photo of the case from the left, with the two levers, and from the right. Its sides and top are not in any picture, so they are drawn plain.",
         "value": 1
+      },
+      "standin_transmission_oil_pan": {
+        "sourced": "Flat bottomed, deeper in front, with a flange all around: photos from below a 1954 Victoria (Sakowski Motors DSCI3773, 3825, 3826). Measured there as 7.6 in front to rear and 11 in across at the bottom.",
+        "need": "A ruler against the pan, front to rear and across.",
+        "value": 2
+      },
+      "trans_fdm_oil_pan_to_trans_case_bolts": {
+        "sourced": "Around the flange of the pan, close to its corners: photos from below a 1954 Victoria (Sakowski Motors DSCI3773, 3825, 3826).",
+        "need": "How many bolts hold the pan (14 is an estimate) and their size.",
+        "value": 3
+      },
+      "trans_fluid_filler_tube": {
+        "sourced": "A nut on the right side of the pan and a tube that turns up at once: photos from below a 1954 Victoria (Sakowski Motors DSCI3773, 3825, 3826). A bracket under the side bolt of the starter holds it: shop manual supplement, p. 105.",
+        "need": "Photo of the right side of the engine showing where the tube goes and where it ends. It is drawn only as far as the bracket.",
+        "value": 2
+      },
+      "trans_fordomatic_dipstick_tube_bracket": {
+        "sourced": "Under the side mounting bolt of the starter: shop manual supplement, p. 105, figure 2.",
+        "need": "Photo of this bracket from the right.",
+        "value": 3
+      },
+      "standin_transmission_rear_support": {
+        "sourced": "Between the case and the crossmember behind the pan, held from below by a bolt on the center line: photos from below a 1954 Victoria (Sakowski Motors DSCI3773, 3825, 3826).",
+        "need": "Photo of the support from the side, between the pan and the crossmember.",
+        "value": 2
+      },
+      "trans_fdm_engine_rear_support_to_cross_member_bolts": {
+        "sourced": "One shows, on the center line: photos from below a 1954 Victoria (Sakowski Motors DSCI3773, 3825, 3826). Shop manual supplement 7098-54, p. 62, text speaks of two.",
+        "need": "Photo of the crossmember from straight below, to find the second bolt.",
+        "value": 3
+      },
+      "trans_outer_manual_lever": {
+        "sourced": "Shop manual supplement 7098-54, p. 60, figure 3: beside the throttle lever on the left of the case.",
+        "need": "Photo of the left side of the transmission with both levers. The figure is a sketch from above, so their height and length are estimated.",
+        "value": 2
+      },
+      "trans_outer_throttle_lever": {
+        "sourced": "Shop manual supplement 7098-54, p. 60, figure 3: outside the manual lever, on the same center.",
+        "need": "Photo of the left side of the transmission with both levers. The figure is a sketch from above, so their height and length are estimated.",
+        "value": 2
+      },
+      "trans_accel_rod_assembly": {
+        "sourced": "Shop manual supplement 7098-54, p. 60, figures 3 and 5: a rod turning in a bracket held by two bolts at the rear of the manifold, bent up to the carburetor link, with two arms at the other end.",
+        "need": "Photo of the linkage behind the carburetor from the left, with the air cleaner off.",
+        "value": 2
+      },
+      "trans_carb_connecting_link": {
+        "sourced": "Shop manual supplement 7098-54, p. 60, figures 3 and 5: an adjustable barrel with a lock nut, from the arm to the carburetor's throttle lever.",
+        "need": "Length of the link.",
+        "value": 3
+      },
+      "trans_throttle_control_rod": {
+        "sourced": "Shop manual supplement 7098-54, p. 60, figures 3 and 5: from the rear arm of the accelerator rod down to the outer throttle lever.",
+        "need": "Photo of the rod from below, on the left of the converter housing.",
+        "value": 3
+      },
+      "standin_throttle_return_spring": {
+        "sourced": "Shop manual supplement 7098-54, p. 61, figure 5: hooked to the rear arm of the accelerator rod.",
+        "need": "What the lower end of the spring hooks to.",
+        "value": 3
+      },
+      "trans_accel_cross_shaft": {
+        "sourced": "Shop manual supplement 7098-54, p. 60, figure 3: a shaft across the car between the engine and the pedal, one arm to the accelerator rod and one to the pedal.",
+        "need": "Photo of the firewall behind the engine, left of the middle, showing this shaft and what holds it.",
+        "value": 2
+      },
+      "trans_cross_shaft_to_rod_link": {
+        "sourced": "Shop manual supplement 7098-54, p. 60, figures 3 and 5.",
+        "need": "Length of the link.",
+        "value": 3
+      },
+      "trans_accel_pedal_rod": {
+        "sourced": "Shop manual supplement 7098-54, p. 60, figure 3: from the cross shaft through the toe board to the pedal. The middle of its ball is 3 13/16 in above the toe board: p. 61.",
+        "need": "Photo of the hole in the toe board, from inside with the pedal lifted.",
+        "value": 3
+      },
+      "trans_shift_selector_tube": {
+        "sourced": "Shop manual supplement 7098-54, p. 60, figure 3: beside the steering gear tube, from the shift lever down to the selector arm. Its upper end shows next to the column in a photo of a 1954 Victoria (Sakowski Motors DSCI3994).",
+        "need": "Photo of the steering column from below the dash and from the engine side.",
+        "value": 2
+      },
+      "trans_selector_arm": {
+        "sourced": "Shop manual supplement 7098-54, p. 60, figures 3 and 4: a flat arm at the lower end of the selector tube, reaching toward the engine beside the end of the rocker cover, with a rubber grommet for the pin of the shift rod.",
+        "need": "Photo of the lower end of the steering column from above, with the hood open.",
+        "value": 2
+      },
+      "trans_manual_shift_rod": {
+        "sourced": "Shop manual supplement 7098-54, p. 60, figures 3 and 4: a clevis with a lock nut and a pin in the selector arm, and a bent rod to the outer manual lever.",
+        "need": "Photo of the rod from below, left of the converter housing.",
+        "value": 3
+      },
+      "standin_neutral_start_switch": {
+        "sourced": "Shop manual supplement 7098-54, p. 60, figure 4: on a bracket on the steering column, just below the selector arm, with two terminals.",
+        "need": "Photo of the switch from above, with the wire colors in view.",
+        "value": 2
       },
       "standin_driveshaft": {
         "sourced": "2.75 in tube, 53.06 in from joint to joint."
@@ -2051,9 +2184,17 @@
         "value": 3
       },
       "standin_steering_column": {
-        "sourced": "Column shift.",
-        "need": "Photo of the column from the driver's door. Black to match your car. The levers and the bowl still follow photos of two other 1954 Victorias.",
+        "sourced": "Column shift, with the lever of the automatic: photos of a 1954 Victoria (Sakowski Motors DSCI3898, 3994, 4003). It is shown in Park.",
+        "need": "Photo of the column from the driver's door. Black to match your car. The levers and the bowl still follow photos of other 1954 Victorias.",
         "value": 2
+      },
+      "standin_shift_indicator": {
+        "sourced": "Clear plate with cut corners above the column, just ahead of the wheel: photos of a 1954 Victoria (Sakowski Motors DSCI3898, 3899, 4003, 4004).",
+        "need": "Photo of the shift indicator straight on, to check its size and its letters on your car.",
+        "value": 3
+      },
+      "standin_shift_indicator_marks": {
+        "sourced": "P R N Dr Lo, with the pointer at P: photos of a 1954 Victoria (Sakowski Motors DSCI3898 and 4003)."
       },
       "steering_upper_tube_bearing_kit": {
         "need": "Outside and inside diameter.",
@@ -2284,7 +2425,7 @@
         "value": 3
       },
       "starter_drive": {
-        "sourced": "Bendix Folo-Thru, nine teeth in mesh with the 146 on the flywheel: shop manual supplement, p. 158. Only the teeth are published, the rest is estimated.",
+        "sourced": "Bendix Folo-Thru, nine teeth, made for a ring gear of 146: shop manual supplement, p. 158. Only the teeth are published, the rest is estimated.",
         "need": "Photo of the drive with the starter out.",
         "value": 3
       },
@@ -2907,9 +3048,9 @@
         "value": 3
       },
       "standin_cabin_pedals": {
-        "sourced": "6.5 in of pedal travel. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Distance between the pedals, and the size of each pad.",
-        "value": 3
+        "sourced": "Wide brake pedal, no clutch pedal, and a long gas treadle: photos of a 1954 Victoria with automatic (Sakowski Motors DSCI3903, 3904, 4006), scaled by the treadle. That car has power brakes, and a bright strip across the pad that says so. It is left off here. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Photo of the pedals on your car, straight on, with a ruler across the brake pad.",
+        "value": 2
       },
       "dimmer_switch": {
         "sourced": "On the toe board: Ford's 1954 specification sheet, p. 10.",
@@ -2977,7 +3118,6 @@
       "cooling_water_outlet_bolt_v8": "Only listed in a torque table, and the hose or the pipe hides the bolts in every picture. Needs a photo of the water outlet with the upper hose off.",
       "fuel_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump.",
       "cooling_water_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump.",
-      "clutch_disc_six": "Fits the 223 six. The model shows the V8, which has a 10 in disc.",
       "brake_overhaul_kit_1954": "A kit. The parts in it are shown one by one under their own names.",
       "susp_ball_joint_washer_kit": "A kit from a parts seller. The covers, seals and retainers on the ball joint studs are shown one by one.",
       "susp_spindle_arm_nut": "The spindle arm bolts also hold the brake carrier plate (p. 71), so these nuts are drawn as the brake backing plate nuts.",
@@ -3130,8 +3270,11 @@
       "brake_booster_control_valve_body_bolt": "Only with power brakes. This car has manual brakes.",
       "cooling_radiator_15qt": "Listed from the shop manual or the parts tables, with no published size yet.",
       "cooling_fan_belt_eaa": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_shift_column_clamp_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_shift_tube_bracket_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
+      "clutch_disc_six": "Only with the 3-speed or Overdrive. This car has Fordomatic and no clutch.",
+      "clutch_disc_v8": "Only with the 3-speed or Overdrive. This car has Fordomatic and no clutch.",
+      "clutch_pressure_plate_v8": "Only with the 3-speed or Overdrive. This car has Fordomatic and no clutch.",
+      "trans_shift_column_clamp_bolt": "Only listed in a torque table (shop manual supplement, p. 152). Needs a photo of the lower end of the steering column, from the engine side.",
+      "trans_shift_tube_bracket_bolt": "Only listed in a torque table (shop manual supplement, p. 152). Needs a photo of the lower end of the steering column, from the engine side.",
       "axle_diff_pinion_shaft": "No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off.",
       "axle_diff_pinion_gears": "No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off.",
       "axle_diff_side_gear_thrust_washers": "No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off.",
@@ -3142,105 +3285,85 @@
       "axle_diff_adjusting_nut_lock_screw": "No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off.",
       "axle_carrier_stud_nut": "No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off.",
       "axle_pinion_flange_nut": "No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off.",
-      "clutch_disc_interceptor": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_mainshaft_bearing_snap_ring": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_speedo_drive_gear_snap_ring": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "clutch_cover_bolt_v8": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "clutch_pressure_plate_six": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "clutch_pressure_plate_police": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_fdm_stator_support_asm": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_fdm_stator_clutch_retainer_asm": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_fdm_front_pump_body_asm": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_fdm_front_pump_drive_gear_asm": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_fdm_case_bushing_asm": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_fdm_input_shaft_asm": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_fdm_front_drum_sun_gear_asm": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_fdm_center_support_asm": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_fdm_drum_planetary_gear_asm": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_fdm_output_shaft_asm": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_fdm_rear_pump_body_asm": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_fdm_extension_bushing": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_fdm_converter_cover_to_converter_impeller_nuts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_converter_impeller_hub_to_converter_impeller_housing_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_converter_housing_to_trans_case_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_front_pump_to_trans_case_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_front_servo_to_trans_case_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_rear_servo_to_trans_case_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_planetary_support_to_trans_case_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_oil_distributor_to_oil_distributor_sleeve_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_upper_valve_body_to_lower_valve_body_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_control_valve_body_to_trans_case_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_pressure_regulator_assembly_to_trans_case_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_extension_assembly_to_trans_case_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_oil_pan_to_trans_case_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_case_assembly_gage_hole_plugs": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_rear_band_adjusting_screw_lock_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_front_band_adjusting_screw_lock_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_detent_lever_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_inner_throttle_lever_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_front_pump_cover_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_rear_pump_cover_screws_quarter_in": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_rear_pump_cover_screw_10_24": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_governor_inspection_cover_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_converter_cover_drain_plug": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_converter_housing_to_engine_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_upper_front_plate_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_starter_attaching_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_lower_front_plate_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_rear_universal_joint_flange_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_cross_member_to_frame_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_engine_rear_support_to_cross_member_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_engine_rear_support_to_trans_case_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_trans_vent_assembly": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_governor_valve_body_to_counterweight_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_governor_valve_body_cover_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_pressure_regulator_studs_and_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_pressure_regulator_cover_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_control_valve_body_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_control_valve_body_plug": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fdm_control_valve_lower_body_plug": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_fordomatic_flywheel": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_fordomatic_drive_plates": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_fordomatic_flywheel_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_accel_rod_assembly": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_carb_connecting_link": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_accel_cross_shaft": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_cross_shaft_to_rod_link": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_throttle_control_rod": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_outer_throttle_lever": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_outer_manual_lever": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_manual_shift_rod": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_selector_arm": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_shift_selector_tube": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_accel_pedal_rod": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_flywheel_to_crank_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_torque_converter": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_converter_drain_plug": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_drive_plate_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_converter_housing": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_converter_housing_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "trans_floor_access_plug": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_converter_housing_upper_cover": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_converter_housing_lower_cover": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_converter_access_plate": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_converter_air_duct": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_linkage_splash_shield": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_fluid_filler_tube": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_extension_dust_shield": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_fordomatic_fluid": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_carb_connecting_link_six": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "trans_fordomatic_dipstick_tube_bracket": "Listed from the shop manual or the parts tables, with no published size yet.",
+      "clutch_disc_interceptor": "Only with the 3-speed or Overdrive. This car has Fordomatic and no clutch.",
+      "trans_mainshaft_bearing_snap_ring": "Listed in a table that does not say for which transmission (shop manual supplement, p. 155).",
+      "trans_speedo_drive_gear_snap_ring": "Only with Overdrive. This car has Fordomatic.",
+      "clutch_cover_bolt_v8": "Only with the 3-speed or Overdrive. This car has Fordomatic and no clutch.",
+      "clutch_pressure_plate_six": "Only with the 3-speed or Overdrive. This car has Fordomatic and no clutch.",
+      "clutch_pressure_plate_police": "Only with the 3-speed or Overdrive. This car has Fordomatic and no clutch.",
+      "trans_fdm_stator_support_asm": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_stator_clutch_retainer_asm": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_front_pump_body_asm": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_front_pump_drive_gear_asm": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_input_shaft_asm": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_front_drum_sun_gear_asm": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_center_support_asm": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_drum_planetary_gear_asm": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_output_shaft_asm": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_rear_pump_body_asm": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_extension_bushing": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_converter_cover_to_converter_impeller_nuts": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_converter_impeller_hub_to_converter_impeller_housing_bolts": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_converter_housing_to_trans_case_bolts": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_front_pump_to_trans_case_bolts": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_front_servo_to_trans_case_bolts": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_rear_servo_to_trans_case_bolts": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_planetary_support_to_trans_case_bolts": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_oil_distributor_to_oil_distributor_sleeve_bolts": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_upper_valve_body_to_lower_valve_body_bolts": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_control_valve_body_to_trans_case_bolts": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_pressure_regulator_assembly_to_trans_case_bolts": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_extension_assembly_to_trans_case_bolts": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_case_assembly_gage_hole_plugs": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_rear_band_adjusting_screw_lock_nut": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_front_band_adjusting_screw_lock_nut": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_detent_lever_nut": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_inner_throttle_lever_nut": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_front_pump_cover_screws": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_rear_pump_cover_screws_quarter_in": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_rear_pump_cover_screw_10_24": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_governor_inspection_cover_screws": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_converter_cover_drain_plug": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_converter_housing_to_engine_bolts": "Only listed in a torque table (shop manual supplement, p. 156). Needs photos of the edge of the converter housing where it meets the engine.",
+      "trans_fdm_upper_front_plate_bolts": "Only listed in a torque table (shop manual supplement, p. 156). Needs a photo of the top of the converter housing behind the engine.",
+      "trans_fdm_starter_attaching_bolts": "The bolts of the starter, listed again in the Fordomatic torque table. The one that shows in a picture is drawn with the starter.",
+      "trans_fdm_rear_universal_joint_flange_bolts": "Only listed in a torque table (shop manual supplement, p. 156). Needs a photo of the rear universal joint from below.",
+      "trans_fdm_cross_member_to_frame_bolts": "Only listed in a torque table (shop manual supplement, p. 156). Needs a photo of one end of the crossmember behind the transmission's oil pan.",
+      "trans_fdm_engine_rear_support_to_trans_case_bolts": "Only listed in a torque table (shop manual supplement, p. 156). Needs a photo between the oil pan of the transmission and the crossmember behind it.",
+      "trans_fdm_trans_vent_assembly": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_governor_valve_body_to_counterweight_screws": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_governor_valve_body_cover_screws": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_pressure_regulator_studs_and_nut": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_pressure_regulator_cover_screws": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_control_valve_body_screws": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_control_valve_body_plug": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_fdm_control_valve_lower_body_plug": "Inside or on the sides of the transmission, and only listed in a table (shop manual supplement, p. 156). Needs the Fordomatic chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos of the transmission from both sides.",
+      "trans_flywheel_to_crank_bolt": "The same six bolts as \"Flywheel to crankshaft bolts, Fordomatic (1954)\", listed again in the removal text (shop manual supplement, p. 62). They are drawn there.",
+      "trans_torque_converter": "No picture shows it: figure 7 (shop manual supplement, p. 62) has only its edge in the dark. Needs a photo of the converter with the transmission out, or from below with the lower cover off.",
+      "trans_converter_drain_plug": "Named in figure 1 (shop manual supplement, p. 59), which shows the holes in the flywheel for reaching it, not the plug. Needs a photo from below with the lower cover off.",
+      "trans_drive_plate_bolt": "Figure 1 (shop manual supplement, p. 59) shows their holes in the drive plates. The bolts end in the converter, which no picture shows. Needs a photo from below with the lower cover off.",
+      "trans_converter_housing_bolt": "Only described in the text (shop manual supplement, p. 62). Needs photos of the edge of the converter housing where it meets the engine, from the left, from the right and through the floor holes.",
+      "trans_floor_access_plug": "Only described in the text (shop manual supplement, p. 62). Needs a photo of the floor over the transmission with the mat folded back.",
+      "trans_converter_housing_upper_cover": "Only described in the text (shop manual supplement, p. 62). Needs a photo of the top of the converter housing behind the engine.",
+      "trans_converter_access_plate": "Only on the 223 six with Fordomatic. This car has the 239 V8.",
+      "trans_converter_air_duct": "Listed for the 223 six. The duct in photos of a 1954 V8 with Fordomatic is drawn as its own shape.",
+      "trans_linkage_splash_shield": "Only on the 223 six with Fordomatic. This car has the 239 V8.",
+      "trans_extension_dust_shield": "Only described in the text (shop manual supplement, p. 63). Needs a photo of the rear end of the transmission where the drive shaft goes in.",
+      "trans_fordomatic_fluid": "A fluid.",
+      "trans_carb_connecting_link_six": "Only on the 223 six with Fordomatic. This car has the 239 V8.",
+      "engine_flywheel_bolt_239": "The flywheel of a car with a clutch. This car has the Fordomatic one, shown under its own name.",
+      "engine_flywheel_239": "The flywheel of a car with a clutch. This car has the Fordomatic one, shown under its own name.",
       "engine_oil_pump_intermediate_shaft_239": "Listed from the shop manual or the parts tables, with no published size yet.",
       "engine_exhaust_heat_control_valve_v8": "Listed from the shop manual or the parts tables, with no published size yet.",
       "carb_v8_spacer": "Only described in the text (shop manual supplement, p. 49). Needs a photo of the carburetor base from the side, close enough to show what sits between it and the manifold, or of the spacer when the carburetor is off.",
-      "fuel_pump_combination_v8": "Only on cars with Overdrive or Fordomatic (shop manual supplement, p. 52). The model shows the single pump. Needs a photo of the fuel pump from the left front, which tells which one this car has.",
-      "fuel_booster_v8_diaphragm": "Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump.",
-      "fuel_booster_v8_cover": "Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump.",
-      "fuel_booster_v8_spring": "Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump.",
-      "fuel_booster_v8_valves": "Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump.",
-      "fuel_booster_v8_oil_seals": "Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump.",
-      "fuel_booster_v8_links": "Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump.",
-      "fuel_booster_v8_cover_screws": "Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump.",
+      "fuel_pump_combination_v8": "On cars with Overdrive or Fordomatic (shop manual supplement, p. 52), so this car probably has it. The model still shows the single pump. Needs a photo of the fuel pump from the left front, which tells which one is fitted.",
+      "fuel_booster_v8_diaphragm": "Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it.",
+      "fuel_booster_v8_cover": "Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it.",
+      "fuel_booster_v8_spring": "Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it.",
+      "fuel_booster_v8_valves": "Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it.",
+      "fuel_booster_v8_oil_seals": "Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it.",
+      "fuel_booster_v8_links": "Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it.",
+      "fuel_booster_v8_cover_screws": "Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it.",
       "fuel_carburetor_interceptor": "Listed from the shop manual or the parts tables, with no published size yet.",
       "steering_linkage_cotter_pin": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "steering_column_bracket_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",

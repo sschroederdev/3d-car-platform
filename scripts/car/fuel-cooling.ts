@@ -6,23 +6,21 @@ import { BELT_X, FAN_Y, PUMP_BOLT, PUMP_CAM } from "./engine";
 import { bolt } from "./fasteners";
 import { fuelPump } from "./fuel-pump";
 import { heater } from "./heater";
-import { CARB_AT, ENGINE, PUMP_AT, XR } from "./layout";
+import { CARB_AT, ENGINE, LEAN, PUMP_AT, RADIATOR_X, XR, onEngine } from "./layout";
 import { MUFFLER } from "./solidcraft/running-gear-parts";
 import { fuelLines } from "./fuel-lines";
-
-const onEngine = (p: P3): P3 => [p[0] + ENGINE[0], p[1] + ENGINE[1], p[2] + ENGINE[2]];
 
 function fuelOnEngine() {
   inFrame(onEngine(CARB_AT), () => {
     carburetor();
     part("fuel", "fuel_air_cleaner", "enamel", [0, 27, 0], [
-      ink(C.black, lathe([[1.36, 0], [1.4, 0.5], [3.9, 0.55], [4.35, 0.7], [4.5, 1.0], [4.5, 3.2], [4.68, 3.25], [4.68, 3.4], [4.5, 3.45], [4.5, 5.0], [4.35, 5.25], [3.8, 5.32], [3.72, 5.4], [3.72, 5.85], [3.95, 5.9], [4.05, 6.05], [3.95, 6.2], [3.2, 6.35], [3.05, 6.6], [1.2, 6.72], [0.9, 6.6], [0, 6.55]], [-0.3, 4.75, 0], "y", 48)),
-      ink(C.steel, hex([-0.3, 11.28, 0], "y", 0.5, 0.16)),
-    ], { sourced: "Dry type, as standard. Tall can with a smaller lid standing clear of it, dished in the middle: shop manual supplement, p. 5, and photos of a 1954 Victoria.", need: "Diameter and height, and the gap between its lid and the hood. In the manual's picture the can is about 0.4 in taller than drawn, which would touch the hood where the engine now sits.", value: 1 });
-  });
+      ink(C.black, lathe([[1.36, 0], [1.4, 0.5], [3.9, 0.55], [4.35, 0.7], [4.5, 1.0], [4.5, 3.2], [4.68, 3.25], [4.68, 3.4], [4.5, 3.45], [4.5, 5.4], [4.35, 5.65], [3.8, 5.72], [3.72, 5.8], [3.72, 6.25], [3.95, 6.3], [4.05, 6.45], [3.95, 6.6], [3.2, 6.75], [3.05, 7.0], [1.2, 7.12], [0.9, 7.0], [0, 6.95]], [-0.3, 4.75, 0], "y", 48)),
+      ink(C.steel, hex([-0.3, 11.68, 0], "y", 0.5, 0.16)),
+    ], { sourced: "Dry type, as standard. Tall can with a smaller lid standing clear of it, dished in the middle: shop manual supplement, p. 5, and photos of a 1954 Victoria.", need: "Diameter and height, and the gap between its lid and the hood.", value: 1 });
+  }, [0, 0, LEAN]);
   // Pump: on the left of the timing cover, upside down, with the glass bowl that holds the filter on top.
   const at = onEngine(PUMP_AT);
-  inFrame(at, () => fuelPump({ x: PUMP_CAM.x - PUMP_AT[0], y: PUMP_CAM.y - PUMP_AT[1], z: PUMP_CAM.z - PUMP_AT[2], r: PUMP_CAM.r }));
+  inFrame(at, () => fuelPump({ x: PUMP_CAM.x - PUMP_AT[0], y: PUMP_CAM.y - PUMP_AT[1], z: PUMP_CAM.z - PUMP_AT[2], r: PUMP_CAM.r }), [0, 0, LEAN]);
 }
 
 /** Fuel tank: 28.5 x 23 in over the flange, 26.5 x 21 in body, 7.5 in deep. Wide side across the car. Its middle is left of the car's middle to make room for the
@@ -74,7 +72,7 @@ const inletNeck = () => [
 const PUMP_DRAWN_Y = 6.3;
 
 function cooling() {
-  const RX = 66.9; // radiator center
+  const RX = RADIATOR_X;
   const NECK_Y = 39.1, NECK_Z = 5; // the upper hose meets the tank low and to the right of the cap: photos of two 1954 Victorias
   const topNeck: P3 = [RX - 2.2, NECK_Y, NECK_Z], lowNeck: P3 = [RX - 2.0, 19.35, -8.6], outlet = onEngine([8.95, 13.55, 0.4]), inlet = onEngine([INLET.x, INLET.y + 0.95, -3.16]); // the hose slides up over the neck
   const fins = Array.from({ length: 46 }, (_, i) => plain([RX, 21.2 + i * 0.375, 0], [2.3, 0.07, 23]));
@@ -86,7 +84,7 @@ function cooling() {
     ink(C.steel, pipe([[RX + 0.3, 42.45, 0.6], [RX - 0.1, 42.6, -0.6], [RX - 0.2, 42.65, -3], [RX - 0.2, 42.6, -10.5], [RX - 0.2, 41.6, -12.4], [RX - 0.4, 37, -13.5], [RX - 0.4, 22, -13.5]], 0.14, 40, 7)),
   ], { sourced: "Tube and fin, with a pressure cap. Rounded upper tank with pressed bands, read off a photo of a 1954 Victoria. The size is estimated.", need: "Height, width and thickness of the core, and the distance from core to fan.", value: 1 });
   const clamps = (pts: P3[], R: number) => [1, pts.length - 2].flatMap((i) => { const d = v3(pts[i + 1]).sub(v3(pts[i - 1])).toArray() as unknown as P3; return [ring(pts[i], d, R, R + 0.07, 0.45, 24)]; });
-  const upper = hose(outlet, topNeck, [0.5, 1, 0.2], [-1, 0, 0], 11.8), lower = hose(inlet, lowNeck, [0.3, -1, -0.6], [-1, 0.05, 0.2], 10.6);
+  const upper = hose(outlet, topNeck, [0.5, 1, 0.2], [-1, 0, 0], 11.8), lower = hose(inlet, lowNeck, [0.8, -0.7, -1], [-1, 0.05, 0.1], 10.6);
   part("cooling", "cooling_upper_hose", "rubber", [10, 12, 0], [ink(C.rubber, pipe(upper, 0.92, 30, 18)), ink(C.steel, ...clamps(upper, 0.93))], { sourced: "1.50 in inside, 11.8 in long, molded L shape. It rises from the outlet and turns forward to the radiator, to the right of the cap, as in photos of two 1954 Victorias." });
   part("cooling", "cooling_lower_hose", "rubber", [10, -10, -4], [ink(C.rubber, pipe(lower, 0.92, 30, 18)), ink(C.steel, ...clamps(lower, 0.93))], { sourced: "1.50 in inside, 10.6 in long, molded S shape. Its upper end is on the pump's inlet beside the fuel pump, as in the shop manual supplement, p. 5, and a photo of a 1954 Victoria.", need: "Photo of the lower hose from the left front, showing its bends and where it meets the radiator.", value: 2 });
 
@@ -123,12 +121,12 @@ function cooling() {
       ink(0x8f9498, ...[0, 112, 236].map((a) => blade(deg(a))), slab(circle(0, 0, 2.5, 30), "x", -0.1, 0.14), ...[0, 112, 236].map((a) => turn(box([0, 2.8, 0], [0.16, 2.2, 1.9], 0.05), "x", deg(a)))),
       ink(C.steel, ...circle(0, 0, 1.0, 4).map(([z, y]) => hex([0.04, y, z], "x", 0.5, 0.25)), ...[0, 112, 236].flatMap((a) => [-0.5, 0.5].map((z) => turn(rod([0.12, 3.3, z], "x", 0.16, 0.2, 10), "x", deg(a))))),
     ].map((g) => g.translate(BELT_X + 1.6, FAN_Y, 0)), { sourced: "Three unequally spaced blades, 18.50 in across.", need: "Angles between the blades, and blade width.", value: 2 });
-  });
+  }, [0, 0, LEAN]);
 }
 
 function exhaust() {
   // Out of the front of the left manifold, up and across ahead of the engine, into the front of the right one. One pipe leaves the right rear.
-  const left: P3[] = [[8.87, 6.72, -13.43], [10.1, 7.4, -13.1], [11.4, 10.2, -11.4], [12.2, 12.3, -8.2], [12.45, 12.9, -4]], R: P3 = [38.28, 22.27, 13.43], down: P3[] = [R, [38.2, 19, 13.1], [37.2, 13, 11], [34.5, 8.8, 9.8], [30, 7.3, 9.7], [20, 7.1, 10], [10, 7.2, 10.5], [0, 8.8, 10.6], [-5, 9.8, 10.6], [-7.3, 9.8, 10.6]];
+  const left: P3[] = [[8.87, 6.72, -13.43], [10.1, 7.4, -13.1], [11.4, 10.2, -11.4], [12.2, 12.3, -8.2], [12.45, 12.9, -4]], R: P3 = onEngine([-8.72, 2.77, 13.43]), down: P3[] = [R, onEngine([-8.8, -0.5, 13.1]), [R[0] - 1.1, 13, 11], [R[0] - 3.8, 8.8, 9.8], [R[0] - 8.3, 7.3, 9.7], [20, 7.1, 10], [10, 7.2, 10.5], [0, 8.8, 10.6], [-5, 9.8, 10.6], [-7.3, 9.8, 10.6]];
   const across: P3[] = [...left, ...[...left].reverse().map(([x, y, z], i): P3 => [i === 4 ? 9.77 : x, y, -z])];
   const RUST = 0x8a7f74, flange = (p: P3, d: P3) => solid("exhaustFlange").applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), v3(d).normalize())).translate(...p);
   part("engine", "engine_exhaust_crossover_v8", "sheet", [18, 10, 0], [

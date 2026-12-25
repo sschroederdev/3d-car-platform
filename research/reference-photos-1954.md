@@ -43,8 +43,9 @@ Readings from p.5, fig. 1 are scaled by the two left rocker cover nuts, 13.34 in
 
 ## Contradicted by a picture, not changed
 
-- **Engine height.** In p.5 fig. 1 the front mounts end about 1.4 in higher against the engine than drawn, and the air cleaner is about 0.4 in taller than the hood leaves room for. Both say the front of the engine sits lower in the car. Lowering the whole engine puts the transmission 1.2 in into its crossmember, so it probably also leans back. Needs a side photo of a front mount and a measurement from the hood to the air cleaner.
 - **Rear quarter panel.** Every side photo shows a raised panel starting behind the wedge molding and running back. The model is nearly flat there. Left for the scan of the body.
 - **Left exhaust manifold.** Its rear end curves down in p.5 fig. 1. The model ends square.
 - **Trunk floor pressings.** DSCI3930 shows ridges across the car and an access plate over the tank. The model has ribs running front to rear.
-- **Crossmember behind the transmission.** DSCI3825 shows two large holes near its ends and two small ones between them. The model's is plain.
+- **Third crossmember, behind the one that carries the transmission.** DSCI3825 shows two large holes near its ends and two small ones between them. The model's is plain.
+
+Settled since: the height and place of the engine, from photos taken under the car. See [fordomatic-pictures-2026-12-25.md](fordomatic-pictures-2026-12-25.md).

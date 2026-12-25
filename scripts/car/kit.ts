@@ -44,7 +44,7 @@ export const FINISH = {
   headliner: { metalness: 0, roughness: 0.95, sheen: 1, sheenRoughness: 0.8, sheenColor: 0x1c1c1c }, // and the sun visors and package shelf
   carpet: { metalness: 0, roughness: 0.95, sheen: 1, sheenRoughness: 0.8, sheenColor: 0x4a4a4a },
   felt: { metalness: 0, roughness: 1, specularIntensity: 0.3 }, // glass channels, hood lace, filter paper, cork and fiber gaskets
-  lining: { metalness: 0, roughness: 0.9, specularIntensity: 0.5 }, // brake shoes and clutch disc
+  lining: { metalness: 0, roughness: 0.9, specularIntensity: 0.5 }, // brake shoes
 } satisfies Record<string, THREE.MeshPhysicalMaterialParameters>;
 export type Finish = keyof typeof FINISH;
 

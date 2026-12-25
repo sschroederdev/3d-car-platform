@@ -1,23 +1,24 @@
 // Lamps, horns and front junctions: the pieces and terminals the wires will meet. See electrical.ts for the main units.
+import { DEFLECTOR_X } from "./layout";
 import { range } from "./body";
 import { PARKING } from "./grille";
 import { C, bothSides, box, crisp, cyl, deg, hex, ink, lathe, mirror, move, notModeled, part, pipe, ring, slab, turn, type Geo, type P2, type P3 } from "./kit";
 
 const s = "electrical";
 /** Air deflectors, the panels either side of the radiator (radiatorSupport in solidcraft/body-parts.ts): front and rear face. */
-const DEFLECTOR = 69.5, DEFLECTOR_REAR = 69.4;
+const DEFLECTOR = DEFLECTOR_X, DEFLECTOR_REAR = DEFLECTOR_X - 0.1;
 /** Pan head with a slot across it, on the end of a screw. */
 const screw = (at: P3, dir: P3, r: number, shank: number): Geo[] => [lathe(crisp([[0, -shank], [r * 0.5, -shank], [r * 0.5, 0], [r, 0], [r * 0.92, r * 0.4], [0, r * 0.6]]), at, dir, 12)];
 
 /** Right horn: power unit on top of the trumpet, bell toward the radiator, on a bracket bolted to the front of the air deflector. */
 function horn(): Geo[] {
-  const X = 73.2, U = 16.2, tail: P3 = [X, 28.0, 19.4], mouth: P3 = [X, 27.3, 9.9], to: P3 = [0, mouth[1] - tail[1], mouth[2] - tail[2]], L = Math.hypot(to[1], to[2]);
+  const X = DEFLECTOR + 3.7, U = 16.2, tail: P3 = [X, 28.0, 19.4], mouth: P3 = [X, 27.3, 9.9], to: P3 = [0, mouth[1] - tail[1], mouth[2] - tail[2]], L = Math.hypot(to[1], to[2]);
   const bell: P2[] = [[0.34, 0], [0.42, 1.5], [0.54, 3.6], [0.7, 5.8], [0.93, 7.3], [1.33, 8.5], [1.85, 9.1], [2.32, L - 0.08], [2.42, L]];
   return [
     ink(C.black, lathe([...bell, [2.3, L - 0.02], [1.78, 9.0], [1.2, 8.4], [0.6, 6.2], [0, 6.1]], tail, to, 28),
       pipe([[X, 28.98, 17.6], [X, 28.9, 19.1], [X, 28.72, 19.72], [X, 28.43, 19.88], [X, 28.14, 19.72], [X, 28.0, 19.35]], 0.34, 24, 12),
       lathe(crisp([[0, 28.6], [1.2, 28.6], [2.3, 28.92], [2.65, 29.05], [2.65, 29.5], [2.25, 29.6], [1.7, 30.05], [1.6, 30.95], [1.35, 31.15], [0, 31.15]]), [X, 0, U], "y", 28),
-      box([(DEFLECTOR + 74.1) / 2, 31.22, 16.05], [74.1 - DEFLECTOR, 0.14, 1.5], 0.03), box([DEFLECTOR + 0.07, 33.75, 15.95], [0.14, 5.2, 2.1], 0.04)),
+      box([DEFLECTOR + 2.3, 31.22, 16.05], [4.6, 0.14, 1.5], 0.03), box([DEFLECTOR + 0.07, 33.75, 15.95], [0.14, 5.2, 2.1], 0.04)),
     ink(C.steel, ...Array.from({ length: 6 }, (_, i) => { const t = deg(30 + i * 60); return hex([X + 2.42 * Math.cos(t), 29.5, U + 2.42 * Math.sin(t)], "y", 0.34, 0.16); }), hex([X, 31.29, 16.05], "y", 0.62, 0.3), ...[33.3, 35.5].map((y) => hex([DEFLECTOR + 0.14, y, 15.95], "x", 0.56, 0.24))),
     ink(C.bakelite, cyl([X, 31.1, 17.25], [X, 31.25, 17.25], 0.26, 0.26, 12)), ink(C.brass, cyl([X, 31.2, 17.25], [X, 31.75, 17.25], 0.09, 0.09, 8), hex([X, 31.25, 17.25], "y", 0.34, 0.14)),
   ];

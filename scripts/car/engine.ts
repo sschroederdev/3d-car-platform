@@ -3,7 +3,7 @@
 // Casting shapes are estimated from photos of Y-blocks. The big ones are built in SolidCraft, see solidcraft/engine-parts.ts. Cylinder numbers: right bank 1-4, left bank 5-8, front to rear.
 import { C, arc, beam, box, circle, crisp, cyl, deg, flip, fuse, gear, hex, ink, inFrame, lathe, mirror, move, notModeled, part, pipe, plain, ring, rod, rrect, skin, slab, solid, spring, turn, type Finish, type Geo, type Info, type P2, type P3 } from "./kit";
 import { bolt, nut, stud } from "./fasteners";
-import { ENGINE } from "./layout";
+import { ENGINE, LEAN } from "./layout";
 import { PLUG, PLUG_TILT } from "./solidcraft/engine-parts";
 import { both } from "./solidcraft/sc";
 
@@ -379,15 +379,15 @@ function bottomEnd() {
 
   // Front mounts: an arm from each side of the timing cover, down and forward to a cushion on the frame.
   const mount = [
-    ink(C.cast, beam([[12.6, -0.5, -4.5], [12.95, -2.0, -4.6], [13.55, -4.0, -4.4], [14.9, -5.3, -3.7], [17.2, -5.6, -2.7], [19.2, -5.5, -2.1]], 1.5, 1.2, true), rod([12.2, -0.7, -4.4], "x", 0.95, 1.2, 20), rod([19.0, -5.5, -2.1], "y", 1.0, 1.1, 22)),
-    ink(C.rubber, lathe([[0.3, 0], [1.2, 0], [1.3, 0.3], [1.3, 0.75], [1.2, 1.0], [0.3, 1.0]], [19.0, -7.05, -2.1], "y", 24)),
-  ], held = [bolt([12.8, -0.7, -4.4], [1, 0, 0], "1/2", 1.25, "lock"), nut([19.0, -4.95, -2.1], [0, 1, 0], "1/2", { under: "lock", past: 0.2 }), nut([19.0, -7.55, -2.1], [0, -1, 0], "1/2", { under: "lock", past: 0.2 }), stud([19.0, -7.6, -2.1], [19.0, -4.9, -2.1], "1/2")];
-  part("engine", "engine_mount_front_v8", "iron", [0, -14, -12], mount, { sourced: "Two mounts in front, one at the transmission. The arms come down ahead of the oil pan and reach forward from the timing cover: shop manual supplement, p. 5. In its figure 1 they end about 1.4 in higher against the engine than drawn, so the front of the engine probably sits lower in the car.", need: "Side photo of one front mount on the frame. Distance from the front crossmember to the crank pulley, and the size of the rubber.", value: 1 });
+    ink(C.cast, beam([[12.6, -0.5, -4.5], [12.95, -2.0, -4.6], [13.55, -3.4, -4.4], [14.9, -4.4, -3.7], [17.2, -4.2, -2.7], [19.2, -4.1, -2.1]], 1.5, 1.2, true), rod([12.2, -0.7, -4.4], "x", 0.95, 1.2, 20), rod([19.0, -4.1, -2.1], "y", 1.0, 1.1, 22)),
+    ink(C.rubber, lathe([[0.3, 0], [1.2, 0], [1.3, 0.3], [1.3, 0.75], [1.2, 1.0], [0.3, 1.0]], [19.0, -5.65, -2.1], "y", 24)),
+  ], held = [bolt([12.8, -0.7, -4.4], [1, 0, 0], "1/2", 1.25, "lock"), nut([19.0, -3.55, -2.1], [0, 1, 0], "1/2", { under: "lock", past: 0.2 }), nut([19.0, -5.83, -2.1], [0, -1, 0], "1/2", { under: "lock", past: 0.2 }), stud([19.0, -5.9, -2.1], [19.0, -3.5, -2.1], "1/2")];
+  part("engine", "engine_mount_front_v8", "iron", [0, -14, -12], mount, { sourced: "Two mounts in front, one at the transmission. The arms come down ahead of the oil pan and reach forward from the timing cover: shop manual supplement, p. 5. Their height against the engine is read off its figure 1.", need: "Side photo of one front mount on the frame. Distance from the front crossmember to the crank pulley, and the size of the rubber.", value: 1 });
   part("engine", "engine_mount_front_v8__rh", "iron", [0, -14, 12], mirror(fuse(mount)));
   part("engine", "engine_mount_front_fasteners_v8", "steel", [0, -20, -15], held, { sourced: "Bolts to the engine and nuts to the frame, all with lock washers: Fix Your Ford, p. 17.", need: "Photo of one front mount from the side: how many bolts and nuts, and their sizes.", value: 2 });
   part("engine", "engine_mount_front_fasteners_v8__rh", "steel", [0, -20, 15], mirror(fuse(held)));
 }
 
 export function engine() {
-  inFrame(ENGINE, () => { block(); crankAndRods(); heads(); valley(); frontEnd(); bottomEnd(); });
+  inFrame(ENGINE, () => { block(); crankAndRods(); heads(); valley(); frontEnd(); bottomEnd(); }, [0, 0, LEAN]);
 }

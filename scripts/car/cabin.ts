@@ -5,12 +5,12 @@
 // Switches, frames and hardware are SolidCraft solids (solidcraft/interior-parts.ts). Stretched cloth, pleats, the panel skin and everything
 // that has to follow the body shell are surfaces built here, because they take their shape from the functions in body.ts.
 import * as THREE from "three";
-import { C, ball, bothSides, box, crisp, cyl, deg, ink, lathe, mirror, part, pipe, skin, slab, solid, turn, type Geo, type P2, type P3 } from "./kit";
+import { C, arc, ball, beam, bothSides, box, crisp, cyl, deg, fuse, ink, lathe, mirror, part, pipe, skin, slab, solid, turn, type Geo, type P2, type P3 } from "./kit";
 import { GOLD, curve, doorFront, doorRear, firewallX, flat, angleOf, arcAt, cabinPoint, glassEdge, glassZ, header, mix, rearBase, rearGlassAt, rearTop, ridge, roofAt, sideZ, solve, windowAt, windshieldBase } from "./body";
 import { INTERIOR } from "./colors";
 import { DASH_X } from "./layout";
 import { tone } from "./solidcraft/interior-parts";
-import { WHEEL } from "./suspension-steering";
+import { WHEEL } from "./steering-column";
 
 const s = "body", FLOOR = 13.1, TRIM = tone(0.68), RIBBED = tone(0.74), LINER = tone(0.8), VINYL = 0xece5d3, MAT = tone(0.4), SILVER = 0xc9ced1;
 export const BAND = 0x17181a, GLYPH = 0xdfe3c8;
@@ -181,8 +181,13 @@ function turned(): Geo {
 }
 
 function controls() {
-  const gas = turn(solid("accelerator"), "z", deg(-42)).translate(25.7, 14.8, -10.2);
-  part(s, "standin_cabin_pedals", "chassis", [-6, -6, 0], [...[-19.8, -12.9].map((z) => solid("pedal").translate(28, 18.1, z)), gas], { sourced: "6.5 in of pedal travel.", need: "Distance between the pedals, and the size of each pad.", value: 3 });
+  // Accelerator: a long rubber treadle hinged at the floor, ribs along it and a triangle at the top. Drawn upright, its back at x = 0.
+  const gas = turn(fuse([ink(C.rubber, box([-0.2, 4.4, 0], [0.4, 8.8, 2.1], 0.18, 2), ...range(-0.84, 0.84, 7).map((z) => box([-0.42, 4.1, z], [0.1, 7.4 - (0.84 - Math.abs(z)) * 1.4, 0.13], 0.03)),
+    ...([[[8.35, -0.72], [8.35, 0.72]], [[8.35, 0.72], [7.25, 0]], [[7.25, 0], [8.35, -0.72]]] as P2[][]).map((l) => beam(l.map(([y, z]): P3 => [-0.42, y, z]), 0.12, 0.1))), ink(C.steel, cyl([0, 0.1, -1.0], [0, 0.1, 1.0], 0.22, 0.22, 14))]), "z", deg(-42)).translate(25.7, 14.8, -10.2);
+  // Brake: one wide pad with upright ribs in a bright frame, its arm to the right of the middle so it passes the steering column.
+  const PZ = -13.4, ARM = PZ + 1.6, bow = (z: number) => 1.62 - 0.14 * (z / 3.2) ** 2, pad = (k: number): P2[] => { const w = 3.25 * k, side = range(-w + 0.75, w - 0.75, 9), h = (z: number) => bow(z) - (1 - k) * 3.25; return [...side.map((z): P2 => [z, -h(z)]), ...arc(w - 0.75, -h(w) + 0.75, 0.75, deg(-80), 0, 5), ...arc(w - 0.75, h(w) - 0.75, 0.75, 0, deg(80), 5), ...[...side].reverse().map((z): P2 => [z, h(z)]), ...arc(-w + 0.75, h(w) - 0.75, 0.75, deg(100), deg(180), 5), ...arc(-w + 0.75, -h(w) + 0.75, 0.75, deg(180), deg(260), 5)]; };
+  const brake = turn(fuse([ink(C.chrome, slab(pad(1), "x", -0.12, 0.42, { bevel: 0.05 })), ink(C.rubber, slab(pad(0.965), "x", -0.24, 0.2, { bevel: 0.05 }), ...range(-2.4, 2.4, 21).map((z) => box([-0.27, 0, z], [0.1, 2.75, 0.12], 0.03)))]), "z", deg(-28)).translate(28, 18.1, PZ);
+  part(s, "standin_cabin_pedals", "chassis", [-6, -6, 0], [solid("pedal", (b) => b === "Arm").translate(28, 18.1, ARM), brake, gas], { sourced: "Wide brake pedal, no clutch pedal, and a long gas treadle: photos of a 1954 Victoria with automatic (Sakowski Motors DSCI3903, 3904, 4006), scaled by the treadle. That car has power brakes, and a bright strip across the pad that says so. It is left off here.", need: "Photo of the pedals on your car, straight on, with a ruler across the brake pad.", value: 2 });
   part("electrical", "dimmer_switch", "steel", [-4, -4, -4], [ink(C.steel, lathe(crisp([[0, 0], [0.8, 0], [0.8, 0.5], [0.4, 0.6], [0.4, 1.3], [0, 1.35]]), [31.9, floorAt(31.9, -24.6) - 0.1, -24.6], [-0.75, 0.66, 0], 20))], { sourced: "On the toe board: Ford's 1954 specification sheet, p. 10.", need: "Photo of the toe board left of the pedals, to place the switch and see its terminals.", value: 2 });
 }
 
