@@ -343,7 +343,9 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
   const [seeThrough, setSeeThrough] = useState(false);
   const [inside, setInside] = useState(false);
   const goInside = () => { setInside(!inside); setSystem(""); setSelected(null); setExploded(false); setSeeThrough(false); };
-  const pickPart = useCallback((n: string) => { setInside(false); setSelected(n); }, []);
+  const details = useRef<HTMLElement>(null);
+  // The list is long, so picking from it brings the part's details back into view.
+  const pickPart = useCallback((n: string) => { setInside(false); setSelected(n); requestAnimationFrame(() => details.current?.scrollIntoView({ block: "nearest" })); }, []);
   const pickSystem = (id: string) => { setSystem(id); setInside(false); setSelected(null); setSeeThrough(false); };
   const frame = useMemo(() => (selected ? shown.filter((m) => baseNode(m.name) === baseNode(selected)) : shown), [shown, selected]);
   const part = selected ? partForNode(selected, catalog.parts) : undefined;
@@ -394,7 +396,7 @@ function ModelView({ model, preselect, onModel }: { model: ModelId; preselect: s
           {hasBody && <ToggleButton value="through" selected={seeThrough} onChange={() => { setInside(false); setSeeThrough(!seeThrough); }}>See-through</ToggleButton>}
           <ToggleButton value="exploded" selected={exploded} onChange={() => { setInside(false); setExploded(!exploded); }}>Exploded</ToggleButton>
         </Box>
-        <Box aria-live="polite" sx={{ display: "grid", gap: 2, "& p": { m: 0, fontSize: 14, lineHeight: "20px", color: "text.secondary" } }}>
+        <Box ref={details} aria-live="polite" sx={{ scrollMargin: "20px", display: "grid", gap: 2, "& p": { m: 0, fontSize: 14, lineHeight: "20px", color: "text.secondary" } }}>
           {selected
             ? <>
               <Typography variant="h2">{label(selected)}</Typography>

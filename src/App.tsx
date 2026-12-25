@@ -108,7 +108,7 @@ export function App() {
   const current = useRoute();
   const route = current.page === "wiring" && !catalog.hasWires ? NOT_FOUND : current;
   // A new page starts at its top. Runs before the Knowledge page scrolls to a linked entry.
-  useLayoutEffect(() => window.scrollTo(0, 0), [current]);
+  useLayoutEffect(() => { window.scrollTo(0, 0); }, [current]); // braces: newer browsers return a promise from scrollTo
   useEffect(() => {
     const page =
       route.page === "part" ? catalog.parts.find((p) => p.id === route.id)?.name ?? TITLES.part

@@ -10,11 +10,11 @@ import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from "meshoptimizer
 
 /** Largest distance a surface may move, in meters, and the largest share of a small part's own size. */
 const MAX_ERROR = 0.003, MAX_RELATIVE = 0.1;
-/** Painted panels, outside and in the cabin, are drawn as thin sheet with an inside and an outside. Any looser and the inside pokes through in patches. */
+/** Painted panels, outside and in the cabin, are drawn as thin sheet with an inside and an outside. Any looser and the inside pokes through in patches. Wheels are painted too, but thick. */
 const THIN_ERROR = 0.0008, SHINY_ERROR = 0.002;
 /** How much a change in shading counts against moving the surface. Paint, chrome and glass mirror the studio, so a dent in their shading shows before one in their shape. */
 const NORMAL_WEIGHT = 0.1, SHINY_WEIGHT = 0.5, COLOR_WEIGHT = 1;
-const SHINY = new Set(["paint", "interior", "chrome", "enamel", "glass"]), THIN = new Set(["paint", "interior"]);
+const SHINY = new Set(["paint", "interior", "chrome", "enamel", "glass"]), THIN = new Set(["paint", "interior"]), WHEEL = /^standin_wheel_/;
 
 export async function lightModel(bytes: Uint8Array): Promise<Uint8Array> {
   await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready, MeshoptSimplifier.ready]);
@@ -34,7 +34,7 @@ export async function lightModel(bytes: Uint8Array): Promise<Uint8Array> {
     const [simple] = MeshoptSimplifier.simplifyWithAttributes(
       new Uint32Array(index.getArray()!), positions, 3, attributes, 6,
       [w, w, w, COLOR_WEIGHT, COLOR_WEIGHT, COLOR_WEIGHT],
-      null, 0, Math.min((THIN.has(finish) ? THIN_ERROR : shiny ? SHINY_ERROR : MAX_ERROR) / size, MAX_RELATIVE), ["Permissive", "Prune"],
+      null, 0, Math.min((THIN.has(finish) && !WHEEL.test(node.getName()) ? THIN_ERROR : shiny ? SHINY_ERROR : MAX_ERROR) / size, MAX_RELATIVE), ["Permissive", "Prune"],
     );
     if (!simple.length) continue; // so small that nothing would be left: keep it whole
     index.setArray(new Uint32Array(simple));
