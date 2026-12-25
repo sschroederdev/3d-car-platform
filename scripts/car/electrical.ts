@@ -6,7 +6,7 @@ import { EXTERIOR } from "./colors";
 import { electricalDash } from "./electrical-dash";
 import { electricalEngine } from "./electrical-engine";
 import { electricalLamps } from "./electrical-lamps";
-import { DASH_X } from "./layout";
+import { DASH_X, DEFLECTOR_X } from "./layout";
 
 const s = "electrical";
 /** Inner fender face the starter relay hangs on. */
@@ -31,7 +31,7 @@ function engineBay() {
     ink(C.steel, ...[-1.4, 1.4].map((x) => hex([x, 0.3, -0.12], [0, 0, -1], 0.44, 0.18))),
   ], { sourced: "Behind the battery and a little below it on the right, can upright: shop manual supplement, p. 106, figure 3. Its size is estimated.", need: "Photo of the right inner fender showing the relay and the marks at its terminals.", value: 1 }));
   // Regulator low on the engine side of the left air deflector. Own frame: x to the car's left, z to the rear.
-  inFrame([69.4, 29.25, -16.5], () => part(s, "regulator", "enamel", [-10, 14, 0], [
+  inFrame([DEFLECTOR_X - 0.1, 29.25, -16.5], () => part(s, "regulator", "enamel", [-10, 14, 0], [
     ink(C.black, box([0, 0.42, 1.45], [4.3, 2.6, 2.6], 0.3, 3), box([0, 0, 0.06], [5.6, 3.7, 0.12], 0.04)), ink(C.bakelite, box([0, -1.2, 0.75], [4.0, 0.66, 1.3], 0.06)),
     ink(C.brass, ...[-1.5, 0, 1.5].flatMap((x) => [hex([x, -1.24, 1.4], "z", 0.4, 0.16), cyl([x, -1.24, 1.4], [x, -1.24, 1.85], 0.09, 0.09, 8)])),
     ink(C.steel, ...[-2.5, 2.5].flatMap((x) => [-1.5, 1.5].map((y) => hex([x, y, 0.12], "z", 0.42, 0.18)))),

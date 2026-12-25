@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import { INLET } from "./carburetor";
 import { FRONT_PORT, SIDE_PORT } from "./fuel-pump";
-import { CARB_AT, ENGINE, PUMP_AT } from "./layout";
+import { CARB_AT, LEAN, PUMP_AT, onEngine } from "./layout";
 import { C, box, cyl, hex, ink, part, pipe, ring, v3, type Geo, type P3 } from "./kit";
 
 /** Tube center, 5/16 in outside: the size Inline Tube gives for the 1949-51 Ford car main lines. The 1954 size is not published. */
@@ -12,9 +12,11 @@ const R = 5 / 32;
 /** Dull plated steel, so the fuel lines read apart from the bright brake lines. */
 const TUBE = 0x7f8388;
 
-const from = (a: readonly number[], p: P3): P3 => [ENGINE[0] + a[0] + p[0], ENGINE[1] + a[1] + p[1], ENGINE[2] + a[2] + p[2]];
+const from = (a: readonly number[], p: P3): P3 => onEngine([a[0] + p[0], a[1] + p[1], a[2] + p[2]]);
+/** Straight ahead along the engine, which leans back a little. */
+const AHEAD: P3 = [Math.cos(LEAN), Math.sin(LEAN), 0];
 /** Pump ports: inlet in front, outlet on the outer side. Fig. 26 (p. 52) of the shop manual supplement shows the two, fig. 1 (p. 5) the line to the carburetor leaving the outer one. */
-export const PUMP_IN = from(PUMP_AT, FRONT_PORT), PUMP_OUT = from(PUMP_AT, SIDE_PORT), PORT_DIR = (s: 1 | -1): P3 => (s === 1 ? [0, 0, -1] : [1, 0, 0]);
+export const PUMP_IN = from(PUMP_AT, FRONT_PORT), PUMP_OUT = from(PUMP_AT, SIDE_PORT), PORT_DIR = (s: 1 | -1): P3 => (s === 1 ? [0, 0, -1] : AHEAD);
 /** Carburetor fuel inlet, at the front of its top: shop manual supplement, figs. 1 and 2, p. 5. */
 export const CARB_IN = from(CARB_AT, INLET);
 const off = (p: P3, d: P3, k: number): P3 => v3(p).addScaledVector(v3(d).normalize(), k).toArray() as unknown as P3;
@@ -26,7 +28,7 @@ export const TANK_LINE: P3[] = [
   [TANK_OUT[0] + 0.3, TANK_OUT[1], TANK_OUT[2]], [TANK_OUT[0] + 1.0, TANK_OUT[1], TANK_OUT[2]], [-65.0, 13.9, -11.7], [-63.4, 15.6, -13.9], [-61.8, 17.9, -16.6], [-59.5, 19.4, -17.9],
   [-56, 18.9, -17.75], [-52.5, 17.0, -17.2], [-50, 15.6, -17.0], [-47, 15.0, -17.1], [-44, 14.2, -17.1], [-40, 12.4, -17.1], [-36, 10.6, -17.1], [-32, 9.4, -17.1],
   [-24, 9.2, -17.1], [-10, 9.2, -17.05], [4, 9.2, -17.0], [9, 9.0, -17.0], [12, 7.45, -17.0], [20, 7.45, -16.95], [30, 7.45, -16.9], [35, 7.6, -16.4],
-  [38.5, 7.75, -15.0], [41.5, 8.6, -13.8], [44, 9.6, -13.7], [45.5, 11.0, -13.2], [46.6, 11.9, -11.2], [47.6, 12.6, -9.3], [48.8, 13.6, -8.4], [50, 14.4, -8.7], [52, 15.6, -9.9], [55.5, 17.2, -10.3], [58.8, 19.4, -10.2], [61.3, 21.6, -8.9],
+  [38.5, 7.75, -15.0], [41.5, 8.6, -13.8], [44, 9.6, -13.7], [45.5, 11.0, -13.2], [46.6, 11.9, -11.2], [47.6, 12.6, -9.3], [48.8, 13.6, -8.4], [50, 14.4, -8.7], ...([[5, -3.9, -9.9], [8.5, -2.3, -10.3], [11.8, -0.1, -10.2], [14.3, 2.1, -8.9]] as P3[]).map(onEngine),
   off(PUMP_IN, PORT_DIR(-1), 1.3), off(PUMP_IN, PORT_DIR(-1), 0.3),
 ];
 /**
@@ -34,8 +36,9 @@ export const TANK_LINE: P3[] = [
  * bending back over the front end of the rocker cover, then straight up to the carburetor.
  */
 export const CARB_LINE: P3[] = [
-  off(PUMP_OUT, PORT_DIR(1), 0.3), off(PUMP_OUT, PORT_DIR(1), 0.9), [58.6, 23.6, -9.5], [57.9, 25.8, -8.9], [57.2, 28.3, -7.9], [56.7, 30.7, -7.3],
-  [56.1, 32.4, -6.8], [55.3, 33.6, -6.0], [53.6, 34.6, -4.9], [52.4, 35.7, -3.3], [52.3, 36.6, -1.3], off(CARB_IN, [1, 0, 0], 1.0), off(CARB_IN, [1, 0, 0], 0.3),
+  off(PUMP_OUT, PORT_DIR(1), 0.3), off(PUMP_OUT, PORT_DIR(1), 0.9), ...([
+  [11.6, 4.1, -9.5], [10.9, 6.3, -8.9], [10.2, 8.8, -7.9], [9.7, 11.2, -7.3],
+    [9.1, 12.9, -6.8], [8.3, 14.1, -6.0], [6.6, 15.1, -4.9], [5.4, 16.2, -3.3], [5.3, 17.1, -1.3]] as P3[]).map(onEngine), off(CARB_IN, AHEAD, 1.0), off(CARB_IN, AHEAD, 0.3),
 ];
 
 /** Lay geometry built along x (tube) with +z toward the face it is fixed to, onto a point, a tube direction and the face normal. */
@@ -69,7 +72,7 @@ export function fuelLines() {
   });
   part("fuel", "standin_fuel_line_clips", "steel", [0, -10, -8], railClips, { need: "How many clips hold the line to the frame, and where.", value: 3 });
   part("fuel", "standin_fuel_line_fittings", "steel", [0, -12, -8], [
-    tubeNut(PUMP_IN, PORT_DIR(-1)), tubeNut(PUMP_OUT, PORT_DIR(1)), tubeNut(CARB_IN, [1, 0, 0]),
+    tubeNut(PUMP_IN, PORT_DIR(-1)), tubeNut(PUMP_OUT, PORT_DIR(1)), tubeNut(CARB_IN, AHEAD),
     ink(C.brass, cyl([TANK_OUT[0] - 0.3, TANK_OUT[1], TANK_OUT[2]], [TANK_OUT[0] + 0.05, TANK_OUT[1], TANK_OUT[2]], 0.34, 0.34, 14)), tubeNut([TANK_OUT[0] + 0.05, TANK_OUT[1], TANK_OUT[2]], [1, 0, 0]),
   ], { need: "Thread size of the fittings at the tank, pump and carburetor.", value: 3 });
 }

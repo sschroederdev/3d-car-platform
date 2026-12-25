@@ -3,14 +3,16 @@ import { Box3, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from "t
 import { expect, it } from "vitest";
 import { engine } from "./engine";
 import { entries } from "./kit";
-import { ENGINE } from "./layout";
+import { ENGINE, LEAN } from "./layout";
 
 engine();
 
 const mesh = (name: string) => { const e = entries.find((q) => q.name === name); if (!e) throw new Error(`no mesh ${name}`); return e.geometry; };
+/** A mesh as the engine sees it: from the crankshaft center, with the lean of the engine taken out. */
+const inEngine = (name: string) => mesh(name).clone().translate(-ENGINE[0], -ENGINE[1], -ENGINE[2]).rotateZ(-LEAN);
 /** Separate bolts in a mesh, each as its points: triangles that share a corner belong together, and so do shapes whose boxes touch. */
 function pieces(name: string, turn = 0): Box3[] {
-  const g = mesh(name).clone().translate(-ENGINE[0], -ENGINE[1], -ENGINE[2]).rotateX(turn), p = g.getAttribute("position"), i = g.index!, boxes: Box3[] = [];
+  const g = inEngine(name).rotateX(turn), p = g.getAttribute("position"), i = g.index!, boxes: Box3[] = [];
   for (let t = 0; t < i.count; t += 3) {
     let b = new Box3().setFromPoints([0, 1, 2].map((k) => new Vector3().fromBufferAttribute(p, i.getX(t + k)))).expandByScalar(0.01);
     for (let k = boxes.length - 1; k >= 0; k--) if (boxes[k].intersectsBox(b)) b = b.union(boxes.splice(k, 1)[0]);
@@ -37,10 +39,10 @@ it("makes the head bolts 4.06 and 2.13 in long under the head, and runs each at 
 });
 
 it("seats every head bolt on the head: metal right under it, none over it", () => {
-  const head = new Mesh(mesh("engine_heads_239__rh"), new MeshBasicMaterial({ side: DoubleSide })), up = new Vector3(0, 1, 0).applyAxisAngle(new Vector3(1, 0, 0), Math.PI / 4);
+  const head = new Mesh(inEngine("engine_heads_239__rh"), new MeshBasicMaterial({ side: DoubleSide })), up = new Vector3(0, 1, 0).applyAxisAngle(new Vector3(1, 0, 0), Math.PI / 4);
   for (const b of pieces("engine_head_bolt_239__rh", -Math.PI / 4)) {
     const seat = b.max.y - 0.01 - 0.291, at = b.getCenter(new Vector3()).setY(seat + 0.1).add(new Vector3(0.27, 0, 0)); // beside the shank, under the hex
-    const from = at.applyAxisAngle(new Vector3(1, 0, 0), Math.PI / 4).add(new Vector3(...ENGINE)), below = new Raycaster(from, up.clone().negate()).intersectObject(head)[0];
+    const from = at.applyAxisAngle(new Vector3(1, 0, 0), Math.PI / 4), below = new Raycaster(from, up.clone().negate()).intersectObject(head)[0];
     expect(below?.distance ?? Infinity, `seat at x ${b.min.x.toFixed(1)}`).toBeLessThan(0.12);
     const over = new Raycaster(from, up).intersectObject(head)[0];
     expect(over?.distance ?? Infinity, `room over the head at x ${b.min.x.toFixed(1)}`).toBeGreaterThan(0.3);

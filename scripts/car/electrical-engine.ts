@@ -3,7 +3,7 @@
 // the figures of the shop manual supplement 7098-54, p. 38 to 47 and p. 105 to 108. No wires: none of their routes are entered yet.
 import { C, box, circle, crisp, cyl, deg, fuse, gear, hex, ink, inFrame, lathe, mirror, notModeled, part, pipe, ring, slab, solid, spring, turn, type Geo, type P2, type P3 } from "./kit";
 import { BELT_X, GEN_PULLEY, GEN_Y, GEN_Z } from "./engine";
-import { ENGINE } from "./layout";
+import { ENGINE, LEAN as ENGINE_LEAN } from "./layout";
 import { PLUG, PLUG_TILT } from "./solidcraft/engine-parts";
 
 const s = "electrical";
@@ -53,7 +53,7 @@ function generator() {
 }
 
 function starter() {
-  // Nine teeth in mesh with the 146 on the flywheel, so its center line is 7.56 in from the crank. Own frame: +x to the front, the pinion at the origin.
+  // Nine teeth in mesh with the 146 of the ring gear, so its center line is 7.56 in from the crank. Own frame: +x to the front, the pinion at the origin.
   const cd = (7.12 * (146 + 9)) / 146, y = -0.6, z = Math.sqrt(cd * cd - y * y), out: P3 = [0, 0.4, 0.917];
   inFrame([-10.75 - 0.42, y, z], () => {
     part(s, "starter", "enamel", [0, -12, 20], [solid("starter", (n) => !/^(MountBolt1|Insulator|Stud)$/.test(n)), ...stud([6.3, 0.86, 1.97], out, 0.17, 1.0, C.copper)], { sourced: "At the right rear, mounted at its rear end, the cable terminal toward the front, its body beside the wall of the block below the spark plugs: shop manual supplement, p. 105, figure 2.", need: "Length and diameter of the body.", value: 2 });
@@ -61,7 +61,7 @@ function starter() {
     part(s, "starter_seal", "rubber", [-8, -12, 14], ink(C.rubber, ring([0.67, 0, 0], "x", 1.66, 2.42, 0.16, 32)), { sourced: "Rubber, between the starter and the engine: shop manual supplement, p. 105. The page does not show its shape, so it is drawn as a plain ring.", need: "Photo or a trace of the seal.", value: 3 });
     part(s, "starter_drive", "steel", [-12, -12, 20], [
       ink(C.alu, gear([0, 0, 0], "x", (7.12 * 9) / 146, 9, 0.7, 0.16, 0.23)), ink(C.steel, ring([0.5, 0, 0], "x", 0.23, 0.5, 0.3, 18), ring([0.95, 0, 0], "x", 0.23, 0.72, 0.6, 20), ring([1.5, 0, 0], "x", 0.23, 0.6, 0.14, 18)), ink(C.castDark, spring([1.3, 0, 0], [2.2, 0, 0], 0.5, 0.07, 4, 10, 5)), ink(C.steel, ring([2.28, 0, 0], "x", 0.23, 0.6, 0.16, 18)),
-    ], { sourced: "Bendix Folo-Thru, nine teeth in mesh with the 146 on the flywheel: shop manual supplement, p. 158. Only the teeth are published, the rest is estimated.", need: "Photo of the drive with the starter out.", value: 3 });
+    ], { sourced: "Bendix Folo-Thru, nine teeth, made for a ring gear of 146: shop manual supplement, p. 158. Only the teeth are published, the rest is estimated.", need: "Photo of the drive with the starter out.", value: 3 });
     part(s, "starter_armature", "steel", [6, -12, 20], [
       ink(C.steel, cyl([-1.3, 0, 0], [9.6, 0, 0], 0.22, 0.22, 12)), ink(C.castDark, gear([4.5, 0, 0], "x", 1.3, 21, 2.6, 0.12)),
       ink(C.copper, lathe([[0.23, 2.6], [0.9, 2.7], [1.2, 3.2], [0.23, 3.2]], [0, 0, 0], "x", 20), lathe([[0.23, 5.8], [1.2, 5.8], [0.9, 6.3], [0.23, 6.4]], [0, 0, 0], "x", 20), gear([7.3, 0, 0], "x", 0.85, 26, 1.5, 0.03)),
@@ -174,6 +174,6 @@ const REASONS: Record<string, string> = {
 };
 
 export function electricalEngine() {
-  inFrame(ENGINE, () => { generator(); starter(); distributor(); ignition(); });
+  inFrame(ENGINE, () => { generator(); starter(); distributor(); ignition(); }, [0, 0, ENGINE_LEAN]);
   Object.assign(notModeled, REASONS);
 }

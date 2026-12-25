@@ -150,7 +150,8 @@
       "decoder": "transmission",
       "where": "Tell us: 3-speed, overdrive (pull handle under the dash) or Fordomatic.",
       "photo": "Not needed if you know it. Otherwise the shifter and the area under the dash left of the steering column.",
-      "value": null,
+      "value": "fordomatic",
+      "source_ref": "owner:stefan 2026-12-25",
       "affects": [
         {
           "part_ids": [

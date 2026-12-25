@@ -55,7 +55,7 @@ const WANT: Record<string, string[]> = {
   rubber: ["body_windshield_seal_hardtop", "body_door_seals_hardtop", "cooling_upper_hose", "standin_cabin_floor_mats", "standin_cabin_pedals__rubber"],
   plastic: ["battery", "standin_steering_wheel", "standin_cabin_panel_knobs", "dist_v8_cap"],
   dial: ["speedometer_head", "fuel_gauge__dial", "standin_cabin_clock__dial"],
-  lining: ["brake_front_shoe_primary__lining", "brake_front_shoe_secondary__lining", "standin_rear_shoes__lining", "clutch_disc_v8__lining"],
+  lining: ["brake_front_shoe_primary__lining", "brake_front_shoe_secondary__lining", "standin_rear_shoes__lining"],
   felt: ["fuel_filter", "body_cowl_lace", "body_quarter_window_front_seals", "body_quarter_window_anti_rattlers", "engine_rocker_cover_gaskets"],
   headliner: ["standin_cabin_headliner", "standin_cabin_sun_visors", "standin_cabin_package_shelf"],
   cloth: ["standin_cabin_front_seat", "standin_cabin_rear_seat", "standin_cabin_door_trim", "standin_cabin_quarter_trim"],

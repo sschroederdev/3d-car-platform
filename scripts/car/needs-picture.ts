@@ -2,20 +2,16 @@
 // a spot that merely clears would be a guess. gen-standin.ts puts this list in docs/3D-MEASUREMENTS.md, and overlaps.test.ts checks its names.
 export const NEEDS_PICTURE: { what: string; picture: string; /** As named in contacts.json. */ pairs: string[] }[] = [
   {
-    what: "The road draft tube passes through the inner end of the left lower arm", pairs: ["standin_lower_arm | standin_road_draft_tube", "standin_road_draft_tube | susp_lower_arm_inner_bushing"],
-    picture: "From below, the left lower arm where it bolts to the frame, with the road draft tube and the side of the oil pan in view. It settles how far back the engine sits.",
+    what: "The oil filter runs into the steering box", pairs: ["engine_oil_filter_239 | steering_gear_housing", "engine_oil_filter_239 | steering_sector_shaft"],
+    picture: "From below, between the engine and the left frame rail: the steering box and the oil filter in one photo. The photos from below that placed the engine show the pivot of the idler arm on the other rail about 2 in farther back than the model has it, and its arm about 7 in long, so the box and the arms of the steering linkage are probably off.",
   },
   {
     what: "The hose and the bolts behind each front wheel cylinder run into the upper end of the spindle", pairs: ["brake_front_wheel_cylinder_hardware | standin_spindle", "brake_front_hose | standin_spindle", "brake_front_hose_bolt | standin_spindle", "brake_front_hose_gasket | standin_spindle"],
     picture: "From behind a front wheel, turned to full lock: the back of the brake, the hose where it bolts on, and the spindle between the upper and lower arm.",
   },
   {
-    what: "The nose of the starter sinks into the block, the bell housing and the flywheel", pairs: ["engine_block_239 | starter", "standin_bell_housing | starter", "standin_flywheel | starter", "engine_block_239 | starter_drive"],
+    what: "The nose of the starter sinks into the block and the converter housing", pairs: ["engine_block_239 | starter", "starter | trans_converter_housing", "engine_block_239 | starter_drive"],
     picture: "The starter from below where it meets the engine, best with the starter off so the opening shows.",
-  },
-  {
-    what: "The steering column touches the arm of a pedal", pairs: ["standin_cabin_pedals | standin_steering_column"],
-    picture: "Under the dash from the driver's door, with the pedal arms and the column where they reach the firewall.",
   },
   {
     what: "The painted base of the front seat reaches up into the cushion, and the carpet over the hump into its underside", pairs: ["standin_cabin_front_seat__vinyl | standin_cabin_seat_frame", "standin_cabin_carpet | standin_cabin_front_seat__vinyl"],

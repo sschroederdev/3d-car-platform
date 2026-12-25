@@ -8,7 +8,10 @@ import { SPINDLE_BOLTS } from "./brakes";
 import { LOWER, UPPER } from "./solidcraft/chassis-parts";
 import { rounded } from "./solidcraft/tools";
 import { REAR_SHOCK, REAR_SPRING, ROD, STEER, TIE } from "./solidcraft/running-gear-parts";
-import { CASTER, TRACK_F, WHEEL_Y, XF, XR } from "./layout";
+import { text } from "./cabin";
+import { BOX, WHEEL } from "./steering-column";
+import { COLUMN } from "./colors";
+import { CASTER, MOUNT_Y, TRACK_F, WHEEL_Y, XF, XR } from "./layout";
 import { aligned } from "./wheels";
 
 const DARK = 0x3a3c3f;
@@ -125,9 +128,18 @@ function front() {
     ["susp_upper_shaft_frame_nut", "Upper arm inner shaft to frame nut"], ["susp_upper_shaft_arm_nut", "Upper arm inner shaft end nut"], ["susp_upper_bumper_nut", "Upper arm rubber bumper nut"], ["susp_lower_bumper_nut", "Lower arm rubber bumper nut"], ["susp_arm_shaft_nut", "Upper arm inner shaft end nut"]]) notModeled[id] = `The same nut as "${as}", listed again in Ford's torque table or figure 6. It is drawn there.`;
 }
 
+/** Crossmember behind the transmission's oil pan: a channel open at the bottom with a lip along each side, between the two braces. Photos from below a 1954 Victoria
+ * (Sakowski Motors DSCI3773, 3825, 3826), and in outline in the frame drawing, shop manual supplement, p. 66. */
+function supportMember(): Geo[] {
+  const top = 10.15, half = (x: number) => 7.55 + (x - 19.9) * 0.36, bar = (x0: number, x1: number, y: number, h: number) => slab([[x0, -half(x0)], [x1, -half(x1)], [x1, half(x1)], [x0, half(x0)]], "y", y, h);
+  return [bar(19.9, 20.65, 8.72, 0.14), bar(22.05, 22.8, 8.72, 0.14), bar(20.51, 20.65, 8.72, top - 8.72), bar(22.05, 22.19, 8.72, top - 8.72), bar(20.51, 22.19, top - 0.14, 0.14)];
+}
+/** Bracket behind the front crossmember that carries the front engine mounts. The frame drawing on p. 66 shows its outline from above, not its shape. */
+const mountBracket = (): Geo[] => [slab([[69.6, -3.9], [74.6, -3.9], [74.6, 3.9], [69.6, 3.9]], "y", MOUNT_Y - 0.16, 0.16), ...[-3.9, 3.76].map((z) => slab([[69.6, MOUNT_Y - 0.1], [74.6, MOUNT_Y - 0.1], [74.6, MOUNT_Y - 1.9]], "z", z, 0.14))];
+
 function frameAndRear() {
   const s = "suspension";
-  part(s, "standin_frame", "chassis", [0, 0, 0], solid("carFrame").translate(0, FRAME_Y, 0), { sourced: "Victoria and Skyliner frame, 178.8 in long: widths, hole positions, body brackets, spring eye and rail heights as printed in the shop manual supplement, p. 66. The curves between those points are scaled off the drawing. It rides 12 in up: the rear spring's front eye hangs 3 1/8 in under the main top of the frame (p. 66), the spring lies nearly flat under the axle (0.38 in load opening, p. 153) and the wheels stand at their static loaded radius (p. 151). Only the drop from the axle to the spring is estimated.", need: "Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground.", value: 1 });
+  part(s, "standin_frame", "chassis", [0, 0, 0], [solid("carFrame", (b) => !/^(Tube|TubePad|Shelf)$/.test(b)).translate(0, FRAME_Y, 0), ink(C.frame, ...supportMember(), ...mountBracket())], { sourced: "Victoria and Skyliner frame, 178.8 in long: widths, hole positions, body brackets, spring eye and rail heights as printed in the shop manual supplement, p. 66. The curves between those points are scaled off the drawing. It rides 12 in up: the rear spring's front eye hangs 3 1/8 in under the main top of the frame (p. 66), the spring lies nearly flat under the axle (0.38 in load opening, p. 153) and the wheels stand at their static loaded radius (p. 151). Only the drop from the axle to the spring is estimated.", need: "Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground.", value: 1 });
 
   // Rear leaf springs, hung under the axle (figure 19 on page 73). Solids are drawn around the axle line.
   const axle: P3 = [XR, WHEEL_Y, REAR_SPRING.z], eye: P3 = [XR + REAR_SPRING.rear[0], WHEEL_Y + REAR_SPRING.rear[1], REAR_SPRING.z];
@@ -146,9 +158,8 @@ function frameAndRear() {
 }
 
 /** Center of the steering wheel: 15 in left of the car's center line. */
-export const WHEEL: P3 = [15, 40, -15];
 function steering() {
-  const s = "steering", box0: P3 = [48, 16.7, -12.8], dir = v3(WHEEL).sub(v3(box0)), len = dir.length();
+  const s = "steering", box0 = BOX, dir = v3(WHEEL).sub(v3(box0)), len = dir.length();
   dir.normalize();
   const D = tuple(dir), at = (t: number) => tuple(v3(box0).addScaledVector(dir, t));
   const down = new THREE.Vector3(0, 0, 1).cross(dir).normalize(); // square to the shaft, toward the road
@@ -179,7 +190,15 @@ function steering() {
 
   // Column tube, its upper bearing, the wheel and the horn ring. The solids are in solidcraft/interior-parts.ts.
   const flat = (g: Geo) => aimed(g, WHEEL); // drawn level around the hub: +x toward the top of the wheel, z across
-  part(s, "standin_steering_column", "interior", [0, 4, 0], flat(solid("steeringColumn")), { sourced: "Column shift.", need: "Photo of the column from the driver's door. Black to match your car. The levers and the bowl still follow photos of two other 1954 Victorias.", value: 2 });
+  // The shift lever stands where the photos show it, up and to the right in Park, and turns about the column.
+  const lever: P3 = [0.72, 0.05, 0.69], from = (k: number): P3 => [0.75 + lever[0] * k, -3.75 + lever[1] * k, 0.7 + lever[2] * k];
+  part(s, "standin_steering_column", "interior", [0, 4, 0], [flat(solid("steeringColumn", (b) => !/^Shift(Boss|Lever)$/.test(b))), flat(ink(COLUMN,
+    lathe([[0, 0.4], [0.44, 0.4], [0.5, 0.9], [0.52, 2.9], [0.44, 3.15], [0, 3.2]], from(0), lever, 24), lathe([[0, 3.1], [0.34, 3.1], [0.3, 3.5], [0.2, 4.1], [0.17, 5.4], [0.17, 7.0], [0.26, 7.5], [0.38, 8.4], [0.41, 9.2], [0.34, 9.6], [0, 9.75]], from(0), lever, 24)))],
+  { sourced: "Column shift, with the lever of the automatic: photos of a 1954 Victoria (Sakowski Motors DSCI3898, 3994, 4003). It is shown in Park.", need: "Photo of the column from the driver's door. Black to match your car. The levers and the bowl still follow photos of other 1954 Victorias.", value: 2 });
+  // Shift indicator: a clear plate standing above the bowl ahead of the wheel, white letters on it and a thin pointer behind. Sizes scaled by the hub of the wheel.
+  const plate = arc(0, 0, 3.72, deg(-18), deg(18), 16), mark = (t: string, a: number, h: number, shift = 0): Geo[] => text(t, h, (u, v) => { const r = 3.28 + v + shift, b = deg(a) + u / 3.28; return [r * Math.cos(b), -2.99, r * Math.sin(b)]; }, 0.2);
+  part(s, "standin_shift_indicator", "glass", [0, 14, 0], flat(ink(C.glass, slab([[2.1, -1.42], [3.1, -1.4], ...plate, [3.1, 1.4], [2.1, 1.42]], "y", -3.12, 0.12))), { sourced: "Clear plate with cut corners above the column, just ahead of the wheel: photos of a 1954 Victoria (Sakowski Motors DSCI3898, 3899, 4003, 4004).", need: "Photo of the shift indicator straight on, to check its size and its letters on your car.", value: 3 });
+  part(s, "standin_shift_indicator_marks", "plastic", [-2, 14, 0], flat(ink(0xf0f0ec, ...mark("P", -15.5, 0.3), ...mark("R", -8.3, 0.3), ...mark("N", -0.9, 0.3), ...mark("D", 5.6, 0.3), ...mark("R", 8.6, 0.2, -0.05), ...mark("L", 12.6, 0.3), ...mark("O", 15.6, 0.2, -0.05), beam([[2.5, -3.2, -0.42], [3.12, -3.2, -0.74]], 0.05, 0.03))), { sourced: "P R N Dr Lo, with the pointer at P: photos of a 1954 Victoria (Sakowski Motors DSCI3898 and 4003)." });
   part(s, "steering_upper_tube_bearing_kit", "steel", [-6, 16, 0], [ink(C.steel, ring(at(len - 2.7), D, 0.4, 0.52, 0.45, 20), ring(at(len - 2.7), D, 0.82, 0.94, 0.5, 24)), ink(C.bright, ...balls(10, len - 2.7))], { need: "Outside and inside diameter.", value: 3 });
   part(s, "standin_steering_wheel", "plastic", [-12, 12, 0], [
     flat(solid("steeringWheel")),

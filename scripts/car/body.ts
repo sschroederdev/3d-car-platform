@@ -5,7 +5,7 @@
 import { Color, Matrix4 } from "three";
 import { EXTERIOR, INTERIOR } from "./colors";
 import { bothSides, box, circle, deg, flip, fuse, hex, ink, lathe, part, rrect, skin, slab, solid, type Geo, type P2, type P3 } from "./kit";
-import { HEIGHT } from "./layout";
+import { DEFLECTOR_X, HEIGHT } from "./layout";
 
 const s = "body";
 /** Lower edge of the side windows: top of the chrome belt. */
@@ -329,7 +329,7 @@ function inner() {
   part(s, "standin_body_firewall", "enamel", [4, 6, 0], [painted("bodyFirewall", (x) => x < 0), closedHole()]);
   bothSides(s, "standin_body_door_opening", "paint", [0, -6, 22], painted("bodyDoorOpening"));
   bothSides(s, "standin_body_inner_fender", "chassis", [0, 10, 12], solid("bodyInnerFender"), { need: "Photo into the front wheel opening with the wheel off, to see the shape of the inner fender.", value: 3 });
-  part(s, "standin_body_radiator_support", "chassis", [26, 0, 0], solid("bodyRadiatorSupport"));
+  part(s, "standin_body_radiator_support", "chassis", [26, 0, 0], solid("bodyRadiatorSupport").translate(DEFLECTOR_X - 69.5, 0, 0) /* drawn at 69.5 */);
   bothSides(s, "standin_body_rear_wheelhouse", "chassis", [0, 10, -6], solid("bodyWheelhouse"));
 }
 
@@ -338,14 +338,14 @@ function inner() {
  * 1954 Skyliner with the hood up; scaled by the width between the fenders. The heights of its two edges are estimates.
  */
 function radiatorPanel() {
-  const rear = 72.4, high = 36.9, fall = 0.3, side = 22.4, lip = (z: number) => hoodAt(1, Math.min(1, Math.abs(z) / 23.2));
+  const rear = DEFLECTOR_X + 2.9, fall = 0.3, high = 36.9 - fall * (rear - 72.4), side = 22.4, lip = (z: number) => hoodAt(1, Math.min(1, Math.abs(z) / 23.2));
   const y = (x: number) => high - fall * (x - rear), zs = Array.from({ length: 29 }, (_, i) => -side + (i * side) / 14);
   const fold = (z: number) => lip(z)[0] - 2.4, long = Math.hypot(1, fall); // where the panel turns down to the front panel
   // Drawn flat with z across and the distance from the rear edge along it, then sloped.
-  const flat: P2[] = [[side, 0], ...[...zs].reverse().map((z): P2 => [z, (fold(z) - rear) * long]), [-side, 0]], slot: P2[] = [[-2.3, 7], [-2.7, 7], [-2.7, 9.1], [-2.3, 9.1]];
+  const flat: P2[] = [[side, 0], ...[...zs].reverse().map((z): P2 => [z, (fold(z) - rear) * long]), [-side, 0]], latch = 8.3 - (rear - 72.4) * long, slot: P2[] = [[-2.3, latch - 1.3], [-2.7, latch - 1.3], [-2.7, latch + 0.8], [-2.3, latch + 0.8]];
   const lay = (g: Geo) => g.applyMatrix4(new Matrix4().set(0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1)).rotateZ(-Math.atan(fall)).translate(rear, high, 0);
-  const sheet = slab(flat, "z", -0.03, 0.06, { holes: [circle(0, 8.3, 0.7, 24), slot, circle(2.9, 8.2, 0.25, 14)] });
-  const dimple = lathe([[0.25, 0], [0.45, 0.22], [0.8, 0.2], [0.95, 0]], [2.9, 8.2, 0.03], [0, 0, 1], 22), boss = lathe([[0, 0.2], [0.7, 0.2], [0.85, 0]], [1.2, 6.9, 0.03], [0, 0, 1], 22);
+  const sheet = slab(flat, "z", -0.03, 0.06, { holes: [circle(0, latch, 0.7, 24), slot, circle(2.9, latch - 0.1, 0.25, 14)] });
+  const dimple = lathe([[0.25, 0], [0.45, 0.22], [0.8, 0.2], [0.95, 0]], [2.9, latch - 0.1, 0.03], [0, 0, 1], 22), boss = lathe([[0, 0.2], [0.7, 0.2], [0.85, 0]], [1.2, latch - 1.4, 0.03], [0, 0, 1], 22);
   const skirt = skin([zs.map((z): P3 => [fold(z), y(fold(z)), z]), zs.map((z): P3 => [fold(z) + 0.25, lip(z)[1] - 0.1, z]), zs.map((z): P3 => [lip(z)[0] - 0.6, lip(z)[1] - 0.25, z])]);
   const tabs = [-16.4, -9, 9, 16.4].map((z) => box([lip(z)[0] - 0.75, lip(z)[1] - 0.2, z], [1.1, 0.1, 1.1], 0.03));
   part(s, "standin_body_radiator_panel", "chassis", [20, 8, 0], [ink(DARK, lay(fuse([sheet, dimple, boss])), skirt, ...tabs), ink(0x5b5a57, box([rear - 0.15, high + 0.05, 0], [0.7, 0.16, 23], 0.05)),
