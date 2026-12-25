@@ -387,6 +387,6 @@ export const bodyParts: Record<string, () => Design> = {
   bodyFender: fender, bodyDoor: doorPanel, bodyQuarter: quarter, bodyHood: hood, bodyFrontPanel: frontPanel, bodyGrilleOpening: grilleOpening, bodyCowl: cowl, bodyDoorOpening: doorOpening, bodyFloor: floor, bodyFirewall: firewall, bodyInnerFender: innerFender, bodyRadiatorSupport: radiatorSupport, bodyWheelhouse: wheelhouse, bodyTrunkLid: trunkLid, bodyRearPanel: rearPanel,
   bodyWindshield: windshield,
   bodyVentGlass: () => pane("Vent", join(...ventOutline, ventOutline[0])),
-  bodyDoorGlass: () => pane("Door", join([-16.2, 42], [10.8, 42.1], under(10.8), under(-3), under(-15.05), [-16.2, 42])),
-  bodyQuarterGlass: () => pane("Quarter", [...join([-36.7, 42], [-16.6, 42], [-15.6, quarterEdge[0][1]], quarterEdge[0]), quarterEdge, [quarterEdge[10], [-36.7, 42]]]),
+  bodyDoorGlass: () => pane("Door", join([-16.2, 41], [10.8, 41], under(10.8), under(-3), under(-15.05), [-16.2, 41])),
+  bodyQuarterGlass: () => pane("Quarter", [...join([-36.7, 41], [-16.6, 41], [-15.6, quarterEdge[0][1]], quarterEdge[0]), quarterEdge, [quarterEdge[10], [-36.7, 41]]]),
 };

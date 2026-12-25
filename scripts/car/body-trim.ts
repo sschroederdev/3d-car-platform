@@ -255,9 +255,6 @@ function beadLine(at: (v: number, t: number) => P3, n: [number, number] = [80, 3
   ];
   return new THREE.CatmullRomCurve3(loop.map(v3), true);
 }
-function windowBead(at: (v: number, t: number) => P3, radius: number, n?: [number, number], segments = 480) {
-  return new THREE.TubeGeometry(beadLine(at, n), segments, radius, 12, true);
-}
 /** Center line of the rear window seal: the pane's edge (rearGlassAt at |t| = 1), which is the edge of the opening too. It is sampled closely,
  * so through the round corners and into the lower corners the seal stays on that edge. */
 export const rearSealLine = (sink = 0) => beadLine(sink ? (v, t) => sunk(rearGlassAt, v, t, sink) : rearGlassAt, [640, 160]);
@@ -271,12 +268,44 @@ function sunk(f: (v: number, t: number) => P3, v: number, t: number, depth: numb
   return p.addScaledVector(n, -depth).toArray() as unknown as P3;
 }
 
+/** Rubber gasket around a pane f(v, t): a closed cross section swept along the pane's edge. Each point of `profile` is (out, up) in inches: `out`
+ * runs away from the glass in its own plane (negative lies over the glass), `up` along the outward normal of the glass (0 is its outer face).
+ * The edge is taken around the pane's parameter square with the corners rounded by `corner` (a share of the side), so the rubber turns each
+ * corner on a radius instead of a point, and `inside` is any point in the car, to tell outward from inward. */
+function gasket(f: (v: number, t: number) => P3, profile: P2[], inside: P3, corner = 0.035, n = 900) {
+  // The loop in (v, s = (t + 1) / 2): a unit square with quarter circles of radius `corner` at its corners, sampled evenly along its length.
+  // It runs along v = 0 with t rising, then t = 1, v = 1 and t = -1, the way beadLine does.
+  const r = corner, centers: P2[] = [[r, 1 - r], [1 - r, 1 - r], [1 - r, r], [r, r]], start = [Math.PI, Math.PI / 2, 0, -Math.PI / 2];
+  const pieces: ((u: number) => P2)[] = [], lens: number[] = [];
+  centers.forEach((c, k) => {
+    const a = centers[(k + 3) % 4], dir: P2 = [c[0] - a[0], c[1] - a[1]], off: P2 = [Math.cos(start[k]) * r, Math.sin(start[k]) * r];
+    pieces.push((u) => [a[0] + off[0] + dir[0] * u, a[1] + off[1] + dir[1] * u]); lens.push(Math.hypot(...dir));
+    pieces.push((u) => { const q = start[k] - u * Math.PI / 2; return [c[0] + Math.cos(q) * r, c[1] + Math.sin(q) * r]; }); lens.push(r * Math.PI / 2);
+  });
+  const total = lens.reduce((x, y) => x + y), loop: P2[] = [];
+  for (let i = 0; i < n; i++) {
+    let d = (i / n) * total, k = 0;
+    while (d > lens[k]) d -= lens[k++];
+    const [v, q] = pieces[k](d / lens[k]);
+    loop.push([v, 2 * q - 1]);
+  }
+  const at = (v: number, t: number) => v3(f(Math.min(1, Math.max(0, v)), Math.min(1, Math.max(-1, t))));
+  const mid = v3(inside), e = 1e-3, rows = loop.map(([v, t], i) => {
+    const p = at(v, t), [nv, nt] = loop[(i + 1) % loop.length], [pv, pt] = loop[(i - 1 + loop.length) % loop.length];
+    const d = at(nv, nt).sub(at(pv, pt)).normalize();
+    const nrm = at(v + e, t).sub(at(v - e, t)).cross(at(v, t + e).sub(at(v, t - e))).normalize();
+    if (nrm.dot(p.clone().sub(mid)) < 0) nrm.negate();
+    const out = d.clone().cross(nrm).normalize(), toward = at(0.5, 0).sub(p);
+    if (out.dot(toward) > 0) out.negate();
+    return profile.map(([o, u]) => p.clone().addScaledVector(out, o).addScaledVector(nrm, u).toArray() as unknown as P3);
+  });
+  return soft(skin([...rows, rows[0]], true));
+}
+/** Cross section of the windshield rubber: a thin lip over the glass, a low rounded crown, and a flange out to the opening, with its body hidden
+ * behind the glass. Estimated: the shop manual drawing of the section has not been found yet. */
+const WINDSHIELD_RUBBER: P2[] = [[-0.32, 0.005], [-0.22, 0.07], [-0.05, 0.13], [0.2, 0.15], [0.45, 0.12], [0.68, 0.06], [0.84, -0.02], [0.84, -0.45], [0.3, -0.62], [-0.32, -0.3], [-0.36, -0.1]];
 function windshieldSeal() {
-  // Bridge the bowed pane and straight posts with an estimated rubber profile.
-  return ink(C.rubber, windowBead((v, t) => {
-    const opening = between(windshieldBase(t), header(t), v);
-    return between(opening, windshieldAt(v, t), 0.62);
-  }, 0.78));
+  return ink(C.rubber, gasket(windshieldAt, WINDSHIELD_RUBBER, [0, 40, 0]));
 }
 
 function seals() {
@@ -303,6 +332,12 @@ function seals() {
   const runs = ventPath.slice(1).map((p, i) => pipe([ventPath[i], p], radius, 1, 16));
   const joints = ventPath.map(p => move(new THREE.SphereGeometry(radius, 16, 12), p));
   bothSides(s, "body_vent_window_seals_hardtop", "rubber", [8, 0, 34], ink(C.rubber, ...runs, ...joints), { need: "Height and length of the vent window.", value: 3 });
+  // Rubber along the front edge of the vent frame, closing the slot to the windshield post so the post garnish inside does not show through.
+  const ventFront = range(0.02, 0.98, 12).map((k): P3 => { const [x0, y0] = ventOutline[1], [x1, y1] = ventOutline[2], x = mix(x0, x1, k), y = mix(y0, y1, k); return [x + 0.773 * 0.35, y + 0.634 * 0.35, glassZ(y) - 0.35]; });
+  bothSides(s, "body_vent_window_front_edge_seals", "rubber", [8, 0, 36], ink(C.rubber, beam(ventFront, 0.5, 1.3)), { need: "Photo of the vent window front edge against the windshield post.", value: 3 });
+  // Felt strip along the top of the belt molding, against the outside of the door and quarter glass, so the glass meets the chrome on a dark line.
+  const beltFelt = (a: number, b: number) => beam(range(a, b, 14).map((x): P3 => { const y = innerY(x) + 0.08; return [x, y, Math.max(glassZ(y + 0.3) + 0.24, innerZ(x) + 0.02)]; }), 0.24, 0.62);
+  bothSides(s, "body_belt_weatherstrips", "felt", [0, 4, 34], ink(0x1d1b19, beltFelt(10.6, -15.3), beltFelt(-16.0, -36.4)), { need: "Photo of the belt weatherstrip on the door and quarter panel.", value: 3 });
   bothSides(s, "body_vent_window_back_edge_seals", "rubber", [4, 0, 36], ink(C.rubber, beam([low - 0.3, high + 0.18].map((y): P3 => [postX - 0.4, y, glassZ(y)]), 1.02, 0.44)), { need: "Height of the vent window post.", value: 3 });
   const channel = ink(0x4a4c4e, ...[[-0.34, 0, 0.08, 0.95], [0.1, 0.43, 0.8, 0.09], [0.1, -0.43, 0.8, 0.09]].map(([dx, dz, w, d]) => box([-15.6 + dx, 29.5, 31.1 + dz], [w, 23, d], 0.03))), felt = ink(0x2b2621, box([-15.75, 29.5, 31.1], [0.2, 22.8, 0.7], 0.05));
   part(s, "body_door_glass_channel_lh", "steel", [0, 0, -18], mirror(fuse([channel, felt])), { need: "Length of the channel.", value: 3 });

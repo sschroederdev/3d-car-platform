@@ -500,6 +500,10 @@
       "body_door_seals_hardtop",
       "body_vent_window_seals_hardtop__rh",
       "body_vent_window_seals_hardtop",
+      "body_vent_window_front_edge_seals__rh",
+      "body_vent_window_front_edge_seals",
+      "body_belt_weatherstrips__rh",
+      "body_belt_weatherstrips",
       "body_vent_window_back_edge_seals__rh",
       "body_vent_window_back_edge_seals",
       "body_door_glass_channel_lh",
@@ -1403,6 +1407,14 @@
       },
       "body_vent_window_seals_hardtop": {
         "need": "Height and length of the vent window.",
+        "value": 3
+      },
+      "body_vent_window_front_edge_seals": {
+        "need": "Photo of the vent window front edge against the windshield post.",
+        "value": 3
+      },
+      "body_belt_weatherstrips": {
+        "need": "Photo of the belt weatherstrip on the door and quarter panel.",
         "value": 3
       },
       "body_vent_window_back_edge_seals": {
