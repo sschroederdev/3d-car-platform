@@ -219,7 +219,6 @@ function steering() {
   bothSides(s, "steering_tie_rod_sleeve", "steel", [0, -14, 12], sleeveAt(solid("tieSleeve", (b) => !clampBolt.test(b))), { sourced: "Turns on both threads, with a clamp at each end: shop manual supplement, p. 74.", need: "Length of the sleeve.", value: 2 });
   bothSides(s, "steering_sleeve_clamp_bolt", "steel", [0, -18, 12], sleeveAt(solid("tieSleeve", (b) => clampBolt.test(b))), { sourced: "A bolt and nut through each of the two clamps on a sleeve, 12-20 lb-ft: shop manual supplement, p. 152.", need: "Thread size of the clamp bolts.", value: 3 });
   bothSides(s, "steering_spindle_connecting_rod", "steel", [0, -14, 4], atInner(solid("tieRodInner", (b) => b !== "Nut")), { sourced: "Ford calls the tie rods spindle connecting rods. Bent near its inner joint, which sits ahead of the cross rod: shop manual supplement, p. 97." });
-  notModeled.steering_idler_arm_power = "Only for power steering. The model shows manual steering.";
   notModeled.steering_box_rebuild_kit = "A kit. The bearings and races in the box are shown one by one.";
 }
 

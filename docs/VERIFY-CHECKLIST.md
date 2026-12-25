@@ -6,10 +6,10 @@ A model has compared some of these with the scanned page (`scan-checks.json` in 
 
 | Source | Still open | Model read the page and it matches |
 | --- | --- | --- |
-| Ford 7098-54 shop manual supplement | 17 | 1337 |
-| Ford 1954 AMA specification sheet | 5 | 0 |
+| Ford 7098-54 shop manual supplement | 42 | 1335 |
+| Ford 1954 AMA specification sheet | 14 | 0 |
 | Fix Your Ford (Toboldt, 1962) | 0 | 50 |
-| From vendors or forums only | 106 | 0 |
+| From vendors or forums only | 161 | 0 |
 | No document cited | 32 | 0 |
 
 ## Still open
@@ -21,7 +21,10 @@ Ford's own pages; check these first. Scan: research/sources/ (page index in rese
 #### p.5 (scan PDF p.3)
 
 - [ ] **Water bypass hose, 239 V8**: no Ford number; check the part's notes. (part cooling_bypass_hose)
+- [ ] **Fan pulley, 239 V8**: no Ford number; check the part's notes. (part cooling_fan_pulley_v8) Also cited: AMA sheet p.7.
 - [ ] **Oil dipstick and tube, 239 V8**: no Ford number; check the part's notes. (part engine_oil_dipstick)
+- [ ] **Oil filler cap, 239 V8**: no Ford number; check the part's notes. (part engine_oil_filler_cap_239)
+- [ ] **Crankcase ventilation tube, 239 V8**: no Ford number; check the part's notes. (part engine_road_draft_tube_239)
 
 #### p.52 (scan PDF p.11)
 
@@ -30,6 +33,30 @@ Ford's own pages; check these first. Scan: research/sources/ (page index in rese
 - [ ] **Fuel line, fuel pump to carburetor, 239 V8**: no Ford number; check the part's notes. (part fuel_line_pump_to_carburetor) _Scan does not state this: the page names the pump to carburetor line but gives no size or route._
 - [ ] **Fuel line, tank to fuel pump**: no Ford number; check the part's notes. (part fuel_line_tank_to_pump) _Scan does not state this: the page names the lines at the pump but gives no size or route._
 
+#### p.53 (scan PDF p.11)
+
+- [ ] **Windshield wiper, each side**: no Ford number; check the part's notes. (part body_wiper)
+
+#### p.67 (scan PDF p.17)
+
+- [ ] **Stabilizer link bracket**: no Ford number; check the part's notes. (part susp_stabilizer_link_bracket) Also cited: 7098-54 p.71.
+
+#### p.72 (scan PDF p.20)
+
+- [ ] **Steering column tube and shift lever**: no Ford number; check the part's notes. (part steering_column)
+
+#### p.73 (scan PDF p.20)
+
+- [ ] **Rear axle housing**: no Ford number; check the part's notes. (part axle_housing)
+- [ ] **Rear brake carrier plate**: no Ford number; check the part's notes. (part brake_rear_backing_plate) Also cited: 7098-54 p.99, p.151.
+- [ ] **Rear shock absorber**: no Ford number; check the part's notes. (part susp_rear_shock)
+
+#### p.99 (scan PDF p.34)
+
+- [ ] **Front brake eccentric and adjusting spring**: no Ford number; check the part's notes. (part brake_front_eccentric)
+- [ ] **Front brake shoe, primary: Web thickness**: 3/16 in. (part brake_front_shoe_primary)
+- [ ] **Front brake shoe, secondary: Web thickness**: 3/16 in. (part brake_front_shoe_secondary)
+
 #### p.101 (scan PDF p.35)
 
 - [ ] **Power brake booster bushing**: part number 22423. (part brake_booster_bushing_22423) _Scan is unclear: digits partly blurred: 22423 is the best reading._
@@ -37,22 +64,50 @@ Ford's own pages; check these first. Scan: research/sources/ (page index in rese
 - [ ] **Power brake booster ring**: part number 22421. (part brake_booster_ring_22421) _Scan is unclear: digits partly blurred: 22421 is the best reading._
 - [ ] **Power brake booster ring**: part number 77196. (part brake_booster_ring_77196) _Scan is unclear: last digit blurred: 77196 or 77198._
 
+#### p.107 (scan PDF p.38)
+
+- [ ] **Tail and stop lamp housing, each side**: no Ford number; check the part's notes. (part tail_lamp_housing)
+
 #### p.108 (scan PDF p.39)
 
 - [ ] **Radiator grille ornament ring**: no Ford number; check the part's notes. (part body_grille_ornament_ring)
+- [ ] **Air deflectors beside the radiator**: no Ford number; check the part's notes. (part body_radiator_support)
+
+#### p.109 (scan PDF p.39)
+
+- [ ] **Clock**: no Ford number; check the part's notes. (part cabin_clock)
+- [ ] **Fuel and temperature gauge housing**: no Ford number; check the part's notes. (part cabin_gauges)
 
 #### p.113 (scan PDF p.42)
 
 - [ ] **Assembly: Heater (1954)**: 6 parts grouped. (assembly asm_heater)
+- [ ] **Ash receptacle**: no Ford number; check the part's notes. (part cabin_ash_tray)
+- [ ] **Radio speaker grille**: no Ford number; check the part's notes. (part cabin_speaker_grille)
 - [ ] **Heater air duct connectors**: no Ford number; check the part's notes. (part heater_air_duct_connectors)
 
 #### p.115 (scan PDF p.43)
 
 - [ ] **Assembly: Grille (1954)**: 8 parts grouped. (assembly asm_grille)
+- [ ] **Inner front fender, each side**: no Ford number; check the part's notes. (part body_inner_fender)
+- [ ] **Hood locking panel**: no Ford number; check the part's notes. (part body_radiator_panel)
+- [ ] **Deck lid**: no Ford number; check the part's notes. (part body_trunk_lid)
+
+#### p.125 (scan PDF p.44)
+
+- [ ] **Door window glass, each side**: no Ford number; check the part's notes. (part body_door_glass)
+
+#### p.127 (scan PDF p.45)
+
+- [ ] **Quarter window glass, each side**: no Ford number; check the part's notes. (part body_quarter_glass)
 
 #### p.151 (scan PDF p.48)
 
+- [ ] **Tire**: no Ford number; check the part's notes. (part tire)
 - [ ] **Lining wear limit**: 1/32 in from lining surface to rivet heads. (walkthrough svc-drum-brake-inspect-adjust) _Scan is unclear: second digit of the fraction is blurred: 1/32 is the best reading._
+
+#### p.153 (scan PDF p.49)
+
+- [ ] **Rear spring clip (U-bolt) nuts**: no Ford number; check the part's notes. (part susp_rear_spring_clip_nut)
 
 #### p.155 (scan PDF p.50)
 
@@ -68,7 +123,13 @@ Cited from the scanned PDF at over-drive-magazine.com. Read by a model, not yet 
 
 #### PDF p.4
 
+- [ ] **Crankshaft sprocket, 239 V8**: no Ford number; check the part's notes. (part engine_crank_sprocket_239) Also cited: Fix Your Ford p.15.
 - [ ] **Valve tappets, 239 V8**: no Ford number; check the part's notes. (part engine_tappets_239) Also cited: Fix Your Ford p.11, p.13.
+
+#### PDF p.6
+
+- [ ] **Rear license plate and bracket**: no Ford number; check the part's notes. (part body_plate)
+- [ ] **Rear panel below the deck lid**: no Ford number; check the part's notes. (part body_rear_panel)
 
 #### PDF p.11
 
@@ -78,7 +139,22 @@ Cited from the scanned PDF at over-drive-magazine.com. Read by a model, not yet 
 
 #### PDF p.14
 
+- [ ] **Drive shaft**: no Ford number; check the part's notes. (part driveshaft)
+- [ ] **Front universal joint**: no Ford number; check the part's notes. (part driveshaft_front_ujoint)
 - [ ] **Rear universal joint**: no Ford number; check the part's notes. (part driveshaft_rear_ujoint)
+
+#### PDF p.15
+
+- [ ] **Parking brake handle**: no Ford number; check the part's notes. (part cabin_parking_brake)
+- [ ] **Brake and gas pedals**: no Ford number; check the part's notes. (part cabin_pedals)
+
+#### PDF p.17
+
+- [ ] **Steering wheel**: no Ford number; check the part's notes. (part steering_wheel)
+
+#### PDF p.20
+
+- [ ] **Windshield glass**: no Ford number; check the part's notes. (part body_windshield)
 
 ### From vendors or forums only
 
@@ -86,27 +162,54 @@ Part numbers and values from reproduction vendors or forum posts. Check against 
 
 - [ ] **Cylinder heads and covers: quantity of engine\_rocker\_cover\_nut\_239**: 4. (assembly asm_cylinder_heads_239) From en.wikipedia.org.
 - [ ] **hose from brake\_front\_hose to brake\_front\_wheel\_cylinder**: routing. (connection brake_front_hose_to_wheel_cylinder) From concoursparts.com.
+- [ ] **Cowl**: no Ford number; check the part's notes. (part body_cowl) From sakowskimotors.com.
 - [ ] **Hood to cowl lace**: part number BA-16740-B. (part body_cowl_lace) From cgfordparts.com.
 - [ ] **Crest emblem, door, quarter and back seat**: part number BM-7325662-B. (part body_crest_emblem) From cgfordparts.com.
 - [ ] **Quarter panel script, "Crestline"**: part number BM-7625622-B. (part body_crestline_script) From cgfordparts.com.
+- [ ] **Door, each side**: no Ford number; check the part's notes. (part body_door) From sakowskimotors.com.
 - [ ] **Front door glass channel, left, hardtop and convertible**: part number BA-7621459-C. (part body_door_glass_channel_lh) From cgfordparts.com.
+- [ ] **Outside door handle and lock, each side**: no Ford number; check the part's notes. (part body_door_handle) From sakowskimotors.com.
+- [ ] **Door sill, hinge post and lock post, each side**: no Ford number; check the part's notes. (part body_door_opening) From sakowskimotors.com.
 - [ ] **Door and quarter anti-rattler kit, hardtop and convertible**: no Ford number; check the part's notes. (part body_door_quarter_anti_rattler_kit) From cgfordparts.com.
 - [ ] **Door seals, convertible and hardtop**: part number BA-7620530. (part body_door_seals_hardtop) From cgfordparts.com.
 - [ ] **Front fender emblem, "V8"**: part number BM-16237-A. (part body_fender_emblem_v8) From cgfordparts.com.
 - [ ] **Fender skirt rubber seal**: part number BA-7327986. (part body_fender_skirt_seal) From cgfordparts.com.
+- [ ] **Firewall**: no Ford number; check the part's notes. (part body_firewall) From sakowskimotors.com.
+- [ ] **Floor pan**: no Ford number; check the part's notes. (part body_floor) From sakowskimotors.com.
+- [ ] **Front bumper and guards**: no Ford number; check the part's notes. (part body_front_bumper) From sakowskimotors.com.
+- [ ] **Front fender, each side**: no Ford number; check the part's notes. (part body_front_fender) From sakowskimotors.com.
+- [ ] **Front panel between the hood and the grille**: no Ford number; check the part's notes. (part body_front_panel) From sakowskimotors.com.
+- [ ] **Windshield and rear window moldings**: no Ford number; check the part's notes. (part body_glass_trim) From sakowskimotors.com.
+- [ ] **Grille ornament backing plate**: no Ford number; check the part's notes. (part body_grille_backing) From sakowskimotors.com.
+- [ ] **Molding over the grille opening**: no Ford number; check the part's notes. (part body_grille_molding) From sakowskimotors.com.
+- [ ] **Hood**: no Ford number; check the part's notes. (part body_hood) From sakowskimotors.com.
 - [ ] **Hood bumper kit**: part number BA-16761. (part body_hood_bumper_kit) From cgfordparts.com.
 - [ ] **Front hood emblem bezel**: part number BA-16644. (part body_hood_emblem_bezel) From cgfordparts.com.
+- [ ] **Hood hinge, each side**: no Ford number; check the part's notes. (part body_hood_hinge) From sakowskimotors.com.
 - [ ] **Hood hinge pads**: part number BA-16878-A. (part body_hood_hinge_pads) From cgfordparts.com.
 - [ ] **Hood hinge spring**: part number BF-16812-A. (part body_hood_hinge_spring) From cgfordparts.com.
+- [ ] **Hood ornament**: no Ford number; check the part's notes. (part body_hood_ornament) From sakowskimotors.com, commons.wikimedia.org.
 - [ ] **Interior trim screw kit, 1954 Victoria**: no Ford number; check the part's notes. (part body_interior_trim_screw_kit_victoria) From cgfordparts.com.
+- [ ] **Outside mirror**: no Ford number; check the part's notes. (part body_mirror) From sakowskimotors.com.
+- [ ] **Rear quarter panel, each side**: no Ford number; check the part's notes. (part body_quarter_panel) From sakowskimotors.com.
 - [ ] **Rear quarter window anti-rattlers, hardtop**: part number BA-6029732. (part body_quarter_window_anti_rattlers) From cgfordparts.com.
 - [ ] **Quarter window front edge seals, hardtop and convertible**: part number BA-7630146. (part body_quarter_window_front_seals) From cgfordparts.com.
 - [ ] **Quarter window lower front pad, hardtop and convertible**: part number BA-7629746, BA-7629747. (part body_quarter_window_lower_pad) From cgfordparts.com.
+- [ ] **Rear bumper and guards**: no Ford number; check the part's notes. (part body_rear_bumper) From sakowskimotors.com.
+- [ ] **Rear wheelhouse, each side**: no Ford number; check the part's notes. (part body_rear_wheelhouse) From sakowskimotors.com.
+- [ ] **Rear window glass**: no Ford number; check the part's notes. (part body_rear_window) From sakowskimotors.com.
+- [ ] **Rear window seal, hardtop**: part number BF-6042084-A. (part body_rear_window_seal) From carpenterv12.store.commercebuild.com.
+- [ ] **Roof panel**: no Ford number; check the part's notes. (part body_roof) From sakowskimotors.com.
+- [ ] **Panel at the foot of the rear roof post, each side**: no Ford number; check the part's notes. (part body_roof_post) From sakowskimotors.com.
 - [ ] **Roof rail seal, hardtop**: part number BF-6051222. (part body_roof_rail_seal_hardtop) From cgfordparts.com.
+- [ ] **Side molding and stone shield, each side**: no Ford number; check the part's notes. (part body_side_trim) From sakowskimotors.com.
 - [ ] **Trunk emblem**: part number 0A-7042514-B. (part body_trunk_emblem) From cgfordparts.com.
 - [ ] **Trunk lid seal**: part number BA-7043720. (part body_trunk_lid_seal) From cgfordparts.com.
+- [ ] **Vent window glass, each side**: no Ford number; check the part's notes. (part body_vent_glass) From sakowskimotors.com.
 - [ ] **Vent window back edge seals, convertible and hardtop**: part number BA-7621450. (part body_vent_window_back_edge_seals) From cgfordparts.com.
+- [ ] **Vent window front edge seal, each side**: no Ford number; check the part's notes. (part body_vent_window_front_edge_seals) From sakowskimotors.com.
 - [ ] **Vent window seals, convertible and hardtop**: part number BA-7621448-A, BA-7621449-A. (part body_vent_window_seals_hardtop) From cgfordparts.com.
+- [ ] **Belt and side window moldings, each side**: no Ford number; check the part's notes. (part body_window_trim) From sakowskimotors.com.
 - [ ] **Windshield seal, hardtop and convertible**: part number BA-7603110-D. (part body_windshield_seal_hardtop) From cgfordparts.com.
 - [ ] **Adjusting hole cover**: part number 2092, 8A-2092. (part brake_front_adjusting_hole_cover) From concoursparts.com, cgfordparts.com.
 - [ ] **Front brake adjusting screw**: part number 8A-2041. (part brake_front_adjusting_screw) From concoursparts.com.
@@ -128,8 +231,30 @@ Part numbers and values from reproduction vendors or forum posts. Check against 
 - [ ] **Brake line kit, 6 pieces**: no Ford number; check the part's notes. (part brake_line_kit) From classictube.com, cgfordparts.com.
 - [ ] **Brake master cylinder**: part number B5A-2140-B. (part brake_master_cylinder) Also cited: 7098-54 p.151; AMA sheet p.10, p.16. From over-drive-magazine.com, macsautoparts.com, cgfordparts.com, speedwaymotors.com.
 - [ ] **1954 brake overhaul kit**: part number B4A-2002. (part brake_overhaul_kit_1954) From concoursparts.com.
+- [ ] **Parking brake cable, rear**: no Ford number; check the part's notes. (part brake_parking_cable) From sakowskimotors.com.
 - [ ] **Parking brake lever retainer clip**: part number 91A-2106. (part brake_parking_lever_clip) From cgfordparts.com.
 - [ ] **Rear brake drum, 10 in**: part number AB-1126. (part brake_rear_drum) Also cited: 7098-54 p.151; AMA sheet p.15. From over-drive-magazine.com, cgfordparts.com.
+- [ ] **Rear brake hose, body to axle**: no Ford number; check the part's notes. (part brake_rear_hose) From sakowskimotors.com.
+- [ ] **Carpet**: no Ford number; check the part's notes. (part cabin_carpet) From sakowskimotors.com.
+- [ ] **Inside door handle and window crank, each side**: no Ford number; check the part's notes. (part cabin_door_hardware) From sakowskimotors.com.
+- [ ] **Door trim panel, each side**: no Ford number; check the part's notes. (part cabin_door_trim) From sakowskimotors.com.
+- [ ] **Front seat**: no Ford number; check the part's notes. (part cabin_front_seat) From sakowskimotors.com.
+- [ ] **Windshield and rear window garnish moldings**: no Ford number; check the part's notes. (part cabin_garnish) From sakowskimotors.com.
+- [ ] **Glove box door**: no Ford number; check the part's notes. (part cabin_glove_box) From sakowskimotors.com.
+- [ ] **Headliner**: no Ford number; check the part's notes. (part cabin_headliner) From sakowskimotors.com.
+- [ ] **Heater control**: no Ford number; check the part's notes. (part cabin_heater_control) From sakowskimotors.com.
+- [ ] **Instrument panel**: no Ford number; check the part's notes. (part cabin_instrument_panel) From sakowskimotors.com, commons.wikimedia.org.
+- [ ] **Cowl side trim panel, each side**: no Ford number; check the part's notes. (part cabin_kick_panel) From commons.wikimedia.org.
+- [ ] **Inside mirror**: no Ford number; check the part's notes. (part cabin_mirror) From sakowskimotors.com.
+- [ ] **Package shelf**: no Ford number; check the part's notes. (part cabin_package_shelf) From sakowskimotors.com.
+- [ ] **Instrument panel knobs**: no Ford number; check the part's notes. (part cabin_panel_knobs) From sakowskimotors.com.
+- [ ] **Instrument panel trim plate**: no Ford number; check the part's notes. (part cabin_panel_trim) From sakowskimotors.com.
+- [ ] **Rear quarter trim panel, each side**: no Ford number; check the part's notes. (part cabin_quarter_trim) From sakowskimotors.com.
+- [ ] **Rear roof post trim, each side**: no Ford number; check the part's notes. (part cabin_rear_post_trim) From sakowskimotors.com.
+- [ ] **Rear seat**: no Ford number; check the part's notes. (part cabin_rear_seat) From sakowskimotors.com.
+- [ ] **Front seat base**: no Ford number; check the part's notes. (part cabin_seat_frame) From sakowskimotors.com.
+- [ ] **Door sill plate, each side**: no Ford number; check the part's notes. (part cabin_sill_plate) From sakowskimotors.com.
+- [ ] **Sun visors**: no Ford number; check the part's notes. (part cabin_sun_visors) From commons.wikimedia.org.
 - [ ] **Lower radiator hose**: part number AE-8286-A. (part cooling_lower_hose) Also cited: AMA sheet p.7. From over-drive-magazine.com, cgfordparts.com.
 - [ ] **Temperature sender, 6 V**: part number 8A-10884. (part cooling_temp_sender) From cgfordparts.com, carpenterv12.store.commercebuild.com.
 - [ ] **Thermostat housing, Y-block**: part number B5A-8592-A. (part cooling_thermostat_housing) Also cited: 7098-54 p.155; AMA sheet p.7. From over-drive-magazine.com, macsautoparts.com.
@@ -160,11 +285,15 @@ Part numbers and values from reproduction vendors or forum posts. Check against 
 - [ ] **Gas tank strap bolts**: no Ford number; check the part's notes. (part fuel_tank_strap_bolts) From autocityclassic.com.
 - [ ] **Gas tank strap pads**: no Ford number; check the part's notes. (part fuel_tank_strap_pads) From autocityclassic.com.
 - [ ] **Gas tank straps**: no Ford number; check the part's notes. (part fuel_tank_straps) From autocityclassic.com.
+- [ ] **Headlamp door, each side**: no Ford number; check the part's notes. (part headlamp_door) From commons.wikimedia.org, sakowskimotors.com.
+- [ ] **Heater box on the firewall**: no Ford number; check the part's notes. (part heater_box) From sakowskimotors.com, commons.wikimedia.org.
 - [ ] **Ignition switch**: part number B5A-11572. (part ign_switch) Also cited: 7098-54 p.109, p.110, p.111; AMA sheet p.10. From over-drive-magazine.com, cgfordparts.com.
 - [ ] **Headlamp switch**: part number FAA-11654-A. (part light_switch) Also cited: AMA sheet p.10, p.11. From over-drive-magazine.com, carpenterv12.store.commercebuild.com, cgfordparts.com.
+- [ ] **Radio receiver**: part number FDA-18805-A, FDA-18805-B1, FDA-18805-B2. (part radio_receiver) Also cited: 7098-54 p.113. From sakowskimotors.com.
 - [ ] **Starter relay**: part number B5A-11450. (part starter_relay) Also cited: 7098-54 p.106; AMA sheet p.8. From over-drive-magazine.com, classicindustries.com.
 - [ ] **Steering box rebuild kit**: part number AD-3548. (part steering_box_rebuild_kit) From carpenterv12.store.commercebuild.com.
 - [ ] **Drag link seals, set of 4**: part number 48-3332. (part steering_drag_link_seals) From cgfordparts.com.
+- [ ] **Horn ring**: no Ford number; check the part's notes. (part steering_horn_ring) From sakowskimotors.com, commons.wikimedia.org.
 - [ ] **Horn ring insulator**: part number B5A-3672-A. (part steering_horn_ring_insulator) From cgfordparts.com.
 - [ ] **Horn button / horn ring spring**: part number B4AZ-13A807-A. (part steering_horn_ring_spring) From cgfordparts.com.
 - [ ] **Idler arm kit, manual steering**: part number B5A-3352. (part steering_idler_arm_kit) Also cited: 7098-54 p.152. From cgfordparts.com.
@@ -183,6 +312,7 @@ Part numbers and values from reproduction vendors or forum posts. Check against 
 - [ ] **Lower control arm bumper**: part number B5A-3020-A. (part susp_lower_arm_bumper) Also cited: 7098-54 p.152, p.67, p.68. From cgfordparts.com.
 - [ ] **Lower control arm inner bushing**: part number B4A-3069. (part susp_lower_arm_inner_bushing) Also cited: 7098-54 p.152, p.67, p.68. From cgfordparts.com.
 - [ ] **Lower ball joint**: part number B5A-3050-A. (part susp_lower_ball_joint) Also cited: 7098-54 p.152, p.67, p.68, p.69. From cgfordparts.com, macsautoparts.com.
+- [ ] **Rear spring shackle**: no Ford number; check the part's notes. (part susp_rear_shackle) From sakowskimotors.com.
 - [ ] **Stabilizer bar end link kit**: part number B4AZ-5A486-A. (part susp_stabilizer_end_link_kit) Also cited: AMA sheet p.17. From over-drive-magazine.com, cgfordparts.com, carpenterv12.store.commercebuild.com.
 - [ ] **Stabilizer bar frame bushing**: part number B5A-5493. (part susp_stabilizer_frame_bushing) Also cited: 7098-54 p.71. From carpenterv12.store.commercebuild.com.
 - [ ] **Upper control arm bumper**: part number B4AZ-3020. (part susp_upper_arm_bumper) Also cited: 7098-54 p.152, p.70. From cgfordparts.com.
@@ -190,6 +320,7 @@ Part numbers and values from reproduction vendors or forum posts. Check against 
 - [ ] **Upper control arm inner bushing, rear**: part number B4A-3087. (part susp_upper_arm_bushing_rear) Also cited: 7098-54 p.67. From rubbertherightway.com.
 - [ ] **Upper control arm shaft kit**: part number B4A-3047-B. (part susp_upper_arm_shaft_kit) Also cited: 7098-54 p.152. From cgfordparts.com.
 - [ ] **Upper ball joint**: part number B5A-3049-A. (part susp_upper_ball_joint) Also cited: 7098-54 p.152, p.67, p.69, p.70. From carpenterv12.store.commercebuild.com, cgfordparts.com.
+- [ ] **Wheel cover**: no Ford number; check the part's notes. (part wheel_cover) From commons.wikimedia.org.
 
 ### No document cited
 
@@ -1051,7 +1182,6 @@ Ford's own pages; check these first. Scan: research/sources/ (page index in rese
 - [ ] **Heater blower lock (release) key**: no Ford number; check the part's notes. (part heater_blower_release_key)
 - [ ] **Heater water valve (fresh air heater)**: no Ford number; check the part's notes. (part heater_water_valve)
 - [ ] **Radio bottom cover screw (4SF)**: no Ford number; check the part's notes. (part radio_bottom_cover_screw)
-- [ ] **Radio receiver**: part number FDA-18805-A, FDA-18805-B1, FDA-18805-B2. (part radio_receiver)
 - [ ] **Radio receiver rear mounting bracket**: no Ford number; check the part's notes. (part radio_receiver_mounting_bracket)
 - [ ] **Radio receiver to instrument panel hex nut**: no Ford number; check the part's notes. (part radio_receiver_mounting_nut)
 - [ ] **Radio speaker**: no Ford number; check the part's notes. (part radio_speaker)
@@ -1393,7 +1523,6 @@ Ford's own pages; check these first. Scan: research/sources/ (page index in rese
 - [ ] **Rear leaf spring: Standard AD-5560-A (service -B)**: 5 leaves, 790-830 lb, 105-115 lb per in. (part susp_rear_leaf_spring)
 - [ ] **Rear leaf spring: Heavy duty AB-5560-G (service -H)**: 7 leaves, 805-845 lb, 130-140 lb per in. (part susp_rear_leaf_spring)
 - [ ] **Rear leaf spring: Station wagon and Courier AB-5560-L (service -M)**: 9 leaves, 1040-1100 lb, 165-175 lb per in. (part susp_rear_leaf_spring)
-- [ ] **Rear spring clip (U-bolt) nuts**: no Ford number; check the part's notes. (part susp_rear_spring_clip_nut)
 - [ ] **Rear spring clip (U-bolt) nuts: Spring clip torque**: 38-43 lb-ft. (part susp_rear_spring_clip_nut)
 - [ ] **Oil capacity (six)**: 4 qt, add 1 qt with filter element change. (walkthrough svc-oil-filter-change-v8)
 - [ ] **Oil capacity (V8)**: 5 qt. (walkthrough svc-oil-filter-change-v8, walkthrough svc-oil-pan-v8, walkthrough svc-timing-chain-v8)

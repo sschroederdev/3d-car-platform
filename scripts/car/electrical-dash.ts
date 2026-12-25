@@ -152,5 +152,4 @@ export function electricalDash() {
   gauges(speedometer());
   radio();
   firewall();
-  for (const id of ["relay", "control_switch", "circuit_breaker"]) notModeled[`body_ps_${id}`] = "Only with the optional power seat, which this model does not have.";
 }

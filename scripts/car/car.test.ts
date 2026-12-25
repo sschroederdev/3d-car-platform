@@ -31,7 +31,18 @@ it("has only finite vertices", () => {
 it("gives every part a shape or a reason it has none", () => {
   const { nodes, notModeled } = models.car as { nodes: string[]; notModeled: Record<string, string> };
   expect(vehicle.parts.filter((p) => (p.geometry_node ? !nodes.includes(p.geometry_node) : !notModeled[p.id])).map((p) => p.id)).toEqual([]);
+  expect(vehicle.parts.flatMap((p) => p.more_nodes ?? []).filter((n) => !nodes.includes(n))).toEqual([]);
   expect(readFileSync("public/models/car-standin.glb").length).toBeLessThan(25 * 1024 ** 2); // Cloudflare Pages refuses a larger file
+});
+
+it("draws no power options and says why: the car has manual steering, brakes, windows and seat", () => {
+  const { notModeled } = models.car as unknown as { notModeled: Record<string, string> };
+  const options = vehicle.parts.filter((p) => /^(brake_booster|steering_ps_|steering_idler_arm_power|body_pw_|body_ps_)/.test(p.id));
+  expect(options.length).toBeGreaterThan(150);
+  for (const p of options) {
+    expect(p.geometry_node, p.id).toBeUndefined();
+    expect(notModeled[p.id], p.id).toMatch(/^Only with (a )?power .* This car has/);
+  }
 });
 
 // ---- gaps: what may not show through the body ----

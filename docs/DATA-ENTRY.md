@@ -25,6 +25,7 @@ How to get parts, connections and 3D scans into `data/1954-ford/` and `public/mo
 | `pins` | no | Terminal names separated by `;`, e.g. `bat;ign;st`. Required if any connection attaches to a pin. |
 | `notes` | no | Free text. Quote the cell if it has commas or line breaks (spreadsheets do this for you). |
 | `geometry_node` | no | Node name in the GLB. Normally the same as `id`. |
+| `more_nodes` | no | JSON only, not a CSV column. Other shapes of the same part, e.g. the rear wheel or the lens sealed into a headlamp. |
 | `source_ref` | yes | Where you read it, e.g. `1949-59 Parts Book p.123`. Shop manual: `1954 Shop Manual p.45`. |
 | `confidence` | yes | See below. |
 
