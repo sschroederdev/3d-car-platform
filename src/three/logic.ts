@@ -74,7 +74,7 @@ export const inCabin = (node: string) => /^(standin_(cabin|steering_(wheel|colum
 export const baseNode = (node: string) => node.split("__")[0];
 
 /** Part for a 3D node: explicit geometry_node wins, else a part whose id equals the node name. */
-export function partForNode(node: string, parts: Part[]): Part | undefined {
+export function partForNode<P extends Pick<Part, "id" | "geometry_node">>(node: string, parts: P[]): P | undefined {
   const n = baseNode(node);
   return parts.find((p) => p.geometry_node === n) ?? parts.find((p) => p.id === n);
 }

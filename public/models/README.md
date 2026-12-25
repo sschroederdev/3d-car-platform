@@ -21,7 +21,7 @@ The car is shown freshly restored. Each finish in `scripts/car/kit.ts` (`FINISH`
 
 Many parts hold more than one material. The call that makes a part names the finish of its main surface, and `scripts/car/finishes.ts` sorts out the rest by color when the file is written: each further finish becomes a mesh of its own. `scripts/car/finishes.test.ts` lists what each part should be.
 
-The viewer adds the rest on loading, so none of it is downloaded:
+The viewer adds the rest on loading, so none of it is downloaded. The first two only go on the full model, which loads when someone looks closely (see "The 3D view has two cars" in `docs/ARCHITECTURE.md`):
 - UVs (`src/three/uv.ts`): a box projection in meters, the same scale on every part. They follow from the positions, and storing them would make this file about half again as large. A mesh that brings its own UVs keeps them, so a part can later get a real image (a gauge face, a badge) without changing the others.
 - Surface detail (`src/three/detail.ts`): small tiling normal and roughness maps made from seamless noise for casting grain, a woven cloth, headliner nap, vinyl grain, carpet pile, felt, brake lining and rubber. No photo or AI-made image is used.
 - Less reflected light in the cabin (`CABIN_LIGHT` in `src/three/Viewer.tsx`), since reflections do not know there is a roof.
