@@ -178,6 +178,9 @@
       "steering_worm_bearing_race",
       "steering_box_rebuild_kit",
       "steering_upper_tube_bearing_kit",
+      "steering_gear_housing",
+      "steering_sector_shaft",
+      "steering_pitman_arm",
       "steering_wheel_nut",
       "steering_pitman_arm_nut",
       "steering_gear_to_frame_bolt",
@@ -193,7 +196,10 @@
     "name": "Steering linkage",
     "system_id": "steering",
     "part_ids": [
+      "steering_arm_to_idler_rod",
+      "steering_spindle_connecting_rod",
       "steering_idler_arm_kit",
+      "steering_idler_arm_nut",
       "steering_idler_arm_power",
       "steering_tie_rod_end",
       "steering_tie_rod_sleeve",
@@ -201,10 +207,19 @@
       "steering_pitman_to_idler_rod_nut",
       "steering_tie_rod_end_nut",
       "steering_sleeve_clamp_bolt",
-      "steering_idler_bracket_bolt"
+      "steering_idler_bracket_bolt",
+      "steering_linkage_cotter_pin"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/steering.json. Not yet checked against the parts book.",
-    "confidence": "unverified"
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "steering_idler_arm_nut",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.97 (scan PDF p.33)",
+        "confidence": "unverified"
+      }
+    ]
   },
   {
     "id": "asm_horn_ring",
@@ -411,7 +426,9 @@
       "fuel_tank",
       "fuel_cap",
       "fuel_filler_neck_grommet",
-      "fuel_tank_straps"
+      "fuel_tank_straps",
+      "fuel_tank_strap_bolts",
+      "fuel_tank_strap_pads"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/fuel.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -423,9 +440,22 @@
     "parent_id": "asm_fuel_tank",
     "part_ids": [
       "fuel_sending_unit",
-      "fuel_sending_unit_float"
+      "fuel_sending_unit_float",
+      "fuel_sending_unit_screws",
+      "fuel_sending_unit_gasket"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/fuel.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_fuel_lines",
+    "name": "Fuel lines",
+    "system_id": "fuel",
+    "part_ids": [
+      "fuel_line_tank_to_pump",
+      "fuel_line_pump_to_carburetor"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names in parts/fuel.json. Not yet checked against the parts book.",
     "confidence": "unverified"
   },
   {

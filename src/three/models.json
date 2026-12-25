@@ -128,18 +128,31 @@
       "carburetor__iron",
       "carburetor__felt",
       "carburetor__steel",
+      "carb_v8_mounting_nuts",
       "fuel_air_cleaner",
       "fuel_pump_v8",
       "fuel_pump_v8__felt",
       "fuel_pump_v8__steel",
-      "standin_fuel_pump_bowl",
+      "fuel_pump_v8_sediment_bowl",
+      "fuel_pump_v8_sediment_bowl__felt",
+      "fuel_pump_v8_sediment_bowl__steel",
+      "fuel_pump_v8_mounting_bolts",
+      "fuel_pump_v8_mounting_gasket",
       "fuel_filter",
       "fuel_tank",
       "fuel_tank_straps",
+      "fuel_tank_strap_pads",
+      "fuel_tank_strap_bolts",
       "fuel_sending_unit",
+      "fuel_sending_unit_screws",
+      "fuel_sending_unit_gasket",
       "fuel_sending_unit_float",
       "fuel_filler_neck_grommet",
       "fuel_cap",
+      "fuel_line_tank_to_pump",
+      "fuel_line_pump_to_carburetor",
+      "standin_fuel_line_clips",
+      "standin_fuel_line_fittings",
       "cooling_radiator",
       "cooling_radiator__enamel",
       "cooling_upper_hose",
@@ -303,6 +316,8 @@
       "susp_lower_ball_joint__rubber",
       "susp_ball_joint_washer_kit__rh",
       "susp_ball_joint_washer_kit",
+      "susp_spindle_arm__rh",
+      "susp_spindle_arm",
       "standin_spindle__rh",
       "standin_spindle__steel__rh",
       "standin_spindle",
@@ -368,35 +383,47 @@
       "standin_rear_axle_bumper__rh",
       "standin_rear_axle_bumper",
       "steering_worm_shaft",
+      "steering_wheel_nut",
       "steering_worm_gear",
       "steering_worm_bearing",
       "steering_worm_bearing_race",
-      "standin_steering_sector",
-      "standin_steering_box",
-      "standin_steering_box__steel",
+      "steering_sector_shaft",
+      "steering_gear_housing",
+      "steering_gear_housing__steel",
+      "steering_gear_to_frame_bolt",
+      "steering_housing_cap_bolt",
+      "steering_housing_cover_bolt",
       "standin_steering_column",
       "steering_upper_tube_bearing_kit",
       "standin_steering_wheel",
       "standin_horn_ring",
       "steering_horn_ring_insulator",
       "steering_horn_ring_spring",
-      "standin_pitman_arm",
-      "standin_pitman_arm__steel",
-      "standin_drag_link",
+      "steering_pitman_arm",
+      "steering_pitman_arm__steel",
+      "steering_pitman_arm_nut",
+      "steering_pitman_to_idler_rod_nut",
+      "steering_arm_to_idler_rod",
       "steering_drag_link_seals",
       "steering_idler_arm_kit",
       "steering_idler_arm_kit__steel",
       "steering_idler_arm_kit__rubber",
+      "steering_idler_arm_nut",
+      "steering_idler_bracket_bolt",
       "steering_tie_rod_end__rh",
       "steering_tie_rod_end__rubber__rh",
       "steering_tie_rod_end",
       "steering_tie_rod_end__rubber",
+      "steering_tie_rod_end_nut__rh",
+      "steering_tie_rod_end_nut",
       "steering_tie_rod_sleeve__rh",
       "steering_tie_rod_sleeve",
-      "standin_tie_rod_inner__rh",
-      "standin_tie_rod_inner__rubber__rh",
-      "standin_tie_rod_inner",
-      "standin_tie_rod_inner__rubber",
+      "steering_sleeve_clamp_bolt__rh",
+      "steering_sleeve_clamp_bolt",
+      "steering_spindle_connecting_rod__rh",
+      "steering_spindle_connecting_rod__rubber__rh",
+      "steering_spindle_connecting_rod",
+      "steering_spindle_connecting_rod__rubber",
       "standin_tire_front__rh",
       "standin_tire_front",
       "standin_wheel_front__rh",
@@ -943,6 +970,10 @@
         "need": "Photos from the front, left and above, the height from base to air horn, and how many studs hold it.",
         "value": 1
       },
+      "carb_v8_mounting_nuts": {
+        "need": "How many hold-down nuts there are and where. The shop manual says only to tighten them evenly.",
+        "value": 3
+      },
       "fuel_air_cleaner": {
         "sourced": "Dry type, as standard. Tall can with a smaller lid, read off the engine picture in the shop manual supplement, p. 5.",
         "need": "Diameter and height, and whether the car has the dry or the oil bath type.",
@@ -952,6 +983,20 @@
         "sourced": "Mechanical, at the front left of the engine. The 1954 pump sits upside down, with its glass bowl on top and a straight arm.",
         "need": "Photo of the pump from the left side, and whether it has the second (vacuum) chamber.",
         "value": 1
+      },
+      "fuel_pump_v8_sediment_bowl": {
+        "sourced": "Glass bowl on a gasket, held by a wire bail: shop manual supplement, p. 52 and p. 53.",
+        "need": "Diameter and height of the bowl.",
+        "value": 3
+      },
+      "fuel_pump_v8_mounting_bolts": {
+        "sourced": "Two, per the shop manual supplement, p. 52.",
+        "need": "Thread size and length.",
+        "value": 3
+      },
+      "fuel_pump_v8_mounting_gasket": {
+        "need": "Outline of the gasket.",
+        "value": 3
       },
       "fuel_filter": {
         "sourced": "Laminated paper, in the sediment bowl of the pump.",
@@ -964,14 +1009,33 @@
         "value": 1
       },
       "fuel_tank_straps": {
-        "sourced": "One pair, with pads and bolts.",
+        "sourced": "One pair.",
         "need": "Width and spacing of the two straps.",
         "value": 2
+      },
+      "fuel_tank_strap_pads": {
+        "sourced": "Sold with the straps.",
+        "need": "Pad material and where the pads sit: under the straps, on top of the tank, or both.",
+        "value": 3
+      },
+      "fuel_tank_strap_bolts": {
+        "sourced": "Sold with the straps.",
+        "need": "Bolt size, and whether the front ends hook into the frame or bolt.",
+        "value": 3
       },
       "fuel_sending_unit": {
         "sourced": "Round, on top of the tank, 6 volt.",
         "need": "Flange diameter and bolt circle.",
         "value": 2
+      },
+      "fuel_sending_unit_screws": {
+        "sourced": "Sold with the sending unit.",
+        "need": "How many screws hold the sending unit, and their size.",
+        "value": 3
+      },
+      "fuel_sending_unit_gasket": {
+        "sourced": "Sold with the sending unit.",
+        "value": 3
       },
       "fuel_sending_unit_float": {
         "need": "Diameter and length of the float.",
@@ -983,6 +1047,24 @@
       },
       "fuel_cap": {
         "need": "Diameter of the cap.",
+        "value": 3
+      },
+      "fuel_line_tank_to_pump": {
+        "sourced": "One piece, from the tank to the pump, as Classic Tube sells it for the 1954 Crestline (FDF1005-OE).",
+        "need": "Photos from underneath of the line along the left rail, where it leaves the tank and where it meets the pump, and the outside diameter of the tube.",
+        "value": 1
+      },
+      "fuel_line_pump_to_carburetor": {
+        "sourced": "Steel line from the pump outlet to the carburetor inlet, as Classic Tube sells it for the 1954 239 V8 with the two-barrel (FDC1005-OE).",
+        "need": "Photo of the front left of the engine showing the line from the pump up to the carburetor.",
+        "value": 2
+      },
+      "standin_fuel_line_clips": {
+        "need": "How many clips hold the line to the frame, and where.",
+        "value": 3
+      },
+      "standin_fuel_line_fittings": {
+        "need": "Thread size of the fittings at the tank, pump and carburetor.",
         "value": 3
       },
       "cooling_radiator": {
@@ -1222,8 +1304,13 @@
         "need": "Outside and inside diameter of the washers.",
         "value": 3
       },
+      "susp_spindle_arm": {
+        "sourced": "Bolted to the spindle by the same bolts that hold the brake carrier plate, with the outer tie rod end in its rear end: shop manual supplement, p. 67 and 71.",
+        "need": "Length of the arm from the spindle to the tie rod hole, and how far it drops.",
+        "value": 2
+      },
       "standin_spindle": {
-        "sourced": "Spindle 1.25 in at the inner bearing and 0.75 in at the outer one, leaning 7 degrees 7 minutes. The steering arm is a separate part bolted on."
+        "sourced": "Spindle 1.25 in at the inner bearing and 0.75 in at the outer one, leaning 7 degrees 7 minutes. The spindle arm is a separate part bolted on."
       },
       "susp_upper_arm_shaft_kit": {
         "need": "Length of the shaft and the distance between its two bolts.",
@@ -1297,6 +1384,11 @@
         "need": "Overall length of the shaft, and the angle of the column.",
         "value": 2
       },
+      "steering_wheel_nut": {
+        "sourced": "Holds the wheel on the top of the shaft, 40-60 lb-ft: shop manual supplement, p. 152.",
+        "need": "Thread size of the shaft.",
+        "value": 3
+      },
       "steering_worm_gear": {
         "sourced": "Made for a two-tooth roller, 20.1 to 1.",
         "need": "Number stamped on the gear.",
@@ -1311,13 +1403,28 @@
         "need": "Outside diameter.",
         "value": 3
       },
-      "standin_steering_sector": {
+      "steering_sector_shaft": {
         "sourced": "Two-tooth roller on needle bearings, on a shaft up to 1.1245 in thick that turns in needle bearings: shop manual supplement, p. 152."
       },
-      "standin_steering_box": {
+      "steering_gear_housing": {
         "sourced": "Worm and two-tooth roller, 20.1 to 1. Upper, center and lower bolts to the frame: shop manual supplement.",
         "need": "Photo of the box on the frame from above.",
         "value": 1
+      },
+      "steering_gear_to_frame_bolt": {
+        "sourced": "Upper, center and lower bolts through the box foot into the left rail, 28-43 lb-ft: shop manual supplement, p. 152.",
+        "need": "Thread size and length of the bolts.",
+        "value": 3
+      },
+      "steering_housing_cap_bolt": {
+        "sourced": "Four bolts, 12-15 lb-ft: shop manual supplement, p. 152.",
+        "need": "Ford calls this the upper housing cap, but the model puts the cap and its shims at the lower end of the worm. Photo of the box to say which end it is on.",
+        "value": 2
+      },
+      "steering_housing_cover_bolt": {
+        "sourced": "Bolts of the cover over the sector, 12-15 lb-ft: shop manual supplement, p. 152.",
+        "need": "How many bolts hold the cover, and their thread size.",
+        "value": 3
       },
       "standin_steering_column": {
         "sourced": "Column shift.",
@@ -1345,13 +1452,23 @@
         "need": "Diameter and free length.",
         "value": 3
       },
-      "standin_pitman_arm": {
-        "sourced": "On splines at the lower end of the sector shaft, pointing forward: shop manual supplement, p. 74.",
+      "steering_pitman_arm": {
+        "sourced": "On splines at the lower end of the sector shaft, pointing forward. Ford calls it the steering arm: shop manual supplement, p. 74.",
         "need": "Length of the arm between centers.",
         "value": 2
       },
-      "standin_drag_link": {
-        "sourced": "Rod from the steering arm to the idler arm, its ends bent up, with the tie rods bolted to it near the middle: shop manual supplement, p. 74 and p. 97, where it carries power steering.",
+      "steering_pitman_arm_nut": {
+        "sourced": "Holds the arm on the sector shaft, 110-150 lb-ft: shop manual supplement, p. 152.",
+        "need": "Thread size of the sector shaft.",
+        "value": 3
+      },
+      "steering_pitman_to_idler_rod_nut": {
+        "sourced": "Castellated nut on the stud at the end of the steering arm, 50-60 lb-ft, with a cotter pin: shop manual supplement, p. 152.",
+        "need": "Thread size of the stud.",
+        "value": 3
+      },
+      "steering_arm_to_idler_rod": {
+        "sourced": "Rod from the steering arm to the idler arm, its ends bent up, with the spindle connecting rods bolted to it near the middle: shop manual supplement, p. 74 and p. 97, where it carries power steering.",
         "need": "Photo of the steering linkage from below.",
         "value": 1
       },
@@ -1364,17 +1481,37 @@
         "need": "Length of the arm between centers.",
         "value": 2
       },
+      "steering_idler_arm_nut": {
+        "sourced": "A flat washer and a castellated nut on each end of the idler arm, tightened with the wheels straight ahead, then new cotter pins: shop manual supplement, p. 97. 85-100 lb-ft on a manual steering car: p. 152.",
+        "need": "Thread size at each end of the arm.",
+        "value": 3
+      },
+      "steering_idler_bracket_bolt": {
+        "sourced": "Bracket to the right rail, 28-43 lb-ft: shop manual supplement, p. 152.",
+        "need": "How many bolts hold the bracket, and their thread size.",
+        "value": 3
+      },
       "steering_tie_rod_end": {
         "need": "Length from the center of the stud to the end of the thread.",
         "value": 2
+      },
+      "steering_tie_rod_end_nut": {
+        "sourced": "Stud nuts at both ends of each tie rod, 45-55 lb-ft: shop manual supplement, p. 152. Cotter pins as on p. 97.",
+        "need": "Thread size of the studs.",
+        "value": 3
       },
       "steering_tie_rod_sleeve": {
         "sourced": "Turns on both threads, with a clamp at each end: shop manual supplement, p. 74.",
         "need": "Length of the sleeve.",
         "value": 2
       },
-      "standin_tie_rod_inner": {
-        "sourced": "Bent near its inner joint, which sits ahead of the cross rod: shop manual supplement, p. 97."
+      "steering_sleeve_clamp_bolt": {
+        "sourced": "A bolt and nut through each of the two clamps on a sleeve, 12-20 lb-ft: shop manual supplement, p. 152.",
+        "need": "Thread size of the clamp bolts.",
+        "value": 3
+      },
+      "steering_spindle_connecting_rod": {
+        "sourced": "Ford calls the tie rods spindle connecting rods. Bent near its inner joint, which sits ahead of the cross rod: shop manual supplement, p. 97."
       },
       "standin_tire_front": {
         "sourced": "6.70-15 tire at the radius that gives 753 turns per mile, which is also the 13.4 in static loaded radius Ford gives for a Victoria with automatic (shop manual supplement, p. 151; 13.10 in with 6.70-15 tires). Front wheels set to the middle of Ford's alignment: 3/4 degree camber, 3/32 in toe-in (p. 72, p. 151). Whitewall as wide as on a photo of a 1954 Victoria.",
@@ -1794,6 +1931,7 @@
       "cooling_water_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump.",
       "clutch_disc_six": "Fits the 223 six. The model shows the V8, which has a 10 in disc.",
       "brake_overhaul_kit_1954": "A kit. The parts in it are shown one by one under their own names.",
+      "susp_spindle_arm_nut": "The spindle arm bolts also hold the brake carrier plate (p. 71), so these nuts are drawn as the brake backing plate nuts.",
       "susp_control_arm_bushing_kit": "A kit. Its upper and lower bushings are shown one by one.",
       "steering_idler_arm_power": "Only for power steering. The model shows manual steering.",
       "steering_box_rebuild_kit": "A kit. The bearings and races in the box are shown one by one.",
@@ -2165,9 +2303,7 @@
       "carb_v8_throttle_body_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "carb_v8_air_horn_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "carb_v8_spacer": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_mounting_nuts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "fuel_pump_combination_v8": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_pump_v8_sediment_bowl": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_pump_v8_cover": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_pump_v8_body": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_pump_v8_valves": "Listed from the shop manual or the parts tables, with no published size yet.",
@@ -2179,8 +2315,6 @@
       "fuel_pump_v8_rocker_arm_pin": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_pump_v8_link_bushing": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_pump_v8_cover_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "fuel_pump_v8_mounting_gasket": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_pump_v8_mounting_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "fuel_booster_v8_diaphragm": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_booster_v8_cover": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_booster_v8_spring": "Listed from the shop manual or the parts tables, with no published size yet.",
@@ -2189,16 +2323,8 @@
       "fuel_booster_v8_links": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_booster_v8_cover_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "fuel_carburetor_interceptor": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "steering_wheel_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "steering_pitman_arm_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "steering_gear_to_frame_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "steering_housing_cap_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "steering_housing_cover_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
+      "steering_linkage_cotter_pin": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "steering_column_bracket_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "steering_pitman_to_idler_rod_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "steering_tie_rod_end_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "steering_sleeve_clamp_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "steering_idler_bracket_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "steering_ps_pump_support_head_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "steering_ps_pump_support_water_pump_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "steering_ps_adjusting_bracket_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
@@ -2298,7 +2424,6 @@
       "susp_lower_ball_joint_cover": "Listed from the shop manual or the parts tables, with no published size yet.",
       "susp_lower_ball_joint_seal": "Listed from the shop manual or the parts tables, with no published size yet.",
       "susp_lower_ball_joint_retainer": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_spindle_arm": "Listed from the shop manual or the parts tables, with no published size yet.",
       "susp_shock_mounting_plate": "Listed from the shop manual or the parts tables, with no published size yet.",
       "susp_shock_mount_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "susp_shock_mount_bushing": "Listed from the shop manual or the parts tables, with no published size yet.",
@@ -2315,7 +2440,6 @@
       "susp_upper_ball_joint_attach_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "susp_upper_arm_bumper_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "susp_upper_arm_shaft_frame_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_spindle_arm_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "susp_stabilizer_bracket": "Listed from the shop manual or the parts tables, with no published size yet.",
       "susp_stabilizer_reinforcing_plate": "Listed from the shop manual or the parts tables, with no published size yet.",
       "susp_stabilizer_frame_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",

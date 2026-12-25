@@ -1,0 +1,4 @@
+[
+  { "id": "fuel_tank_to_pump_v8", "kind": "fuel_line", "from": "fuel_tank", "to": "fuel_pump_v8", "notes": "Through the line fuel_line_tank_to_pump. The shop manual names the fuel lines at the pump; the route along the frame is not published.", "source_ref": "Ford 7098-54 p.52 (scan PDF p.11) https://classictube.com/i-30509065-1954-ford-crestline-customline-mainline-tank-to-fuel-pump-line-oe.html", "confidence": "unverified" },
+  { "id": "fuel_pump_v8_to_carburetor", "kind": "fuel_line", "from": "fuel_pump_v8", "to": "carburetor", "notes": "Through the line fuel_line_pump_to_carburetor. The pressure test puts the gauge in this line.", "source_ref": "Ford 7098-54 p.52 (scan PDF p.11)", "confidence": "unverified" }
+]
