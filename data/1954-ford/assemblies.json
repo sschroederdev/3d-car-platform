@@ -1412,6 +1412,7 @@
     "system_id": "body",
     "part_ids": [
       "body_grille_bar_parking_lamp_housing",
+      "body_grille_ornament_ring",
       "body_grille_bar_to_deflector_bracket",
       "body_grille_bar_bracket_bolt",
       "body_grille_extension_screw",
@@ -1419,7 +1420,7 @@
       "body_grille_center_bracket",
       "body_grille_support_bracket_bolt"
     ],
-    "notes": "See Fig. 1 on p.115 for component positions (figure not on scan PDF p.43; possibly on a page not in this scan).",
+    "notes": "See Fig. 1 on p.115 for component positions (the figure is on p.116, not in this scan).",
     "source_ref": "Ford 7098-54 p.115 (scan PDF p.43)",
     "confidence": "unverified",
     "quantities": [

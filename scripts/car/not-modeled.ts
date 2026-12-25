@@ -25,6 +25,13 @@ const noPicture: [string, string][] = [
   ["susp_rear_spring_clip_nut", "Hidden by the plate in figure 19 (shop manual supplement, p. 73). Needs a photo of the spring plate from below."],
   ["susp_rear_spring_center_bolt", "Only described in the text (shop manual supplement, p. 73). Needs a photo of the spring plate from below, or of a spring off the car."],
   ["susp_rear_spring_leaf_insert", "Only described in the text (shop manual supplement, p. 73). Needs a photo of the ends of the rear spring leaves."],
+  ["body_grille_bar_to_deflector_bracket", "Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the back of the grille bar where it meets the panel beside the radiator."],
+  ["body_grille_bar_bracket_bolt", "Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the back of the grille bar where it meets the panel beside the radiator."],
+  ["body_grille_extension_screw", "Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the front of the wheel housing from the wheel side, behind the end of the grille."],
+  ["body_grille_bar_support_bracket", "Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the back of the grille ring from below."],
+  ["body_grille_center_bracket", "Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the back of the grille ring from below."],
+  ["body_grille_support_bracket_bolt", "Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the back of the grille ring from below."],
+  ["body_deck_lid_bumper_lock_nut", "Named on p. 115 of the shop manual supplement, shown in figure 2 on p. 116, which is not in the scan. In photos the rubber head hides it. Needs a photo of p. 116, or of a trunk lid bumper from below."],
   ["wheel_nut", "No picture shows a bare wheel. Needs a photo of a wheel with its cover off."],
   ["axle_", "No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off."],
 ];

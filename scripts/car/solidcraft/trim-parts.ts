@@ -71,61 +71,6 @@ const spoke = (m: Trim, name: string, r0: number, r1: number, w: number, x: numb
   m.extrude("x", [p(r0, -w / 2), p(r1, -w * 0.7), p(r1, w * 0.7), p(r0, w / 2)], x, d, { new: `${name}${i}`, color });
 });
 
-// ---- grille ----
-/** Ring with three spokes around a bullet. Axis x, the front of the ring at 0. */
-function grilleCenter() {
-  const m = new Trim(0.25), o: P3 = [0, 0, 0], X: P3 = [1, 0, 0];
-  m.lathe([[2.2, -0.75], [2.22, -0.3], [2.4, -0.04], [2.7, 0.04], [3.0, -0.08], [3.2, -0.38], [3.32, -0.9], [3.5, -1.8], [3.72, -2.9], [3.8, -4.2], [3.6, -4.2], [3.1, -1.6]], o, X, { new: "Ring", color: CHROME });
-  m.lathe([[0, 0.3], [0.5, 0.25], [1.0, 0.08], [1.45, -0.24], [1.75, -0.68], [1.9, -1.2], [1.9, -1.6], [0, -1.6]], o, X, { new: "Bullet", color: CHROME });
-  m.lathe([[0, -1.6], [3.1, -1.6], [3.1, -1.8], [0, -1.8]], o, X, { new: "Back", color: BLACK });
-  spoke(m, "Spoke", 1.5, 2.45, 0.42, -0.75, 0.6, CHROME);
-  return m;
-}
-
-/** Front edge of the grille bar, seen from above, and its upper and lower edge: z -> x, top, bottom. */
-const BAR: [number, number, number, number][] = [
-  [1.5, 88.0, 26.8, 23.4], [6, 87.8, 26.75, 23.4], [12, 87.3, 26.6, 23.35], [16.4, 86.8, 26.35, 23.2], [18.6, 86.5, 26.2, 22.75], [20.2, 86.2, 26.05, 21.95], [21.8, 85.9, 25.9, 21.45], [23.6, 85.5, 25.65, 21.6], [25.6, 84.95, 25.4, 21.85], [27.6, 84.3, 25.2, 21.95], [29.2, 83.6, 25.05, 22.0],
-];
-/** Right half of the grille bar with the rib along its lower edge, the lower bar and its teeth. Car frame. */
-function grilleBar() {
-  const m = new Trim(0.25), st = along(BAR.map(([z, x]) => [x, z]));
-  m.loft("Bar", CHROME, st.map((s, i) => {
-    const [, , t, b] = BAR[i], outer: P2[] = [[-3.6, t], [-2.2, t - 0.18], [-1.0, t - 0.75], [-0.25, t - 1.6], [0, t - 2.4], [-0.05, b + 0.4], [-0.45, b]];
-    return { ...s, outer, inner: back(outer, -0.1) };
-  }));
-  m.loft("Rib", CHROME, st.map((s, i) => ({ ...s, outer: oval(0.0, BAR[i][3] + 0.25, 0.24, 0.26, 2, 8) })));
-  const low = along([1.5, 8, 15, 21.4].map((z): P2 => [BAR.reduce((p, q) => (Math.abs(q[0] - z) < Math.abs(p[0] - z) ? q : p))[1] - 0.7, z]));
-  m.loft("Lower", CHROME, low.map((s) => ({ ...s, outer: oval(-0.6, 21.35, 0.75, 0.36, 2.6, 10) })));
-  for (const [z, x] of [[6.6, 86.9], [10.2, 86.6], [13.8, 86.25], [17.6, 85.85]]) m.lathe([[0, 0], [0.2, 0], [0.22, 0.3], [0.14, 0.62], [0, 0.78]], [x, 21.55, z], [0, 1, 0], { new: `Tooth${z}`, color: CHROME });
-  return m;
-}
-
-/** Parking lamp: housing, dark recess and stepped clear lens. Axis x, the front of the ring at 0. */
-function parkingLamp() {
-  const m = new Trim(0.25), o: P3 = [0, 0, 0], X: P3 = [1, 0, 0];
-  m.lathe([[1.72, -0.7], [1.75, -0.25], [1.9, 0], [2.1, 0.03], [2.3, -0.12], [2.42, -0.45], [2.47, -1.0], [2.5, -2.2], [2.55, -3.8], [2.35, -3.8], [2.2, -1.3]], o, X, { new: "Housing", color: CHROME });
-  m.lathe([[0, -0.95], [1.5, -0.95], [1.8, -0.7], [1.8, -1.15], [0, -1.15]], o, X, { new: "Dish", color: 0x3a3c3e });
-  m.lathe([[0, -0.93], [0.42, -0.93], [0.4, -0.55], [0, -0.55]], o, X, { new: "Socket", color: STEEL });
-  m.lathe([[0, -0.55], [0.3, -0.55], [0.36, -0.2], [0.22, 0.05], [0, 0.1]], o, X, { new: "Bulb", color: CLEAR });
-  for (const a of [40, 220]) { const t = (a * Math.PI) / 180; m.lathe([[0, 0], [0.13, 0], [0.12, 0.05], [0, 0.07]], [0.02, 2.0 * Math.sin(t), 2.0 * Math.cos(t)], X, { new: `Screw${a}`, color: STEEL }); }
-  return m;
-}
-/** Its stepped clear lens. Same frame. */
-function parkingLens() {
-  const m = new Trim(0.2), step = (i: number): P2[] => { const r = 1.72 - i * 0.16, h = -0.62 + i * 0.185; return [[r, h], [r - 0.03, h + 0.12], [r - 0.1, h + 0.185]]; };
-  m.lathe([...range(10).flatMap(step), [0, 1.3], [0, 1.1], [0.2, 1.05], [1.6, -0.62]], [0, 0, 0], [1, 0, 0], { new: "Lens", color: CLEAR });
-  return m;
-}
-
-/** End of the grille that wraps around the right fender. Car frame. */
-function grilleEnd() {
-  const m = new Trim(0.25), p: [number, number, number, number, number][] = [ // x, z, half height, depth outward, depth inward
-    [84.2, 31.6, 1.62, 0.2, 1.6], [83.2, 33.2, 1.62, 0.35, 1.6], [81.5, 34.8, 1.62, 0.45, 1.6], [79.0, 35.75, 1.6, 0.5, 1.5], [76.4, 36.05, 1.45, 0.5, 1.4], [74.4, 36.0, 1.12, 0.35, 1.3], [73.2, 35.85, 0.62, 0.05, 1.2],
-  ];
-  m.loft("End", CHROME, along(p.map(([x, z]) => [x, z])).map((s, i) => { const [, , hh, a, b] = p[i]; return { ...s, outer: oval((a - b) / 2, 23.6 - i * 0.03, (a + b) / 2, hh, 2.5) }; }));
-  return m;
-}
-
 /** Bright edge of a sheet with a rolled top and a lip turned under, at the height of the station. */
 const face = (t: number, b: number): P2[] => { const k = Math.min(1, (t - b) / 4.6); return [[-2.2, t - 0.35 * k], [-1.2, t], [-0.4, t - 0.4 * k], [0, t - 1.5 * k], [0.05, (t + b) / 2 + 0.1 * k], [-0.05, b + 1.35 * k], [-0.4, b + 0.6 * k], [-1.1, b + 0.1 * k], [-2.1, b]]; };
 type Bump = [number, number, number, number]; // z, x of the face, top, bottom
@@ -360,7 +305,7 @@ function mirror() {
 }
 
 export const trimParts: Record<string, () => Design> = {
-  grilleCenter, grilleBar, parkingLamp, grilleEnd, plate, parkingLens, headlampDoor, headlampRim, headlampLens, headlampBeam, tailLampTrim, tailLampLens, crest, medallion, vEight, trunkWing, hoodRocket, stoneShield, doorHandle, doorLock, wiper, mirror,
+  plate, headlampDoor, headlampRim, headlampLens, headlampBeam, tailLampTrim, tailLampLens, crest, medallion, vEight, trunkWing, hoodRocket, stoneShield, doorHandle, doorLock, wiper, mirror,
   frontBumper: () => bumper(FRONT, [[7, 16.9], [25.3, 17.1], [36.2, 17.1]], [88.8, 17, 19]),
   rearBumper: () => bumper(REAR, [[7, 16], [27.8, 15.8], [35.4, 16.6]], [100.2, 16, 19]),
   frontGuard: () => guard([[13.4, 92.1, 91.0, 0.6], [13.75, 92.5, 90.3, 1.15], [15, 92.7, 89.6, 1.42], [16.8, 92.5, 89.0, 1.4], [18.6, 92.1, 88.2, 1.3], [20, 91.95, 87.4, 1.3], [21.4, 92.35, 87.6, 1.38], [22.5, 92.85, 88.2, 1.35], [23.4, 92.6, 89.2, 1.0], [23.8, 91.9, 90.0, 0.5]], 90.5, 19.3, 14.85),

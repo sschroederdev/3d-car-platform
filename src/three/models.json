@@ -713,7 +713,10 @@
       "standin_body_belt_script",
       "standin_body_belt_script__rh",
       "standin_body_glass_trim",
-      "standin_body_grille",
+      "body_grille_bar_parking_lamp_housing",
+      "body_grille_ornament_ring",
+      "standin_body_grille_backing",
+      "standin_body_grille_molding",
       "standin_body_front_bumper",
       "standin_body_rear_bumper",
       "standin_body_plate",
@@ -768,6 +771,8 @@
       "body_hood_bumper_kit",
       "body_hood_bumper_kit__steel",
       "body_trunk_lid_seal",
+      "body_deck_lid_bumper__rh",
+      "body_deck_lid_bumper",
       "body_fender_skirt_seal__rh",
       "body_fender_skirt_seal",
       "standin_cabin_front_seat",
@@ -2160,8 +2165,8 @@
         "value": 3
       },
       "parking_lamp_retaining_ring": {
-        "sourced": "Bright ring that holds the lens in the housing with three screws. Shop manual supplement, p. 107, fig. 6.",
-        "need": "Outside diameter and width of the ring.",
+        "sourced": "Ring that holds the lens in the housing with three screws. Shop manual supplement, p. 107, fig. 6. Dark in photos of two 1954 Crestline Victorias.",
+        "need": "Outside diameter and width of the ring, and its color.",
         "value": 3
       },
       "parking_lamp_retaining_screw": {
@@ -2383,9 +2388,24 @@
         "need": "Length of the small Victoria script on the door belt and its distance from the door edge.",
         "value": 3
       },
-      "standin_body_grille": {
-        "need": "Photo straight from the front, the height of the bar, and the outside diameter of the center ring.",
+      "body_grille_bar_parking_lamp_housing": {
+        "sourced": "Two bars with a rounded edge that turns down at each end, a slim bar under it with three studs a side, a round housing for each parking lamp and an end around each fender: photos of a 1954 Crestline Victoria. Places measured from four of the photos, good to about half an inch.",
+        "need": "Page 116 of the shop manual supplement: its figure 1 shows how the bars, the lamp housings and their brackets fit together.",
         "value": 1
+      },
+      "body_grille_ornament_ring": {
+        "sourced": "Ring around a dome on three lugs: photos of a 1954 Crestline Victoria. Diameter measured from three of the photos, 6.8 in, good to about a quarter inch.",
+        "need": "Outside diameter of the ring, and how deep it is from front to back.",
+        "value": 2
+      },
+      "standin_body_grille_backing": {
+        "sourced": "Black plate seen around the ring in photos of a 1954 Crestline Victoria.",
+        "need": "Photo of the back of the grille ring, from above with the hood open or from below.",
+        "value": 2
+      },
+      "standin_body_grille_molding": {
+        "need": "Height of the grille opening at the center, from the molding to the bumper.",
+        "value": 2
       },
       "standin_body_front_bumper": {
         "sourced": "Lower edge 14.3 in above the road, guards 13.4 in, 35.1 in ahead of the front axle. Ford gives this for the Customline sedan, so a Crestline may differ.",
@@ -2514,6 +2534,11 @@
       "body_trunk_lid_seal": {
         "sourced": "Follows the trunk opening, 50.1 in wide at the top and 44.0 in at the bottom. Ford gives this for the Customline sedan, so a Crestline may differ.",
         "need": "Length around the lid.",
+        "value": 3
+      },
+      "body_deck_lid_bumper": {
+        "sourced": "Two, one inside each lower corner of the opening, a round head about 0.9 in across: photos of a 1954 Crestline Victoria. Screwed in or out until level with the underside of the lid: shop manual supplement, p. 115.",
+        "need": "Diameter of the rubber head, and its distance from the edge of the opening.",
         "value": 3
       },
       "body_fender_skirt_seal": {
@@ -2684,15 +2709,13 @@
       "body_ps_circuit_breaker": "Only with the optional power seat, which this model does not have.",
       "body_door_quarter_anti_rattler_kit": "A kit of small pads with no published contents.",
       "body_interior_trim_screw_kit_victoria": "A kit of screws.",
-      "body_grille_bar_parking_lamp_housing": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "body_grille_bar_to_deflector_bracket": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "body_grille_bar_bracket_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "body_grille_extension_screw": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "body_grille_bar_support_bracket": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "body_grille_center_bracket": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "body_grille_support_bracket_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "body_deck_lid_bumper": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "body_deck_lid_bumper_lock_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
+      "body_grille_bar_to_deflector_bracket": "Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the back of the grille bar where it meets the panel beside the radiator.",
+      "body_grille_bar_bracket_bolt": "Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the back of the grille bar where it meets the panel beside the radiator.",
+      "body_grille_extension_screw": "Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the front of the wheel housing from the wheel side, behind the end of the grille.",
+      "body_grille_bar_support_bracket": "Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the back of the grille ring from below.",
+      "body_grille_center_bracket": "Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the back of the grille ring from below.",
+      "body_grille_support_bracket_bolt": "Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the back of the grille ring from below.",
+      "body_deck_lid_bumper_lock_nut": "Named on p. 115 of the shop manual supplement, shown in figure 2 on p. 116, which is not in the scan. In photos the rubber head hides it. Needs a photo of p. 116, or of a trunk lid bumper from below.",
       "body_pw_circuit_breaker": "Listed from the shop manual or the parts tables, with no published size yet.",
       "body_pw_safety_relay": "Listed from the shop manual or the parts tables, with no published size yet.",
       "body_pw_master_switch": "Listed from the shop manual or the parts tables, with no published size yet.",

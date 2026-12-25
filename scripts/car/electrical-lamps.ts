@@ -1,6 +1,7 @@
 // Lamps, horns and front junctions: the pieces and terminals the wires will meet. See electrical.ts for the main units.
-import { PARKING } from "./body-trim";
-import { C, bothSides, box, crisp, cyl, deg, hex, ink, lathe, mirror, move, notModeled, part, pipe, ring, slab, solid, turn, type Geo, type P2, type P3 } from "./kit";
+import { range } from "./body";
+import { PARKING } from "./grille";
+import { C, bothSides, box, crisp, cyl, deg, hex, ink, lathe, mirror, move, notModeled, part, pipe, ring, slab, turn, type Geo, type P2, type P3 } from "./kit";
 
 const s = "electrical";
 /** Air deflectors, the panels either side of the radiator (radiatorSupport in solidcraft/body-parts.ts): front and rear face. */
@@ -52,16 +53,17 @@ function horns() {
   part(s, "parking_lamp_junction_block__rh", "plastic", [-14, 14, 4], block().map((g) => move(turn(g, "y", Math.PI), [DEFLECTOR_REAR, 35.6, 22.7])));
 }
 
-/** What sits inside the parking lamp housing of grille() in body-trim.ts. 0 is the front of the housing. */
+/** What sits inside the parking lamp housing (lampHousing() in grille.ts). 0 is the front of the housing. Order and form are from the manual's figure, sizes
+ * from the figure against the housing around it and from photos of a 1954 Crestline Victoria, where the lens shows as a 2.5 in disk in a dark well. */
 function parkingLamp() {
-  const X: P3 = [1, 0, 0], at = (...g: Geo[]) => g.map((q) => move(q, PARKING)), fig = "Shop manual supplement, p. 107, fig. 6.";
-  const from = (name: string) => solid("parkingLamp", (b) => b === name);
-  bothSides(s, "parking_lamp_lens", "glass", [36, 0, 0], at(solid("parkingLens")), { sourced: `Stepped clear lens. ${fig}`, need: "Diameter of the parking lamp lens.", value: 3 });
-  bothSides(s, "parking_lamp_gasket", "rubber", [33, 0, 0], at(ink(C.rubber, lathe(crisp([[1.5, -0.62], [1.5, -0.93], [1.72, -0.75], [1.72, -0.62], [1.5, -0.62]]), [0, 0, 0], X, 32))), { sourced: `Behind the lens. ${fig}`, need: "Outside diameter and thickness of the gasket.", value: 3 });
-  bothSides(s, "parking_lamp_retaining_ring", "chrome", [39, 0, 0], at(ink(C.chrome, lathe(crisp([[1.47, -0.25], [1.76, -0.25], [1.84, -0.12], [1.77, -0.04], [1.55, -0.04], [1.47, -0.1], [1.47, -0.25]]), [0, 0, 0], X, 40))), { sourced: `Bright ring that holds the lens in the housing with three screws. ${fig}`, need: "Outside diameter and width of the ring.", value: 3 });
-  bothSides(s, "parking_lamp_retaining_screw", "steel", [42, 0, 0], at(ink(C.steel, ...[90, 210, 330].flatMap((a) => screw([-0.04, 1.65 * Math.sin(deg(a)), 1.65 * Math.cos(deg(a))], X, 0.13, 0.6)))), { sourced: `Three to a lamp, one at the top. ${fig}`, need: "Length and thread of one screw.", value: 3 });
-  bothSides(s, "parking_lamp_bulb", "glass", [30, 0, 0], at(from("Bulb"), ink(C.steel, cyl([-1.5, 0, 0], [-0.55, 0, 0], 0.29, 0.29, 16))), { sourced: "Two filaments and a bayonet base, one 1154 bulb: shop manual supplement, p. 107, and Ford's 1954 specification sheet." });
-  bothSides(s, "parking_lamp_socket", "steel", [27, 0, 0], at(from("Socket"), ink(C.steel, cyl([-2.1, 0, 0], [-1.15, 0, 0], 0.42, 0.42, 18), ring([-1.2, 0, 0], "x", 0.42, 0.6, 0.1, 18)), ink(C.bakelite, cyl([-2.2, 0, 0], [-2.05, 0, 0], 0.36, 0.36, 16)), ink(C.brass, ...[-0.15, 0.15].map((z) => cyl([-2.32, 0, z], [-2.15, 0, z], 0.07, 0.07, 8)))), { sourced: "The bulb goes in a socket behind the lens: shop manual supplement, p. 107. Drawn with two contacts because the bulb has two filaments.", need: "Photo of the back of a parking lamp, showing the socket and how its wires leave.", value: 2 });
+  const X: P3 = [1, 0, 0], at = (...g: Geo[]) => g.map((q) => move(q, PARKING)), fig = "Shop manual supplement, p. 107, fig. 6.", turned = (p: P2[], seg = 32) => lathe(p, [0, 0, 0], X, seg);
+  const step = (i: number): P2[] => { const r = 1.26 - i * 0.13, h = -0.62 + i * 0.11; return [[r, h], [r - 0.03, h + 0.08], [r - 0.09, h + 0.11]]; };
+  bothSides(s, "parking_lamp_lens", "glass", [36, 0, 0], at(ink(C.glass, turned([[1.62, -0.78], [1.62, -0.62], ...range(0, 8, 8).flatMap(step), [0.1, 0.36], [0, 0.38], [0, 0.26], [0.12, 0.22], [1.14, -0.7], [1.14, -0.78], [1.62, -0.78]], 40))), { sourced: `Stepped clear lens. ${fig}`, need: "Diameter of the parking lamp lens.", value: 3 });
+  bothSides(s, "parking_lamp_gasket", "rubber", [33, 0, 0], at(ink(C.rubber, turned(crisp([[1.25, -0.78], [1.25, -0.86], [1.65, -0.86], [1.65, -0.78], [1.25, -0.78]])))), { sourced: `Behind the lens. ${fig}`, need: "Outside diameter and thickness of the gasket.", value: 3 });
+  bothSides(s, "parking_lamp_retaining_ring", "enamel", [39, 0, 0], at(ink(C.black, turned(crisp([[1.36, -0.62], [1.68, -0.62], [1.7, -0.5], [1.64, -0.42], [1.44, -0.42], [1.36, -0.48], [1.36, -0.62]]), 40))), { sourced: `Ring that holds the lens in the housing with three screws. ${fig} Dark in photos of two 1954 Crestline Victorias.`, need: "Outside diameter and width of the ring, and its color.", value: 3 });
+  bothSides(s, "parking_lamp_retaining_screw", "steel", [42, 0, 0], at(ink(C.steel, ...[90, 210, 330].flatMap((a) => screw([-0.42, 1.53 * Math.sin(deg(a)), 1.53 * Math.cos(deg(a))], X, 0.1, 0.55)))), { sourced: `Three to a lamp, one at the top. ${fig}`, need: "Length and thread of one screw.", value: 3 });
+  bothSides(s, "parking_lamp_bulb", "glass", [30, 0, 0], at(ink(C.glass, turned([[0, -0.92], [0.3, -0.92], [0.36, -0.57], [0.22, -0.32], [0, -0.27]], 20)), ink(C.steel, cyl([-1.87, 0, 0], [-0.92, 0, 0], 0.29, 0.29, 16))), { sourced: "Two filaments and a bayonet base, one 1154 bulb: shop manual supplement, p. 107, and Ford's 1954 specification sheet." });
+  bothSides(s, "parking_lamp_socket", "steel", [27, 0, 0], at(ink(C.steel, turned([[0.31, -1.3], [0.42, -1.3], [0.42, -1.0], [0.31, -1.0]], 18), cyl([-2.47, 0, 0], [-1.52, 0, 0], 0.42, 0.42, 18), ring([-1.57, 0, 0], "x", 0.42, 0.6, 0.1, 18)), ink(C.bakelite, cyl([-2.57, 0, 0], [-2.42, 0, 0], 0.36, 0.36, 16)), ink(C.brass, ...[-0.15, 0.15].map((z) => cyl([-2.69, 0, z], [-2.52, 0, z], 0.07, 0.07, 8)))), { sourced: "The bulb goes in a socket behind the lens: shop manual supplement, p. 107. Drawn with two contacts because the bulb has two filaments.", need: "Photo of the back of a parking lamp, showing the socket and how its wires leave.", value: 2 });
 }
 
 export function electricalLamps() {

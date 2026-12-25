@@ -6,7 +6,7 @@ A model has compared some of these with the scanned page (`scan-checks.json` in 
 
 | Source | Still open | Model read the page and it matches |
 | --- | --- | --- |
-| Ford 7098-54 shop manual supplement | 11 | 1339 |
+| Ford 7098-54 shop manual supplement | 13 | 1338 |
 | Ford 1954 AMA specification sheet | 5 | 0 |
 | Fix Your Ford (Toboldt, 1962) | 0 | 50 |
 | From vendors or forums only | 106 | 0 |
@@ -31,6 +31,14 @@ Ford's own pages; check these first. Scan: research/sources/ (page index in rese
 - [ ] **Power brake booster rear body**: part number 2329. (part brake_booster_rear_body) _Scan is unclear: last two digits blurred: 2329 is the best reading._
 - [ ] **Power brake booster ring**: part number 22421. (part brake_booster_ring_22421) _Scan is unclear: digits partly blurred: 22421 is the best reading._
 - [ ] **Power brake booster ring**: part number 77196. (part brake_booster_ring_77196) _Scan is unclear: last digit blurred: 77196 or 77198._
+
+#### p.108 (scan PDF p.39)
+
+- [ ] **Radiator grille ornament ring**: no Ford number; check the part's notes. (part body_grille_ornament_ring)
+
+#### p.115 (scan PDF p.43)
+
+- [ ] **Assembly: Grille (1954)**: 8 parts grouped. (assembly asm_grille)
 
 #### p.151 (scan PDF p.48)
 
@@ -1043,7 +1051,6 @@ Ford's own pages; check these first. Scan: research/sources/ (page index in rese
 #### p.115 (scan PDF p.43)
 
 - [ ] **Assembly: Deck lid bumpers**: 2 parts grouped. (assembly asm_deck_lid_bumper)
-- [ ] **Assembly: Grille (1954)**: 7 parts grouped. (assembly asm_grille)
 - [ ] **Grille (1954): quantity of body\_grille\_bar\_to\_deflector\_bracket**: 2. (assembly asm_grille)
 - [ ] **Deck lid bumper (adjustable rubber)**: no Ford number; check the part's notes. (part body_deck_lid_bumper)
 - [ ] **Deck lid bumper locking nut**: no Ford number; check the part's notes. (part body_deck_lid_bumper_lock_nut)
