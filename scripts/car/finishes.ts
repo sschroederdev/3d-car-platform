@@ -25,7 +25,7 @@ export const PART_FINISH: Record<string, Rules> = {
   // Spring steel and hardened steel drawn in the dark tones of a casting, and bearing metal drawn in the tone of aluminum.
   engine_valve_springs_239: METAL, engine_breather_screen: METAL, engine_timing_chain: METAL, engine_main_bearings_239: METAL, engine_rod_bearings_239: METAL,
   brake_front_wheel_bearings: METAL, brake_front_anchor_pin: METAL, standin_rear_brake_hardware: METAL,
-  steering_worm_gear: METAL, steering_worm_bearing_race: METAL, standin_steering_sector: METAL,
+  steering_worm_gear: METAL, steering_worm_bearing_race: METAL, steering_sector_shaft: METAL,
   // Glazed porcelain.
   spark_plugs: { [C.white]: "plastic" },
   // Fiber spacers and gaskets between die-cast bodies.
@@ -33,16 +33,16 @@ export const PART_FINISH: Record<string, Rules> = {
   // What the washers are made of is not known, so they stay as they were.
   susp_ball_joint_washer_kit: { [C.gasket]: "rubber" },
   // What the strap pads are made of is not known either.
-  fuel_tank_straps: { [C.black]: "steel" },
+  fuel_tank_strap_pads: { [C.black]: "steel" },
   distributor: { 0x5d2a1a: "plastic" }, ign_switch: { 0x141416: "plastic" }, light_switch: { 0x141416: "plastic" },
   standin_body_cowl: { 0x151516: "chassis" },
   standin_body_plate: { 0xe9e6da: "enamel", 0x1b2a4a: "enamel" },
-  standin_cabin_speedometer: DIAL, standin_cabin_gauges: DIAL, standin_cabin_clock: DIAL,
+  speedometer_head: { ...DIAL, 0x17181a: "dial" }, speedometer_front_housing: DIAL, fuel_gauge: DIAL, temp_gauge: DIAL, charge_indicator_light: { 0x4a1012: "dial" }, oil_pressure_indicator_light: { 0x4a1012: "dial" }, standin_cabin_clock: DIAL,
   standin_cabin_radio: { ...DIAL, 0x141416: "plastic" }, standin_cabin_heater_control: { ...DIAL, 0x22262a: "dial", 0x141416: "plastic" },
   standin_cabin_speaker_grille: { 0x3a3833: "felt" },
   standin_cabin_parking_brake: { 0x141416: "plastic", [C.white]: "plastic" },
   standin_cabin_pedals: { 0x1b1b1d: "rubber" },
-  standin_cabin_dome_lamp: { 0xf3e3c0: "lens" },
+  dome_lamp: { 0xf3e3c0: "lens" },
   // Emblems have no entry on purpose: they stay exactly as they are (docs/decisions/0003-copyright.md).
 };
 

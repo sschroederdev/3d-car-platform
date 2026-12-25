@@ -67,8 +67,8 @@ export function explodeCar(nodes: string[], systemOf: Record<string, string>, ow
 /** Body panels and the cabin wrap everything. See-through mode fades them and lets taps reach the parts inside. */
 export const isBody = (node: string) => /^standin_(body|cabin)_/.test(node);
 
-/** What sits under the roof: the cabin, and the steering wheel with its column and horn ring. */
-export const inCabin = (node: string) => /^standin_(cabin|steering_(wheel|column)|horn_ring)/.test(node);
+/** What sits under the roof: the cabin, the steering wheel with its column and horn ring, and the instruments, lamps, radio and switches of the panel. */
+export const inCabin = (node: string) => /^(standin_(cabin|steering_(wheel|column)|horn_ring)|speedometer_|radio_|(fuel|temp)_gauge|gauge_mounting_screw|(charge|oil_pressure|high_beam)_indicator_light|turn_indicator_light_|instrument_panel_lights|(ignition|clock|courtesy)_light|(ign|light|dimmer)_switch)/.test(node);
 
 /** Node name without its suffixes: "brake_front_drum__rh" is the RH twin of "brake_front_drum", "coil__plastic" the plastic of "coil". */
 export const baseNode = (node: string) => node.split("__")[0];

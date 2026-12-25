@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { BELT_X, FAN_Y } from "./engine";
 import { ENGINE, XR } from "./layout";
 import { MUFFLER } from "./solidcraft/running-gear-parts";
+import { fuelLines } from "./fuel-lines";
 
 const onEngine = (p: P3): P3 => [p[0] + ENGINE[0], p[1] + ENGINE[1], p[2] + ENGINE[2]];
 
@@ -13,11 +14,12 @@ function fuelOnEngine() {
       solid("carburetor"),
       ink(C.steel, rod([-0.3, 0.75, 0], "z", 0.16, 5.2, 10), box([-0.3, 1.25, -2.55], [0.35, 1.5, 0.12], 0.04), cyl([-0.3, 1.9, -2.85], [-0.3, 1.9, -2.4], 0.17, 0.17, 10), box([-0.3, 0.75, 2.5], [0.5, 1.1, 0.12], 0.04),
         rod([-0.3, 5.0, 0], "z", 0.1, 3.0, 8), box([0.1, 4.8, -1.5], [1.1, 0.2, 0.1], 0.03), pipe([[-0.2, 1.1, 2.6], [0.4, 2.2, 2.5], [0.75, 3.7, 1.9], [0.75, 3.75, 1.5]], 0.07, 12, 6),
-        ...[[-0.3, 1.75], [-0.3, -1.75], [-1.95, 0]].map(([x, z]) => hex([x, 0.36, z], "y", 0.55, 0.3)),
         ...[[2.9, -1.0], [2.9, 1.0], [0.9, -1.55], [0.9, 1.65], [-1.2, -1.45], [-1.2, 1.45]].map(([x, z]) => lathe(crisp([[0.17, 0], [0.17, 0.1], [0, 0.14]]), [x, 3.23, z], "y", 10))),
       ink(C.brass, turn(rod([-0.3, 5.0, 0], "y", 1.07, 0.06, 24), "z", deg(70), [-0.3, 5.0, 0])),
       ink(C.copper, spring([-0.3, 2.0, -2.65], [1.4, 1.0, -2.65], 0.14, 0.03, 8, 8, 4)),
     ], { sourced: "Two barrels, Holley-Ford AA-1 with a manual choke, 1 1/4 in throttle bores. Outline read off a photo of the same type.", need: "Photos from the front, left and above, the height from base to air horn, and how many studs hold it.", value: 1 });
+    part("fuel", "carb_v8_mounting_nuts", "steel", [0, 12, 0], ink(C.steel, ...[[-0.3, 1.75], [-0.3, -1.75], [-1.95, 0]].flatMap(([x, z]) => [hex([x, 0.36, z], "y", 0.55, 0.3), cyl([x, 0.66, z], [x, 0.8, z], 0.13, 0.11, 8), ring([x, 0.31, z], "y", 0.15, 0.33, 0.05, 14)])),
+      { need: "How many hold-down nuts there are and where. The shop manual says only to tighten them evenly.", value: 3 });
     part("fuel", "fuel_air_cleaner", "enamel", [0, 27, 0], [
       ink(C.black, lathe([[1.36, 0], [1.4, 0.5], [3.9, 0.55], [4.35, 0.7], [4.5, 1.0], [4.5, 2.85], [4.68, 2.9], [4.68, 3.05], [4.5, 3.1], [4.5, 4.6], [4.35, 4.85], [3.8, 4.95], [3.75, 5.0], [3.75, 5.45], [3.95, 5.5], [4.05, 5.65], [3.9, 5.85], [2.7, 6.0], [2.5, 6.15], [0, 6.2]], [-0.3, 4.75, 0], "y", 48)),
       ink(C.steel, cyl([-0.3, 10.9, 0], [-0.3, 11.2, 0], 0.16, 0.16, 10), box([-0.3, 11.2, 0], [0.2, 0.35, 1.2], 0.08)),
@@ -28,10 +30,19 @@ function fuelOnEngine() {
     const z = -2.3, seat = 1.5;
     part("fuel", "fuel_pump_v8", "aluminum", [6, -4, -16], [
       solid("fuelPump"),
-      ink(C.steel, cyl([0, 0, 0], [0, 2.3, 3.0], 0.26, 0.2, 12), // the straight arm, up to the cam
-        pipe([[-1.2, 0.95, z], [-1.3, 2.0, z], [-1.15, 3.0, z], [0, 3.4, z], [1.15, 3.0, z], [1.3, 2.0, z], [1.2, 0.95, z]], 0.05, 30, 5), cyl([0, 2.95, z], [0, 3.35, z], 0.22, 0.22, 14), box([0, 3.45, z], [0.8, 0.25, 0.14], 0.06)),
+      ink(C.steel, cyl([0, 0, 0], [0, 2.3, 3.0], 0.26, 0.2, 12)), // the straight arm, up to the cam
     ], { sourced: "Mechanical, at the front left of the engine. The 1954 pump sits upside down, with its glass bowl on top and a straight arm.", need: "Photo of the pump from the left side, and whether it has the second (vacuum) chamber.", value: 1 });
-    part("fuel", "standin_fuel_pump_bowl", "glass", [6, 8, -16], ink(C.glass, lathe([[1.0, 0], [1.0, 0.75], [0.9, 1.1], [0.6, 1.38], [0.25, 1.48], [0, 1.5]], [0, seat, z], "y", 28)));
+    // Glass bowl on its gasket, held by the wire bail and its thumb screw.
+    part("fuel", "fuel_pump_v8_sediment_bowl", "glass", [6, 8, -16], [
+      ink(C.glass, lathe([[1.0, 0], [1.0, 0.75], [0.9, 1.1], [0.6, 1.38], [0.25, 1.48], [0, 1.5]], [0, seat, z], "y", 28)),
+      ink(C.gasket, ring([0, seat - 0.03, z], "y", 0.86, 1.04, 0.06, 28)),
+      ink(C.steel, pipe([[-1.2, 0.95, z], [-1.3, 2.0, z], [-1.15, 3.0, z], [0, 3.4, z], [1.15, 3.0, z], [1.3, 2.0, z], [1.2, 0.95, z]], 0.05, 30, 5), cyl([0, 2.95, z], [0, 3.35, z], 0.22, 0.22, 14), box([0, 3.45, z], [0.8, 0.25, 0.14], 0.06)),
+    ], { sourced: "Glass bowl on a gasket, held by a wire bail: shop manual supplement, p. 52 and p. 53.", need: "Diameter and height of the bowl.", value: 3 });
+    // Two screws through the pump flange into the front cover (p. 52), with the gasket behind the flange.
+    part("fuel", "fuel_pump_v8_mounting_bolts", "steel", [6, -2, -20], ink(C.steel, ...[-1.3, 1.3].flatMap((x) => [hex([x, 0, -0.32], [0, 0, -1], 0.5, 0.3), ring([x, 0, -0.33], "z", 0.17, 0.33, 0.04, 14)])),
+      { sourced: "Two, per the shop manual supplement, p. 52.", need: "Thread size and length.", value: 3 });
+    part("fuel", "fuel_pump_v8_mounting_gasket", "felt", [6, -2, -12], ink(C.gasket, slab([...arc(1.3, 0, 0.55, deg(-90), deg(90), 10), ...arc(-1.3, 0, 0.55, deg(90), deg(270), 10)], "z", 0, 0.04, { holes: [circle(1.3, 0, 0.17, 10), circle(-1.3, 0, 0.17, 10)] })),
+      { need: "Outline of the gasket.", value: 3 });
     part("fuel", "fuel_filter", "felt", [6, 5, -24], ink(0xd8c79c, slab(Array.from({ length: 40 }, (_, i): P2 => { const a = (i / 40) * Math.PI * 2, r = i % 2 ? 0.78 : 0.66; return [r * Math.cos(a), r * Math.sin(a) + z]; }), "y", seat + 0.03, 1.0, { holes: [circle(0, z, 0.32, 14)] })),
       { sourced: "Laminated paper, in the sediment bowl of the pump.", need: "Diameter and height of one element.", value: 3 });
   });
@@ -46,13 +57,17 @@ function tank() {
       const p: P2[] = [[-11.8, 1.0], [-11.75, -3.6], [-10.8, -6.4], [-9.4, -7.75], [9.4, -7.75], [10.8, -6.4], [11.75, -3.6], [11.8, 1.0]];
       return skin(p.map(([x, y]) => [[x, y, z - 0.75], [x, y, z + 0.75]]));
     };
-    part("fuel", "fuel_tank_straps", "steel", [0, -9, 0], [ink(C.steel, strap(-9.2), strap(9.2)), ink(C.black, ...[-9.2, 9.2].map((z) => box([0, -7.68, z], [12, 0.1, 1.9], 0.04))),
-      ink(C.steel, ...[-9.2, 9.2].flatMap((z) => [-11.8, 11.8].map((x) => cyl([x, 0.2, z], [x, 2.2, z], 0.19, 0.19, 8))))],
-    { sourced: "One pair, with pads and bolts.", need: "Width and spacing of the two straps.", value: 2 });
+    part("fuel", "fuel_tank_straps", "steel", [0, -9, 0], ink(C.steel, strap(-9.2), strap(9.2)), { sourced: "One pair.", need: "Width and spacing of the two straps.", value: 2 });
+    part("fuel", "fuel_tank_strap_pads", "steel", [0, -12, 0], ink(C.black, ...[-9.2, 9.2].map((z) => box([0, -7.68, z], [12, 0.1, 1.9], 0.04))), { sourced: "Sold with the straps.", need: "Pad material and where the pads sit: under the straps, on top of the tank, or both.", value: 3 });
+    // A bolt up through each strap end, with a nut above.
+    part("fuel", "fuel_tank_strap_bolts", "steel", [0, -6, 0], ink(C.steel, ...[-9.2, 9.2].flatMap((z) => [-11.8, 11.8].flatMap((x) => [cyl([x, 0.2, z], [x, 2.2, z], 0.19, 0.19, 8), hex([x, 1.3, z], "y", 0.5, 0.3), ring([x, 1.26, z], "y", 0.2, 0.36, 0.04, 14)]))),
+      { sourced: "Sold with the straps.", need: "Bolt size, and whether the front ends hook into the frame or bolt.", value: 3 });
     part("fuel", "fuel_sending_unit", "steel", [0, 12, 0], [
-      ink(C.steel, lathe(crisp([[0, 0], [1.62, 0], [1.62, 0.1], [0, 0.1]]), [1.2, 0.2, 0], "y", 26), ...circle(1.2, 0, 1.35, 5).map(([x, z]) => hex([x, 0.3, z], "y", 0.3, 0.12)), box([1.2, -1.7, 0], [0.5, 3.6, 0.12], 0.04), box([1.2, -2.8, 0.2], [1.1, 1.2, 0.5], 0.12)),
+      ink(C.steel, lathe(crisp([[0, 0], [1.62, 0], [1.62, 0.1], [0, 0.1]]), [1.2, 0.2, 0], "y", 26), box([1.2, -1.7, 0], [0.5, 3.6, 0.12], 0.04), box([1.2, -2.8, 0.2], [1.1, 1.2, 0.5], 0.12)),
       ink(C.brass, cyl([1.2, 0.3, 0], [1.2, 0.75, 0], 0.1, 0.1, 10), pipe([[1.2, -2.8, 0.5], [0, -3.0, 0.6], [-3, -3.7, 0.6], [-5.8, -4.2, 0.6]], 0.06, 16, 6)),
     ], { sourced: "Round, on top of the tank, 6 volt.", need: "Flange diameter and bolt circle.", value: 2 });
+    part("fuel", "fuel_sending_unit_screws", "steel", [0, 15, 0], ink(C.steel, ...circle(1.2, 0, 1.35, 5).map(([x, z]) => hex([x, 0.3, z], "y", 0.3, 0.12))), { sourced: "Sold with the sending unit.", need: "How many screws hold the sending unit, and their size.", value: 3 });
+    part("fuel", "fuel_sending_unit_gasket", "felt", [0, 13.5, 0], ink(C.gasket, ring([1.2, 0.16, 0], "y", 1.25, 1.62, 0.08, 26)), { sourced: "Sold with the sending unit.", value: 3 });
     part("fuel", "fuel_sending_unit_float", "steel", [-9, 9, 0], ink(C.brass, lathe([[0, 0], [0.6, 0.05], [0.7, 0.2], [0.7, 0.8], [0.6, 0.95], [0, 1]], [-5.8, -4.2, 0.1], "z", 20)), { need: "Diameter and length of the float.", value: 3 });
     const mouth: P3 = [-17.6, 5.0, 0], away: P3 = [-0.72, 0.69, 0];
     part("fuel", "fuel_filler_neck_grommet", "rubber", [-7, 7, 0], ink(C.rubber, lathe([[1.13, -0.35], [1.75, -0.4], [1.85, -0.15], [1.5, 0], [1.85, 0.15], [1.75, 0.4], [1.13, 0.35]], [-16.4, 3.85, 0], away, 28)), { need: "Hole size in the rear panel.", value: 3 });
@@ -126,7 +141,7 @@ function exhaust() {
 }
 
 export function fuelAndCooling() {
-  fuelOnEngine(); tank(); cooling(); exhaust();
+  fuelOnEngine(); tank(); fuelLines(); cooling(); exhaust();
   notModeled.fuel_pump_six = "Fits the 223 six. The model shows the V8, which has its own pump.";
   notModeled.cooling_water_pump_six = "Fits the 223 six. The model shows the V8, which has its own pump.";
 }

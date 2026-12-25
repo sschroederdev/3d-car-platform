@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 717 parts in the list, 147 have a shape in the 3D model and 570 do not. 50 of the shapes are built to at least one published size. 34 follow a published description, with an estimated size. 63 are estimated from the parts around them. No shape is exact in every detail.
+Of 741 parts in the list, 304 have a shape in the 3D model and 437 do not. 66 of the shapes are built to at least one published size. 166 follow a published description, with an estimated size. 72 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -25,6 +25,7 @@ Five sets of photos settle the most:
 | Air cleaner | Diameter and height, and whether the car has the dry or the oil bath type. |
 | Fuel pump, 239 V8 | Photo of the pump from the left side, and whether it has the second (vacuum) chamber. |
 | Gas tank | Where the filler neck leaves the tank, and how far the tank sits behind the axle. |
+| Fuel line, tank to fuel pump | Photos from underneath of the line along the left rail, where it leaves the tank and where it meets the pump, and the outside diameter of the tube. |
 | Radiator | Height, width and thickness of the core, and the distance from core to fan. |
 | Water pump, 239 V8 | Photo of the front of the engine with the fan off, and the distance between pump shaft and crankshaft. |
 | Transmission (not in the parts list) | Which transmission is in the car, and a photo of it from the left and from below. |
@@ -34,12 +35,17 @@ Five sets of photos settle the most:
 | Brake master cylinder | Photo of the cylinder on the firewall with a ruler beside it. |
 | Brake line kit, 6 pieces | Photos from underneath showing where each brake line runs. The routes shown are a guess. |
 | Frame (not in the parts list) | Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground. |
-| Steering box (not in the parts list) | Photo of the box on the frame from above. |
-| Drag link (not in the parts list) | Photo of the steering linkage from below. |
-| Starter relay | Photo of the right inner fender showing the relay and the regulator. |
-| Generator | Length and diameter of the body, and a photo of its bracket. |
-| Distributor | Photo from the passenger side with the air cleaner off. |
+| Steering gear housing | Photo of the box on the frame from above. |
+| Steering arm to idler arm rod (drag link) | Photo of the steering linkage from below. |
+| Starter relay | Photo of the right inner fender showing the relay and the marks at its terminals. |
+| Voltage regulator | Length, width and height of the cover, and a photo of the terminals with their marks. |
 | Headlamp switch | Photo of the instrument panel straight on. |
+| Generator | Length and diameter of the body, and a photo from behind showing where the ARM and FLD terminals are. |
+| Distributor | Photo from the passenger side with the air cleaner off, and the diameter of the cap. |
+| Horn, right | Length of the horn, width of the bell and of the round power unit, and a photo of the bracket and its bolts. |
+| Horn, left | Same as the right horn, and the number stamped on each horn: it tells the high pitch one from the low. |
+| Horn relay | Photo of the relay from the engine side with its size, and the letters stamped beside the three terminals. |
+| Parking lamp lead junction block | Photo of both blocks showing how many terminals each has, and which face of the right air deflector the block is on. |
 | Front fender (not in the parts list) | Height of the wheel opening above the ground, and its width at hub height. |
 | Roof (not in the parts list) | Photo straight from the side, taken from far away. |
 | Grille (not in the parts list) | Photo straight from the front, the height of the bar, and the outside diameter of the center ring. |
@@ -52,14 +58,25 @@ Five sets of photos settle the most:
 |---|---|
 | Cylinder block, 239 V8 | Block length front to rear, deck height (crank center to head surface) and photos of both sides with the accessories off. |
 | Cylinder heads, 239 V8 | Length and height of a head, and a photo of the exhaust side. |
+| Cylinder head gasket, 239 V8 | Photo of an old or new gasket lying flat, with a ruler next to it. |
 | Rocker arms and shafts, 239 V8 | Photo with a rocker cover off. |
+| Rocker shaft to cylinder head bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many supports a shaft has: a photo with a rocker cover off. |
 | Rocker arm cover gasket set, Y-block | Trace of an old gasket on paper. |
+| Exhaust manifold bolts, 239 V8 | Photo of each exhaust manifold: how many bolts, and where. Two to a port is an estimate, and sellers list 14 for the engine. |
+| Intake manifold bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are: photo from above with the air cleaner off. |
 | Crankcase breather screen, Y-block | Where it sits on this engine, and its diameter. |
+| Cylinder front cover bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are, and where: photo of the front of the engine from low down. |
+| Oil pan gasket, 239 V8 | Length and width of the pan's edge. |
+| Oil pan to cylinder block bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are: 20 is an estimate from the figure. Photo of the pan from below. |
+| Oil pan drain plug and gasket, 239 V8 | Where the plug sits in the pan, and its size. |
+| Oil pump inlet tube and O-ring seal, 239 V8 | Outside diameter of the tube. |
 | Spin-on oil filter adapter kit | Whether this car has the canister or a spin-on adapter, and its diameter. |
 | Oil filter, 239 V8 | Diameter and length of the oil filter can. |
 | Oil pressure sending unit | Photo showing where it screws in. |
+| Engine front support fasteners, V8 | Photo of one front mount from the side: how many bolts and nuts, and their sizes. |
 | Gas tank straps | Width and spacing of the two straps. |
 | Gas tank sending unit, 6 V | Flange diameter and bolt circle. |
+| Fuel line, fuel pump to carburetor, 239 V8 | Photo of the front left of the engine showing the line from the pump up to the carburetor. |
 | Thermostat housing, Y-block | Photo of the water outlet from the front and from the side. |
 | Temperature sender, 6 V | Photo showing where it screws in. |
 | Cooling fan, 239 V8 | Angles between the blades, and blade width. |
@@ -72,28 +89,40 @@ Five sets of photos settle the most:
 | Parking brake cable (not in the parts list) | Photo from below of the route of the parking brake cables. The route shown is a guess. |
 | Upper ball joint | Photo of the joint from below with a ruler, and the stud diameter. |
 | Lower ball joint | Photo of the joint with a ruler, and the stud diameter. |
+| Spindle arm | Length of the arm from the spindle to the tie rod hole, and how far it drops. |
 | Upper control arm shaft kit | Length of the shaft and the distance between its two bolts. |
 | Front shock absorber, tube type | Closed and open length, and tube diameter. |
 | Stabilizer bar frame bushing | Diameter of the stabilizer bar. |
 | Rear leaf spring (not in the parts list) | Distance from the front eye to the axle, and the thickness of one leaf. |
 | Rear shock (not in the parts list) | Closed and open length, and tube diameter. |
 | Steering box worm and shaft | Overall length of the shaft, and the angle of the column. |
+| Steering gear upper housing cap bolts | Ford calls this the upper housing cap, but the model puts the cap and its shims at the lower end of the worm. Photo of the box to say which end it is on. |
 | Steering column (not in the parts list) | Photo of the column from the driver's door. Black to match your car. The levers and the bowl still follow photos of two other 1954 Victorias. |
 | Steering wheel (not in the parts list) | Photo straight on, and the thickness of the rim. |
 | Horn ring (not in the parts list) | Photo straight on. Taken from photos of two 1954 Victorias: check the bell and the half ring on your car. |
-| Pitman arm (not in the parts list) | Length of the arm between centers. |
+| Steering arm (pitman arm) | Length of the arm between centers. |
 | Idler arm kit, manual steering | Length of the arm between centers. |
 | Outer tie rod end | Length from the center of the stud to the end of the thread. |
 | Tie rod adjusting sleeve | Length of the sleeve. |
 | Wheel front (not in the parts list) | Photo of a wheel with its cover off, from the front and from the back. |
 | Wheel rear (not in the parts list) | Photo of a wheel with its cover off, from the front and from the back. |
-| Voltage regulator | Length, width and height of the cover. |
-| Starter motor | Length and diameter of the body. |
-| Ignition coil | Photo showing where the coil is bolted. |
 | Ignition switch | Distance from the steering column to the key. |
 | Headlamp ring (not in the parts list) | Outside diameter and depth of the painted headlamp door. |
-| Right tail lamp | Outside diameter of the chrome band and how far the lens stands out. |
-| Left tail lamp | Outside diameter of the chrome band and how far the lens stands out. |
+| Right tail lamp | Outside diameter of the chrome band, how far the lens stands out, and a photo of the back of the lamp from inside the trunk. |
+| Left tail lamp | Outside diameter of the chrome band, how far the lens stands out, and a photo of the back of the lamp from inside the trunk. |
+| Tail and stop lamp lens | Diameter of the lens and height of its center. |
+| Generator mounting bracket, 239 V8 | Photo of the generator bracket from the front and from the right. |
+| Starter motor | Length and diameter of the body. |
+| Distributor cap, 239 V8 | Outside diameter and height of the cap, and where the socket marked 1 is. |
+| Distributor vacuum diaphragm assembly, 239 V8 | Diameter of the vacuum can and the way it points on the engine. |
+| Ignition coil | Photo showing where the coil is bolted. |
+| Spark plug wire brackets and rubber insulators, 239 V8 | Photo of the rear of the engine showing the plug wire brackets on both sides. |
+| Parking lamp socket | Photo of the back of a parking lamp, showing the socket and how its wires leave. |
+| Speedometer front housing | Width of the front housing over its two round ends. |
+| Speedometer assembly (mechanism and dial) | Width of the dial, and how far the hood stands above the panel. |
+| Radio receiver | Which radio is in the car (the label says 4SF, 4BF or 4MF), and its width, height and depth. |
+| Circuit breaker (main) | Photo of the breaker on the firewall with a ruler, and its ampere rating. |
+| Stop light switch | Photo of the master cylinder showing where the switch screws in. |
 | Door (not in the parts list) | Length of the door at the belt and at the sill. |
 | Quarter panel (not in the parts list) | Length from the door gap to the tail lamp, and height of the wheel opening. |
 | Hood (not in the parts list) | Length of the hood along the center, and its width at the back and at the nose. |
@@ -108,25 +137,62 @@ Five sets of photos settle the most:
 | Windshield seal, hardtop and convertible | Length around the windshield opening. |
 | Roof rail seal, hardtop | Length from the windshield post to the end of the quarter window. |
 | Rear seat (not in the parts list) | Width of the cushion, height of the seat back, and a photo of the covers for their color. |
-| Speedometer (not in the parts list) | Width of the dial, and how far the hood stands above the panel. |
 | Gauges (not in the parts list) | Width of the chrome frame around both gauges. |
+| Headlamp dimmer (beam control) switch | Photo of the toe board left of the pedals, to place the switch and see its terminals. |
 | Door trim (not in the parts list) | Height of the chrome strip and of the arm rest above the sill, and a photo of the door panel for its cloth and colors. |
+| Dome light | Photos of the lamps on the rear roof posts and of the middle of the headliner, and the diameter of a lamp. The shop manual supplement, p. 107, shows one oblong dome light with its own switch and does not say which bodies have it. |
 
 ## Small things, when a part is off the car anyway
 | Part | What would make it exact |
 |---|---|
+| Main bearing cap bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. Diameter and length of one bolt, only if the pan is ever off. |
+| Rear main bearing cap side seals, 239 V8 | Length and thickness of one new seal. |
 | Crankshaft, 239 V8 | Photo of the crank end on and from the side, only if the engine is ever apart. |
+| Connecting rod nuts, 239 V8 | Size of one nut, only if the pan is ever off. |
 | Connecting rod bearings, Y-block | Width of one old insert. |
 | Pistons, 239 V8 | Height of a piston and pin center to top, only if the engine is ever apart. |
+| Cylinder head bolts, 239 V8 | Photo of the row of bolts under the exhaust ports. |
 | Spark plugs | Photo of the side of the engine showing the angle of the plugs. |
 | Valve springs, 239 V8 | Outside diameter and wire thickness of one spring. |
+| Valve stem seals (O-rings), 239 V8 | Thickness of one ring. |
+| Rocker arm adjusting screw, 239 V8 | Diameter and length of one screw. |
+| Valve rocker arm adjusting nuts, 239 V8 | Size of one nut. |
+| Rocker arm cover studs, 239 V8 | Diameter and length of one stud. |
+| Rocker arm shaft end plugs, 239 V8 | Outside diameter of a rocker shaft. |
+| Rocker arm cover nuts, 239 V8 | Width of one nut across its flats. |
 | Valve tappets, 239 V8 | Length and foot diameter of one tappet. |
+| Valve push rod chamber cover and gasket, 239 V8 | Length and width of the cover, only if the manifold is ever off. |
+| Valve pushrod chamber cover bolts, 239 V8 | Size and number of the bolts. The figure shows one bolt and a place for a second. |
 | Camshaft sprocket | Tooth count. |
+| Fuel pump eccentric, 239 V8 | Diameter and throw of the eccentric, only if the front cover is ever off. |
+| Camshaft sprocket bolt, 239 V8 | Bolt size is estimated from Ford's torque figure. |
+| Camshaft thrust plate, 239 V8 | Photo of the front of the block with the sprockets off. |
+| Camshaft thrust plate screws, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are: two is an estimate. |
+| Camshaft thrust washer, 239 V8 | Thickness of the washer. |
+| Camshaft bearings, 239 V8 | Inside diameter and width of one bearing. |
+| Camshaft rear bearing bore plug, 239 V8 | Diameter of the plug. |
+| Crankshaft front oil slinger, 239 V8 | Diameter of the slinger. |
+| Cylinder front cover gasket, 239 V8 | Outline of the front cover. |
+| Damper (pulley) to crankshaft bolt, 239 V8 | Bolt size is estimated from Ford's torque figure. Width of its head across the flats. |
+| Oil pump to oil pan tube nut, 239 V8 | Which end of the tube the nut is on, and its width across the flats. |
+| Oil pump to cylinder block bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are: two is an estimate. |
+| Oil pump cover plate bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are: four is an estimate. |
+| Crankcase ventilation outlet cover bolt, 239 V8 | Size of the bolt. |
+| Carburetor hold down nuts and lockwashers, 239 V8 | How many hold-down nuts there are and where. The shop manual says only to tighten them evenly. |
+| Fuel pump glass sediment bowl, bail and gasket, 239 V8 | Diameter and height of the bowl. |
+| Fuel pump mounting bolts, 239 V8 | Thread size and length. |
+| Fuel pump mounting gasket, 239 V8 | Outline of the gasket. |
 | Fuel filter | Diameter and height of one element. |
+| Gas tank strap pads | Pad material and where the pads sit: under the straps, on top of the tank, or both. |
+| Gas tank strap bolts | Bolt size, and whether the front ends hook into the frame or bolt. |
+| Gas tank sending unit screws | How many screws hold the sending unit, and their size. |
 | Sending unit float | Diameter and length of the float. |
 | Gas filler neck grommet | Hole size in the rear panel. |
 | Gas cap | Diameter of the cap. |
+| Fuel line clips (not in the parts list) | How many clips hold the line to the frame, and where. |
+| Fuel line fittings (not in the parts list) | Thread size of the fittings at the tank, pump and carburetor. |
 | Thermostat | Flange diameter. |
+| Flywheel bolts, 239 V8 | Circle the bolts sit on. Six of them is an estimate. |
 | Bell housing (not in the parts list) | Photo of the clutch housing from below and from the left. |
 | Front hub | Overall length of the hub. |
 | Spindle to brake backing plate upper nuts | Thread size of the upper bolts. |
@@ -156,25 +222,76 @@ Five sets of photos settle the most:
 | Rear shackle (not in the parts list) | Photo of the shackle from the side, and its length between bolts. |
 | Rear u bolts (not in the parts list) | Thickness of the spring plate. |
 | Rear axle bumper (not in the parts list) | Photo of the rubber above the axle. |
+| Steering wheel nut | Thread size of the shaft. |
 | Steering box worm gear | Number stamped on the gear. |
 | Steering box worm bearing | Number stamped on the bearing. |
 | Steering box worm bearing race | Outside diameter. |
+| Steering gear to frame bolts | Thread size and length of the bolts. |
+| Steering gear housing cover bolts | How many bolts hold the cover, and their thread size. |
 | Upper steering tube bearing kit | Outside and inside diameter. |
 | Horn ring insulator | Diameter and thickness. |
 | Horn button / horn ring spring | Diameter and free length. |
+| Pitman arm nut | Thread size of the sector shaft. |
+| Pitman arm to idler arm rod nut | Thread size of the stud. |
 | Drag link seals, set of 4 | Outside diameter of one seal. |
+| Idler arm castellated nut and flat washer | Thread size at each end of the arm. |
+| Idler arm bracket to frame bolts | How many bolts hold the bracket, and their thread size. |
+| Tie rod end stud nuts | Thread size of the studs. |
+| Tie rod adjusting sleeve clamp bolts | Thread size of the clamp bolts. |
 | Tire front (not in the parts list) | Brand and tread of the tires on the car, and the width of the whitewall. |
 | Wheel cover front (not in the parts list) | Diameter of a cover, and how far its center stands out. |
 | Tire rear (not in the parts list) | Brand and tread of the tires on the car, and the width of the whitewall. |
 | Wheel cover rear (not in the parts list) | Diameter of a cover, and how far its center stands out. |
 | Battery | Distance from the battery to the radiator and to the fender. |
+| Battery tray (not in the parts list) | Photo of the battery tray and of what holds the battery down. |
 | Headlamp (not in the parts list) | How far the front of the lamp sits behind the edge of the headlamp door. |
+| Tail and stop lamp gasket | Outside diameter and thickness of the gasket. |
+| Tail and stop lamp retaining ring | Length of one arm, and the diameter of the hoop. |
+| Tail and stop lamp mounting screw | Length and thread of one screw. |
+| Generator pulley, 239 V8 | Width of the pulley and how far it stands out from the generator. |
+| Generator armature, 239 V8 | Length and diameter of the iron core and of the copper ring, if the generator is ever apart. |
+| Generator adjusting arm, 239 V8 | Length of the arm and of its slot. |
+| Generator mounting and adjusting arm bolts, 239 V8 | Thread and length of each bolt. |
+| Starter side mounting bolt | Thread and length of the bolt. |
+| Starter to engine block rubber seal | Photo or a trace of the seal. |
+| Starter drive, Bendix Folo-Thru | Photo of the drive with the starter out. |
+| Starter armature | Length and diameter of the core and the commutator, if the starter is ever apart. |
+| Starter field coil, left | Photo of the inside of the case, if the starter is ever apart. |
+| Starter brushes | How many brushes there are, and their width and thickness. |
+| Distributor pad (not in the parts list) | Photo of the rear of the engine with the distributor out, showing the pad it stands on. |
+| Distributor hold down clamp and bolt, 239 V8 | Photo of the clamp and its screw. |
+| Distributor rotor, 239 V8 | Length of the rotor. |
+| Distributor cam and upper shaft assembly, 239 V8 | Across the cam, flat to flat. |
+| Distributor shaft, 239 V8 | Length of the shaft and size of the tang. |
+| Distributor shaft bushing, 239 V8 | Length and outside diameter. |
+| Distributor drive gear, 239 V8 | Tooth count and outside diameter of the gear. |
+| Distributor shaft collar, 239 V8 | Diameter and height of the collar. |
+| Distributor breaker plate, 239 V8 | Photo straight down into the distributor with the cap and rotor off. |
+| Distributor point assembly, 239 V8 | Photo straight down into the distributor with the cap and rotor off. |
+| Distributor condenser, 239 V8 | Length and diameter of the condenser. |
+| Distributor oiler, 239 V8 | Photo of the distributor from the front. |
+| Distributor primary terminal, bushing, insulator, flat washer and nut, 239 V8 | Thread of the terminal. |
+| Ignition coil mounting bolts | How many bolts hold the coil, and their thread. |
+| Spark plug gaskets | Thickness of a new gasket. |
+| Parking lamp lens | Diameter of the parking lamp lens. |
+| Parking lamp gasket | Outside diameter and thickness of the gasket. |
+| Parking lamp retaining ring | Outside diameter and width of the ring. |
+| Parking lamp retaining screw | Length and thread of one screw. |
+| Speedometer upper housing | Photo of the back of the speedometer unit with a ruler. |
+| Astra-Dome retainer | How far the hood runs back along the top of the panel. |
+| Speedometer hold down (mounting) clamp | Photo from under the panel looking up at the back of the speedometer. |
+| Fuel gauge | Photo of the back of the gauges with a ruler. |
+| Temperature gauge | Photo of the back of the gauges with a ruler. |
+| Instrument panel lights | Photo from under the panel of the lamps near the lighter and the light switch. |
+| Courtesy light (under instrument panel) | Photo of the courtesy light under the panel. |
+| Radio receiver rear mounting bracket | Photo of the radio from under the panel. |
+| Radio speaker | Length and width of the speaker, or of the opening under the grille. |
+| Interior light fuse | Rating and length printed on the fuse. |
 | Trunk lid (not in the parts list) | Length of the lid over the curve, and its width at the widest point. |
 | Rear panel (not in the parts list) | Height of the lower edge of the trunk lid above the ground. |
 | Floor (not in the parts list) | Height of the floor above the ground at the front seat, and width and height of the tunnel there. |
 | Inner fender (not in the parts list) | Photo into the front wheel opening with the wheel off, to see the shape of the inner fender. |
 | Belt script (not in the parts list) | Length of the small Victoria script on the door belt and its distance from the door edge. |
-| Parking lamp lens (not in the parts list) | Diameter of the parking lamp lens. |
 | Plate (not in the parts list) | Photo of the plate bracket. |
 | Hood ornament (not in the parts list) | Length of the ornament and its distance from the front edge of the hood. |
 | Door handle (not in the parts list) | Distance from the handle to the rear edge of the door and to the belt molding. |
@@ -218,20 +335,38 @@ Five sets of photos settle the most:
 | Headliner (not in the parts list) | Photo of the headliner, for its color and the number of seams. |
 | Garnish (not in the parts list) | Photo of the trim around the windshield from inside. |
 | Rear post trim (not in the parts list) | Photo of the rear roof post from inside. |
-| Dome lamp (not in the parts list) | Diameter of the lamp on the rear roof post. |
 | Sun visors (not in the parts list) | Length and depth of a sun visor. |
 | Mirror (not in the parts list) | Width of the mirror, and how far it hangs below the header. |
 
 ## Parts without a shape
 | Part | Why |
 |---|---|
+| Valve chamber cover bolts, 239 V8 | Ford's table has a line for the valve chamber cover and one for the push rod chamber cover, with the same torque. This engine has one such cover that we know of, so its bolts are drawn once, as the push rod chamber cover bolts. |
 | Fuel pump, 223 six | Fits the 223 six. The model shows the V8, which has its own pump. |
 | Water pump, 223 six | Fits the 223 six. The model shows the V8, which has its own pump. |
 | Clutch disc, 223 six | Fits the 223 six. The model shows the V8, which has a 10 in disc. |
 | 1954 brake overhaul kit | A kit. The parts in it are shown one by one under their own names. |
+| Spindle arm to spindle nut | The spindle arm bolts also hold the brake carrier plate (p. 71), so these nuts are drawn as the brake backing plate nuts. |
 | Upper and lower control arm bushing kit | A kit. Its upper and lower bushings are shown one by one. |
 | Idler arm, power steering | Only for power steering. The model shows manual steering. |
 | Steering box rebuild kit | A kit. The bearings and races in the box are shown one by one. |
+| Generator pulley, bracket and armature, 223 six | Pulley, bracket and armature of the 223 six. This car has the 239 V8. |
+| Generator, Police Interceptor | The Police Interceptor's generator. This car has the standard one. |
+| Generator, 60 A, FAD-10002-A | A 60 amp alternative to the standard generator. The manual does not say which cars got it. |
+| Voltage regulator, special (8BA-10505-A) | An alternative to the standard regulator, for higher output. This car is taken to have the standard one. |
+| Distributor housing, 239 V8 | Shown as the distributor itself: the housing is the shape that carries that name. |
+| Distributor primary wire (internal), 239 V8 | A wire inside the distributor. Wires are added once the wiring diagram is entered. |
+| Distributor ground wire (internal), 239 V8 | A wire inside the distributor. Wires are added once the wiring diagram is entered. |
+| Spark plug and coil high tension wire set, 239 V8 | Wires. They are added once the wiring diagram is entered. The brackets that hold them are shown. |
+| Horn, high pitch (catalog numbers) | A catalog row for one of the two horns already shown. Which side has the high pitch is not known. |
+| Horn, low pitch (catalog numbers) | A catalog row for one of the two horns already shown. Which side has the low pitch is not known. |
+| Road light (each side) | An extra lamp. The manual gives its height, but no source says this car had it. |
+| License plate lamp | Ford's specification sheet names this lamp and its bulb, but not where it is or what it looks like. A photo of the rear license plate from close up would settle it. |
+| Speedometer unit (with Astra-Dome) | The whole unit. Its parts are shown one by one under their own names. |
+| Speedometer cable | A cable. Its route from the transmission to the speedometer is in none of the pages at hand. |
+| Power seat adjuster relay | Only with the optional power seat, which this model does not have. |
+| Power seat control switch | Only with the optional power seat, which this model does not have. |
+| Power seat circuit breaker | Only with the optional power seat, which this model does not have. |
 | Door and quarter anti-rattler kit, hardtop and convertible | A kit of small pads with no published contents. |
 | Interior trim screw kit, 1954 Victoria | A kit of screws. |
 | Grille bar and parking lamp housing assembly | Listed from the shop manual or the parts tables, with no published size yet. |
@@ -461,144 +596,6 @@ Five sets of photos settle the most:
 | Automatic Transmission Fluid, Type A | Listed from the shop manual or the parts tables, with no published size yet. |
 | Carburetor connecting link, Fordomatic six | Listed from the shop manual or the parts tables, with no published size yet. |
 | Fordomatic dipstick tube support bracket (V8) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Generator pulley, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Generator mounting bracket, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Generator armature, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Generator pulley, bracket and armature, 223 six | Listed from the shop manual or the parts tables, with no published size yet. |
-| Generator, Police Interceptor | Listed from the shop manual or the parts tables, with no published size yet. |
-| Generator, 60 A, FAD-10002-A | Listed from the shop manual or the parts tables, with no published size yet. |
-| Distributor shaft, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Distributor shaft bushing, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Distributor drive gear, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Distributor gear retaining pin, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Distributor shaft collar, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Distributor shaft collar pin, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Distributor breaker plate, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Breaker plate lock ring, 239 V8 distributor | Listed from the shop manual or the parts tables, with no published size yet. |
-| Vacuum advance rod hair pin retainer, 239 V8 distributor | Listed from the shop manual or the parts tables, with no published size yet. |
-| Distributor primary advance spring, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Distributor secondary advance spring, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Distributor primary wire (internal), 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Distributor ground wire (internal), 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Distributor hold down clamp and bolt, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Spark plug gaskets | Listed from the shop manual or the parts tables, with no published size yet. |
-| Spark plug and coil high tension wire set, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Spark plug wire brackets and rubber insulators, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Ignition coil mounting bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Distributor point assembly, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Point assembly hold down screws and lock washers, 239 V8 distributor | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Point primary terminal nut and lock washer, 239 V8 distributor | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Distributor condenser, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Distributor cam and upper shaft assembly, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Distributor rotor, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Distributor cap, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Distributor vacuum diaphragm assembly, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Distributor housing, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Distributor oiler, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Distributor primary terminal, bushing, insulator, flat washer and nut, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Starter to engine block rubber seal | Listed from the shop manual or the parts tables, with no published size yet. |
-| Starter side mounting bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Parking lamp retaining screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Parking lamp retaining ring | Listed from the shop manual or the parts tables, with no published size yet. |
-| Parking lamp lens | Listed from the shop manual or the parts tables, with no published size yet. |
-| Parking lamp gasket | Listed from the shop manual or the parts tables, with no published size yet. |
-| Parking lamp bulb | Listed from the shop manual or the parts tables, with no published size yet. |
-| Tail and stop lamp mounting screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Tail and stop lamp retaining ring | Listed from the shop manual or the parts tables, with no published size yet. |
-| Tail and stop lamp lens | Listed from the shop manual or the parts tables, with no published size yet. |
-| Tail and stop lamp gasket | Listed from the shop manual or the parts tables, with no published size yet. |
-| Tail and stop lamp bulb | Listed from the shop manual or the parts tables, with no published size yet. |
-| Dome light | Listed from the shop manual or the parts tables, with no published size yet. |
-| Horn, left | Listed from the shop manual or the parts tables, with no published size yet. |
-| Horn, right | Listed from the shop manual or the parts tables, with no published size yet. |
-| Horn relay | Listed from the shop manual or the parts tables, with no published size yet. |
-| Generator charge indicator light | Listed from the shop manual or the parts tables, with no published size yet. |
-| Oil pressure indicator light | Listed from the shop manual or the parts tables, with no published size yet. |
-| High beam indicator light | Listed from the shop manual or the parts tables, with no published size yet. |
-| Left turn indicator light | Listed from the shop manual or the parts tables, with no published size yet. |
-| Right turn indicator light | Listed from the shop manual or the parts tables, with no published size yet. |
-| Instrument panel lights | Listed from the shop manual or the parts tables, with no published size yet. |
-| Ignition light | Listed from the shop manual or the parts tables, with no published size yet. |
-| Clock light | Listed from the shop manual or the parts tables, with no published size yet. |
-| Courtesy light (under instrument panel) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Speedometer unit (with Astra-Dome) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Astra-Dome retainer | Listed from the shop manual or the parts tables, with no published size yet. |
-| Astra-Dome | Listed from the shop manual or the parts tables, with no published size yet. |
-| Speedometer mask | Listed from the shop manual or the parts tables, with no published size yet. |
-| Speedometer assembly (mechanism and dial) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Speedometer upper housing | Listed from the shop manual or the parts tables, with no published size yet. |
-| Speedometer front housing | Listed from the shop manual or the parts tables, with no published size yet. |
-| Speedometer lower housing | Listed from the shop manual or the parts tables, with no published size yet. |
-| Speedometer cardboard light shield | Listed from the shop manual or the parts tables, with no published size yet. |
-| Speedometer back plate | Listed from the shop manual or the parts tables, with no published size yet. |
-| Speedometer back plate screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Speedometer front housing retaining screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Speedometer lower housing mounting screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Astra-Dome retainer mounting nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Speedometer mechanism to upper housing mounting screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Speedometer unit mounting screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Speedometer hold down (mounting) clamp | Listed from the shop manual or the parts tables, with no published size yet. |
-| Speedometer to instrument panel gasket | Listed from the shop manual or the parts tables, with no published size yet. |
-| Speedometer cable | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fuel gauge | Listed from the shop manual or the parts tables, with no published size yet. |
-| Temperature gauge | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fuel and temperature gauge mounting screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Circuit breaker (main) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Interior light fuse | Listed from the shop manual or the parts tables, with no published size yet. |
-| Radio receiver | Listed from the shop manual or the parts tables, with no published size yet. |
-| Radio receiver to instrument panel hex nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Radio receiver rear mounting bracket | Listed from the shop manual or the parts tables, with no published size yet. |
-| Radio bottom cover screw (4SF) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Radio vibrator | Listed from the shop manual or the parts tables, with no published size yet. |
-| Radio speaker | Listed from the shop manual or the parts tables, with no published size yet. |
-| Radio speaker wing nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Parking lamp lead junction block | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power seat adjuster relay | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power seat control switch | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power seat circuit breaker | Listed from the shop manual or the parts tables, with no published size yet. |
-| Starter drive, Bendix Folo-Thru | Listed from the shop manual or the parts tables, with no published size yet. |
-| Starter brushes | Listed from the shop manual or the parts tables, with no published size yet. |
-| Starter armature | Listed from the shop manual or the parts tables, with no published size yet. |
-| Starter field coil, left | Listed from the shop manual or the parts tables, with no published size yet. |
-| Starter field coil, right | Listed from the shop manual or the parts tables, with no published size yet. |
-| Voltage regulator, special (8BA-10505-A) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Road light (each side) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Horn, high pitch (catalog numbers) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Horn, low pitch (catalog numbers) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Main bearing cap bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Cylinder head bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Oil pan to cylinder block bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Flywheel bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Exhaust manifold bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Intake manifold bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Oil pump to cylinder block bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Oil pump cover plate bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Cylinder front cover bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Valve chamber cover bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Camshaft sprocket bolt, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Damper (pulley) to crankshaft bolt, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Connecting rod nuts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Camshaft thrust plate screws, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Rocker shaft to cylinder head bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Valve rocker arm adjusting nuts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Rocker arm cover nuts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Oil pump to oil pan tube nut, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Crankcase ventilation outlet cover bolt, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Valve pushrod chamber cover bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Flywheel, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Cylinder head gasket, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Rocker arm adjusting screw, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Rocker arm shaft end plugs, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Valve stem seals (O-rings), 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Oil pump inlet tube and O-ring seal, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fuel pump eccentric, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Crankshaft front oil slinger, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Camshaft thrust washer, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Camshaft bearings, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Camshaft rear bearing bore plug, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Valve push rod chamber cover and gasket, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Rear main bearing cap side seals, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Engine front support fasteners, V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Oil pump intermediate shaft, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Exhaust gas control (heat riser) valve, V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Spark control valve, 239 V8 carburetor | Listed from the shop manual or the parts tables, with no published size yet. |
@@ -634,9 +631,7 @@ Five sets of photos settle the most:
 | Carburetor throttle body screws and lockwashers, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Carburetor air horn screws and lockwashers, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Carburetor spacer, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor hold down nuts and lockwashers, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Combination fuel pump and vacuum booster, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fuel pump glass sediment bowl, bail and gasket, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Fuel pump cover, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Fuel pump body, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Fuel pump inlet and outlet valves, gasket and plate, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
@@ -648,8 +643,6 @@ Five sets of photos settle the most:
 | Fuel pump rocker arm pin, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Fuel pump link and rocker arm bushing, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Fuel pump cover screws, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Fuel pump mounting gasket, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fuel pump mounting bolts, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Vacuum booster diaphragm, 239 V8 combination pump | Listed from the shop manual or the parts tables, with no published size yet. |
 | Vacuum booster (vacuum pump) cover, 239 V8 combination pump | Listed from the shop manual or the parts tables, with no published size yet. |
 | Vacuum booster spring and spring seat, 239 V8 combination pump | Listed from the shop manual or the parts tables, with no published size yet. |
@@ -658,16 +651,8 @@ Five sets of photos settle the most:
 | Combination pump links and link spacer, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Vacuum booster cover screws, 239 V8 combination pump | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Carburetor, Police Interceptor V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Steering wheel nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Pitman arm nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Steering gear to frame bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Steering gear upper housing cap bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Steering gear housing cover bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |
+| Steering linkage cotter pins | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Steering column to instrument panel bracket bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Pitman arm to idler arm rod nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Tie rod end stud nuts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Tie rod adjusting sleeve clamp bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Idler arm bracket to frame bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Power steering pump support to cylinder head bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Power steering pump support to water pump housing bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Power steering pump adjusting bracket to support bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
@@ -767,7 +752,6 @@ Five sets of photos settle the most:
 | Lower ball joint cover | Listed from the shop manual or the parts tables, with no published size yet. |
 | Lower ball joint seal | Listed from the shop manual or the parts tables, with no published size yet. |
 | Lower ball joint seal retainer | Listed from the shop manual or the parts tables, with no published size yet. |
-| Spindle arm | Listed from the shop manual or the parts tables, with no published size yet. |
 | Front shock absorber lower mounting plate | Listed from the shop manual or the parts tables, with no published size yet. |
 | Shock mounting bolt, basic 3057 | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Bushing, basic 3048 | Listed from the shop manual or the parts tables, with no published size yet. |
@@ -784,7 +768,6 @@ Five sets of photos settle the most:
 | Upper ball joint assembly to arm nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Upper arm rubber bumper nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Upper arm inner shaft to frame nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Spindle arm to spindle nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Stabilizer bar frame bracket | Listed from the shop manual or the parts tables, with no published size yet. |
 | Stabilizer bar reinforcing plate | Listed from the shop manual or the parts tables, with no published size yet. |
 | Stabilizer bar to frame bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |

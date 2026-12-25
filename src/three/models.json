@@ -6,7 +6,8 @@
     "nodes": [
       "engine_block_239",
       "engine_block_239__iron",
-      "engine_block_239__steel",
+      "engine_main_bearing_cap_bolt_239",
+      "engine_rear_main_side_seals_239",
       "engine_crankshaft_239",
       "engine_crankshaft_239__iron",
       "engine_main_bearings_239",
@@ -14,6 +15,8 @@
       "engine_connecting_rods_239__iron",
       "engine_connecting_rods_239__rh",
       "engine_connecting_rods_239__iron__rh",
+      "engine_rod_nut_239",
+      "engine_rod_nut_239__rh",
       "engine_rod_bearings_239",
       "engine_rod_bearings_239__rh",
       "engine_piston_pins_239",
@@ -23,9 +26,11 @@
       "engine_piston_rings_239",
       "engine_piston_rings_239__rh",
       "engine_heads_239",
-      "engine_heads_239__steel",
       "engine_heads_239__rh",
-      "engine_heads_239__steel__rh",
+      "engine_head_bolt_239",
+      "engine_head_bolt_239__rh",
+      "engine_head_gasket_239",
+      "engine_head_gasket_239__rh",
       "spark_plugs",
       "spark_plugs__plastic",
       "spark_plugs__rh",
@@ -36,20 +41,32 @@
       "engine_valves_exhaust_239__rh",
       "engine_valve_springs_239",
       "engine_valve_springs_239__rh",
+      "engine_valve_stem_seals_239",
+      "engine_valve_stem_seals_239__rh",
       "engine_rocker_arms_239",
       "engine_rocker_arms_239__iron",
       "engine_rocker_arms_239__rh",
       "engine_rocker_arms_239__iron__rh",
+      "engine_rocker_adjusting_screw_239",
+      "engine_rocker_adjusting_screw_239__rh",
+      "engine_rocker_adjusting_nut_239",
+      "engine_rocker_adjusting_nut_239__rh",
+      "engine_rocker_shaft_bolt_239",
+      "engine_rocker_shaft_bolt_239__rh",
+      "engine_rocker_cover_stud_239",
+      "engine_rocker_cover_stud_239__rh",
+      "engine_rocker_shaft_plugs_239",
+      "engine_rocker_shaft_plugs_239__rh",
       "engine_rocker_cover_gaskets",
       "engine_rocker_cover_gaskets__rh",
       "engine_rocker_covers_239",
-      "engine_rocker_covers_239__steel",
       "engine_rocker_covers_239__rh",
-      "engine_rocker_covers_239__steel__rh",
+      "engine_rocker_cover_nut_239",
+      "engine_rocker_cover_nut_239__rh",
       "standin_exhaust_manifold",
-      "standin_exhaust_manifold__steel",
       "standin_exhaust_manifold__rh",
-      "standin_exhaust_manifold__steel__rh",
+      "engine_exhaust_manifold_bolt_239",
+      "engine_exhaust_manifold_bolt_239__rh",
       "engine_cam_239",
       "engine_cam_239__iron",
       "engine_tappets_239",
@@ -57,53 +74,85 @@
       "engine_tappets_239__rh",
       "standin_pushrods__rh",
       "engine_intake_manifold_239",
-      "engine_intake_manifold_239__steel",
+      "engine_intake_manifold_bolt_239",
+      "engine_intake_manifold_bolt_239__rh",
+      "engine_push_rod_chamber_cover_239",
+      "engine_push_rod_chamber_cover_239__felt",
+      "engine_pushrod_cover_bolt_239",
       "engine_breather_screen",
       "standin_oil_filler_cap",
       "engine_cam_sprocket",
-      "engine_cam_sprocket__iron",
       "engine_cam_sprocket__enamel",
       "standin_crank_sprocket",
       "engine_timing_chain",
+      "engine_fuel_pump_eccentric_239",
+      "engine_cam_sprocket_bolt_239",
+      "engine_cam_thrust_plate_239",
+      "engine_cam_thrust_plate_screw_239",
+      "engine_cam_thrust_washer_239",
+      "engine_cam_bearings_239",
+      "engine_cam_rear_plug_239",
+      "engine_crank_oil_slinger_239",
       "standin_timing_cover",
-      "standin_timing_cover__steel",
+      "engine_front_cover_gasket_239",
+      "engine_front_cover_bolt_239",
       "engine_crank_pulley_239",
-      "engine_crank_pulley_239__steel",
+      "engine_crank_pulley_bolt_239",
       "cooling_fan_belt_v8",
       "standin_oil_pan",
-      "standin_oil_pan__steel",
+      "engine_oil_pan_gasket_239",
+      "engine_oil_pan_bolt_239",
+      "engine_oil_pan_drain_plug_239",
       "engine_oil_pump_239",
       "engine_oil_pump_239__steel",
+      "engine_oil_pump_inlet_tube_239",
+      "engine_oil_pump_inlet_tube_239__rubber",
+      "engine_oil_pump_tube_nut_239",
+      "engine_oil_pump_bolt_239",
+      "engine_oil_pump_cover_bolt_239",
       "engine_oil_filter_adapter",
       "engine_oil_filter_adapter__steel",
       "engine_oil_filter_239",
       "engine_oil_filter_239__steel",
       "standin_road_draft_tube",
-      "standin_road_draft_tube__steel",
+      "engine_breather_cover_bolt_239",
       "engine_oil_pressure_sender",
       "engine_oil_pressure_sender__enamel",
       "engine_mount_front_v8",
       "engine_mount_front_v8__rubber",
-      "engine_mount_front_v8__steel",
       "engine_mount_front_v8__rh",
       "engine_mount_front_v8__rubber__rh",
-      "engine_mount_front_v8__steel__rh",
+      "engine_mount_front_fasteners_v8",
+      "engine_mount_front_fasteners_v8__rh",
       "carburetor",
       "carburetor__iron",
       "carburetor__felt",
       "carburetor__steel",
+      "carb_v8_mounting_nuts",
       "fuel_air_cleaner",
       "fuel_pump_v8",
       "fuel_pump_v8__felt",
       "fuel_pump_v8__steel",
-      "standin_fuel_pump_bowl",
+      "fuel_pump_v8_sediment_bowl",
+      "fuel_pump_v8_sediment_bowl__felt",
+      "fuel_pump_v8_sediment_bowl__steel",
+      "fuel_pump_v8_mounting_bolts",
+      "fuel_pump_v8_mounting_gasket",
       "fuel_filter",
       "fuel_tank",
       "fuel_tank_straps",
+      "fuel_tank_strap_pads",
+      "fuel_tank_strap_bolts",
       "fuel_sending_unit",
+      "fuel_sending_unit_screws",
+      "fuel_sending_unit_gasket",
       "fuel_sending_unit_float",
       "fuel_filler_neck_grommet",
       "fuel_cap",
+      "fuel_line_tank_to_pump",
+      "fuel_line_pump_to_carburetor",
+      "standin_fuel_line_clips",
+      "standin_fuel_line_fittings",
       "cooling_radiator",
       "cooling_radiator__enamel",
       "cooling_upper_hose",
@@ -128,7 +177,7 @@
       "engine_muffler__iron",
       "standin_flywheel",
       "standin_flywheel__iron",
-      "standin_flywheel__enamel",
+      "engine_flywheel_bolt_239",
       "clutch_disc_v8",
       "clutch_disc_v8__lining",
       "clutch_disc_v8__iron",
@@ -241,7 +290,6 @@
       "standin_parking_brake_cable__steel",
       "brake_master_cylinder",
       "brake_master_cylinder__steel",
-      "brake_master_cylinder__plastic",
       "brake_line_kit",
       "standin_brake_hose_rear",
       "standin_brake_hose_rear__steel",
@@ -267,6 +315,8 @@
       "susp_lower_ball_joint__rubber",
       "susp_ball_joint_washer_kit__rh",
       "susp_ball_joint_washer_kit",
+      "susp_spindle_arm__rh",
+      "susp_spindle_arm",
       "standin_spindle__rh",
       "standin_spindle__steel__rh",
       "standin_spindle",
@@ -332,35 +382,47 @@
       "standin_rear_axle_bumper__rh",
       "standin_rear_axle_bumper",
       "steering_worm_shaft",
+      "steering_wheel_nut",
       "steering_worm_gear",
       "steering_worm_bearing",
       "steering_worm_bearing_race",
-      "standin_steering_sector",
-      "standin_steering_box",
-      "standin_steering_box__steel",
+      "steering_sector_shaft",
+      "steering_gear_housing",
+      "steering_gear_housing__steel",
+      "steering_gear_to_frame_bolt",
+      "steering_housing_cap_bolt",
+      "steering_housing_cover_bolt",
       "standin_steering_column",
       "steering_upper_tube_bearing_kit",
       "standin_steering_wheel",
       "standin_horn_ring",
       "steering_horn_ring_insulator",
       "steering_horn_ring_spring",
-      "standin_pitman_arm",
-      "standin_pitman_arm__steel",
-      "standin_drag_link",
+      "steering_pitman_arm",
+      "steering_pitman_arm__steel",
+      "steering_pitman_arm_nut",
+      "steering_pitman_to_idler_rod_nut",
+      "steering_arm_to_idler_rod",
       "steering_drag_link_seals",
       "steering_idler_arm_kit",
       "steering_idler_arm_kit__steel",
       "steering_idler_arm_kit__rubber",
+      "steering_idler_arm_nut",
+      "steering_idler_bracket_bolt",
       "steering_tie_rod_end__rh",
       "steering_tie_rod_end__rubber__rh",
       "steering_tie_rod_end",
       "steering_tie_rod_end__rubber",
+      "steering_tie_rod_end_nut__rh",
+      "steering_tie_rod_end_nut",
       "steering_tie_rod_sleeve__rh",
       "steering_tie_rod_sleeve",
-      "standin_tie_rod_inner__rh",
-      "standin_tie_rod_inner__rubber__rh",
-      "standin_tie_rod_inner",
-      "standin_tie_rod_inner__rubber",
+      "steering_sleeve_clamp_bolt__rh",
+      "steering_sleeve_clamp_bolt",
+      "steering_spindle_connecting_rod__rh",
+      "steering_spindle_connecting_rod__rubber__rh",
+      "steering_spindle_connecting_rod",
+      "steering_spindle_connecting_rod__rubber",
       "standin_tire_front__rh",
       "standin_tire_front",
       "standin_wheel_front__rh",
@@ -386,21 +448,6 @@
       "regulator",
       "regulator__plastic",
       "regulator__steel",
-      "generator",
-      "generator__steel",
-      "generator__iron",
-      "standin_generator_bracket",
-      "starter",
-      "starter__iron",
-      "starter__steel",
-      "starter__aluminum",
-      "distributor",
-      "distributor__iron",
-      "distributor__steel",
-      "distributor__aluminum",
-      "coil",
-      "coil__plastic",
-      "coil__steel",
       "ign_switch",
       "ign_switch__aluminum",
       "ign_switch__plastic",
@@ -418,12 +465,167 @@
       "standin_headlamp_ring",
       "tail_r",
       "tail_r__rubber",
-      "tail_r__steel",
       "tail_l",
       "tail_l__rubber",
-      "tail_l__steel",
+      "tail_lamp_bulb__rh",
+      "tail_lamp_bulb__steel__rh",
+      "tail_lamp_bulb",
+      "tail_lamp_bulb__steel",
+      "tail_lamp_gasket__rh",
+      "tail_lamp_gasket",
+      "tail_lamp_lens__rh",
+      "tail_lamp_lens",
+      "tail_lamp_retaining_ring__rh",
+      "tail_lamp_retaining_ring",
+      "tail_lamp_mounting_screw__rh",
+      "tail_lamp_mounting_screw",
       "standin_tail_lamp_trim__rh",
       "standin_tail_lamp_trim",
+      "generator",
+      "generator__steel",
+      "generator_pulley_v8",
+      "generator_armature_v8",
+      "generator_armature_v8__iron",
+      "generator_bracket_v8",
+      "generator_adjusting_arm",
+      "generator_mounting_bolts",
+      "starter",
+      "starter__iron",
+      "starter__steel",
+      "starter_side_mounting_bolt",
+      "starter_seal",
+      "starter_drive",
+      "starter_drive__aluminum",
+      "starter_drive__iron",
+      "starter_armature",
+      "starter_armature__iron",
+      "starter_field_coil_lh",
+      "starter_field_coil_lh__iron",
+      "starter_field_coil_rh",
+      "starter_field_coil_rh__iron",
+      "starter_brushes",
+      "starter_brushes__iron",
+      "standin_distributor_pad",
+      "dist_v8_hold_down_clamp_bolt",
+      "distributor",
+      "distributor__steel",
+      "dist_v8_cap",
+      "dist_v8_rotor",
+      "dist_v8_cam_upper_shaft",
+      "dist_v8_shaft",
+      "dist_v8_bushing",
+      "dist_v8_gear",
+      "dist_v8_gear_pin",
+      "dist_v8_collar",
+      "dist_v8_collar_pin",
+      "dist_v8_breaker_plate",
+      "dist_v8_breaker_plate_lock_ring",
+      "dist_v8_primary_spring",
+      "dist_v8_secondary_spring",
+      "dist_v8_point_assembly",
+      "dist_v8_point_assembly__plastic",
+      "dist_v8_point_screws",
+      "dist_v8_point_screws__iron",
+      "dist_v8_primary_terminal_nut",
+      "dist_v8_condenser",
+      "dist_v8_vacuum_diaphragm",
+      "dist_v8_vacuum_diaphragm__steel",
+      "dist_v8_hairpin_retainer",
+      "dist_v8_oiler",
+      "dist_v8_primary_terminal",
+      "dist_v8_primary_terminal__plastic",
+      "coil",
+      "coil__plastic",
+      "coil__steel",
+      "ign_coil_mounting_bolts",
+      "ign_spark_plug_gaskets",
+      "ign_spark_plug_gaskets__rh",
+      "ign_wire_brackets_v8",
+      "ign_wire_brackets_v8__rubber",
+      "ign_wire_brackets_v8__rh",
+      "ign_wire_brackets_v8__rubber__rh",
+      "horn_rh",
+      "horn_rh__steel",
+      "horn_lh",
+      "horn_lh__steel",
+      "horn_relay",
+      "horn_relay__plastic",
+      "parking_lamp_junction_block",
+      "parking_lamp_junction_block__steel",
+      "parking_lamp_junction_block__rh",
+      "parking_lamp_junction_block__steel__rh",
+      "parking_lamp_lens__rh",
+      "parking_lamp_lens",
+      "parking_lamp_gasket__rh",
+      "parking_lamp_gasket",
+      "parking_lamp_retaining_ring__rh",
+      "parking_lamp_retaining_ring",
+      "parking_lamp_retaining_screw__rh",
+      "parking_lamp_retaining_screw",
+      "parking_lamp_bulb__rh",
+      "parking_lamp_bulb__steel__rh",
+      "parking_lamp_bulb",
+      "parking_lamp_bulb__steel",
+      "parking_lamp_socket__rh",
+      "parking_lamp_socket__plastic__rh",
+      "parking_lamp_socket",
+      "parking_lamp_socket__plastic",
+      "speedometer_front_housing",
+      "speedometer_front_housing__dial",
+      "speedometer_head",
+      "speedometer_head__aluminum",
+      "speedometer_head_screw",
+      "speedometer_head_screw__iron",
+      "speedometer_upper_housing",
+      "speedometer_lower_housing",
+      "speedometer_lower_housing_screw",
+      "speedometer_lower_housing_screw__iron",
+      "speedometer_back_plate",
+      "speedometer_back_plate_screw",
+      "speedometer_back_plate_screw__iron",
+      "speedometer_light_shield",
+      "speedometer_front_housing_screw",
+      "speedometer_front_housing_screw__iron",
+      "speedometer_astra_dome",
+      "speedometer_mask",
+      "speedometer_astra_dome_retainer",
+      "speedometer_astra_dome_retainer__steel",
+      "speedometer_dome_retainer_nut",
+      "speedometer_hold_down_clamp",
+      "speedometer_mounting_screw",
+      "speedometer_panel_gasket",
+      "turn_indicator_light_rh",
+      "high_beam_indicator_light",
+      "turn_indicator_light_lh",
+      "fuel_gauge",
+      "fuel_gauge__dial",
+      "fuel_gauge__aluminum",
+      "temp_gauge",
+      "temp_gauge__dial",
+      "temp_gauge__aluminum",
+      "gauge_mounting_screw",
+      "gauge_mounting_screw__iron",
+      "charge_indicator_light",
+      "charge_indicator_light__dial",
+      "oil_pressure_indicator_light",
+      "oil_pressure_indicator_light__dial",
+      "instrument_panel_lights",
+      "ignition_light",
+      "clock_light",
+      "courtesy_light",
+      "radio_receiver",
+      "radio_receiver_mounting_nut",
+      "radio_receiver_mounting_bracket",
+      "radio_bottom_cover_screw",
+      "radio_vibrator",
+      "radio_speaker",
+      "radio_speaker__enamel",
+      "radio_speaker_wing_nut",
+      "circuit_breaker",
+      "circuit_breaker__steel",
+      "interior_light_fuse",
+      "stop_light_switch",
+      "stop_light_switch__steel",
       "standin_body_front_fender__rh",
       "standin_body_front_fender",
       "standin_body_door__rh",
@@ -468,8 +670,6 @@
       "standin_body_belt_script__rh",
       "standin_body_glass_trim",
       "standin_body_grille",
-      "standin_parking_lamp_lens__rh",
-      "standin_parking_lamp_lens",
       "standin_body_front_bumper",
       "standin_body_rear_bumper",
       "standin_body_plate",
@@ -537,11 +737,8 @@
       "standin_cabin_instrument_panel",
       "standin_cabin_panel_trim",
       "standin_cabin_panel_trim__chrome",
-      "standin_cabin_speedometer",
-      "standin_cabin_speedometer__dial",
-      "standin_cabin_speedometer_lens",
       "standin_cabin_gauges",
-      "standin_cabin_gauges__dial",
+      "standin_cabin_gauges__aluminum",
       "standin_cabin_panel_knobs",
       "standin_cabin_panel_knobs__chrome",
       "standin_cabin_radio",
@@ -549,6 +746,7 @@
       "standin_cabin_radio__plastic",
       "standin_cabin_clock",
       "standin_cabin_clock__dial",
+      "standin_cabin_clock__aluminum",
       "standin_cabin_glove_box",
       "standin_cabin_ash_tray",
       "standin_cabin_heater_control",
@@ -563,7 +761,7 @@
       "standin_cabin_pedals__chrome",
       "standin_cabin_pedals__rubber",
       "standin_cabin_pedals__steel",
-      "standin_cabin_dimmer_switch",
+      "dimmer_switch",
       "standin_cabin_carpet",
       "standin_cabin_firewall_pad",
       "standin_cabin_floor_mats",
@@ -595,8 +793,8 @@
       "standin_cabin_garnish",
       "standin_cabin_rear_post_trim__rh",
       "standin_cabin_rear_post_trim",
-      "standin_cabin_dome_lamp",
-      "standin_cabin_dome_lamp__lens",
+      "dome_lamp",
+      "dome_lamp__lens",
       "standin_cabin_sun_visors",
       "standin_cabin_sun_visors__chrome",
       "standin_cabin_mirror"
@@ -606,6 +804,15 @@
         "sourced": "3.50 in bores, 4.38 in bore spacing, 90 degree V and five 2.498 in main bearings follow published figures.",
         "need": "Block length front to rear, deck height (crank center to head surface) and photos of both sides with the accessories off.",
         "value": 2
+      },
+      "engine_main_bearing_cap_bolt_239": {
+        "sourced": "Five main bearings, with a bolt on each side of every cap.",
+        "need": "Bolt size is estimated from Ford's torque figure. Diameter and length of one bolt, only if the pan is ever off.",
+        "value": 3
+      },
+      "engine_rear_main_side_seals_239": {
+        "need": "Length and thickness of one new seal.",
+        "value": 3
       },
       "engine_crankshaft_239": {
         "sourced": "Stroke 3.10 in, 2.498 in main journals and 2.188 in crankpins, five main bearings.",
@@ -617,6 +824,11 @@
       },
       "engine_connecting_rods_239": {
         "sourced": "6.322 in between centers."
+      },
+      "engine_rod_nut_239": {
+        "sourced": "Two bolts to each of the eight rods. The 3/8 in size comes from a parts seller's nut set for these engines.",
+        "need": "Size of one nut, only if the pan is ever off.",
+        "value": 3
       },
       "engine_rod_bearings_239": {
         "sourced": "Inside diameter fits the 2.188 in crankpin.",
@@ -639,6 +851,16 @@
         "need": "Length and height of a head, and a photo of the exhaust side.",
         "value": 2
       },
+      "engine_head_bolt_239": {
+        "sourced": "7/16-14, ten to a head: five 4.06 in long under the rocker cover and five 2.13 in long below the exhaust ports, as listed for engines up to 1955.",
+        "need": "Photo of the row of bolts under the exhaust ports.",
+        "value": 3
+      },
+      "engine_head_gasket_239": {
+        "sourced": "One to a head, clamped by ten bolts, with a hole for each 3.50 in bore.",
+        "need": "Photo of an old or new gasket lying flat, with a ruler next to it.",
+        "value": 2
+      },
       "spark_plugs": {
         "sourced": "Champion H-10, 14 mm thread. Low on the head below the exhaust ports, as in the shop manual supplement, p. 5.",
         "need": "Photo of the side of the engine showing the angle of the plugs.",
@@ -655,10 +877,40 @@
         "need": "Outside diameter and wire thickness of one spring.",
         "value": 3
       },
+      "engine_valve_stem_seals_239": {
+        "sourced": "An O ring on each of the 16 valve stems, under the spring retainer.",
+        "need": "Thickness of one ring.",
+        "value": 3
+      },
       "engine_rocker_arms_239": {
         "sourced": "Arms on shafts with a 1.43 to 1 ratio.",
         "need": "Photo with a rocker cover off.",
         "value": 2
+      },
+      "engine_rocker_adjusting_screw_239": {
+        "sourced": "One in the push rod end of each of the 16 arms.",
+        "need": "Diameter and length of one screw.",
+        "value": 3
+      },
+      "engine_rocker_adjusting_nut_239": {
+        "sourced": "One on each adjusting screw.",
+        "need": "Size of one nut.",
+        "value": 3
+      },
+      "engine_rocker_shaft_bolt_239": {
+        "sourced": "Bolts through the shaft supports, and a nut on the stud where one takes a bolt's place: Fix Your Ford, Fig. A-2.",
+        "need": "Bolt size is estimated from Ford's torque figure. How many supports a shaft has: a photo with a rocker cover off.",
+        "value": 2
+      },
+      "engine_rocker_cover_stud_239": {
+        "sourced": "Two to a cover, up from the rocker shaft supports.",
+        "need": "Diameter and length of one stud.",
+        "value": 3
+      },
+      "engine_rocker_shaft_plugs_239": {
+        "sourced": "A cup plug in each end of both shafts.",
+        "need": "Outside diameter of a rocker shaft.",
+        "value": 3
       },
       "engine_rocker_cover_gaskets": {
         "need": "Trace of an old gasket on paper.",
@@ -669,8 +921,18 @@
         "need": "Length, width and height of a rocker cover.",
         "value": 1
       },
+      "engine_rocker_cover_nut_239": {
+        "sourced": "Two cap nuts with flat washers on each cover: Fix Your Ford, Fig. A-2.",
+        "need": "Width of one nut across its flats.",
+        "value": 3
+      },
       "standin_exhaust_manifold": {
         "sourced": "The left manifold empties at the front, the right one at the rear, right under the rocker covers: shop manual supplement, p. 5."
+      },
+      "engine_exhaust_manifold_bolt_239": {
+        "sourced": "3/8-16, 1 in long, as sold for the stock manifolds.",
+        "need": "Photo of each exhaust manifold: how many bolts, and where. Two to a port is an estimate, and sellers list 14 for the engine.",
+        "value": 2
       },
       "engine_cam_239": {
         "sourced": "0.331 in valve lift and the valve timing set the lobes. Its height follows from the 56-link chain."
@@ -683,6 +945,21 @@
         "sourced": "One two-barrel carburetor and intake ports stacked one above the other, as published.",
         "need": "Photo from above with the air cleaner off.",
         "value": 1
+      },
+      "engine_intake_manifold_bolt_239": {
+        "sourced": "Through the manifold flanges into the inner face of each head.",
+        "need": "Bolt size is estimated from Ford's torque figure. How many there are: photo from above with the air cleaner off.",
+        "value": 2
+      },
+      "engine_push_rod_chamber_cover_239": {
+        "sourced": "Over the tappets, under the intake manifold, with the oil filler pipe at its front end: Fix Your Ford, Fig. A-1.",
+        "need": "Length and width of the cover, only if the manifold is ever off.",
+        "value": 3
+      },
+      "engine_pushrod_cover_bolt_239": {
+        "sourced": "Bolts with flat washers down through the top of the cover: Fix Your Ford, Fig. A-1.",
+        "need": "Size and number of the bolts. The figure shows one bolt and a place for a second.",
+        "value": 3
       },
       "engine_breather_screen": {
         "need": "Where it sits on this engine, and its diameter.",
@@ -699,18 +976,103 @@
       "engine_timing_chain": {
         "sourced": "56 links, 0.375 in pitch, 1.00 in wide."
       },
+      "engine_fuel_pump_eccentric_239": {
+        "sourced": "Ahead of the sprocket on the camshaft: Fix Your Ford, p. 15.",
+        "need": "Diameter and throw of the eccentric, only if the front cover is ever off.",
+        "value": 3
+      },
+      "engine_cam_sprocket_bolt_239": {
+        "sourced": "One bolt with a washer holds the eccentric and the sprocket.",
+        "need": "Bolt size is estimated from Ford's torque figure.",
+        "value": 3
+      },
+      "engine_cam_thrust_plate_239": {
+        "sourced": "Screwed to the front of the block behind the sprocket. Ford's torque table lists its screws.",
+        "need": "Photo of the front of the block with the sprockets off.",
+        "value": 3
+      },
+      "engine_cam_thrust_plate_screw_239": {
+        "need": "Bolt size is estimated from Ford's torque figure. How many there are: two is an estimate.",
+        "value": 3
+      },
+      "engine_cam_thrust_washer_239": {
+        "sourced": "At the front end of the camshaft, with its chamfer to the rear against the journal: Fix Your Ford, p. 16.",
+        "need": "Thickness of the washer.",
+        "value": 3
+      },
+      "engine_cam_bearings_239": {
+        "sourced": "Five, one to each camshaft journal: Fix Your Ford, Fig. A-6.",
+        "need": "Inside diameter and width of one bearing.",
+        "value": 3
+      },
+      "engine_cam_rear_plug_239": {
+        "sourced": "Closes the camshaft bore behind the rear bearing: Fix Your Ford, p. 17.",
+        "need": "Diameter of the plug.",
+        "value": 3
+      },
+      "engine_crank_oil_slinger_239": {
+        "sourced": "On the crankshaft ahead of the sprocket, behind the front cover: Fix Your Ford, p. 15.",
+        "need": "Diameter of the slinger.",
+        "value": 3
+      },
+      "engine_front_cover_gasket_239": {
+        "sourced": "Between the front cover and the block: Fix Your Ford, Fig. A-1.",
+        "need": "Outline of the front cover.",
+        "value": 3
+      },
+      "engine_front_cover_bolt_239": {
+        "need": "Bolt size is estimated from Ford's torque figure. How many there are, and where: photo of the front of the engine from low down.",
+        "value": 2
+      },
       "engine_crank_pulley_239": {
         "sourced": "Six timing marks on this pulley: a wide one at top dead center, then 2, 4, 6, 8 and 10 degrees before it. Sized so the fan turns at 0.97 of crank speed.",
         "need": "Outside diameter of the crank, fan and generator pulleys.",
         "value": 1
       },
+      "engine_crank_pulley_bolt_239": {
+        "sourced": "One bolt into the end of the crankshaft.",
+        "need": "Bolt size is estimated from Ford's torque figure. Width of its head across the flats.",
+        "value": 3
+      },
       "cooling_fan_belt_v8": {
         "sourced": "44.0 in around the outside, 0.38 in wide, 38 degree V."
+      },
+      "engine_oil_pan_gasket_239": {
+        "sourced": "One piece around the edge of the pan: Fix Your Ford, Fig. A-1.",
+        "need": "Length and width of the pan's edge.",
+        "value": 2
+      },
+      "engine_oil_pan_bolt_239": {
+        "sourced": "Bolts with lock washers all around the edge: Fix Your Ford, Fig. A-1.",
+        "need": "Bolt size is estimated from Ford's torque figure. How many there are: 20 is an estimate from the figure. Photo of the pan from below.",
+        "value": 2
+      },
+      "engine_oil_pan_drain_plug_239": {
+        "sourced": "Threaded plug with a gasket under its head: Fix Your Ford, Fig. A-1.",
+        "need": "Where the plug sits in the pan, and its size.",
+        "value": 2
       },
       "engine_oil_pump_239": {
         "sourced": "Outside the block at the left rear, drawing oil through a tube into the side of the front sump: shop manual supplement, p. 5.",
         "need": "Photo of the lower left side of the engine with the pump and filter in view.",
         "value": 1
+      },
+      "engine_oil_pump_inlet_tube_239": {
+        "sourced": "From the pump forward into the side of the pan, sealed at the pump by an O ring: shop manual supplement, p. 5, and Fix Your Ford, p. 14.",
+        "need": "Outside diameter of the tube.",
+        "value": 2
+      },
+      "engine_oil_pump_tube_nut_239": {
+        "need": "Which end of the tube the nut is on, and its width across the flats.",
+        "value": 3
+      },
+      "engine_oil_pump_bolt_239": {
+        "need": "Bolt size is estimated from Ford's torque figure. How many there are: two is an estimate.",
+        "value": 3
+      },
+      "engine_oil_pump_cover_bolt_239": {
+        "need": "Bolt size is estimated from Ford's torque figure. How many there are: four is an estimate.",
+        "value": 3
       },
       "engine_oil_filter_adapter": {
         "need": "Whether this car has the canister or a spin-on adapter, and its diameter.",
@@ -724,6 +1086,11 @@
       "standin_road_draft_tube": {
         "sourced": "Crankcase ventilation outlet low on the left side, with the tube straight down: shop manual supplement, p. 5."
       },
+      "engine_breather_cover_bolt_239": {
+        "sourced": "One bolt through the cover at the top of the draft tube: shop manual supplement, p. 5 and 155.",
+        "need": "Size of the bolt.",
+        "value": 3
+      },
       "engine_oil_pressure_sender": {
         "need": "Photo showing where it screws in.",
         "value": 2
@@ -733,10 +1100,19 @@
         "need": "Distance from the front crossmember to the crank pulley, and the size of the rubber.",
         "value": 1
       },
+      "engine_mount_front_fasteners_v8": {
+        "sourced": "Bolts to the engine and nuts to the frame, all with lock washers: Fix Your Ford, p. 17.",
+        "need": "Photo of one front mount from the side: how many bolts and nuts, and their sizes.",
+        "value": 2
+      },
       "carburetor": {
         "sourced": "Two barrels, Holley-Ford AA-1 with a manual choke, 1 1/4 in throttle bores. Outline read off a photo of the same type.",
         "need": "Photos from the front, left and above, the height from base to air horn, and how many studs hold it.",
         "value": 1
+      },
+      "carb_v8_mounting_nuts": {
+        "need": "How many hold-down nuts there are and where. The shop manual says only to tighten them evenly.",
+        "value": 3
       },
       "fuel_air_cleaner": {
         "sourced": "Dry type, as standard. Tall can with a smaller lid, read off the engine picture in the shop manual supplement, p. 5.",
@@ -747,6 +1123,20 @@
         "sourced": "Mechanical, at the front left of the engine. The 1954 pump sits upside down, with its glass bowl on top and a straight arm.",
         "need": "Photo of the pump from the left side, and whether it has the second (vacuum) chamber.",
         "value": 1
+      },
+      "fuel_pump_v8_sediment_bowl": {
+        "sourced": "Glass bowl on a gasket, held by a wire bail: shop manual supplement, p. 52 and p. 53.",
+        "need": "Diameter and height of the bowl.",
+        "value": 3
+      },
+      "fuel_pump_v8_mounting_bolts": {
+        "sourced": "Two, per the shop manual supplement, p. 52.",
+        "need": "Thread size and length.",
+        "value": 3
+      },
+      "fuel_pump_v8_mounting_gasket": {
+        "need": "Outline of the gasket.",
+        "value": 3
       },
       "fuel_filter": {
         "sourced": "Laminated paper, in the sediment bowl of the pump.",
@@ -759,14 +1149,33 @@
         "value": 1
       },
       "fuel_tank_straps": {
-        "sourced": "One pair, with pads and bolts.",
+        "sourced": "One pair.",
         "need": "Width and spacing of the two straps.",
         "value": 2
+      },
+      "fuel_tank_strap_pads": {
+        "sourced": "Sold with the straps.",
+        "need": "Pad material and where the pads sit: under the straps, on top of the tank, or both.",
+        "value": 3
+      },
+      "fuel_tank_strap_bolts": {
+        "sourced": "Sold with the straps.",
+        "need": "Bolt size, and whether the front ends hook into the frame or bolt.",
+        "value": 3
       },
       "fuel_sending_unit": {
         "sourced": "Round, on top of the tank, 6 volt.",
         "need": "Flange diameter and bolt circle.",
         "value": 2
+      },
+      "fuel_sending_unit_screws": {
+        "sourced": "Sold with the sending unit.",
+        "need": "How many screws hold the sending unit, and their size.",
+        "value": 3
+      },
+      "fuel_sending_unit_gasket": {
+        "sourced": "Sold with the sending unit.",
+        "value": 3
       },
       "fuel_sending_unit_float": {
         "need": "Diameter and length of the float.",
@@ -778,6 +1187,24 @@
       },
       "fuel_cap": {
         "need": "Diameter of the cap.",
+        "value": 3
+      },
+      "fuel_line_tank_to_pump": {
+        "sourced": "One piece, from the tank to the pump, as Classic Tube sells it for the 1954 Crestline (FDF1005-OE).",
+        "need": "Photos from underneath of the line along the left rail, where it leaves the tank and where it meets the pump, and the outside diameter of the tube.",
+        "value": 1
+      },
+      "fuel_line_pump_to_carburetor": {
+        "sourced": "Steel line from the pump outlet to the carburetor inlet, as Classic Tube sells it for the 1954 239 V8 with the two-barrel (FDC1005-OE).",
+        "need": "Photo of the front left of the engine showing the line from the pump up to the carburetor.",
+        "value": 2
+      },
+      "standin_fuel_line_clips": {
+        "need": "How many clips hold the line to the frame, and where.",
+        "value": 3
+      },
+      "standin_fuel_line_fittings": {
+        "need": "Thread size of the fittings at the tank, pump and carburetor.",
         "value": 3
       },
       "cooling_radiator": {
@@ -826,6 +1253,11 @@
       },
       "standin_flywheel": {
         "sourced": "146 teeth with a 3/8 in face."
+      },
+      "engine_flywheel_bolt_239": {
+        "sourced": "7/16-20, 1 in long, as sold for the flywheels of these engines.",
+        "need": "Circle the bolts sit on. Six of them is an estimate.",
+        "value": 3
       },
       "clutch_disc_v8": {
         "sourced": "10 in outside, 6.75 in inside, two facings 0.125 in thick, 10 splines."
@@ -973,7 +1405,7 @@
         "value": 2
       },
       "brake_master_cylinder": {
-        "sourced": "1.00 in bore, stop lamp switch on the cylinder.",
+        "sourced": "1.00 in bore, stop light switch on the cylinder.",
         "need": "Photo of the cylinder on the firewall with a ruler beside it.",
         "value": 1
       },
@@ -1012,8 +1444,13 @@
         "need": "Outside and inside diameter of the washers.",
         "value": 3
       },
+      "susp_spindle_arm": {
+        "sourced": "Bolted to the spindle by the same bolts that hold the brake carrier plate, with the outer tie rod end in its rear end: shop manual supplement, p. 67 and 71.",
+        "need": "Length of the arm from the spindle to the tie rod hole, and how far it drops.",
+        "value": 2
+      },
       "standin_spindle": {
-        "sourced": "Spindle 1.25 in at the inner bearing and 0.75 in at the outer one, leaning 7 degrees 7 minutes. The steering arm is a separate part bolted on."
+        "sourced": "Spindle 1.25 in at the inner bearing and 0.75 in at the outer one, leaning 7 degrees 7 minutes. The spindle arm is a separate part bolted on."
       },
       "susp_upper_arm_shaft_kit": {
         "need": "Length of the shaft and the distance between its two bolts.",
@@ -1087,6 +1524,11 @@
         "need": "Overall length of the shaft, and the angle of the column.",
         "value": 2
       },
+      "steering_wheel_nut": {
+        "sourced": "Holds the wheel on the top of the shaft, 40-60 lb-ft: shop manual supplement, p. 152.",
+        "need": "Thread size of the shaft.",
+        "value": 3
+      },
       "steering_worm_gear": {
         "sourced": "Made for a two-tooth roller, 20.1 to 1.",
         "need": "Number stamped on the gear.",
@@ -1101,13 +1543,28 @@
         "need": "Outside diameter.",
         "value": 3
       },
-      "standin_steering_sector": {
+      "steering_sector_shaft": {
         "sourced": "Two-tooth roller on needle bearings, on a shaft up to 1.1245 in thick that turns in needle bearings: shop manual supplement, p. 152."
       },
-      "standin_steering_box": {
+      "steering_gear_housing": {
         "sourced": "Worm and two-tooth roller, 20.1 to 1. Upper, center and lower bolts to the frame: shop manual supplement.",
         "need": "Photo of the box on the frame from above.",
         "value": 1
+      },
+      "steering_gear_to_frame_bolt": {
+        "sourced": "Upper, center and lower bolts through the box foot into the left rail, 28-43 lb-ft: shop manual supplement, p. 152.",
+        "need": "Thread size and length of the bolts.",
+        "value": 3
+      },
+      "steering_housing_cap_bolt": {
+        "sourced": "Four bolts, 12-15 lb-ft: shop manual supplement, p. 152.",
+        "need": "Ford calls this the upper housing cap, but the model puts the cap and its shims at the lower end of the worm. Photo of the box to say which end it is on.",
+        "value": 2
+      },
+      "steering_housing_cover_bolt": {
+        "sourced": "Bolts of the cover over the sector, 12-15 lb-ft: shop manual supplement, p. 152.",
+        "need": "How many bolts hold the cover, and their thread size.",
+        "value": 3
       },
       "standin_steering_column": {
         "sourced": "Column shift.",
@@ -1135,13 +1592,23 @@
         "need": "Diameter and free length.",
         "value": 3
       },
-      "standin_pitman_arm": {
-        "sourced": "On splines at the lower end of the sector shaft, pointing forward: shop manual supplement, p. 74.",
+      "steering_pitman_arm": {
+        "sourced": "On splines at the lower end of the sector shaft, pointing forward. Ford calls it the steering arm: shop manual supplement, p. 74.",
         "need": "Length of the arm between centers.",
         "value": 2
       },
-      "standin_drag_link": {
-        "sourced": "Rod from the steering arm to the idler arm, its ends bent up, with the tie rods bolted to it near the middle: shop manual supplement, p. 74 and p. 97, where it carries power steering.",
+      "steering_pitman_arm_nut": {
+        "sourced": "Holds the arm on the sector shaft, 110-150 lb-ft: shop manual supplement, p. 152.",
+        "need": "Thread size of the sector shaft.",
+        "value": 3
+      },
+      "steering_pitman_to_idler_rod_nut": {
+        "sourced": "Castellated nut on the stud at the end of the steering arm, 50-60 lb-ft, with a cotter pin: shop manual supplement, p. 152.",
+        "need": "Thread size of the stud.",
+        "value": 3
+      },
+      "steering_arm_to_idler_rod": {
+        "sourced": "Rod from the steering arm to the idler arm, its ends bent up, with the spindle connecting rods bolted to it near the middle: shop manual supplement, p. 74 and p. 97, where it carries power steering.",
         "need": "Photo of the steering linkage from below.",
         "value": 1
       },
@@ -1154,17 +1621,37 @@
         "need": "Length of the arm between centers.",
         "value": 2
       },
+      "steering_idler_arm_nut": {
+        "sourced": "A flat washer and a castellated nut on each end of the idler arm, tightened with the wheels straight ahead, then new cotter pins: shop manual supplement, p. 97. 85-100 lb-ft on a manual steering car: p. 152.",
+        "need": "Thread size at each end of the arm.",
+        "value": 3
+      },
+      "steering_idler_bracket_bolt": {
+        "sourced": "Bracket to the right rail, 28-43 lb-ft: shop manual supplement, p. 152.",
+        "need": "How many bolts hold the bracket, and their thread size.",
+        "value": 3
+      },
       "steering_tie_rod_end": {
         "need": "Length from the center of the stud to the end of the thread.",
         "value": 2
+      },
+      "steering_tie_rod_end_nut": {
+        "sourced": "Stud nuts at both ends of each tie rod, 45-55 lb-ft: shop manual supplement, p. 152. Cotter pins as on p. 97.",
+        "need": "Thread size of the studs.",
+        "value": 3
       },
       "steering_tie_rod_sleeve": {
         "sourced": "Turns on both threads, with a clamp at each end: shop manual supplement, p. 74.",
         "need": "Length of the sleeve.",
         "value": 2
       },
-      "standin_tie_rod_inner": {
-        "sourced": "Bent near its inner joint, which sits ahead of the cross rod: shop manual supplement, p. 97."
+      "steering_sleeve_clamp_bolt": {
+        "sourced": "A bolt and nut through each of the two clamps on a sleeve, 12-20 lb-ft: shop manual supplement, p. 152.",
+        "need": "Thread size of the clamp bolts.",
+        "value": 3
+      },
+      "steering_spindle_connecting_rod": {
+        "sourced": "Ford calls the tie rods spindle connecting rods. Bent near its inner joint, which sits ahead of the cross rod: shop manual supplement, p. 97."
       },
       "standin_tire_front": {
         "sourced": "6.70-15 tire at the radius that gives 753 turns per mile, which is also the 13.4 in static loaded radius Ford gives for a Victoria with automatic (shop manual supplement, p. 151; 13.10 in with 6.70-15 tires). Front wheels set to the middle of Ford's alignment: 3/4 degree camber, 3/32 in toe-in (p. 72, p. 151). Whitewall as wide as on a photo of a 1954 Victoria.",
@@ -1197,45 +1684,29 @@
         "value": 3
       },
       "battery": {
-        "sourced": "Group 2 case, 10 3/8 x 7 1/8 x 9 3/8 in, at the right front of the engine bay.",
+        "sourced": "Group 2 case, 10 3/8 x 7 1/8 x 9 3/8 in, at the right front of the engine bay. Posts at opposite corners, the grounded one (positive, the thicker) at the front and inboard, the one to the starter relay at the rear: shop manual supplement, p. 106, figure 3.",
         "need": "Distance from the battery to the radiator and to the fender.",
+        "value": 3
+      },
+      "standin_battery_tray": {
+        "need": "Photo of the battery tray and of what holds the battery down.",
         "value": 3
       },
       "standin_heater_blower": {
         "sourced": "Behind the battery on the right, read off a photo of a 1954 Victoria. The size is estimated."
       },
       "starter_relay": {
-        "sourced": "6 volt solenoid switch.",
-        "need": "Photo of the right inner fender showing the relay and the regulator.",
+        "sourced": "Behind the battery and a little below it on the right, can upright: shop manual supplement, p. 106, figure 3. Its size is estimated.",
+        "need": "Photo of the right inner fender showing the relay and the marks at its terminals.",
         "value": 1
       },
       "regulator": {
-        "sourced": "Three coils.",
-        "need": "Length, width and height of the cover.",
-        "value": 2
-      },
-      "generator": {
-        "sourced": "The 44.0 in belt and the pulley ratio set where it sits: it turns at twice crank speed.",
-        "need": "Length and diameter of the body, and a photo of its bracket.",
+        "sourced": "Low on the engine side of the left air deflector, below the horn relay: shop manual supplement, p. 106, figure 3, and p. 108, figure 13. The wires meet it along its lower edge. Three coils. Its size and the order of its terminals are not published.",
+        "need": "Length, width and height of the cover, and a photo of the terminals with their marks.",
         "value": 1
-      },
-      "starter": {
-        "sourced": "Nine-tooth pinion in mesh with the 146-tooth flywheel: shop manual supplement, p. 158. At the right rear, as pictured on p. 5.",
-        "need": "Length and diameter of the body.",
-        "value": 2
-      },
-      "distributor": {
-        "sourced": "Ford Loadomatic, vacuum advance only, with a fourteen-tooth gear and points for a V8. Outline follows the shop manual supplement, p. 5 and 41.",
-        "need": "Photo from the passenger side with the air cleaner off.",
-        "value": 1
-      },
-      "coil": {
-        "sourced": "Lies across the rear of the intake manifold: shop manual supplement, p. 5.",
-        "need": "Photo showing where the coil is bolted.",
-        "value": 2
       },
       "ign_switch": {
-        "sourced": "At the lower left of the instrument panel. Four positions.",
+        "sourced": "At the lower left of the instrument panel. Four positions, and four terminals in a cross on the back: shop manual supplement, p. 110.",
         "need": "Distance from the steering column to the key.",
         "value": 2
       },
@@ -1254,13 +1725,422 @@
         "value": 2
       },
       "tail_r": {
-        "sourced": "One 1154 bulb for tail, stop and turn.",
-        "need": "Outside diameter of the chrome band and how far the lens stands out.",
+        "sourced": "One 1154 bulb for tail, stop and turn. The bulb has two filaments, so the socket is drawn with two contacts.",
+        "need": "Outside diameter of the chrome band, how far the lens stands out, and a photo of the back of the lamp from inside the trunk.",
         "value": 2
       },
       "tail_l": {
-        "sourced": "One 1154 bulb for tail, stop and turn.",
-        "need": "Outside diameter of the chrome band and how far the lens stands out.",
+        "sourced": "One 1154 bulb for tail, stop and turn. The bulb has two filaments, so the socket is drawn with two contacts.",
+        "need": "Outside diameter of the chrome band, how far the lens stands out, and a photo of the back of the lamp from inside the trunk.",
+        "value": 2
+      },
+      "tail_lamp_bulb": {
+        "sourced": "Two filaments and a bayonet base: shop manual supplement, p. 107. Number 1154: Ford's 1954 specification sheet."
+      },
+      "tail_lamp_gasket": {
+        "sourced": "Flat ring between the lens and the housing. Shop manual supplement, p. 107, fig. 7.",
+        "need": "Outside diameter and thickness of the gasket.",
+        "value": 3
+      },
+      "tail_lamp_lens": {
+        "sourced": "Red lens with a raised center. Shop manual supplement, p. 107, fig. 7.",
+        "need": "Diameter of the lens and height of its center.",
+        "value": 2
+      },
+      "tail_lamp_retaining_ring": {
+        "sourced": "Hoop around the center of the lens with three arms, a screw at the end of each. Shop manual supplement, p. 107, fig. 7.",
+        "need": "Length of one arm, and the diameter of the hoop.",
+        "value": 3
+      },
+      "tail_lamp_mounting_screw": {
+        "sourced": "Three to a lamp, one through each arm of the retaining ring. Shop manual supplement, p. 107, fig. 7.",
+        "need": "Length and thread of one screw.",
+        "value": 3
+      },
+      "generator": {
+        "sourced": "The 44.0 in belt and the pulley ratio set where it sits: it turns at twice crank speed. Hung by the upper outer corner of its end plates, as in the shop manual supplement, p. 106. The upper corner is drawn closer in than pictured, to clear the front spark plug.",
+        "need": "Length and diameter of the body, and a photo from behind showing where the ARM and FLD terminals are.",
+        "value": 1
+      },
+      "generator_pulley_v8": {
+        "sourced": "3.0 in outside: shop manual supplement, p. 157. Dished front face with a fan behind it, p. 106.",
+        "need": "Width of the pulley and how far it stands out from the generator.",
+        "value": 3
+      },
+      "generator_armature_v8": {
+        "sourced": "Inside the generator. Only its part number is published: shop manual supplement, p. 157.",
+        "need": "Length and diameter of the iron core and of the copper ring, if the generator is ever apart.",
+        "value": 3
+      },
+      "generator_bracket_v8": {
+        "sourced": "Two bolts into the front of the engine and one through the top corner of the generator: shop manual supplement, p. 106, figure 4. Its size and the depth of the bracket are estimated.",
+        "need": "Photo of the generator bracket from the front and from the right.",
+        "value": 2
+      },
+      "generator_adjusting_arm": {
+        "sourced": "Slotted, from the lower inner corner of the generator up to the front of the engine: shop manual supplement, p. 106, figure 4.",
+        "need": "Length of the arm and of its slot.",
+        "value": 3
+      },
+      "generator_mounting_bolts": {
+        "sourced": "Five heads show in the shop manual supplement, p. 106, figure 4: two on the bracket, one at the pivot, one in the slot of the arm and the corner the arm hangs from.",
+        "need": "Thread and length of each bolt.",
+        "value": 3
+      },
+      "starter": {
+        "sourced": "At the right rear, mounted at its rear end, the cable terminal toward the front, its body beside the wall of the block below the spark plugs: shop manual supplement, p. 105, figure 2.",
+        "need": "Length and diameter of the body.",
+        "value": 2
+      },
+      "starter_side_mounting_bolt": {
+        "sourced": "On the outer side of the starter, facing forward. With Fordomatic it also holds the dipstick tube bracket: shop manual supplement, p. 105, figure 2.",
+        "need": "Thread and length of the bolt.",
+        "value": 3
+      },
+      "starter_seal": {
+        "sourced": "Rubber, between the starter and the engine: shop manual supplement, p. 105. The page does not show its shape, so it is drawn as a plain ring.",
+        "need": "Photo or a trace of the seal.",
+        "value": 3
+      },
+      "starter_drive": {
+        "sourced": "Bendix Folo-Thru, nine teeth in mesh with the 146 on the flywheel: shop manual supplement, p. 158. Only the teeth are published, the rest is estimated.",
+        "need": "Photo of the drive with the starter out.",
+        "value": 3
+      },
+      "starter_armature": {
+        "sourced": "Inside the starter. Only its part number is published: shop manual supplement, p. 158.",
+        "need": "Length and diameter of the core and the commutator, if the starter is ever apart.",
+        "value": 3
+      },
+      "starter_field_coil_lh": {
+        "sourced": "Inside the starter case. A left and a right one are listed in the shop manual supplement, p. 158. Which side each name means is not said there, so left is taken as the car's left.",
+        "need": "Photo of the inside of the case, if the starter is ever apart.",
+        "value": 3
+      },
+      "starter_field_coil_rh": {
+        "sourced": "Inside the starter case, the twin of the left one: shop manual supplement, p. 158."
+      },
+      "starter_brushes": {
+        "sourced": "0.455 in long when new: shop manual supplement, p. 158. They sit under the band at the front end. Four are drawn, the page gives no count.",
+        "need": "How many brushes there are, and their width and thickness.",
+        "value": 3
+      },
+      "standin_distributor_pad": {
+        "need": "Photo of the rear of the engine with the distributor out, showing the pad it stands on.",
+        "value": 3
+      },
+      "dist_v8_hold_down_clamp_bolt": {
+        "sourced": "A clamp and one cap screw at the rear of the block: shop manual supplement, p. 45. The side the screw is on is estimated.",
+        "need": "Photo of the clamp and its screw.",
+        "value": 3
+      },
+      "distributor": {
+        "sourced": "Ford Loadomatic, vacuum advance only, at the rear of the block. Shape from the shop manual supplement, p. 41 to 46. Its height follows from the gear, 4.99 in below the mounting pad (p. 47), meeting the gear on the camshaft. The lean and the size of the housing are estimated.",
+        "need": "Photo from the passenger side with the air cleaner off, and the diameter of the cap.",
+        "value": 1
+      },
+      "dist_v8_cap": {
+        "sourced": "Eight sockets around the coil socket: shop manual supplement, p. 39 and 44.",
+        "need": "Outside diameter and height of the cap, and where the socket marked 1 is.",
+        "value": 2
+      },
+      "dist_v8_rotor": {
+        "sourced": "Sits on top of the cam: shop manual supplement, p. 44, figure 11. Which way it points is not worked out.",
+        "need": "Length of the rotor.",
+        "value": 3
+      },
+      "dist_v8_cam_upper_shaft": {
+        "sourced": "Eight-sided cam on the upper half of the shaft: shop manual supplement, p. 41 and 44.",
+        "need": "Across the cam, flat to flat.",
+        "value": 3
+      },
+      "dist_v8_shaft": {
+        "sourced": "0.4675 in across at the bushing, the smallest Ford allows: shop manual supplement, p. 46. The tang at the bottom, which turns the oil pump shaft, is square to the gear pin (p. 47).",
+        "need": "Length of the shaft and size of the tang.",
+        "value": 3
+      },
+      "dist_v8_bushing": {
+        "sourced": "0.4690 in inside at most: shop manual supplement, p. 46. It stands up through the floor of the housing and carries the breaker plate.",
+        "need": "Length and outside diameter.",
+        "value": 3
+      },
+      "dist_v8_gear": {
+        "sourced": "Its bottom face is 4.991 to 4.996 in below the mounting pad: shop manual supplement, p. 47.",
+        "need": "Tooth count and outside diameter of the gear.",
+        "value": 3
+      },
+      "dist_v8_gear_pin": {
+        "sourced": "1/8 in, through the shoulder of the gear, peened: shop manual supplement, p. 46 and 47."
+      },
+      "dist_v8_collar": {
+        "sourced": "Between the housing and the gear, with 0.020 to 0.024 in of play under the housing: shop manual supplement, p. 47.",
+        "need": "Diameter and height of the collar.",
+        "value": 3
+      },
+      "dist_v8_collar_pin": {
+        "sourced": "1/8 in, peened: shop manual supplement, p. 46 and 47."
+      },
+      "dist_v8_breaker_plate": {
+        "sourced": "Outline and slots read off the shop manual supplement, p. 41, figure 6.",
+        "need": "Photo straight down into the distributor with the cap and rotor off.",
+        "value": 3
+      },
+      "dist_v8_breaker_plate_lock_ring": {
+        "sourced": "Holds the plate down on the bushing: shop manual supplement, p. 46."
+      },
+      "dist_v8_primary_spring": {
+        "sourced": "The small one, next to the points: shop manual supplement, p. 41 and 46."
+      },
+      "dist_v8_secondary_spring": {
+        "sourced": "Shop manual supplement, p. 41, figure 6."
+      },
+      "dist_v8_point_assembly": {
+        "sourced": "Pivot, arm, fixed contact and terminal placed as in the shop manual supplement, p. 41, figure 6. Gap 0.014 to 0.016 in.",
+        "need": "Photo straight down into the distributor with the cap and rotor off.",
+        "value": 3
+      },
+      "dist_v8_point_screws": {
+        "sourced": "One beside the adjusting slot, one next to the pivot: shop manual supplement, p. 41, 42 and 46."
+      },
+      "dist_v8_primary_terminal_nut": {
+        "sourced": "Holds the primary and condenser leads on the points: shop manual supplement, p. 42."
+      },
+      "dist_v8_condenser": {
+        "sourced": "Beside the cam on the breaker plate, held by one screw: shop manual supplement, p. 41 and 42.",
+        "need": "Length and diameter of the condenser.",
+        "value": 3
+      },
+      "dist_v8_vacuum_diaphragm": {
+        "sourced": "On an arm bolted to the side of the housing, its rod reaching the breaker plate: shop manual supplement, p. 41, 42 and 44. Drawn a little smaller than pictured and turned slightly to the rear, to fit between the cylinder head and the firewall.",
+        "need": "Diameter of the vacuum can and the way it points on the engine.",
+        "value": 2
+      },
+      "dist_v8_hairpin_retainer": {
+        "sourced": "Through the tip of the vacuum rod, on top of the breaker plate: shop manual supplement, p. 46."
+      },
+      "dist_v8_oiler": {
+        "sourced": "Named in the shop manual supplement, p. 44, figure 11. Taken to be the unlabeled cup beside the primary terminal in figure 6, p. 41.",
+        "need": "Photo of the distributor from the front.",
+        "value": 3
+      },
+      "dist_v8_primary_terminal": {
+        "sourced": "On the housing, a little over a quarter turn from the vacuum can: shop manual supplement, p. 41, figure 6. Bushing, insulator, washer and nut as named on p. 44.",
+        "need": "Thread of the terminal.",
+        "value": 3
+      },
+      "coil": {
+        "sourced": "Lies at the right rear corner of the intake manifold, in a clamp with a foot under it: shop manual supplement, p. 39 and figure 2 there.",
+        "need": "Photo showing where the coil is bolted.",
+        "value": 2
+      },
+      "ign_coil_mounting_bolts": {
+        "sourced": "Mounting bolts are named in the shop manual supplement, p. 39. The page gives no count, two are drawn.",
+        "need": "How many bolts hold the coil, and their thread.",
+        "value": 3
+      },
+      "ign_spark_plug_gaskets": {
+        "sourced": "One new gasket under each plug: shop manual supplement, p. 38. Sized to the 14 mm thread and the shoulder of the plug.",
+        "need": "Thickness of a new gasket.",
+        "value": 3
+      },
+      "ign_wire_brackets_v8": {
+        "sourced": "Two on each side, holding the wires in rubber: shop manual supplement, p. 39, figures 2 and 3. The low one is bolted to the block above the starter on p. 105, figure 2. The place of the one behind each head is estimated.",
+        "need": "Photo of the rear of the engine showing the plug wire brackets on both sides.",
+        "value": 2
+      },
+      "horn_rh": {
+        "sourced": "On the front of the air deflector, bell toward the radiator, power unit above the trumpet, one bracket: shop manual supplement, p. 108, fig. 12. One wire goes to each horn there.",
+        "need": "Length of the horn, width of the bell and of the round power unit, and a photo of the bracket and its bolts.",
+        "value": 1
+      },
+      "horn_lh": {
+        "sourced": "On the front of the air deflector, bell toward the radiator, power unit above the trumpet, one bracket: shop manual supplement, p. 108, fig. 12. One wire goes to each horn there.",
+        "need": "Same as the right horn, and the number stamped on each horn: it tells the high pitch one from the low.",
+        "value": 1
+      },
+      "horn_relay": {
+        "sourced": "On the engine side of the left air deflector, with two ears at the top and three terminals at the bottom: shop manual supplement, p. 108, fig. 13.",
+        "need": "Photo of the relay from the engine side with its size, and the letters stamped beside the three terminals.",
+        "value": 1
+      },
+      "parking_lamp_junction_block": {
+        "sourced": "One on the left fender apron and one on the right air deflector: shop manual supplement, p. 115. The left one is drawn from the bar of terminals in fig. 13, p. 108.",
+        "need": "Photo of both blocks showing how many terminals each has, and which face of the right air deflector the block is on.",
+        "value": 1
+      },
+      "parking_lamp_lens": {
+        "sourced": "Stepped clear lens. Shop manual supplement, p. 107, fig. 6.",
+        "need": "Diameter of the parking lamp lens.",
+        "value": 3
+      },
+      "parking_lamp_gasket": {
+        "sourced": "Behind the lens. Shop manual supplement, p. 107, fig. 6.",
+        "need": "Outside diameter and thickness of the gasket.",
+        "value": 3
+      },
+      "parking_lamp_retaining_ring": {
+        "sourced": "Bright ring that holds the lens in the housing with three screws. Shop manual supplement, p. 107, fig. 6.",
+        "need": "Outside diameter and width of the ring.",
+        "value": 3
+      },
+      "parking_lamp_retaining_screw": {
+        "sourced": "Three to a lamp, one at the top. Shop manual supplement, p. 107, fig. 6.",
+        "need": "Length and thread of one screw.",
+        "value": 3
+      },
+      "parking_lamp_bulb": {
+        "sourced": "Two filaments and a bayonet base, one 1154 bulb: shop manual supplement, p. 107, and Ford's 1954 specification sheet."
+      },
+      "parking_lamp_socket": {
+        "sourced": "The bulb goes in a socket behind the lens: shop manual supplement, p. 107. Drawn with two contacts because the bulb has two filaments.",
+        "need": "Photo of the back of a parking lamp, showing the socket and how its wires leave.",
+        "value": 2
+      },
+      "speedometer_front_housing": {
+        "sourced": "Tube with a round end at each side, a thin arch over the dial and the beam indicator in the middle: shop manual supplement, p. 110.",
+        "need": "Width of the front housing over its two round ends.",
+        "value": 2
+      },
+      "speedometer_head": {
+        "sourced": "Half-round dial with the mechanism behind it, and a threaded cable fitting through the back plate: shop manual supplement, p. 109 and 110.",
+        "need": "Width of the dial, and how far the hood stands above the panel.",
+        "value": 2
+      },
+      "speedometer_head_screw": {
+        "sourced": "Two hold the mechanism to the upper housing: shop manual supplement, p. 110. Their exact spots are not shown there."
+      },
+      "speedometer_upper_housing": {
+        "sourced": "Two lamp tubes at the car's right end and one at the left, and a light window at each side: shop manual supplement, p. 109 and 110. Fitted to the dial of the model.",
+        "need": "Photo of the back of the speedometer unit with a ruler.",
+        "value": 3
+      },
+      "speedometer_lower_housing": {
+        "sourced": "Trough under the mechanism, narrower at the front: shop manual supplement, p. 110."
+      },
+      "speedometer_lower_housing_screw": {
+        "sourced": "One at each side of the lower housing: shop manual supplement, p. 110."
+      },
+      "speedometer_back_plate": {
+        "sourced": "Two lamp holes and one for the cable fitting: shop manual supplement, p. 109."
+      },
+      "speedometer_back_plate_screw": {
+        "sourced": "Six, one in each corner and two on the center line: shop manual supplement, p. 109 and 110."
+      },
+      "speedometer_light_shield": {
+        "sourced": "Three cardboard sleeves, one for each lamp tube: shop manual supplement, p. 110."
+      },
+      "speedometer_front_housing_screw": {
+        "sourced": "Two, beside the lamp tubes: shop manual supplement, p. 110."
+      },
+      "speedometer_astra_dome": {
+        "sourced": "Clear arch that lets daylight in behind the dial: shop manual supplement, p. 110."
+      },
+      "speedometer_mask": {
+        "sourced": "Dark arch at the front edge of the dome: shop manual supplement, p. 110."
+      },
+      "speedometer_astra_dome_retainer": {
+        "sourced": "Arched band over the dome, held by nuts from behind: shop manual supplement, p. 110.",
+        "need": "How far the hood runs back along the top of the panel.",
+        "value": 3
+      },
+      "speedometer_dome_retainer_nut": {
+        "sourced": "Two, on the shoulders of the arch: shop manual supplement, p. 109 (fig. 2) and the text on p. 110."
+      },
+      "speedometer_hold_down_clamp": {
+        "sourced": "Three: top center and one at each side: shop manual supplement, p. 109.",
+        "need": "Photo from under the panel looking up at the back of the speedometer.",
+        "value": 3
+      },
+      "speedometer_mounting_screw": {
+        "sourced": "Two, one at each side above the clamps: shop manual supplement, p. 109."
+      },
+      "speedometer_panel_gasket": {
+        "sourced": "Four on the edge of the panel: shop manual supplement, p. 109. Which edge each one covers is not shown."
+      },
+      "turn_indicator_light_rh": {
+        "sourced": "In the outer lamp tube at the car's right end of the speedometer unit: shop manual supplement, p. 108."
+      },
+      "high_beam_indicator_light": {
+        "sourced": "In the inner lamp tube at the car's right end of the speedometer unit: shop manual supplement, p. 108."
+      },
+      "turn_indicator_light_lh": {
+        "sourced": "In the lamp tube at the car's left end of the speedometer unit: shop manual supplement, p. 108."
+      },
+      "fuel_gauge": {
+        "sourced": "Electric gauge with two terminals and two mounting screws: shop manual supplement, p. 109 and 110.",
+        "need": "Photo of the back of the gauges with a ruler.",
+        "value": 3
+      },
+      "temp_gauge": {
+        "sourced": "Electric gauge with two terminals and two mounting screws: shop manual supplement, p. 109 and 110.",
+        "need": "Photo of the back of the gauges with a ruler.",
+        "value": 3
+      },
+      "gauge_mounting_screw": {
+        "sourced": "Two on each gauge: shop manual supplement, p. 109 and 110."
+      },
+      "charge_indicator_light": {
+        "sourced": "Red lamp next to the temperature gauge: shop manual supplement, p. 108 and 109."
+      },
+      "oil_pressure_indicator_light": {
+        "sourced": "Red lamp next to the fuel gauge: shop manual supplement, p. 108 and 109."
+      },
+      "instrument_panel_lights": {
+        "sourced": "Five: two behind the speedometer, one above the gauges, one near the lighter and one near the light switch: shop manual supplement, p. 108 to 110.",
+        "need": "Photo from under the panel of the lamps near the lighter and the light switch.",
+        "value": 3
+      },
+      "ignition_light": {
+        "sourced": "Just above the ignition switch: shop manual supplement, p. 108."
+      },
+      "clock_light": {
+        "sourced": "At the upper corner of the clock nearest the center of the car: shop manual supplement, p. 108."
+      },
+      "courtesy_light": {
+        "sourced": "Hangs under the panel below the heater control: shop manual supplement, p. 108.",
+        "need": "Photo of the courtesy light under the panel.",
+        "value": 3
+      },
+      "radio_receiver": {
+        "sourced": "Behind the instrument panel under the speaker, with a bottom cover that gives access to the tubes: shop manual supplement, p. 113. Ford used three sets that year and the size is estimated.",
+        "need": "Which radio is in the car (the label says 4SF, 4BF or 4MF), and its width, height and depth.",
+        "value": 2
+      },
+      "radio_receiver_mounting_nut": {
+        "sourced": "Two hex nuts with lockwashers hold the set to the panel: shop manual supplement, p. 113. Taken to sit on the control shafts, under the knobs."
+      },
+      "radio_receiver_mounting_bracket": {
+        "sourced": "One at each side at the rear: shop manual supplement, p. 113. Two straps hang from the panel under the speaker in fig. 9 on p. 108.",
+        "need": "Photo of the radio from under the panel.",
+        "value": 3
+      },
+      "radio_bottom_cover_screw": {
+        "sourced": "Two on the Sylvania set, model 4SF: shop manual supplement, p. 113. Their spots on the cover are not shown."
+      },
+      "radio_vibrator": {
+        "sourced": "Metal can near the rear of the set, as in the Sylvania model: shop manual supplement, p. 112."
+      },
+      "radio_speaker": {
+        "sourced": "Above the receiver, on four wing nuts: shop manual supplement, p. 113. Oval like the opening in fig. 9 on p. 108.",
+        "need": "Length and width of the speaker, or of the opening under the grille.",
+        "value": 3
+      },
+      "radio_speaker_wing_nut": {
+        "sourced": "Four: shop manual supplement, p. 113."
+      },
+      "circuit_breaker": {
+        "sourced": "On the dash panel in the engine compartment above the brake master cylinder, two rows of terminal screws with the fuse above them: shop manual supplement, p. 110.",
+        "need": "Photo of the breaker on the firewall with a ruler, and its ampere rating.",
+        "value": 2
+      },
+      "interior_light_fuse": {
+        "sourced": "In clips at the top of the circuit breaker block: shop manual supplement, p. 110.",
+        "need": "Rating and length printed on the fuse.",
+        "value": 3
+      },
+      "stop_light_switch": {
+        "sourced": "On the master cylinder: Ford's 1954 specification sheet.",
+        "need": "Photo of the master cylinder showing where the switch screws in.",
         "value": 2
       },
       "standin_body_front_fender": {
@@ -1325,10 +2205,6 @@
       "standin_body_grille": {
         "need": "Photo straight from the front, the height of the bar, and the outside diameter of the center ring.",
         "value": 1
-      },
-      "standin_parking_lamp_lens": {
-        "need": "Diameter of the parking lamp lens.",
-        "value": 3
       },
       "standin_body_front_bumper": {
         "sourced": "Lower edge 14.3 in above the road, guards 13.4 in, 35.1 in ahead of the front axle. Ford gives this for the Customline sedan, so a Crestline may differ.",
@@ -1485,13 +2361,8 @@
         "need": "Length and height of the bright strip.",
         "value": 1
       },
-      "standin_cabin_speedometer": {
-        "sourced": "Half-round dial under a hood with a clear top, as Ford pictured it for 1954. Ford gives this for the Customline sedan, so a Crestline may differ.",
-        "need": "Width of the dial, and how far the hood stands above the panel.",
-        "value": 2
-      },
       "standin_cabin_gauges": {
-        "sourced": "Electric fuel and temperature gauges, and lamps for charge and oil. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "sourced": "Peaked housing around both gauges and three lamps: shop manual supplement, p. 109. Ford gives this for the Customline sedan, so a Crestline may differ.",
         "need": "Width of the chrome frame around both gauges.",
         "value": 2
       },
@@ -1533,8 +2404,10 @@
         "need": "Distance between the pedals, and the size of each pad.",
         "value": 3
       },
-      "standin_cabin_dimmer_switch": {
-        "sourced": "On the toe board. Ford gives this for the Customline sedan, so a Crestline may differ."
+      "dimmer_switch": {
+        "sourced": "On the toe board: Ford's 1954 specification sheet, p. 10.",
+        "need": "Photo of the toe board left of the pedals, to place the switch and see its terminals.",
+        "value": 2
       },
       "standin_cabin_carpet": {
         "need": "Photo of the carpet or mats, for their color.",
@@ -1577,9 +2450,10 @@
         "need": "Photo of the rear roof post from inside.",
         "value": 3
       },
-      "standin_cabin_dome_lamp": {
-        "need": "Diameter of the lamp on the rear roof post.",
-        "value": 3
+      "dome_lamp": {
+        "sourced": "One round lamp on each rear roof post, from photos of the hardtop.",
+        "need": "Photos of the lamps on the rear roof posts and of the middle of the headliner, and the diameter of a lamp. The shop manual supplement, p. 107, shows one oblong dome light with its own switch and does not say which bodies have it.",
+        "value": 2
       },
       "standin_cabin_sun_visors": {
         "need": "Length and depth of a sun visor.",
@@ -1591,13 +2465,32 @@
       }
     },
     "notModeled": {
+      "engine_valve_chamber_cover_bolt_239": "Ford's table has a line for the valve chamber cover and one for the push rod chamber cover, with the same torque. This engine has one such cover that we know of, so its bolts are drawn once, as the push rod chamber cover bolts.",
       "fuel_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump.",
       "cooling_water_pump_six": "Fits the 223 six. The model shows the V8, which has its own pump.",
       "clutch_disc_six": "Fits the 223 six. The model shows the V8, which has a 10 in disc.",
       "brake_overhaul_kit_1954": "A kit. The parts in it are shown one by one under their own names.",
+      "susp_spindle_arm_nut": "The spindle arm bolts also hold the brake carrier plate (p. 71), so these nuts are drawn as the brake backing plate nuts.",
       "susp_control_arm_bushing_kit": "A kit. Its upper and lower bushings are shown one by one.",
       "steering_idler_arm_power": "Only for power steering. The model shows manual steering.",
       "steering_box_rebuild_kit": "A kit. The bearings and races in the box are shown one by one.",
+      "generator_parts_six": "Pulley, bracket and armature of the 223 six. This car has the 239 V8.",
+      "generator_interceptor": "The Police Interceptor's generator. This car has the standard one.",
+      "generator_fad_60a": "A 60 amp alternative to the standard generator. The manual does not say which cars got it.",
+      "regulator_special": "An alternative to the standard regulator, for higher output. This car is taken to have the standard one.",
+      "dist_v8_housing": "Shown as the distributor itself: the housing is the shape that carries that name.",
+      "dist_v8_primary_wire": "A wire inside the distributor. Wires are added once the wiring diagram is entered.",
+      "dist_v8_ground_wire": "A wire inside the distributor. Wires are added once the wiring diagram is entered.",
+      "ign_wire_set_v8": "Wires. They are added once the wiring diagram is entered. The brackets that hold them are shown.",
+      "horn_high_pitch": "A catalog row for one of the two horns already shown. Which side has the high pitch is not known.",
+      "horn_low_pitch": "A catalog row for one of the two horns already shown. Which side has the low pitch is not known.",
+      "road_lamp": "An extra lamp. The manual gives its height, but no source says this car had it.",
+      "license_plate_lamp": "Ford's specification sheet names this lamp and its bulb, but not where it is or what it looks like. A photo of the rear license plate from close up would settle it.",
+      "speedometer_unit": "The whole unit. Its parts are shown one by one under their own names.",
+      "speedometer_cable": "A cable. Its route from the transmission to the speedometer is in none of the pages at hand.",
+      "body_ps_relay": "Only with the optional power seat, which this model does not have.",
+      "body_ps_control_switch": "Only with the optional power seat, which this model does not have.",
+      "body_ps_circuit_breaker": "Only with the optional power seat, which this model does not have.",
       "body_door_quarter_anti_rattler_kit": "A kit of small pads with no published contents.",
       "body_interior_trim_screw_kit_victoria": "A kit of screws.",
       "body_grille_bar_parking_lamp_housing": "Listed from the shop manual or the parts tables, with no published size yet.",
@@ -1827,144 +2720,6 @@
       "trans_fordomatic_fluid": "Listed from the shop manual or the parts tables, with no published size yet.",
       "trans_carb_connecting_link_six": "Listed from the shop manual or the parts tables, with no published size yet.",
       "trans_fordomatic_dipstick_tube_bracket": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "generator_pulley_v8": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "generator_bracket_v8": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "generator_armature_v8": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "generator_parts_six": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "generator_interceptor": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "generator_fad_60a": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_shaft": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_bushing": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_gear": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_gear_pin": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_collar": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_collar_pin": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_breaker_plate": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_breaker_plate_lock_ring": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_hairpin_retainer": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_primary_spring": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_secondary_spring": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_primary_wire": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_ground_wire": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_hold_down_clamp_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "ign_spark_plug_gaskets": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "ign_wire_set_v8": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "ign_wire_brackets_v8": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "ign_coil_mounting_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "dist_v8_point_assembly": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_point_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "dist_v8_primary_terminal_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "dist_v8_condenser": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_cam_upper_shaft": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_rotor": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_cap": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_vacuum_diaphragm": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_housing": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_oiler": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dist_v8_primary_terminal": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "starter_seal": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "starter_side_mounting_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "parking_lamp_retaining_screw": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "parking_lamp_retaining_ring": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "parking_lamp_lens": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "parking_lamp_gasket": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "parking_lamp_bulb": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "tail_lamp_mounting_screw": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "tail_lamp_retaining_ring": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "tail_lamp_lens": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "tail_lamp_gasket": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "tail_lamp_bulb": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "dome_lamp": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "horn_lh": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "horn_rh": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "horn_relay": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "charge_indicator_light": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "oil_pressure_indicator_light": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "high_beam_indicator_light": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "turn_indicator_light_lh": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "turn_indicator_light_rh": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "instrument_panel_lights": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "ignition_light": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "clock_light": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "courtesy_light": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "speedometer_unit": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "speedometer_astra_dome_retainer": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "speedometer_astra_dome": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "speedometer_mask": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "speedometer_head": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "speedometer_upper_housing": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "speedometer_front_housing": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "speedometer_lower_housing": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "speedometer_light_shield": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "speedometer_back_plate": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "speedometer_back_plate_screw": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "speedometer_front_housing_screw": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "speedometer_lower_housing_screw": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "speedometer_dome_retainer_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "speedometer_head_screw": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "speedometer_mounting_screw": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "speedometer_hold_down_clamp": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "speedometer_panel_gasket": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "speedometer_cable": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_gauge": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "temp_gauge": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "gauge_mounting_screw": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "circuit_breaker": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "interior_light_fuse": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "radio_receiver": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "radio_receiver_mounting_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "radio_receiver_mounting_bracket": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "radio_bottom_cover_screw": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "radio_vibrator": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "radio_speaker": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "radio_speaker_wing_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "parking_lamp_junction_block": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "body_ps_relay": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "body_ps_control_switch": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "body_ps_circuit_breaker": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "starter_drive": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "starter_brushes": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "starter_armature": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "starter_field_coil_lh": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "starter_field_coil_rh": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "regulator_special": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "road_lamp": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "horn_high_pitch": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "horn_low_pitch": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_main_bearing_cap_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_head_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_oil_pan_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_flywheel_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_exhaust_manifold_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_intake_manifold_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_oil_pump_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_oil_pump_cover_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_front_cover_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_valve_chamber_cover_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_cam_sprocket_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_crank_pulley_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_rod_nut_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_cam_thrust_plate_screw_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_rocker_shaft_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_rocker_adjusting_nut_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_rocker_cover_nut_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_oil_pump_tube_nut_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_breather_cover_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_pushrod_cover_bolt_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_flywheel_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_head_gasket_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_rocker_adjusting_screw_239": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "engine_rocker_shaft_plugs_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_valve_stem_seals_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_oil_pump_inlet_tube_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_fuel_pump_eccentric_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_crank_oil_slinger_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_cam_thrust_washer_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_cam_bearings_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_cam_rear_plug_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_push_rod_chamber_cover_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_rear_main_side_seals_239": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "engine_mount_front_fasteners_v8": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "engine_oil_pump_intermediate_shaft_239": "Listed from the shop manual or the parts tables, with no published size yet.",
       "engine_exhaust_heat_control_valve_v8": "Listed from the shop manual or the parts tables, with no published size yet.",
       "carb_v8_spark_control_valve": "Listed from the shop manual or the parts tables, with no published size yet.",
@@ -2000,9 +2755,7 @@
       "carb_v8_throttle_body_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "carb_v8_air_horn_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "carb_v8_spacer": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_mounting_nuts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "fuel_pump_combination_v8": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_pump_v8_sediment_bowl": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_pump_v8_cover": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_pump_v8_body": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_pump_v8_valves": "Listed from the shop manual or the parts tables, with no published size yet.",
@@ -2014,8 +2767,6 @@
       "fuel_pump_v8_rocker_arm_pin": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_pump_v8_link_bushing": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_pump_v8_cover_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "fuel_pump_v8_mounting_gasket": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_pump_v8_mounting_bolts": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "fuel_booster_v8_diaphragm": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_booster_v8_cover": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_booster_v8_spring": "Listed from the shop manual or the parts tables, with no published size yet.",
@@ -2024,16 +2775,8 @@
       "fuel_booster_v8_links": "Listed from the shop manual or the parts tables, with no published size yet.",
       "fuel_booster_v8_cover_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "fuel_carburetor_interceptor": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "steering_wheel_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "steering_pitman_arm_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "steering_gear_to_frame_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "steering_housing_cap_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "steering_housing_cover_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
+      "steering_linkage_cotter_pin": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "steering_column_bracket_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "steering_pitman_to_idler_rod_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "steering_tie_rod_end_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "steering_sleeve_clamp_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "steering_idler_bracket_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "steering_ps_pump_support_head_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "steering_ps_pump_support_water_pump_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "steering_ps_adjusting_bracket_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
@@ -2133,7 +2876,6 @@
       "susp_lower_ball_joint_cover": "Listed from the shop manual or the parts tables, with no published size yet.",
       "susp_lower_ball_joint_seal": "Listed from the shop manual or the parts tables, with no published size yet.",
       "susp_lower_ball_joint_retainer": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "susp_spindle_arm": "Listed from the shop manual or the parts tables, with no published size yet.",
       "susp_shock_mounting_plate": "Listed from the shop manual or the parts tables, with no published size yet.",
       "susp_shock_mount_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "susp_shock_mount_bushing": "Listed from the shop manual or the parts tables, with no published size yet.",
@@ -2150,7 +2892,6 @@
       "susp_upper_ball_joint_attach_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "susp_upper_arm_bumper_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "susp_upper_arm_shaft_frame_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "susp_spindle_arm_nut": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "susp_stabilizer_bracket": "Listed from the shop manual or the parts tables, with no published size yet.",
       "susp_stabilizer_reinforcing_plate": "Listed from the shop manual or the parts tables, with no published size yet.",
       "susp_stabilizer_frame_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",

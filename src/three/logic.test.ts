@@ -81,8 +81,8 @@ describe("groupBySystem", () => {
 });
 
 it("knows what sits under the roof", () => {
-  for (const n of ["standin_cabin_front_seat__vinyl", "standin_cabin_kick_panel__rh", "standin_steering_wheel", "standin_horn_ring"]) expect(inCabin(n), n).toBe(true);
-  for (const n of ["standin_body_roof", "standin_steering_box", "steering_worm_shaft", "battery"]) expect(inCabin(n), n).toBe(false);
+  for (const n of ["standin_cabin_front_seat__vinyl", "standin_cabin_kick_panel__rh", "standin_steering_wheel", "standin_horn_ring", "speedometer_front_housing", "fuel_gauge__dial", "turn_indicator_light_lh", "radio_receiver", "dimmer_switch"]) expect(inCabin(n), n).toBe(true);
+  for (const n of ["standin_body_roof", "steering_gear_housing", "steering_worm_shaft", "battery", "circuit_breaker", "interior_light_fuse", "stop_light_switch"]) expect(inCabin(n), n).toBe(false);
 });
 
 describe("explodeCar", () => {

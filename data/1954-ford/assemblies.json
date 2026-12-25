@@ -178,6 +178,9 @@
       "steering_worm_bearing_race",
       "steering_box_rebuild_kit",
       "steering_upper_tube_bearing_kit",
+      "steering_gear_housing",
+      "steering_sector_shaft",
+      "steering_pitman_arm",
       "steering_wheel_nut",
       "steering_pitman_arm_nut",
       "steering_gear_to_frame_bolt",
@@ -193,7 +196,10 @@
     "name": "Steering linkage",
     "system_id": "steering",
     "part_ids": [
+      "steering_arm_to_idler_rod",
+      "steering_spindle_connecting_rod",
       "steering_idler_arm_kit",
+      "steering_idler_arm_nut",
       "steering_idler_arm_power",
       "steering_tie_rod_end",
       "steering_tie_rod_sleeve",
@@ -201,10 +207,19 @@
       "steering_pitman_to_idler_rod_nut",
       "steering_tie_rod_end_nut",
       "steering_sleeve_clamp_bolt",
-      "steering_idler_bracket_bolt"
+      "steering_idler_bracket_bolt",
+      "steering_linkage_cotter_pin"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/steering.json. Not yet checked against the parts book.",
-    "confidence": "unverified"
+    "confidence": "unverified",
+    "quantities": [
+      {
+        "part_id": "steering_idler_arm_nut",
+        "qty": 2,
+        "source_ref": "Ford 7098-54 p.97 (scan PDF p.33)",
+        "confidence": "unverified"
+      }
+    ]
   },
   {
     "id": "asm_horn_ring",
@@ -245,7 +260,8 @@
       "engine_intake_manifold_bolt_239",
       "engine_rocker_cover_nut_239",
       "engine_head_gasket_239",
-      "engine_push_rod_chamber_cover_239"
+      "engine_push_rod_chamber_cover_239",
+      "engine_rocker_cover_stud_239"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.",
     "confidence": "unverified",
@@ -260,6 +276,12 @@
         "part_id": "engine_head_gasket_239",
         "qty": 2,
         "source_ref": "Toboldt, Fix Your Ford (1962) p.12 (one per head)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "engine_rocker_cover_nut_239",
+        "qty": 4,
+        "source_ref": "https://en.wikipedia.org/wiki/Ford_Y-block_engine (two studs on each cover, two covers)",
         "confidence": "unverified"
       }
     ]
@@ -290,7 +312,9 @@
       "engine_fuel_pump_eccentric_239",
       "engine_cam_thrust_washer_239",
       "engine_cam_bearings_239",
-      "engine_cam_rear_plug_239"
+      "engine_cam_rear_plug_239",
+      "engine_front_cover_gasket_239",
+      "engine_cam_thrust_plate_239"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -337,7 +361,9 @@
       "engine_oil_pump_tube_nut_239",
       "engine_breather_cover_bolt_239",
       "engine_oil_pump_inlet_tube_239",
-      "engine_oil_pump_intermediate_shaft_239"
+      "engine_oil_pump_intermediate_shaft_239",
+      "engine_oil_pan_gasket_239",
+      "engine_oil_pan_drain_plug_239"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -400,7 +426,9 @@
       "fuel_tank",
       "fuel_cap",
       "fuel_filler_neck_grommet",
-      "fuel_tank_straps"
+      "fuel_tank_straps",
+      "fuel_tank_strap_bolts",
+      "fuel_tank_strap_pads"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/fuel.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -412,9 +440,22 @@
     "parent_id": "asm_fuel_tank",
     "part_ids": [
       "fuel_sending_unit",
-      "fuel_sending_unit_float"
+      "fuel_sending_unit_float",
+      "fuel_sending_unit_screws",
+      "fuel_sending_unit_gasket"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/fuel.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
+  },
+  {
+    "id": "asm_fuel_lines",
+    "name": "Fuel lines",
+    "system_id": "fuel",
+    "part_ids": [
+      "fuel_line_tank_to_pump",
+      "fuel_line_pump_to_carburetor"
+    ],
+    "source_ref": "Grouped by what comes off the car together, from the part names in parts/fuel.json. Not yet checked against the parts book.",
     "confidence": "unverified"
   },
   {
@@ -452,7 +493,7 @@
       "regulator",
       "battery",
       "generator_pulley_v8",
-      "generator_bracket_v8",
+      "generator_bracket_v8", "generator_adjusting_arm", "generator_mounting_bolts",
       "generator_armature_v8",
       "circuit_breaker",
       "interior_light_fuse"
@@ -1197,7 +1238,8 @@
       "parking_lamp_retaining_ring",
       "parking_lamp_lens",
       "parking_lamp_gasket",
-      "parking_lamp_bulb"
+      "parking_lamp_bulb",
+      "parking_lamp_socket"
     ],
     "notes": "Fig. 6 Parking Light, Disassembled.",
     "source_ref": "Ford 7098-54 p.107 (scan PDF p.38)",
@@ -1233,6 +1275,19 @@
         "confidence": "unverified"
       }
     ]
+  },
+  {
+    "id": "asm_light_switches",
+    "name": "Light switches",
+    "system_id": "electrical",
+    "part_ids": [
+      "light_switch",
+      "dimmer_switch",
+      "stop_light_switch"
+    ],
+    "notes": "Three separate switches: on the instrument panel, on the toe board and on the brake master cylinder.",
+    "source_ref": "Grouped by function, from the part names in parts/electrical.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
   },
   {
     "id": "asm_horns",
