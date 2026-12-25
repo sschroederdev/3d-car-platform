@@ -1,6 +1,7 @@
 // Clutch to rear axle, and the brakes. Sourced: clutch facings, flywheel teeth, drive shaft length and diameter, joint sizes,
 // 10 in drums, lining length, width and thickness, cylinder bores, hose length, 4.5 in bolt circle, spindle bearing bores.
 import { C, arc, ball, beam, bothSides, box, circle, crisp, cyl, deg, fuse, gear, hex, hose, ink, lathe, mirror, move, notModeled, part, pipe, ring, rod, rrect, slab, solid, spring, turn, type Finish, type Geo, type Info, type P3 } from "./kit";
+import { bolt } from "./fasteners";
 import { ENGINE, REAR_JOINT, TRACK_F, TRACK_R, WHEEL_Y, XF, XR } from "./layout";
 import { BRAKE, BRAKE_TILT } from "./solidcraft/running-gear-parts";
 import { MOUNT } from "./solidcraft/wheel-parts";
@@ -13,9 +14,9 @@ const FRONT_JOINT: P3 = [REAR_JOINT[0] + SHAFT * Math.cos(DROP), CY, 0];
 function drivetrain() {
   const x0 = ENGINE[0] - 10.75; // crank flange
   part("drivetrain", "standin_flywheel", "steel", [22, 0, 0], [
-    ink(C.cast, lathe(crisp([[0.7, 0], [6.9, 0], [6.9, -0.85], [5.4, -0.95], [0.7, -0.95]]), [x0, CY, 0], "x", 48)), ink(C.steel, gear([x0 - 0.42, CY, 0], "x", 7.12, 146, 0.375, 0.17, 6.85)),
-    ink(C.black, ...circle(0, 0, 1.45, 6).map(([z, y]) => hex([x0 - 0.95, CY + y, z], [-1, 0, 0], 0.7, 0.3))),
+    ink(C.cast, lathe(crisp([[0.7, 0], [6.9, 0], [6.9, -0.85], [5.4, -0.95], [2.15, -0.95], [2.15, -0.5], [0.7, -0.5]]), [x0, CY, 0], "x", 48)), ink(C.steel, gear([x0 - 0.42, CY, 0], "x", 7.12, 146, 0.375, 0.17, 6.85)),
   ], { sourced: "146 teeth with a 3/8 in face." });
+  part("engine", "engine_flywheel_bolt_239", "steel", [15, 0, 0], circle(0, 0, 1.45, 6).map(([z, y]) => bolt([x0 - 0.5, CY + y, z], [-1, 0, 0], "7/16", 1)), { sourced: "7/16-20, 1 in long, as sold for the flywheels of these engines.", need: "Circle the bolts sit on. Six of them is an estimate.", value: 3 });
   const facing = (x: number) => [ring([x, CY, 0], "x", 3.375, 5, 0.125, 44)];
   part("drivetrain", "clutch_disc_v8", "steel", [8, 0, 0], [
     ink(C.lining, ...facing(x0 - 1.2), ...facing(x0 - 1.36)),
