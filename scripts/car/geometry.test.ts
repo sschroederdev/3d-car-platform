@@ -4,6 +4,7 @@ import { Box3, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from "t
 import { describe, expect, it } from "vitest";
 import { body } from "./body";
 import { trim } from "./body-trim";
+import { AT, SHOE, SPINDLE_BOLTS, TILT } from "./brakes";
 import { cabin } from "./cabin";
 import { drivetrainAndBrakes } from "./drivetrain-brakes";
 import { electrical } from "./electrical";
@@ -136,5 +137,41 @@ describe("suspension hardware against the pictures in 7098-54", () => {
     const clip = box("susp_rear_spring_clip__rh"), plate = box("susp_rear_spring_clip_plate__rh");
     expect(clip.max.y).toBeGreaterThan(WHEEL_Y + 1.5);
     expect(clip.min.y).toBeLessThan(plate.min.y);
+  });
+});
+
+describe("brakes (7098-54 p.151 table and p.99 fig. 1)", () => {
+  /** Points of a rear brake part from the wheel center: distance from the axle line, and place across the car. */
+  const about = (name: string) => points(name).map((p) => ({ r: Math.hypot(p.x - XR, p.y - WHEEL_Y), z: p.z }));
+
+  it("makes the drums 10 in inside, round to 0.005 in", () => {
+    const inner = about("brake_rear_drum__rh").filter((p) => p.r > 4.9 && p.r < 5.02 && p.z < TRACK_R / 2 - 0.5);
+    expect(inner.length).toBeGreaterThan(200);
+    for (const p of inner) expect(Math.abs(p.r - SHOE.drum)).toBeLessThan(0.05);
+    expect(SHOE.drum * (1 - Math.cos(Math.PI / 128))).toBeLessThan(0.005);
+  });
+
+  it("gives the shoes Ford's lining width, and room for them inside the drum", () => {
+    for (const [name, width] of [["standin_rear_shoes__rh", 1.75], ["brake_front_shoe_primary__rh", 2.25]] as const) {
+      const [f, l] = name.startsWith("brake_front") ? [0.03, 0.12] : [0.002, 0]; // camber and toe widen the box of a front shoe
+      const b = box(name), w = b.max.z - b.min.z;
+      expect(w, name).toBeGreaterThan(width - 0.005);
+      expect(w, name).toBeLessThan(width + f + l);
+    }
+    const out = Math.max(...about("standin_rear_shoes__rh").map((p) => p.r));
+    expect(out).toBeCloseTo(SHOE.drum - 0.01, 2);
+    expect(SHOE.length).toBe(10.84);
+    expect(SHOE.web).toBe(3 / 16);
+  });
+
+  it("leans the front brake back 16 1/2 degrees with the anchor pin at the top", () => {
+    const pin = center("brake_front_anchor_pin__rh"), lean = Math.atan2(XF - pin.x, pin.y - WHEEL_Y) / deg(1);
+    expect(TILT).toBe(16.5);
+    expect(Math.abs(lean - TILT)).toBeLessThan(2);
+    expect(AT.anchor[1]).toBeLessThan(SHOE.drum);
+  });
+
+  it("sets the upper pair of spindle bolts closer together than the lower pair", () => {
+    expect(SPINDLE_BOLTS.upper[0]).toBeLessThan(SPINDLE_BOLTS.lower[0]);
   });
 });

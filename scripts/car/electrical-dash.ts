@@ -5,7 +5,7 @@
 import { BAND, GLYPH, HOOD, STRIP, on, range, text } from "./cabin";
 import { INTERIOR } from "./colors";
 import { C, arc, ball, box, circle, crisp, cyl, deg, hex, ink, inFrame, lathe, mirror, notModeled, part, pipe, plain, ring, rrect, skin, slab, solid, turn, type Geo, type P2, type P3 } from "./kit";
-import { DASH_X } from "./layout";
+import { DASH_X, MASTER, MASTER_LENGTH } from "./layout";
 
 const s = "electrical", MID = (STRIP.plate + STRIP.low) / 2, FIBER = 0x4a4038;
 /** Slotted screw head on a surface facing +x. */
@@ -143,8 +143,8 @@ function firewall() {
     { sourced: "On the dash panel in the engine compartment above the brake master cylinder, two rows of terminal screws with the fuse above them: shop manual supplement, p. 110.", need: "Photo of the breaker on the firewall with a ruler, and its ampere rating.", value: 2 });
     part(s, "interior_light_fuse", "steel", [14, 12, 0], [ink(C.steel, ...[-1, 1].flatMap((k) => [plain([D + 0.2, FUSE, k * 0.42], [0.2, 0.3, 0.2]), cyl([D + 0.38, FUSE, k * 0.42 - 0.14], [D + 0.38, FUSE, k * 0.42 + 0.14], 0.14, 0.14, 12)])), ink(C.glass, cyl([D + 0.38, FUSE, -0.3], [D + 0.38, FUSE, 0.3], 0.115, 0.115, 12))], { sourced: "In clips at the top of the circuit breaker block: shop manual supplement, p. 110.", need: "Rating and length printed on the fuse.", value: 3 });
   }, [0, 0, -LEAN]);
-  // Stop light switch: on the end of the master cylinder, ahead of its outlet.
-  const M: P3 = [35.2, 32.5, -13.2];
+  // Stop light switch: on the end of the master cylinder, ahead of the block where the brake line leaves.
+  const M: P3 = [MASTER[0] + MASTER_LENGTH - 5.9, MASTER[1], MASTER[2]];
   part(s, "stop_light_switch", "plastic", [16, 6, 0], [ink(C.steel, cyl([M[0] + 6.4, M[1], M[2]], [M[0] + 7.1, M[1], M[2]], 0.35, 0.35, 12)), ink(C.bakelite, cyl([M[0] + 7.1, M[1], M[2]], [M[0] + 8.0, M[1], M[2]], 0.55, 0.55, 16)), ...[-0.24, 0.24].map((d) => terminal(M[1], M[2] + d, M[0] + 8.0))], { sourced: "On the master cylinder: Ford's 1954 specification sheet.", need: "Photo of the master cylinder showing where the switch screws in.", value: 2 });
 }
 

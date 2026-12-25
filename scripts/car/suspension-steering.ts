@@ -4,7 +4,9 @@
 import { C, arc, ball, beam, bothSides, box, circle, crisp, cyl, deg, fuse, hex, ink, lathe, notModeled, part, pipe, ring, rod, skin, slab, solid, spring, turn, v3, type Geo, type P2, type P3 } from "./kit";
 import * as THREE from "three";
 import { bolt, castle, nut } from "./fasteners";
+import { SPINDLE_BOLTS } from "./brakes";
 import { LOWER, UPPER } from "./solidcraft/chassis-parts";
+import { rounded } from "./solidcraft/tools";
 import { REAR_SHOCK, REAR_SPRING, ROD, STEER, TIE } from "./solidcraft/running-gear-parts";
 import { CASTER, TRACK_F, WHEEL_Y, XF, XR } from "./layout";
 import { aligned } from "./wheels";
@@ -67,7 +69,9 @@ function front() {
     { sourced: "Bolted to the spindle by the same bolts that hold the brake carrier plate, with the outer tie rod end in its rear end: shop manual supplement, p. 67 and 71.", need: "Length of the arm from the spindle to the tie rod hole, and how far it drops.", value: 2 });
   notModeled.susp_spindle_arm_nut = "The spindle arm bolts also hold the brake carrier plate (p. 71), so these nuts are drawn as the brake backing plate nuts.";
   bothSides(s, "standin_spindle", "iron", [0, 0, 32], [
-    aligned(solid("spindle").translate(...hub)),
+    aligned(solid("spindle", (b) => !b.startsWith("Plate")).translate(...hub)),
+    // The flange the brake bolts to, wider at its lower pair of bolts (p. 99, fig. 1).
+    aligned(ink(C.cast, slab(rounded([[2.35, 1.6], [-2.35, 1.6], [-2.7, -1.5], [2.7, -1.5]], 0.6, 8), "z", -3.05, 0.45, { bevel: 0.05, seg: 3, holes: [SPINDLE_BOLTS.upper, SPINDLE_BOLTS.lower].flatMap(([x, y]) => [circle(x, y, 0.27, 24), circle(-x, y, 0.27, 24)]) })).translate(...hub)),
     aligned(ink(C.bright, lathe(crisp([[0.85, 26 - hub[2]], [0.624, 26.3 - hub[2]], [0.624, -1.7], [0.5, -1.3], [0.42, 0.9], [0.374, 1.1], [0.374, 2.7], [0, 2.7]]), hub, "z", 22))), aligned(ink(C.steel, hex([XF, WHEEL_Y, hub[2] + 2.0], "z", 1.1, 0.4))),
   ], { sourced: "Spindle 1.25 in at the inner bearing and 0.75 in at the outer one, leaning 7 degrees 7 minutes. The spindle arm is a separate part bolted on." });
 

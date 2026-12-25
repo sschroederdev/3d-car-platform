@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 743 parts in the list, 383 have a shape in the 3D model and 360 do not. 72 of the shapes are built to at least one published size. 244 follow a published description, with an estimated size. 67 are estimated from the parts around them. No shape is exact in every detail.
+Of 743 parts in the list, 382 have a shape in the 3D model and 361 do not. 77 of the shapes are built to at least one published size. 241 follow a published description, with an estimated size. 64 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -33,10 +33,11 @@ Five sets of photos settle the most:
 | Water pump, 239 V8 | Photo of the front of the engine with the fan off, and the distance between pump shaft and crankshaft. |
 | Transmission (not in the parts list) | Which transmission is in the car, and a photo of it from the left and from below. |
 | Rear axle (not in the parts list) | Photo of the axle from behind: does it have a round cover with bolts at the back? |
-| Front brake shoe, primary | Photo of the assembled brake with the drum off. |
+| Front brake drum, 10 in | Photo of a front drum from the outside and its depth and outside diameter. No picture we have shows one. |
+| Rear brake drum, 10 in | Photo of a rear drum from the outside, and its depth and outside diameter. |
 | Rear brake hardware (not in the parts list) | Photo of a rear brake with the drum off. |
 | Brake master cylinder | Photo of the cylinder on the firewall with a ruler beside it. |
-| Brake line kit, 6 pieces | Photos from underneath showing where each brake line runs. The routes shown are a guess. |
+| Brake line kit, 6 pieces | The front half is left out because no picture shows it. Photos of the lines from the master cylinder down to the frame, across to both front wheels, and along the left rail. |
 | Frame (not in the parts list) | Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground. |
 | Steering gear housing | Photo of the box on the frame from above. |
 | Steering arm to idler arm rod (drag link) | Photo of the steering linkage from below. |
@@ -99,11 +100,13 @@ Five sets of photos settle the most:
 | Heater box (not in the parts list) | Photo of the heater box on the firewall from above and from the right, and how far down it reaches. |
 | Exhaust crossover pipe, V8 | Photo of the front of the engine with the pipe in view. |
 | Muffler and tail pipe | Muffler length and diameter, and a photo of the tail pipe route over the axle. |
-| Front brake drum, 10 in | Depth and outside diameter of a drum. |
 | Front wheel bearings and cups | Numbers stamped on the bearings, which give their outside sizes. |
 | Front brake backing plate | Outside diameter of the plate and a photo of its back. |
-| Rear brake drum, 10 in | Depth and outside diameter of a drum. |
-| Parking brake cable (not in the parts list) | Photo from below of the route of the parking brake cables. The route shown is a guess. |
+| Front brake shoe, primary | Photo of a shoe on its own, with the rivets. |
+| Front brake hose, 14-1/4 in | Photo from behind a front wheel, showing the hose from the frame bracket to the brake. |
+| Rear backing plate (not in the parts list) | Photo of the back of a rear brake. |
+| Parking brake cable (not in the parts list) | Distance from the loop to the crossmember. |
+| Parking brake equalizer (not in the parts list) | Photo from below of the crossmember behind the transmission, showing the lever and where the front cable joins it. Neither is drawn yet. |
 | Upper ball joint | Photo of the joint from above and from below, with a ruler. |
 | Upper ball joint assembly to arm nut | Photo from above. The figures show one bolt, but the text says nuts, so there may be more. |
 | Lower ball joint | Photo of the joint from the front and from below, with a ruler. |
@@ -256,17 +259,17 @@ Five sets of photos settle the most:
 | Spindle to brake backing plate lower nuts | Thread size of the lower bolts. |
 | Front brake baffle gasket | Trace of the old gasket on paper. |
 | Adjusting hole cover | Size of the slot in the backing plate. |
-| Front brake anchor pin | Diameter of the pin. |
-| Front shoe retracting spring | Length of one spring, free. |
+| Front brake anchor pin | Diameter of the pin where the shoes rest on it. |
+| Front shoe retracting spring | Color and free length of the springs. |
 | Front brake adjusting screw | Overall length screwed in. |
 | Front adjusting screw spring | Length of the spring, free. |
-| Front shoe hold-down kit | Photo of the pins, springs and cups. |
-| Front wheel cylinder, 1-1/8 in | Length of the cylinder body. |
+| Front shoe hold-down kit | Photo of the pins, springs and cups off the car. |
+| Brake front eccentric (not in the parts list) | Photo of the back of the brake, showing the eccentric's nut. |
+| Front wheel cylinder, 1-1/8 in | Outside diameter of the cylinder, and a photo of the back with the bleeder screw. |
 | Wheel cylinder mounting hardware | Bolt size. |
 | Brake hose connector bolt | Thread size and length. |
 | Brake hose clip to frame | Photo of the bracket on the frame. |
 | Rear wheel cylinder, passenger car | Length of the cylinder body. |
-| Parking brake lever retainer clip | Photo of the parking brake lever on a rear shoe. |
 | Brake hose rear (not in the parts list) | Length of the hose between the frame and the axle. |
 | Front coil spring insulator | Thickness of the pad. |
 | Upper ball joint cover | Diameter and thickness, when a joint is apart. |
@@ -421,7 +424,7 @@ Five sets of photos settle the most:
 | In the model | Picture needed |
 |---|---|
 | The road draft tube passes through the inner end of the left lower arm | From below, the left lower arm where it bolts to the frame, with the road draft tube and the side of the oil pan in view. It settles how far back the engine sits. |
-| A brake line touches the left exhaust manifold, the steering box and the rear axle | The brake lines from the master cylinder down past the left side of the engine, and from below along the frame and the rear axle. |
+| The hose and the bolts behind each front wheel cylinder run into the upper end of the spindle | From behind a front wheel, turned to full lock: the back of the brake, the hose where it bolts on, and the spindle between the upper and lower arm. |
 | The nose of the starter sinks into the block, the bell housing and the flywheel | The starter from below where it meets the engine, best with the starter off so the opening shows. |
 | The steering column touches the arm of a pedal | Under the dash from the driver's door, with the pedal arms and the column where they reach the firewall. |
 | The painted base of the front seat reaches up into the cushion, and the carpet over the hump into its underside | The front seat from the side with the door open, from the floor to the top of the cushion. |
@@ -438,6 +441,7 @@ Five sets of photos settle the most:
 | Fuel pump, 223 six | Fits the 223 six. The model shows the V8, which has its own pump. |
 | Water pump, 223 six | Fits the 223 six. The model shows the V8, which has its own pump. |
 | Clutch disc, 223 six | Fits the 223 six. The model shows the V8, which has a 10 in disc. |
+| Parking brake lever retainer clip | No picture shows the parking brake lever and link inside a rear brake. Needs a photo of a rear brake with the drum off. |
 | 1954 brake overhaul kit | A kit. The parts in it are shown one by one under their own names. |
 | Ball joint washer kit, upper and lower | A kit from a parts seller. The covers, seals and retainers on the ball joint studs are shown one by one. |
 | Spindle arm to spindle nut | The spindle arm bolts also hold the brake carrier plate (p. 71), so these nuts are drawn as the brake backing plate nuts. |
