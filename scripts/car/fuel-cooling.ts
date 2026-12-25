@@ -1,5 +1,5 @@
 // Fuel, cooling and exhaust. Tank outline, hose sizes, fan diameter and pipe diameter are sourced; see each part.
-import { C, arc, box, circle, crisp, cyl, deg, hex, hose, ink, inFrame, lathe, notModeled, part, pipe, plain, ring, rod, skin, slab, solid, spring, turn, v3, type P2, type P3 } from "./kit";
+import { C, arc, beam, box, circle, crisp, cyl, deg, hex, hose, ink, inFrame, lathe, notModeled, part, pipe, plain, ring, rod, skin, slab, solid, spring, turn, v3, type Geo, type P2, type P3 } from "./kit";
 import * as THREE from "three";
 import { BELT_X, FAN_Y, PUMP_BOLT } from "./engine";
 import { bolt } from "./fasteners";
@@ -23,9 +23,9 @@ function fuelOnEngine() {
     part("fuel", "carb_v8_mounting_nuts", "steel", [0, 12, 0], ink(C.steel, ...[[-0.3, 1.75], [-0.3, -1.75], [-1.95, 0]].flatMap(([x, z]) => [hex([x, 0.36, z], "y", 0.55, 0.3), cyl([x, 0.66, z], [x, 0.8, z], 0.13, 0.11, 8), ring([x, 0.31, z], "y", 0.15, 0.33, 0.05, 14)])),
       { need: "How many hold-down nuts there are and where. The shop manual says only to tighten them evenly.", value: 3 });
     part("fuel", "fuel_air_cleaner", "enamel", [0, 27, 0], [
-      ink(C.black, lathe([[1.36, 0], [1.4, 0.5], [3.9, 0.55], [4.35, 0.7], [4.5, 1.0], [4.5, 2.85], [4.68, 2.9], [4.68, 3.05], [4.5, 3.1], [4.5, 4.6], [4.35, 4.85], [3.8, 4.95], [3.75, 5.0], [3.75, 5.45], [3.95, 5.5], [4.05, 5.65], [3.9, 5.85], [2.7, 6.0], [2.5, 6.15], [0, 6.2]], [-0.3, 4.75, 0], "y", 48)),
-      ink(C.steel, cyl([-0.3, 10.9, 0], [-0.3, 11.2, 0], 0.16, 0.16, 10), box([-0.3, 11.2, 0], [0.2, 0.35, 1.2], 0.08)),
-    ], { sourced: "Dry type, as standard. Tall can with a smaller lid, read off the engine picture in the shop manual supplement, p. 5.", need: "Diameter and height, and whether the car has the dry or the oil bath type.", value: 1 });
+      ink(C.black, lathe([[1.36, 0], [1.4, 0.5], [3.9, 0.55], [4.35, 0.7], [4.5, 1.0], [4.5, 3.2], [4.68, 3.25], [4.68, 3.4], [4.5, 3.45], [4.5, 5.0], [4.35, 5.25], [3.8, 5.32], [3.72, 5.4], [3.72, 5.85], [3.95, 5.9], [4.05, 6.05], [3.95, 6.2], [3.2, 6.35], [3.05, 6.6], [1.2, 6.72], [0.9, 6.6], [0, 6.55]], [-0.3, 4.75, 0], "y", 48)),
+      ink(C.steel, hex([-0.3, 11.28, 0], "y", 0.5, 0.16)),
+    ], { sourced: "Dry type, as standard. Tall can with a smaller lid standing clear of it, dished in the middle: shop manual supplement, p. 5, and photos of a 1954 Victoria.", need: "Diameter and height, and the gap between its lid and the hood. In the manual's picture the can is about 0.4 in taller than drawn, which would touch the hood where the engine now sits.", value: 1 });
   });
   // Pump: on the left of the timing cover, upside down, with the glass bowl that holds the filter on top.
   inFrame(onEngine([10.9, 1.2, -3.95]), () => {
@@ -50,19 +50,27 @@ function fuelOnEngine() {
   });
 }
 
-/** Fuel tank: 28.5 x 23 in over the flange, 26.5 x 21 in body, 7.5 in deep. Wide side across the car. */
-const TANK = { x: -77.5, top: 19.4 };
+/** Fuel tank: 28.5 x 23 in over the flange, 26.5 x 21 in body, 7.5 in deep. Wide side across the car. Its middle is left of the car's middle to make room for the
+ * well in the trunk floor on the right, while the filler stays on the middle of the car: photos of a 1954 Victoria from below, scaled by the width of the tank.
+ */
+const TANK = { x: -77.5, top: 19.4, z: -5 };
+/** Pressed ribs and rings on the bottom of the tank, half sunk in it. */
+function tankRibs(): Geo[] {
+  const y = -7.46, rib = (z: number, x0: number, x1: number) => beam([[x0, y, z], [x1, y, z]], 0.9, 0.3, true), round = (x: number, z: number, r: number) => ring([x, y, z], "y", r - 0.3, r + 0.3, 0.26, 32);
+  return [rib(-5.3, -8.8, 6.5), rib(-0.5, -8.8, -3.4), round(-1.3, -0.5, 2.1), round(3.6, -0.7, 1.4), rib(5.4, -8.8, -7.6), round(-6.2, 5.4, 1.5), rib(5.4, -4.8, 8)];
+}
 function tank() {
-  inFrame([TANK.x, TANK.top, 0], () => {
-    part("fuel", "fuel_tank", "sheet", [0, 0, 0], solid("gasTank"), { sourced: "28.5 x 23 in over the flange, 26.5 x 21 in without it, 7.5 in deep, measured by two sellers on the reproduction tank.", need: "Where the filler neck leaves the tank, and how far the tank sits behind the axle.", value: 1 });
+  inFrame([TANK.x, TANK.top, TANK.z], () => {
+    part("fuel", "fuel_tank", "sheet", [0, 0, 0], [solid("gasTank", (b) => !/^(Drain|Neck|Collar|Lip$|BeadB)/.test(b)), solid("gasTank", (b) => /^(Neck|Collar|Lip)$/.test(b)).translate(0, 0, -TANK.z),
+      ink(0x9a9c98, ...tankRibs()), ink(C.steel, hex([8.2, -7.25, 11.2], [0.35, -0.85, 0.35], 0.9, 0.5))], { sourced: "28.5 x 23 in over the flange, 26.5 x 21 in without it, 7.5 in deep, measured by two sellers on the reproduction tank. Left of the middle of the car, ribbed underneath, filler on the middle: photos of a 1954 Victoria from below.", need: "How far the tank sits behind the axle.", value: 1 });
     const strap = (z: number) => {
       const p: P2[] = [[-11.8, 1.0], [-11.75, -3.6], [-10.8, -6.4], [-9.4, -7.75], [9.4, -7.75], [10.8, -6.4], [11.75, -3.6], [11.8, 1.0]];
       return skin(p.map(([x, y]) => [[x, y, z - 0.75], [x, y, z + 0.75]]));
     };
-    part("fuel", "fuel_tank_straps", "steel", [0, -9, 0], ink(C.steel, strap(-9.2), strap(9.2)), { sourced: "One pair.", need: "Width and spacing of the two straps.", value: 2 });
-    part("fuel", "fuel_tank_strap_pads", "steel", [0, -12, 0], ink(C.black, ...[-9.2, 9.2].map((z) => box([0, -7.68, z], [12, 0.1, 1.9], 0.04))), { sourced: "Sold with the straps.", need: "Pad material and where the pads sit: under the straps, on top of the tank, or both.", value: 3 });
+    part("fuel", "fuel_tank_straps", "steel", [0, -9, 0], ink(C.steel, strap(-10), strap(10)), { sourced: "One pair, running front to rear under the tank: photos of a 1954 Victoria from below.", need: "Width and spacing of the two straps.", value: 2 });
+    part("fuel", "fuel_tank_strap_pads", "steel", [0, -12, 0], ink(C.black, ...[-10, 10].map((z) => box([0, -7.68, z], [12, 0.1, 1.9], 0.04))), { sourced: "Sold with the straps.", need: "Pad material and where the pads sit: under the straps, on top of the tank, or both.", value: 3 });
     // A bolt up through each strap end, with a nut above.
-    part("fuel", "fuel_tank_strap_bolts", "steel", [0, -6, 0], ink(C.steel, ...[-9.2, 9.2].flatMap((z) => [-11.8, 11.8].flatMap((x) => [cyl([x, 0.2, z], [x, 2.2, z], 0.19, 0.19, 8), hex([x, 1.3, z], "y", 0.5, 0.3), ring([x, 1.26, z], "y", 0.2, 0.36, 0.04, 14)]))),
+    part("fuel", "fuel_tank_strap_bolts", "steel", [0, -6, 0], ink(C.steel, ...[-10, 10].flatMap((z) => [-11.8, 11.8].flatMap((x) => [cyl([x, 0.2, z], [x, 2.2, z], 0.19, 0.19, 8), hex([x, 1.3, z], "y", 0.5, 0.3), ring([x, 1.26, z], "y", 0.2, 0.36, 0.04, 14)]))),
       { sourced: "Sold with the straps.", need: "Bolt size, and whether the front ends hook into the frame or bolt.", value: 3 });
     part("fuel", "fuel_sending_unit", "steel", [0, 12, 0], [
       ink(C.steel, lathe(crisp([[0, 0], [1.62, 0], [1.62, 0.1], [0, 0.1]]), [1.2, 0.2, 0], "y", 26), box([1.2, -1.7, 0], [0.5, 3.6, 0.12], 0.04), box([1.2, -2.8, 0.2], [1.1, 1.2, 0.5], 0.12)),
@@ -71,9 +79,9 @@ function tank() {
     part("fuel", "fuel_sending_unit_screws", "steel", [0, 15, 0], ink(C.steel, ...circle(1.2, 0, 1.35, 5).map(([x, z]) => hex([x, 0.3, z], "y", 0.3, 0.12))), { sourced: "Sold with the sending unit.", need: "How many screws hold the sending unit, and their size.", value: 3 });
     part("fuel", "fuel_sending_unit_gasket", "felt", [0, 13.5, 0], ink(C.gasket, ring([1.2, 0.16, 0], "y", 1.25, 1.62, 0.08, 26)), { sourced: "Sold with the sending unit.", value: 3 });
     part("fuel", "fuel_sending_unit_float", "steel", [-9, 9, 0], ink(C.brass, lathe([[0, 0], [0.6, 0.05], [0.7, 0.2], [0.7, 0.8], [0.6, 0.95], [0, 1]], [-5.8, -4.2, 0.1], "z", 20)), { need: "Diameter and length of the float.", value: 3 });
-    const mouth: P3 = [-17.6, 5.0, 0], away: P3 = [-0.72, 0.69, 0];
-    part("fuel", "fuel_filler_neck_grommet", "rubber", [-7, 7, 0], ink(C.rubber, lathe([[1.13, -0.35], [1.75, -0.4], [1.85, -0.15], [1.5, 0], [1.85, 0.15], [1.75, 0.4], [1.13, 0.35]], [-16.4, 3.85, 0], away, 28)), { need: "Hole size in the rear panel.", value: 3 });
-    part("fuel", "fuel_cap", "chrome", [-13, 13, 0], ink(C.chrome, lathe([[1.0, -0.4], [1.45, -0.4], [1.5, 0.2], [1.35, 0.4], [0.6, 0.48], [0, 0.5]], mouth, away, 28), turn(box([0, 0, 0], [0.9, 0.35, 0.4], 0.12), "z", deg(135)).translate(mouth[0] - 0.35, mouth[1] + 0.34, 0)), { need: "Diameter of the cap.", value: 3 });
+    const mouth: P3 = [-17.6, 5.0, -TANK.z], away: P3 = [-0.72, 0.69, 0];
+    part("fuel", "fuel_filler_neck_grommet", "rubber", [-7, 7, 0], ink(C.rubber, lathe([[1.13, -0.35], [1.75, -0.4], [1.85, -0.15], [1.5, 0], [1.85, 0.15], [1.75, 0.4], [1.13, 0.35]], [-16.4, 3.85, -TANK.z], away, 28)), { need: "Hole size in the rear panel.", value: 3 });
+    part("fuel", "fuel_cap", "chrome", [-13, 13, 0], ink(C.chrome, lathe([[1.0, -0.4], [1.45, -0.4], [1.5, 0.2], [1.35, 0.4], [0.6, 0.48], [0, 0.5]], mouth, away, 28), turn(box([0, 0, 0], [0.9, 0.35, 0.4], 0.12), "z", deg(135)).translate(mouth[0] - 0.35, mouth[1] + 0.34, mouth[2])), { need: "Diameter of the cap.", value: 3 });
   });
 }
 
@@ -154,14 +162,14 @@ function exhaust() {
   ], { sourced: "2 in pipe. It crosses over the front of the engine, and a single pipe leaves the right manifold at the rear: shop manual supplement, p. 5.", need: "Photo of the front of the engine with the pipe in view.", value: 2 });
   // Muffler inside the right rail, and the tail pipe over the axle, between shock and rail, then out under the bumper.
   const M: P3 = [-17, 9.8, 12.2], rear = M[0] - MUFFLER.half, zi = M[2] + MUFFLER.inlet, zo = M[2] + MUFFLER.outlet;
-  const tail: P3[] = [[rear + 0.3, M[1], zo], [rear - 3, M[1], zo], [-36, 10.0, 14.3], [-43, 12, 15.6], [-49, 14.2, 16.2], [-53.5, 16.6, 16.3], [XR, 18.2, 16.3], [-62, 17.6, 16.3], [-69, 13.6, 16.3], [-76, 11, 16.3], [-90, 10.6, 16.3], [-104, 10.4, 16.3]];
+  const tail: P3[] = [[rear + 0.3, M[1], zo], [rear - 3, M[1], zo], [-36, 10.0, 14.3], [-43, 12, 15.6], [-49, 14.2, 16.2], [-53.5, 16.6, 16.3], [XR, 18.2, 16.3], [-61, 17.6, 16.3], [-64.4, 14.9, 16.3], [-66.8, 12.2, 16.3], [-70, 11.2, 16.3], [-76, 11, 16.3], [-90, 10.6, 16.3], [-104, 10.4, 16.3]];
   const clamp = (x: number, z: number) => solid("pipeClamp").translate(x, M[1], z);
   part("engine", "engine_muffler", "sheet", [-30, -30, 0], [
     solid("exhaustMuffler").translate(...M), clamp(M[0] + MUFFLER.half + 1.3, zi), clamp(rear - 1.3, zo),
     ink(RUST, pipe(tail, 1.0, 130, 24, false), pipe(tail, 0.93, 130, 24, false), ring(tail[tail.length - 1], "x", 0.93, 1.0, 0.04, 24)),
     solid("pipeHanger").translate(-33.5, 9.9, 14.05), solid("pipeHanger").translate(-84, 10.75, 16.3),
     ink(C.steel, box([-84, 13.91, 18.0], [1, 0.12, 1.9], 0.03), box([-84, 14.75, 18.83], [1, 1.8, 0.12], 0.03), hex([-84, 15.1, 18.77], [0, 0, -1], 0.56, 0.28)), // to the side of the rail
-  ], { sourced: "2 in pipes and one reverse-flow muffler.", need: "Muffler length and diameter, and a photo of the tail pipe route over the axle.", value: 2 });
+  ], { sourced: "2 in pipes and one reverse-flow muffler. The tail pipe dips under the well in the trunk floor.", need: "Muffler length and diameter, and a photo of the tail pipe route over the axle.", value: 2 });
 }
 
 export function fuelAndCooling() {

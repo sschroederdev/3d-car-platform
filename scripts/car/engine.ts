@@ -1,7 +1,7 @@
 // The 239 Y-block. Frame: crankshaft centerline at the middle main bearing, +x to the front, +y up, +z to the car's right.
 // Bore, stroke, bore spacing, rod length, journals, pins, valves, springs, rings, chain, belt length and fan size are sourced.
 // Casting shapes are estimated from photos of Y-blocks. The big ones are built in SolidCraft, see solidcraft/engine-parts.ts. Cylinder numbers: right bank 1-4, left bank 5-8, front to rear.
-import { C, arc, beam, box, circle, crisp, cyl, deg, fuse, gear, hex, ink, inFrame, lathe, mirror, move, notModeled, part, pipe, plain, ring, rod, rrect, skin, slab, solid, spring, turn, type Finish, type Geo, type Info, type P2, type P3 } from "./kit";
+import { C, arc, beam, box, circle, crisp, cyl, deg, flip, fuse, gear, hex, ink, inFrame, lathe, mirror, move, notModeled, part, pipe, plain, ring, rod, rrect, skin, slab, solid, spring, turn, type Finish, type Geo, type Info, type P2, type P3 } from "./kit";
 import { bolt, nut, stud } from "./fasteners";
 import { ENGINE } from "./layout";
 import { PLUG, PLUG_TILT } from "./solidcraft/engine-parts";
@@ -212,6 +212,8 @@ function heads() {
   banks("engine_exhaust_manifold_bolt_239", "steel", 20, (_, cs) => valves(cs, false).flatMap((x) => [-0.95, 0.95].map((dx) => bolt([x + dx, DECK + 2.4, 3.93], [0, 0, 1], "3/8", 1))), { sourced: "3/8-16, 1 in long, as sold for the stock manifolds.", need: "Photo of each exhaust manifold: how many bolts, and where. Two to a port is an estimate, and sellers list 14 for the engine.", value: 2 }, 31);
 }
 
+/** Bottom of the oil filler cap, over the front end of the valley and toward the right bank. */
+const CAP: P3 = [8.0, 13.5, 4.7];
 function valley() {
   const lobes: Geo[] = [], fire = [1, 5, 4, 8, 6, 3, 7, 2], base = 0.6, lift = 0.331 / 1.4272;
   for (const [n, cylinder] of fire.entries()) {
@@ -249,8 +251,7 @@ function valley() {
   const V = 6.55, plan = (w: number, h: number, r: number) => rrect(w, h, r, 5, -0.2, 0), COVER_BOLTS = [4.2, -3.4];
   part("engine", "engine_push_rod_chamber_cover_239", "engine", [0, 14, 0], [
     ink(C.gasket, slab(plan(16.6, 3.36, 0.5), "y", V, 0.08, { holes: [plan(15.9, 2.6, 0.3)] })),
-    ink(C.block, slab(plan(16.5, 3.3, 0.5), "y", V + 0.08, 0.07), slab(plan(15.7, 2.5, 0.4), "y", V + 0.1, 0.36, { bevel: 0.12 }), pipe([[7.0, V + 0.3, 0.75], [7.0, 7.9, 1.2], [7.0, 9.6, 2.35], [7.0, 10.9, 2.55]], 0.72, 24, 20)),
-    solid("intakeManifold", (b) => b === "Filler"),
+    ink(C.block, slab(plan(16.5, 3.3, 0.5), "y", V + 0.08, 0.07), slab(plan(15.7, 2.5, 0.4), "y", V + 0.1, 0.36, { bevel: 0.12 }), pipe([[7.0, V + 0.3, 0.75], [7.05, 7.9, 1.2], [7.2, 9.6, 2.4], [7.6, 11.6, 3.9], [CAP[0], CAP[1] - 0.6, CAP[2] - 0.1], [CAP[0], CAP[1] + 0.3, CAP[2]]], 0.85, 40, 22)),
   ], { sourced: "Over the tappets, under the intake manifold, with the oil filler pipe at its front end: Fix Your Ford, Fig. A-1.", need: "Length and width of the cover, only if the manifold is ever off.", value: 3 });
   part("engine", "engine_pushrod_cover_bolt_239", "steel", [0, 18, 0], COVER_BOLTS.map((x) => bolt([x, V + 0.46, 0], [0, 1, 0], "5/16", 1.2, "flat")), { sourced: "Bolts with flat washers down through the top of the cover: Fix Your Ford, Fig. A-1.", need: "Size and number of the bolts. The figure shows one bolt and a place for a second.", value: 3 });
   notModeled.engine_valve_chamber_cover_bolt_239 = "Ford's table has a line for the valve chamber cover and one for the push rod chamber cover, with the same torque. This engine has one such cover that we know of, so its bolts are drawn once, as the push rod chamber cover bolts.";
@@ -258,7 +259,13 @@ function valley() {
   part("engine", "engine_breather_screen", "steel", [-12, 24, 0], [ink(C.steel, ring([-6.6, 7.6, 0], "y", 1.15, 1.3, 1.3, 24)), ink(C.castDark, lathe([[0, 0.05], [1.15, 0.05]], [-6.6, 7.6, 0], "y", 24), ...[-0.8, -0.4, 0, 0.4, 0.8].flatMap((t) => [
     box([-6.6 + t, 7.7, 0], [0.06, 0.06, 2 * Math.sqrt(1.2 - t * t)], 0.01), box([-6.6, 7.7, t], [2 * Math.sqrt(1.2 - t * t), 0.06, 0.06], 0.01)]))],
   { need: "Where it sits on this engine, and its diameter.", value: 2 });
-  part("engine", "standin_oil_filler_cap", "enamel", [6, 28, 6], ink(C.black, lathe(crisp([[0.96, 0], [1.3, 0.05], [1.35, 0.2], [1.35, 1.55], [1.25, 1.75], [0.5, 1.85], [0, 1.86]]), [7.0, 13.15, 2.55], "y", 30), ring([7.0, 13.75, 2.55], "y", 1.3, 1.4, 0.12, 30)), { sourced: "At the front of the valley beside the water outlet: shop manual supplement, p. 5." });
+  part("engine", "standin_oil_filler_cap", "enamel", [6, 28, 6], ink(C.black, lathe(crisp([[0.96, 0], [1.45, 0.05], [1.55, 0.2], [1.55, 1.9], [1.42, 2.12], [0.7, 2.2], [0, 2.2]]), CAP, "y", 32), ring([CAP[0], CAP[1] + 0.7, CAP[2]], "y", 1.5, 1.6, 0.12, 32)), { sourced: "Between the water outlet and the front end of the right rocker cover: shop manual supplement, p. 5, figs. 1 and 2, and a photo of a 1954 Victoria.", need: "Diameter and height of the cap.", value: 2 });
+
+  // Oil dipstick at the right front. Its tube goes down behind the generator bracket, where no picture follows it.
+  part("engine", "engine_oil_dipstick", "steel", [12, 14, 22], [
+    ink(C.steel, pipe([[10.0, 11.6, 10.9], [10.05, 9.7, 10.4], [10.25, 7, 9.5], [10.5, 4.2, 8.5]], 0.2, 24, 12), ring([10.0, 11.7, 10.92], "y", 0.12, 0.3, 0.35, 18)),
+    ink(C.bright, pipe([[10.0, 11.8, 10.95], [9.8, 13.2, 11.5], [9.5, 14.9, 12.0], [9.45, 15.6, 11.95], [9.4, 15.9, 12.15], [9.45, 15.6, 12.35], [9.5, 14.9, 12.1]], 0.07, 40, 8)),
+  ], { sourced: "Rod with a loop handle in a tube, ahead of the right rocker cover: shop manual supplement, p. 5, figs. 1 and 2.", need: "Photo of the right front of the engine from the side, following the dipstick tube down to where it enters.", value: 1 });
 }
 
 function frontEnd() {
@@ -291,15 +298,19 @@ function frontEnd() {
   /** Edge of the front cover, open at the bottom where the oil pan closes it. */
   const coverEdge = (e: number) => [...both([[4.0 + e, -3.0 - e], [4.3 + e, 0], [4.0 + e, 5.4], [2.9 + e, 8.0 + e]]), ...both([[3.3, -3.0 - e], [3.6, 0], [3.3, 5.0], [2.4, 7.3]]).reverse()];
   part("engine", "standin_timing_cover", "engine", [29, -6, 0], [
-    solid("timingCover", (b) => notBolt(b) && !b.startsWith("Boss")), ink(C.block, slab(coverEdge(0), "x", 9.64, 0.37),
+    solid("timingCover", (b) => notBolt(b) && !b.startsWith("Boss")), ink(C.block, slab(coverEdge(0), "x", 9.64, 0.37), slab(rrect(2.85, 10.5, 0.5, 4, 11.07, 0), "y", -3.32, 0.7, { holes: [rrect(1.9, 8.4, 0.3, 4, 10.87, 0)] }),
       ...[-1, 1].map((k) => ring([11.0, PUMP_BOLT[1], k * PUMP_BOLT[0]], "x", 0.17, 0.4, 2.2, 20))), // sleeves for the long water pump bolts
   ]);
   part("engine", "engine_front_cover_gasket_239", "felt", [25, -6, 0], ink(C.gasket, slab(coverEdge(0.03), "x", 9.59, 0.055)), { sourced: "Between the front cover and the block: Fix Your Ford, Fig. A-1.", need: "Outline of the front cover.", value: 3 });
   part("engine", "engine_front_cover_bolt_239", "steel", [33, -6, 0], [-1, 1].flatMap((s) => ([[3.65, -2.2], [3.95, 0.6], [3.8, 3.2], [3.45, 5.9]] as P2[]).map(([z, y]) => bolt([10.25, y, s * z], [1, 0, 0], "3/8", 1.25, "lock"))), { need: `${BY_TORQUE} How many there are, and where: photo of the front of the engine from low down.`, value: 2 });
+  // A deep rim with the belt groove around it, and a web set back inside the rim with openings in it.
+  const kidney = (a: number): P2[] => [...arc(0, 0, 1.95, a - 0.72, a + 0.72, 12), ...arc(0, 0, 1.2, a - 0.62, a + 0.62, 8).reverse()];
   part("engine", "engine_crank_pulley_239", "enamel", [37, -8, 0], [
-    ink(C.black, lathe(crisp([[0.7, -1.9], [1.15, -1.9], [1.15, -0.35], [CRANK_PULLEY - 0.05, -0.3], [CRANK_PULLEY, -0.2], [CRANK_PULLEY - 0.42, -0.03], [CRANK_PULLEY - 0.42, 0.03], [CRANK_PULLEY, 0.2], [CRANK_PULLEY - 0.05, 0.3], [1.3, 0.2], [0.7, 0.2]]), [BELT_X, 0, 0], "x", 40)),
+    ink(C.black, lathe(crisp([[2.15, -0.75], [CRANK_PULLEY - 0.15, -0.75], [CRANK_PULLEY - 0.05, -0.3], [CRANK_PULLEY, -0.2], [CRANK_PULLEY - 0.42, -0.03], [CRANK_PULLEY - 0.42, 0.03], [CRANK_PULLEY, 0.2], [CRANK_PULLEY - 0.05, 0.36], [2.15, 0.36], [2.15, -0.75]]), [BELT_X, 0, 0], "x", 48),
+      slab(circle(0, 0, 2.2, 40), "x", BELT_X - 0.75, 0.16, { holes: [circle(0, 0, 0.7, 20), kidney(0.5), kidney(0.5 + (2 * Math.PI) / 3), kidney(0.5 + (4 * Math.PI) / 3)] }),
+      lathe(crisp([[0.7, -1.9], [1.1, -1.9], [1.1, 0.2], [0.7, 0.2], [0.7, -1.9]]), [BELT_X, 0, 0], "x", 30)),
     ink(C.white, ...[0, 2, 4, 6, 8, 10].map((a) => box([BELT_X - 0.1, CRANK_PULLEY + 0.005, 0], [0.5, 0.03, a ? 0.03 : 0.09], 0.01).rotateX(deg(a + 20)))),
-  ], { sourced: "Six timing marks on this pulley: a wide one at top dead center, then 2, 4, 6, 8 and 10 degrees before it. Sized so the fan turns at 0.97 of crank speed.", need: "Outside diameter of the crank, fan and generator pulleys.", value: 1 });
+  ], { sourced: "Six timing marks on this pulley: a wide one at top dead center, then 2, 4, 6, 8 and 10 degrees before it. Belt groove, broad front face and a web set back inside the rim with openings in it: shop manual supplement, p. 5 (fig. 2) and p. 40 (fig. 5). Sized so the fan turns at 0.97 of crank speed.", need: "Outside diameter of the crank, fan and generator pulleys. How many openings the crank pulley has: three are drawn, the pictures show parts of two.", value: 1 });
   part("engine", "engine_crank_pulley_bolt_239", "steel", [42, -8, 0], [ink(C.steel, ring([BELT_X + 0.26, 0, 0], "x", 0.33, 0.95, 0.12)), bolt([BELT_X + 0.32, 0, 0], [1, 0, 0], "5/8", 1.75)], { sourced: "One bolt into the end of the crankshaft.", need: `${BY_TORQUE} Width of its head across the flats.`, value: 3 });
   // Belt with the sourced 38 degree V and 0.38 in width.
   const belt = wrap(beltWheels(GEN_Z), 22).path, half = 0.19, depth = 0.3, inHalf = half - depth * Math.tan(deg(19)), n = belt.length;
@@ -313,12 +324,34 @@ function frontEnd() {
 
 /** Where the oil pump's inlet tube enters the side of the pan. */
 const PICKUP: P3 = [5.5, -5.5, -4.6];
+/**
+ * Oil pan, read off the left view of the engine in the shop manual supplement, p. 5, figure 1: scaled by the rocker cover nuts and the edge of the pan.
+ * It closes the bottom of the front cover as well as the block. Deep and round-cornered in front, then a short steep step up to a shallow rear.
+ */
+const PAN = { front: 12.0, rear: -9.6, half: 4.3, top: -3.4 };
+const PAN_FLOOR: P2[] = [[-9.6, -4.4], [-4, -5.2], [0.4, -5.95], [1.2, -6.3], [1.75, -6.95], [2.1, -7.7], [2.6, -8.3], [3.4, -8.58], [6, -8.5], [9.2, -8.25], [10.4, -7.85], [11.3, -7.1], [11.8, -6.3], [12.0, -5.7]];
+function oilPan(): Geo {
+  /** The pan's surface, drawn in by `t`: rows from the front to the rear, each from the left edge down, across and up to the right edge. */
+  const rows = (t: number) => PAN_FLOOR.map(([x, floor], i): P3[] => {
+    const at = i === 0 ? x + t : i === PAN_FLOOR.length - 1 ? x - t : x, y = floor + t, turned = Math.max(0, at - 10.2) / 1.85; // front corners, seen from above
+    const w = PAN.half - t - 1.6 * (1 - Math.sqrt(1 - turned * turned)), r = Math.min(1.3, (PAN.top - y) * 0.6);
+    const right = [...arc(w - r, y + r, r, deg(-90), 0, 6), [w, PAN.top] as const];
+    return [...right.map(([z, h]) => [at, h, -z] as const).reverse(), ...right.map(([z, h]) => [at, h, z] as const)];
+  });
+  const end = (row: P3[]): Geo => skin([row.slice(0, row.length / 2), row.slice(row.length / 2).reverse()]);
+  const out = rows(0), inn = rows(0.07);
+  const rim = (r: P3[][]) => [...r.map((q) => q[0]), ...r.map((q) => q[q.length - 1]).reverse()];
+  return ink(C.black, skin(out), flip(end(out[0])), end(out[out.length - 1]), flip(skin(inn)), end(inn[0]), flip(end(inn[inn.length - 1])), skin([rim(out), rim(inn)], true),
+    slab(rrect(22.8, 10.6, 0.6, 5, 1.1, 0), "y", -3.45, 0.06, { holes: [rrect(21.5, 8.5, 0.9, 5, 1.2, 0)] }));
+}
 function bottomEnd() {
-  part("engine", "standin_oil_pan", "enamel", [0, -38, 0], [solid("oilPan", (b) => notBolt(b) && b !== "Drain" && b !== "Pickup"), ink(C.steel, cyl([PICKUP[0], PICKUP[1], -4.2], PICKUP, 0.75, 0.75, 28))]);
-  part("engine", "engine_oil_pan_gasket_239", "felt", [0, -31, 0], ink(C.gasket, slab(rrect(20.06, 10.66, 0.63, 5, -0.3, 0), "y", -3.335, 0.05, { holes: [rrect(18.5, 8.4, 0.3, 4, -0.25, 0)] })), { sourced: "One piece around the edge of the pan: Fix Your Ford, Fig. A-1.", need: "Length and width of the pan's edge.", value: 2 });
-  const sides = [8.5, 5.55, 2.6, -0.35, -3.3, -6.25, -9.2].flatMap((x) => [-1, 1].map((s) => [x, s * 4.93] as const)), ends = [-3, 0, 3].flatMap((z) => [[9.36, z], [-9.92, z]] as const);
-  part("engine", "engine_oil_pan_bolt_239", "steel", [0, -45, 0], [...sides, ...ends].map(([x, z]) => bolt([x, -3.45, z], [0, -1, 0], "5/16", 0.75, "lock")), { sourced: "Bolts with lock washers all around the edge: Fix Your Ford, Fig. A-1.", need: `${BY_TORQUE} How many there are: 20 is an estimate from the figure. Photo of the pan from below.`, value: 2 });
-  part("engine", "engine_oil_pan_drain_plug_239", "steel", [0, -44, 0], [solid("oilPan", (b) => b === "Drain"), ink(C.copper, ring([4.5, -9.22, 0], "y", 0.3, 0.52, 0.06))], { sourced: "Threaded plug with a gasket under its head: Fix Your Ford, Fig. A-1.", need: "Where the plug sits in the pan, and its size.", value: 2 });
+  part("engine", "standin_oil_pan", "enamel", [0, -38, 0], [oilPan(), ink(C.steel, cyl([PICKUP[0], PICKUP[1], -4.2], PICKUP, 0.75, 0.75, 28))], { sourced: "Reaches forward under the front cover, deep in front and shallow behind: shop manual supplement, p. 5. Its outline is read off figure 1, good to about half an inch.", need: "Depth of the pan at the front and at the rear, and its width.", value: 2 });
+  part("engine", "engine_oil_pan_gasket_239", "felt", [0, -31, 0], ink(C.gasket, slab(rrect(22.86, 10.66, 0.63, 5, 1.1, 0), "y", -3.385, 0.05, { holes: [rrect(21.5, 8.5, 0.9, 5, 1.2, 0)] })), { sourced: "One piece around the edge of the pan: Fix Your Ford, Fig. A-1.", need: "Length and width of the pan's edge.", value: 2 });
+  const sides = Array.from({ length: 8 }, (_, i) => -9.2 + i * 2.95).flatMap((x) => [-1, 1].map((s) => [x, s * 4.93] as const)), ends = [-3, 0, 3].flatMap((z) => [[12.17, z], [-9.92, z]] as const);
+  part("engine", "engine_oil_pan_bolt_239", "steel", [0, -45, 0], [...sides, ...ends].map(([x, z]) => bolt([x, -3.45, z], [0, -1, 0], "5/16", 0.75, "lock")), { sourced: "Bolts with lock washers all around the edge: Fix Your Ford, Fig. A-1.", need: `${BY_TORQUE} How many there are: 22 is an estimate from the figure. Photo of the pan from below.`, value: 2 });
+  // Drain plug, low in the steep rear wall of the sump.
+  const plug: P3 = [2.02, -7.5, 0], back: P3 = [-0.91, -0.42, 0];
+  part("engine", "engine_oil_pan_drain_plug_239", "steel", [-6, -44, 0], [ink(C.steel, hex([plug[0] + back[0] * 0.1, plug[1] + back[1] * 0.1, 0], back, 0.8, 0.4)), ink(C.copper, ring([plug[0] + back[0] * 0.05, plug[1] + back[1] * 0.05, 0], back, 0.3, 0.52, 0.06))], { sourced: "Threaded plug with a gasket under its head, in the rear wall of the deep part of the pan: Fix Your Ford, Fig. A-1.", need: "How high the plug sits in the pan, and its size.", value: 2 });
 
   // Oil pump: outside the block, low on the left at the rear, with its pickup tube running forward along the pan to the sump.
   // Heights and lengths of the pump, tube and filter are read off the left view of the engine in the shop manual supplement, p. 5, figure 1, laid over this
@@ -344,10 +377,10 @@ function bottomEnd() {
 
   // Front mounts: an arm from each side of the timing cover, down and forward to a cushion on the frame.
   const mount = [
-    ink(C.cast, beam([[11.4, -0.6, -4.5], [12.2, -2.2, -4.6], [13.2, -4.6, -4.3], [14.8, -5.5, -3.7], [17.2, -5.6, -2.7], [19.2, -5.5, -2.1]], 1.5, 1.2, true), rod([11.9, -0.7, -4.4], "x", 0.95, 1.2, 20), rod([19.0, -5.5, -2.1], "y", 1.0, 1.1, 22)),
+    ink(C.cast, beam([[12.6, -0.5, -4.5], [12.95, -2.0, -4.6], [13.55, -4.0, -4.4], [14.9, -5.3, -3.7], [17.2, -5.6, -2.7], [19.2, -5.5, -2.1]], 1.5, 1.2, true), rod([12.2, -0.7, -4.4], "x", 0.95, 1.2, 20), rod([19.0, -5.5, -2.1], "y", 1.0, 1.1, 22)),
     ink(C.rubber, lathe([[0.3, 0], [1.2, 0], [1.3, 0.3], [1.3, 0.75], [1.2, 1.0], [0.3, 1.0]], [19.0, -7.05, -2.1], "y", 24)),
-  ], held = [bolt([12.5, -0.7, -4.4], [1, 0, 0], "1/2", 1.25, "lock"), nut([19.0, -4.95, -2.1], [0, 1, 0], "1/2", { under: "lock", past: 0.2 }), nut([19.0, -7.55, -2.1], [0, -1, 0], "1/2", { under: "lock", past: 0.2 }), stud([19.0, -7.6, -2.1], [19.0, -4.9, -2.1], "1/2")];
-  part("engine", "engine_mount_front_v8", "iron", [0, -14, -12], mount, { sourced: "Two mounts in front, one at the transmission. The arms reach forward from the timing cover: shop manual supplement, p. 5.", need: "Distance from the front crossmember to the crank pulley, and the size of the rubber.", value: 1 });
+  ], held = [bolt([12.8, -0.7, -4.4], [1, 0, 0], "1/2", 1.25, "lock"), nut([19.0, -4.95, -2.1], [0, 1, 0], "1/2", { under: "lock", past: 0.2 }), nut([19.0, -7.55, -2.1], [0, -1, 0], "1/2", { under: "lock", past: 0.2 }), stud([19.0, -7.6, -2.1], [19.0, -4.9, -2.1], "1/2")];
+  part("engine", "engine_mount_front_v8", "iron", [0, -14, -12], mount, { sourced: "Two mounts in front, one at the transmission. The arms come down ahead of the oil pan and reach forward from the timing cover: shop manual supplement, p. 5. In its figure 1 they end about 1.4 in higher against the engine than drawn, so the front of the engine probably sits lower in the car.", need: "Side photo of one front mount on the frame. Distance from the front crossmember to the crank pulley, and the size of the rubber.", value: 1 });
   part("engine", "engine_mount_front_v8__rh", "iron", [0, -14, 12], mirror(fuse(mount)));
   part("engine", "engine_mount_front_fasteners_v8", "steel", [0, -20, -15], held, { sourced: "Bolts to the engine and nuts to the frame, all with lock washers: Fix Your Ford, p. 17.", need: "Photo of one front mount from the side: how many bolts and nuts, and their sizes.", value: 2 });
   part("engine", "engine_mount_front_fasteners_v8__rh", "steel", [0, -20, 15], mirror(fuse(held)));

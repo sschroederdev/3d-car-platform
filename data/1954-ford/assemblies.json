@@ -361,7 +361,8 @@
       "engine_oil_pump_inlet_tube_239",
       "engine_oil_pump_intermediate_shaft_239",
       "engine_oil_pan_gasket_239",
-      "engine_oil_pan_drain_plug_239"
+      "engine_oil_pan_drain_plug_239",
+      "engine_oil_dipstick"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.",
     "confidence": "unverified"
