@@ -1,13 +1,16 @@
-import { useLayoutEffect, useMemo } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
+import Box from "@mui/material/Box";
+import { styled } from "@mui/material/styles";
 import { Canvas } from "@react-three/fiber";
 import { Box3, NeutralToneMapping, Sphere, Vector3 } from "three";
+import { STAGE } from "../theme";
 import { vehicle } from "../data";
 import { href } from "../lib/router";
 import { stepScene } from "../lib/walkthroughs";
 import type { Walkthrough } from "../lib/types";
-import { Controls, FOV, HOME, MODELS, Model, Studio, useCar } from "./Viewer";
+import { Controls, FOV, HOME, Model, Studio, useCar } from "./Viewer";
+import MODELS from "virtual:car-models";
 import { baseNode, groupBySystem, isBody, pieceOf, removalOffset, withCompanions, MOVES_WITH, type Vec3 } from "./logic";
-import "./viewer.css";
 
 // Every shape a step can name lives in the whole-car model.
 const MODEL = "car";
@@ -25,7 +28,8 @@ const FROM_ABOVE: Vec3 = [1, 0.36, 1.05], FROM_BELOW: Vec3 = [1, -0.28, 1.2];
  * parts taken off in this or an earlier step sit lifted out beside the car, and a part going back on slides home.
  */
 export default function StepView({ w, index }: { w: Walkthrough; index: number }) {
-  const { scene, meshes } = useCar(MODEL);
+  const [near, setNear] = useState(false);
+  const { scene, meshes, merged, full } = useCar(MODEL, near);
   const s = useMemo(() => {
     const raw = stepScene(w, index, vehicle.parts, vehicle.assemblies, NODES);
     return { ...raw, focus: withCompanions(raw.focus), off: withCompanions(raw.off), refit: withCompanions(raw.refit) };
@@ -33,8 +37,6 @@ export default function StepView({ w, index }: { w: Walkthrough; index: number }
 
   // Where each piece goes when it comes off, worked out once from the resting positions.
   const { away, carBottom, carHeight, carSide } = useMemo(() => {
-    // The loader caches the meshes, so they may still sit where another view left them.
-    meshes.forEach((m) => { m.position.copy(m.userData.base ??= m.position.clone()); });
     const car = new Box3();
     meshes.forEach((m) => car.union(new Box3().setFromObject(m)));
     const carCenter = car.getCenter(new Vector3()).toArray() as Vec3;
@@ -96,32 +98,37 @@ export default function StepView({ w, index }: { w: Walkthrough; index: number }
   // One small part needs room around it to show where it sits; a group of parts already spreads across the frame.
   const pad = focus.size ? (focus.size === 1 ? 2.4 : 1.5) : 1.05;
   return (
-    <div className="v3d-step">
-      <div className="v3d-step-canvas">
-        <Canvas shadows camera={{ position: HOME, fov: FOV }} dpr={[1, 2]} gl={{ toneMapping: NeutralToneMapping }}>
+    <Box sx={{ border: 1, borderColor: "divider", borderRadius: 1.5, overflow: "hidden", bgcolor: "background.paper" }}>
+      <Box sx={{ height: "46vh", minHeight: 280, background: STAGE, "& canvas": { touchAction: "none" } }}>
+        <Canvas frameloop="demand" shadows camera={{ position: HOME, fov: FOV }} dpr={[1, 2]} gl={{ toneMapping: NeutralToneMapping }}>
           <Studio scene={scene} floor />
-          <Model scene={scene} meshes={meshes} shown={shown} offsets={offsets} selected={null} focus={focus} gone={gone} exploded seeThrough bodyOnly={false} onSelect={() => {}} />
-          <Controls frame={frame} offsets={offsets} exploded inside={false} pad={pad} view={view} />
+          <Model scene={scene} meshes={meshes} merged={merged} full={full} shown={shown} offsets={offsets} selected={null} focus={focus} gone={gone} exploded seeThrough bodyOnly={false} onSelect={() => {}} />
+          <Controls frame={frame} offsets={offsets} exploded inside={false} pad={pad} view={view} onNear={setNear} />
         </Canvas>
-      </div>
+      </Box>
       <Caption s={s} />
-    </div>
+    </Box>
   );
 }
+
+const Notes = styled("div")(({ theme }) => ({
+  padding: theme.spacing(3, 4), fontSize: 14, lineHeight: "20px", borderTop: `1px solid ${theme.palette.divider}`,
+  "& p": { margin: 0 }, "& p + p": { marginTop: 8 }, "& .quiet": { color: theme.palette.text.secondary },
+}));
 
 function Caption({ s }: { s: ReturnType<typeof stepScene> }) {
   const named = own([...s.focus, ...s.via.map((v) => v.node)]);
   const linked = named.map((n) => ({ n, p: partByNode.get(n) }));
   const earlier = own(s.off).filter((n) => !s.removing.includes(n));
   return (
-    <div className="v3d-step-caption" aria-live="polite">
+    <Notes aria-live="polite">
       {named.length > 0 && <p>Highlighted: {linked.map(({ n, p }, i) => <span key={n}>{i ? ", " : ""}{p ? <a href={href.part(p.id)}>{p.name}</a> : nameOf(n)}</span>)}.</p>}
-      {s.inside.length > 0 && <p className="v3d-step-note">No shape yet for {s.inside.join(", ")}. The highlight shows the {[...new Set(s.via.map((v) => v.label))].join(" and ")} they belong to.</p>}
-      {s.missing.length > 0 && <p className="v3d-step-note">Not in the 3D model yet: {s.missing.join(", ")}.</p>}
+      {s.inside.length > 0 && <p className="quiet">No shape yet for {s.inside.join(", ")}. The highlight shows the {[...new Set(s.via.map((v) => v.label))].join(" and ")} they belong to.</p>}
+      {s.missing.length > 0 && <p className="quiet">Not in the 3D model yet: {s.missing.join(", ")}.</p>}
       {!s.focus.length && !s.via.length && !s.missing.length && <p>This step names no parts, so the view shows the whole job.</p>}
       {s.removing.length > 0 && <p>Coming off in this step: {s.removing.map(nameOf).join(", ")}.</p>}
       {own(s.refit).length > 0 && <p>Going back on in this step: {own(s.refit).map(nameOf).join(", ")}.</p>}
-      {earlier.length > 0 && <p className="v3d-step-note">Already off the car: {earlier.map(nameOf).join(", ")}.</p>}
-    </div>
+      {earlier.length > 0 && <p className="quiet">Already off the car: {earlier.map(nameOf).join(", ")}.</p>}
+    </Notes>
   );
 }

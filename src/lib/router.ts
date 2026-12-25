@@ -27,6 +27,8 @@ export function parseHash(hash: string): Route {
 export const href = {
   wiring: "#/wiring",
   parts: "#/parts",
+  /** The parts list, showing one system. */
+  partsIn: (system: string) => `#/parts?system=${encodeURIComponent(system)}`,
   part: (id: string) => `#/part/${encodeURIComponent(id)}`,
   viewer3d: "#/3d",
   kb: "#/kb",

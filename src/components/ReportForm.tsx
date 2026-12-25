@@ -1,4 +1,8 @@
 import { useState } from "react";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import OutlinedInput from "@mui/material/OutlinedInput";
+import Typography from "@mui/material/Typography";
 import { track } from "../lib/analytics";
 
 // POSTs to VITE_REPORT_URL (e.g. a Cloudflare Pages Function or form service). Falls back to mailto; hidden if neither is set.
@@ -14,8 +18,8 @@ export function ReportForm({ elementId }: { elementId: string }) {
   const [error, setError] = useState("");
 
   if (!ENDPOINT && !EMAIL) return null;
-  if (sent) return <p className="sent" role="status">{ENDPOINT ? "Report received" : "Opening your email app"}</p>;
-  if (!open) return <button type="button" className="link" onClick={() => setOpen(true)}>Report a mistake</button>;
+  if (sent) return <Typography role="status" sx={{ mt: 5, color: "success.main" }}>{ENDPOINT ? "Report received" : "Opening your email app"}</Typography>;
+  if (!open) return <Button onClick={() => setOpen(true)} sx={{ mt: 5 }}>Report a mistake</Button>;
 
   const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(`Correction: ${elementId}`)}&body=${encodeURIComponent(msg)}`;
 
@@ -45,20 +49,22 @@ export function ReportForm({ elementId }: { elementId: string }) {
   };
 
   return (
-    <form className="report" onSubmit={submit}>
-      <textarea aria-label="What is wrong" required maxLength={2000} placeholder="What's wrong? e.g. this wire is black with a red tracer on my car" value={msg} onChange={(e) => setMsg(e.target.value)} />
+    <Box component="form" onSubmit={submit} sx={{ mt: 5, display: "grid", gap: 2, justifyItems: "start" }}>
+      <OutlinedInput
+        multiline minRows={3} fullWidth required placeholder="What's wrong? e.g. this wire is black with a red tracer on my car" value={msg} onChange={(e) => setMsg(e.target.value)}
+        slotProps={{ input: { "aria-label": "What is wrong", maxLength: 2000 } }}
+      />
       {ENDPOINT && (
         <>
-          <input type="email" aria-label="Email (optional)" aria-describedby="report-privacy" maxLength={200} placeholder="Email (optional)" value={contact} onChange={(e) => setContact(e.target.value)} />
-          <p id="report-privacy" className="hint">Used only to reply about this report. Reports are deleted after 180 days.</p>
+          <OutlinedInput
+            type="email" fullWidth placeholder="Email (optional)" value={contact} onChange={(e) => setContact(e.target.value)}
+            slotProps={{ input: { "aria-label": "Email (optional)", "aria-describedby": "report-privacy", maxLength: 200 } }}
+          />
+          <Typography id="report-privacy" variant="caption" color="textSecondary">Used only to reply about this report. Reports are deleted after 180 days.</Typography>
         </>
       )}
-      {error && (
-        <p className="error" role="alert">
-          {error} {EMAIL && <a href={mailto}>Email it instead</a>}
-        </p>
-      )}
-      <button type="submit" disabled={sending}>{sending ? "Sending..." : "Send report"}</button>
-    </form>
+      {error && <Typography role="alert" color="error">{error} {EMAIL && <a href={mailto}>Email it instead</a>}</Typography>}
+      <Button type="submit" variant="contained" disabled={sending}>{sending ? "Sending" : "Send report"}</Button>
+    </Box>
   );
 }

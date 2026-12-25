@@ -1,0 +1,23 @@
+/* The traced diagram: plain SVG from public/diagrams, so it is styled here and not by Material UI. */
+.diagram-wrap { flex: 1; width: 100% !important; height: 100% !important; background: #f4f4f5; }
+/* react-zoom-pan-pinch sizes content to fit; without this the SVG collapses to its 300x150 default. */
+.diagram-content, .diagram { width: 100% !important; }
+/* The drawing sits on a sheet with a ruled frame, and pans and zooms with it. */
+.diagram { padding: 16px; background: #fff; outline: 1px solid #171717; outline-offset: -8px; }
+.diagram svg { width: 100%; height: auto; display: block; }
+.diagram [data-id]:focus-visible { outline: 3px solid #2b5a8a; outline-offset: 2px; }
+
+/* Wires are paths, components are groups. */
+.diagram path { stroke: #171717; stroke-width: 2.5; fill: none; cursor: pointer; transition: opacity 150ms, stroke 150ms; }
+.diagram g[data-id] { cursor: pointer; transition: opacity 150ms; }
+.diagram rect { fill: #fff; stroke: #171717; stroke-width: 1.5; }
+.diagram circle { fill: #171717; }
+.diagram text { font-family: "Barlow", sans-serif; font-weight: 500; fill: #171717; }
+/* Fade, don't hide. */
+.has-highlight [data-id]:not(.on) { opacity: 0.15; }
+.has-highlight.isolate [data-id]:not(.on) { opacity: 0.03; }
+.diagram path.on { stroke: #b3261e; stroke-width: 5; }
+.diagram g.on rect { fill: #e4dc98; stroke: #b3261e; stroke-width: 3; }
+.diagram g.on circle { fill: #b3261e; }
+
+@media (max-width: 899px) { .diagram-wrap { flex: none; height: 50vh !important; } }
