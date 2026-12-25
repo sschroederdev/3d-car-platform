@@ -6,7 +6,7 @@
 // that has to follow the body shell are surfaces built here, because they take their shape from the functions in body.ts.
 import * as THREE from "three";
 import { C, ball, bothSides, box, crisp, cyl, deg, ink, lathe, mirror, part, pipe, skin, slab, solid, turn, type Geo, type P2, type P3 } from "./kit";
-import { GOLD, curve, doorFront, doorRear, firewallX, flat, glassEdge, glassZ, header, rearBase, rearGlassAt, rearTop, ridge, roofAt, sideZ, windowRear, windshieldBase } from "./body";
+import { GOLD, curve, doorFront, doorRear, firewallX, flat, angleOf, arcAt, cabinPoint, glassEdge, glassZ, header, mix, rearBase, rearGlassAt, rearTop, ridge, roofAt, sideZ, solve, windowAt, windshieldBase } from "./body";
 import { INTERIOR } from "./colors";
 import { DASH_X } from "./layout";
 import { tone } from "./solidcraft/interior-parts";
@@ -220,7 +220,7 @@ const Y = { foot: 13.9, kick: 15.0, strip: 26.3, band: 30.0, rib: 37.6, molding:
 const sheetOn = (d: Side, ys: number[], lift = 0) => skin(d.at.map((t) => ys.map((y): P3 => { const x = along(d, t, y); return [x, y, wall(x, y) - lift]; })));
 const lineOn = (d: Side, y: number, r: number, lift = 0.1) => pipe(range(d.front(y), d.rear(y), 5).map((x): P3 => [x, y, wall(x, y) - lift]), r, 10, 6);
 /** Painted metal from the trim up and over to the glass, with a lip that stands against it and covers the slot the glass drops into. */
-const capOn = (d: Side) => skin(d.at.map((t) => [[Y.band - 0.2, 0], [34, 0], [36, 0], [37.6, 0], [39, 0], [40, 0], [Y.top - 0.6, 0], [Y.top - 0.15, 0.12], [Y.top + 0.2, 0.45], [Y.top + 0.3, 0.68], [42.32, 0.66]].map(([y, out]): P3 => { const x = along(d, t, y); return [x, y, wall(x, Math.min(y, Y.top)) + out]; })));
+const capOn = (d: Side, tuck: (x: number) => number = () => 0) => skin(d.at.map((t) => [[Y.band - 0.2, 0], [34, 0], [36, 0], [37.6, 0], [39, 0], [40, 0], [Y.top - 0.6, 0], [Y.top - 0.15, 0.12], [Y.top + 0.2, 0.45], [Y.top + 0.3, 0.68], [42.32, 0.66]].map(([y, out]): P3 => { const x = along(d, t, y); return [x, y, wall(x, Math.min(y, Y.top)) + mix(out, -0.35, y > 40 ? tuck(x) : 0)]; })));
 /** Edge of a trim panel along the door gap, turned out to the door seal. */
 const turnedEdge = (edge: (y: number) => number, ys: number[], out: number) => skin(ys.map((y) => [0, 0.5, 1].map((k): P3 => { const x = edge(y), z = wall(x, Math.min(y, Y.top)) + Math.max(0, Math.min(0.72, (y - 41.2) * 0.9)), to = y > 41.55 ? z + 0.1 : out; return [x, y, z + (to - z) * k]; })));
 /** Cloth with fine ribs running along the car; `front` gives its leading edge at a height. */
@@ -240,8 +240,10 @@ function sides() {
   bothSides(s, "standin_cabin_door_trim__vinyl", "vinyl", [0, 0, 14], ink(VINYL, squaresOn(door, 6, [Y.kick, (Y.kick + Y.strip) / 2, Y.strip])));
   bothSides(s, "standin_cabin_door_hardware", "chrome", [0, 0, 8], [ink(C.chrome, lineOn(door, Y.molding, 0.13), lineOn(door, Y.strip, 0.14)), hang("cabinDoorHandle", at(0.4), 34.7), hang("windowCrank", at(0.16), 28.6), ink(C.chrome, lathe([[0, 0], [0.2, 0.02], [0.17, 0.7], [0.3, 1.1], [0.26, 1.3], [0, 1.35]], [B + 2.2, Y.top + 0.2, wall(B, 41) + 0.1], "y", 12))], { need: "Distance from the front edge of the door to the window crank and to the door handle.", value: 3 });
   // The quarter trim starts at the lock post and runs back past the seat: the lower part to the wheelhouse, the upper part to behind the seat back.
+  // Behind the quarter window the sill leans in, so that it stays inside the chrome panel at the foot of the roof post.
+  const behindPost = (x: number) => { const k = Math.max(0, Math.min(1, (-37 - x) / 2.5)); return k * k * (3 - 2 * k); };
   const upper: Side = { front: (y) => doorRear(y) - REVEAL, rear: () => -46.5, at: range(0, 1, 7) }, lowerPart: Side = { ...upper, rear: () => -41, at: range(0, 1, 6) }, rest = slab([[0, 0], [-0.2, 3.1], [-1.2, 3.6], [-2.6, 3.4], [-2.9, 2.6], [-2.7, 0.2]].map(([z, y]): P2 => [z + wall(-27, 28), y + Y.strip + 0.1]), "x", -37.5, 15.5, { bevel: 0.4 });
-  bothSides(s, "standin_cabin_quarter_trim", "cloth", [-6, 0, 14], [ink(INTERIOR, capOn(upper), turnedEdge(upper.front, rows, 31.15)), ink(RIBBED, ribbedOn(upper.front, upper.rear)), ink(BAND, sheetOn(upper, [Y.strip, Y.band], 0.05), above(sheetOn(lowerPart, [Y.foot, Y.kick], 0.05)), rest), ink(C.chrome, lineOn(upper, Y.molding, 0.13), lineOn(lowerPart, Y.strip, 0.14)), hang("windowCrank", -19.2, 31.6)], { need: "Photo of the panel beside the rear seat, for its cloth and colors.", value: 3 });
+  bothSides(s, "standin_cabin_quarter_trim", "cloth", [-6, 0, 14], [ink(INTERIOR, capOn({ ...upper, at: range(0, 1, 40) }, behindPost), turnedEdge(upper.front, rows, 31.15)), ink(RIBBED, ribbedOn(upper.front, upper.rear)), ink(BAND, sheetOn(upper, [Y.strip, Y.band], 0.05), above(sheetOn(lowerPart, [Y.foot, Y.kick], 0.05)), rest), ink(C.chrome, lineOn(upper, Y.molding, 0.13), lineOn(lowerPart, Y.strip, 0.14)), hang("windowCrank", -19.2, 31.6)], { need: "Photo of the panel beside the rear seat, for its cloth and colors.", value: 3 });
   bothSides(s, "standin_cabin_quarter_trim__vinyl", "vinyl", [-6, 0, 14], ink(VINYL, above(squaresOn(lowerPart, 3, [Y.kick, (Y.kick + Y.strip) / 2, Y.strip]))));
 }
 
@@ -255,16 +257,20 @@ function roof() {
   const lap = range(-0.07, 0.96, 6).map((v) => { const a = windshieldBase(0.95), b = header(0.95); return [a[0] + (b[0] - a[0]) * v - 0.75, a[1] + (b[1] - a[1]) * v, a[2] + (b[2] - a[2]) * v] as P3; });
   const section = (p: P3, i: number): P3[] => { const w = 1.9 - i * 0.1; return [lap[i], [p[0] + 0.2, p[1], p[2] - 0.75], [p[0] - 0.5, p[1], p[2] - 0.8], [p[0] - w, p[1], p[2] - 0.35], [p[0] - w - 0.1, p[1], p[2] + 0.5]]; };
   const a = skin(post.map(section));
+  /** Angle of the upper corner of the rear glass. */
+  const CORNER = angleOf(rearTop(1));
   // Flange from the roof edge to just inside the edge of the rear glass.
   const flange = skin(range(0.02, 0.98, 12).map((v) => { const p = glassEdge(v), q = rearGlassAt(v, 0.972); return [[p[0] + 0.9, p[1] - 0.1, p[2] - 1.0], [q[0] + 0.55, q[1], q[2]]] as P3[]; }));
   part(s, "standin_cabin_garnish", "interior", [0, 14, 0], [ink(INTERIOR, a, mirror(a)), ink(INTERIOR, flange, mirror(flange))], { need: "Photo of the trim around the windshield from inside.", value: 3 });
-  const sail = [0.03, 0.2, 0.4, 0.6, 0.8, 0.98].map((v) => range(-0.05, 1, 6).map((w): P3 => { const p = windowRear(v), q = glassEdge(v); return [p[0] + (q[0] - p[0]) * w, p[1] + (q[1] - p[1]) * w, p[2] + (q[2] - p[2]) * w - 0.95]; }));
-  // Up into the round corner of the rear window, so no bare roof shows between the headliner and the trim.
-  sail.unshift(range(-0.05, 1, 6).map((w): P3 => { const p = windowRear(0.03), q = glassEdge(0.03), c = rearTop(0.86), k = Math.max(0, w) ** 4; return [p[0] + (q[0] - p[0]) * w + (c[0] - q[0]) * k, p[1] + (q[1] - p[1]) * w + (c[1] - 0.6 - q[1]) * k, p[2] + (q[2] - p[2]) * w + (c[2] - q[2]) * k - 0.95]; }));
-  sail.push(sail[sail.length - 1].map(([x, y, z]): P3 => [x, y - 2.6, z + 1.2])); // down behind the seat, over the bare metal
+  // Cloth from the quarter window back to the edge of the roof and the glass, just inside the sheet metal, and down behind the seat.
+  // Its upper edge starts above the headliner and comes down through it at a clear angle, so the two meet in one clean line.
+  const depth = (a: number) => 0.55 + 0.6 * Math.max(0, Math.min(1, (a - 49) / 12)) + Math.max(0, a - 73) * 0.05;
+  const inside = (a: number, w: number, deep = depth(a)): P3 => { const x0 = windowAt(Math.min(a, 85))[0] + 0.6, e = a < CORNER ? arcAt(a) : glassEdge(solve((v) => angleOf(glassEdge(v)), a, 0, 1)); return cabinPoint(mix(x0, e[0] + 0.5, w), a, deep); };
+  const sail = [...range(49, CORNER, 14), ...range(CORNER, 85, 12).slice(1)].map((a) => range(0, 1, 24).map((w) => inside(a, w)));
+  sail.push(sail[sail.length - 1].map(([x, y, z]): P3 => [x, y - 2.6, z])); // over the bare metal
   bothSides(s, "standin_cabin_rear_post_trim", "cloth", [-8, 10, 12], ink(TRIM, skin(sail)), { need: "Photo of the rear roof post from inside.", value: 3 });
   // One lamp on each rear post.
-  const lampAt = (() => { const p = windowRear(0.42), q = glassEdge(0.42), u = windowRear(0.3), d = windowRear(0.55); return { at: [p[0] + (q[0] - p[0]) * 0.32, p[1] + (q[1] - p[1]) * 0.32, p[2] + (q[2] - p[2]) * 0.32 - 1.0] as P3, lean: Math.atan((d[2] - u[2]) / (u[1] - d[1])) }; })();
+  const lampAt = (() => { const u = inside(62, 0.45), d = inside(70, 0.45); return { at: inside(66, 0.45, depth(66) + 0.05), lean: Math.atan((d[2] - u[2]) / (u[1] - d[1])) }; })();
   const lamp = turn(solid("postLamp"), "x", -lampAt.lean).translate(...lampAt.at);
   part(s, "dome_lamp", "chrome", [0, 14, 0], [lamp, mirror(lamp)], { sourced: "One round lamp on each rear roof post, from photos of the hardtop.", need: "Photos of the lamps on the rear roof posts and of the middle of the headliner, and the diameter of a lamp. The shop manual supplement, p. 107, shows one oblong dome light with its own switch and does not say which bodies have it.", value: 2 });
 

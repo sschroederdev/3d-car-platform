@@ -300,9 +300,12 @@ Five sets of photos settle the most:
 | Front hood emblem bezel | Height and width of the crest and its distance from the front edge of the hood. |
 | Front fender emblem, "V8" | Height of the emblem and its distance from the headlamp. |
 | Trunk emblem | Width across the emblem and its height above the plate. |
+| Windshield corners (not in the parts list) | Photo of a lower corner of the windshield opening. |
 | Hood to cowl lace | Width of the lace. |
 | Door seals, convertible and hardtop | Length around the door opening. |
 | Vent window seals, convertible and hardtop | Height and length of the vent window. |
+| Body vent window front edge seals (not in the parts list) | Photo of the vent window front edge against the windshield post. |
+| Body belt weatherstrips (not in the parts list) | Photo of the belt weatherstrip on the door and quarter panel. |
 | Vent window back edge seals, convertible and hardtop | Height of the vent window post. |
 | Front door glass channel, left, hardtop and convertible | Length of the channel. |
 | Quarter window front edge seals, hardtop and convertible | Height of the front edge of the quarter window. |
