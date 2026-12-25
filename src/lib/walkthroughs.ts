@@ -1,3 +1,4 @@
+import { MOVES_WITH } from "../three/logic";
 import type { Assembly, Part, Walkthrough } from "./types";
 
 /** Every part a walkthrough touches, in the order the steps first use them. */
@@ -59,9 +60,9 @@ export interface StepScene {
   context: string[];
 }
 
-/** The part's own shape in the model, if it has one. */
+/** The part's own shape in the model, if it has one. A unit drawn piece by piece goes by its own id, which MOVES_WITH turns into its pieces. */
 export function nodeOfPart(p: Part, nodes: Set<string>): string | undefined {
-  if (p.geometry_node && nodes.has(p.geometry_node)) return p.geometry_node;
+  if (p.geometry_node && nodes.has(p.geometry_node)) return MOVES_WITH[p.id]?.includes(p.geometry_node) ? p.id : p.geometry_node;
   return nodes.has(p.id) ? p.id : undefined;
 }
 

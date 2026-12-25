@@ -2,6 +2,9 @@
 // Classic Tube sells one tank to pump line and a pump to carburetor set for the 1954 Crestline, Customline and Mainline with the 239 V8,
 // without sizes. The tube size and every route here are estimated; see the notes on each part.
 import * as THREE from "three";
+import { INLET } from "./carburetor";
+import { FRONT_PORT, SIDE_PORT } from "./fuel-pump";
+import { CARB_AT, ENGINE, PUMP_AT } from "./layout";
 import { C, box, cyl, hex, ink, part, pipe, ring, v3, type Geo, type P3 } from "./kit";
 
 /** Tube center, 5/16 in outside: the size Inline Tube gives for the 1949-51 Ford car main lines. The 1954 size is not published. */
@@ -9,10 +12,11 @@ const R = 5 / 32;
 /** Dull plated steel, so the fuel lines read apart from the bright brake lines. */
 const TUBE = 0x7f8388;
 
-/** Pump ports, from the pump design (scripts/car/solidcraft/accessory-parts.ts) placed at its spot on the timing cover: inlet at the rear, outlet at the front, both facing out to the left. */
-export const PUMP_IN: P3 = [56.87, 21.68, -8.29], PUMP_OUT: P3 = [58.93, 21.68, -8.29], PORT_DIR = (s: 1 | -1): P3 => [s * 0.21, 0, -0.98];
-/** Carburetor fuel inlet, on the left of the cover, facing left. */
-export const CARB_IN: P3 = [49.1, 36.12, -1.75];
+const from = (a: readonly number[], p: P3): P3 => [ENGINE[0] + a[0] + p[0], ENGINE[1] + a[1] + p[1], ENGINE[2] + a[2] + p[2]];
+/** Pump ports: inlet in front, outlet on the outer side. Fig. 26 (p. 52) of the shop manual supplement shows the two, fig. 1 (p. 5) the line to the carburetor leaving the outer one. */
+export const PUMP_IN = from(PUMP_AT, FRONT_PORT), PUMP_OUT = from(PUMP_AT, SIDE_PORT), PORT_DIR = (s: 1 | -1): P3 => (s === 1 ? [0, 0, -1] : [1, 0, 0]);
+/** Carburetor fuel inlet, at the front of its top: shop manual supplement, figs. 1 and 2, p. 5. */
+export const CARB_IN = from(CARB_AT, INLET);
 const off = (p: P3, d: P3, k: number): P3 => v3(p).addScaledVector(v3(d).normalize(), k).toArray() as unknown as P3;
 /** Tank outlet, on the front face low on the left. Estimated. */
 export const TANK_OUT: P3 = [-67.0, 13.6, -6.0];
@@ -22,13 +26,13 @@ export const TANK_LINE: P3[] = [
   [TANK_OUT[0] + 0.3, TANK_OUT[1], TANK_OUT[2]], [TANK_OUT[0] + 1.0, TANK_OUT[1], TANK_OUT[2]], [-65.0, 13.8, -7.2], [-63.4, 15.6, -12.6], [-61.8, 17.9, -16.6], [-59.5, 19.4, -17.9],
   [-56, 18.9, -17.75], [-52.5, 17.0, -17.2], [-50, 15.6, -17.0], [-47, 15.0, -17.1], [-44, 14.2, -17.1], [-40, 12.4, -17.1], [-36, 10.6, -17.1], [-32, 9.4, -17.1],
   [-24, 9.2, -17.1], [-10, 9.2, -17.05], [4, 9.2, -17.0], [9, 9.0, -17.0], [12, 7.45, -17.0], [20, 7.45, -16.95], [30, 7.45, -16.9], [35, 7.6, -16.4],
-  [38.5, 7.75, -15.0], [41.5, 8.6, -13.8], [44, 9.6, -13.7], [45.5, 11.0, -13.2], [46.6, 11.9, -11.2], [47.6, 12.6, -9.3], [48.8, 13.6, -8.4], [50, 14.4, -8.7], [52, 16.0, -9.9], [55, 19.4, -10.0],
-  off(PUMP_IN, PORT_DIR(-1), 1.0), off(PUMP_IN, PORT_DIR(-1), 0.3),
+  [38.5, 7.75, -15.0], [41.5, 8.6, -13.8], [44, 9.6, -13.7], [45.5, 11.0, -13.2], [46.6, 11.9, -11.2], [47.6, 12.6, -9.3], [48.8, 13.6, -8.4], [50, 14.4, -8.7], [52, 15.6, -9.9], [55.5, 17.2, -10.3], [58.8, 19.4, -10.2], [61.3, 21.6, -8.9],
+  off(PUMP_IN, PORT_DIR(-1), 1.3), off(PUMP_IN, PORT_DIR(-1), 0.3),
 ];
 /** Pump to carburetor: out of the pump, up the front of the left head, back over the rocker cover to the inlet. */
 export const CARB_LINE: P3[] = [
   off(PUMP_OUT, PORT_DIR(1), 0.3), off(PUMP_OUT, PORT_DIR(1), 1.0), [60.2, 22.6, -10.2], [61.0, 25.5, -10.4], [61.2, 29.5, -9.8], [60.6, 32.8, -8.4],
-  [58.5, 34.4, -6.6], [54.5, 35.4, -4.6], [51.0, 36.0, -3.3], [CARB_IN[0], CARB_IN[1], CARB_IN[2] - 1.0], [CARB_IN[0], CARB_IN[1], CARB_IN[2] - 0.3],
+  [58.5, 34.4, -6.6], [54.5, 35.4, -4.6], [51.0, 36.0, -3.3], off(CARB_IN, [1, 0, 0], 1.0), off(CARB_IN, [1, 0, 0], 0.3),
 ];
 
 /** Lay geometry built along x (tube) with +z toward the face it is fixed to, onto a point, a tube direction and the face normal. */
@@ -62,7 +66,7 @@ export function fuelLines() {
   });
   part("fuel", "standin_fuel_line_clips", "steel", [0, -10, -8], railClips, { need: "How many clips hold the line to the frame, and where.", value: 3 });
   part("fuel", "standin_fuel_line_fittings", "steel", [0, -12, -8], [
-    tubeNut(PUMP_IN, PORT_DIR(-1)), tubeNut(PUMP_OUT, PORT_DIR(1)), tubeNut(CARB_IN, [0, 0, -1]),
+    tubeNut(PUMP_IN, PORT_DIR(-1)), tubeNut(PUMP_OUT, PORT_DIR(1)), tubeNut(CARB_IN, [1, 0, 0]),
     ink(C.brass, cyl([TANK_OUT[0] - 0.3, TANK_OUT[1], TANK_OUT[2]], [TANK_OUT[0] + 0.05, TANK_OUT[1], TANK_OUT[2]], 0.34, 0.34, 14)), tubeNut([TANK_OUT[0] + 0.05, TANK_OUT[1], TANK_OUT[2]], [1, 0, 0]),
   ], { need: "Thread size of the fittings at the tank, pump and carburetor.", value: 3 });
 }

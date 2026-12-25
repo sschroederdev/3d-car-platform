@@ -25,6 +25,7 @@ Web research, 2026-12-04, 2026-12-05 and 2026-12-11. Every fact links to a page 
 | [manual-pass-2026-12-15.md](manual-pass-2026-12-15.md) | Second pass over every scanned 7098-54 page (2026-12-15): what went into the parts, specs, fasteners and assemblies, page by page, and what stayed unreadable |
 | [suspension-pictures-2026-12-25.md](suspension-pictures-2026-12-25.md) | Which manual figure each piece of suspension hardware in the 3D model comes from, what those figures corrected, and the pictures still needed |
 | [overlap-pictures-2026-12-25.md](overlap-pictures-2026-12-25.md) | Which picture settled each pair of overlapping parts in the 3D model, how places were read off it, and what still needs a picture |
+| [carburetor-fuel-pump-pictures-2026-12-25.md](carburetor-fuel-pump-pictures-2026-12-25.md) | Which figure each piece of the carburetor and the fuel pump in the 3D model comes from, what the figures corrected, and the pictures still needed |
 | [sources/](sources/) | Primary source scans Stefan owns: 1954 shop manual supplement 7098-54 (page index in sources/README.md) |
 
 ## Resolved

@@ -48,6 +48,10 @@ describe("partForNode", () => {
     expect(partForNode("hose", parts)?.id).toBe("hose");
     expect(partForNode("missing", parts)).toBeUndefined();
   });
+  it("names a piece by itself when the whole unit points at it too", () => {
+    const parts = [p("carburetor", "carb_v8_main_body"), p("carb_v8_main_body", "carb_v8_main_body")];
+    expect(partForNode("carb_v8_main_body", parts)?.id).toBe("carb_v8_main_body");
+  });
 });
 
 describe("partForNode instance suffix", () => {
@@ -101,7 +105,7 @@ describe("explodeCar", () => {
     expect(carLayer("spark_plugs__rh", "electrical")).toBe("engine");
     expect(carLayer("starter_relay", "electrical")).toBe("body");
     expect(carLayer("standin_headlamp", "electrical")).toBe("body");
-    expect(carLayer("carburetor", "fuel")).toBe("engine");
+    expect(carLayer("carb_v8_float", "fuel")).toBe("engine");
     expect(carLayer("fuel_tank", "fuel")).toBe("chassis");
     expect(carLayer("engine_muffler", "engine")).toBe("chassis");
     expect(carLayer("standin_exhaust_manifold", "engine")).toBe("engine");

@@ -124,21 +124,61 @@
       "engine_mount_front_v8__rubber__rh",
       "engine_mount_front_fasteners_v8",
       "engine_mount_front_fasteners_v8__rh",
-      "carburetor",
-      "carburetor__iron",
-      "carburetor__felt",
-      "carburetor__steel",
+      "carb_v8_throttle_body",
+      "carb_v8_throttle_plates_shaft",
+      "carb_v8_idle_needles",
+      "carb_v8_spark_control_valve",
+      "carb_v8_spark_control_valve_gasket",
+      "carb_v8_throttle_body_gasket",
+      "carb_v8_throttle_body_screws",
+      "carb_v8_main_body",
+      "carb_v8_main_jets",
+      "carb_v8_drain_plugs",
+      "carb_v8_drain_plugs__felt",
+      "carb_v8_power_valve",
+      "carb_v8_power_valve_gasket",
+      "carb_v8_nozzle_bars",
+      "carb_v8_nozzle_bar_gaskets",
+      "carb_v8_idle_tubes",
+      "carb_v8_nozzle_bar_clamps",
+      "carb_v8_pump_discharge_nozzle",
+      "carb_v8_pump_discharge_nozzle__felt",
+      "carb_v8_pump_discharge_needle",
+      "carb_v8_accel_pump",
+      "carb_v8_pump_check_ball",
+      "carb_v8_throttle_kicker",
+      "carb_v8_idle_speed_screw",
+      "carb_v8_air_horn_gasket",
+      "carb_v8_air_horn",
+      "carb_v8_air_horn_screws",
+      "carb_v8_choke_plate_shaft",
+      "carb_v8_choke_lever",
+      "carb_v8_choke_lever_plunger",
+      "carb_v8_float",
+      "carb_v8_float_lever_shaft",
+      "carb_v8_needle_valve_seat",
+      "carb_v8_needle_seat_gasket",
       "carb_v8_mounting_nuts",
       "fuel_air_cleaner",
-      "fuel_pump_v8",
-      "fuel_pump_v8__felt",
-      "fuel_pump_v8__steel",
+      "fuel_pump_v8_body",
+      "fuel_pump_v8_cover",
+      "fuel_pump_v8_cover_screws",
+      "fuel_pump_v8_diaphragm",
+      "fuel_pump_v8_diaphragm__felt",
+      "fuel_pump_v8_diaphragm_spring",
+      "fuel_pump_v8_valves",
+      "fuel_pump_v8_valves__felt",
+      "fuel_pump_v8_valve_plate_screws",
+      "fuel_pump_v8_rocker_arm",
+      "fuel_pump_v8_rocker_arm_spring",
+      "fuel_pump_v8_rocker_arm_pin",
+      "fuel_pump_v8_link_bushing",
       "fuel_pump_v8_sediment_bowl",
       "fuel_pump_v8_sediment_bowl__felt",
       "fuel_pump_v8_sediment_bowl__steel",
+      "fuel_filter",
       "fuel_pump_v8_mounting_bolts",
       "fuel_pump_v8_mounting_gasket",
-      "fuel_filter",
       "fuel_tank",
       "fuel_tank_straps",
       "fuel_tank_strap_pads",
@@ -1149,10 +1189,155 @@
         "need": "Photo of one front mount from the side: how many bolts and nuts, and their sizes.",
         "value": 2
       },
-      "carburetor": {
-        "sourced": "Two barrels, Holley-Ford AA-1 with a manual choke, 1 1/4 in throttle bores. Outline read off a photo of the same type.",
-        "need": "Photos from the front, left and above, the height from base to air horn, and how many studs hold it.",
+      "carb_v8_throttle_body": {
+        "sourced": "Three round openings in a triangle, two for the 1 1/4 in bores and one for the power valve, three screw holes, idle needles and spark valve at the rear. Shop manual supplement, fig. 20, p. 48. Shop manual supplement, fig. 22, p. 49.",
+        "need": "Photo of the throttle body from above and from below, with a ruler.",
+        "value": 2
+      },
+      "carb_v8_throttle_plates_shaft": {
+        "sourced": "Round plates on one shaft across the car, two screws each, drawn closed. The lever has three holes for the pump link. Shop manual supplement, fig. 20, p. 48. Fix Your Ford, fig. J-3, p. 120.",
+        "need": "Photo of the throttle lever from the car's right.",
+        "value": 2
+      },
+      "carb_v8_idle_needles": {
+        "sourced": "Two, facing the rear, one for each bore, each with a spring under a slotted head. Shop manual supplement, fig. 20, p. 48.",
+        "need": "Length and thread of one needle.",
+        "value": 3
+      },
+      "carb_v8_spark_control_valve": {
+        "sourced": "Large hexagon with a round cap and five holes, facing the rear on the right side. Inside: a diaphragm, a stem with the valve on it, and a spring. Shop manual supplement, fig. 7, p. 41. Shop manual supplement, fig. 20, p. 48.",
+        "need": "The valve next to a ruler.",
+        "value": 3
+      },
+      "carb_v8_spark_control_valve_gasket": {
+        "sourced": "Between the valve and its seat. Shop manual supplement, fig. 7, p. 41."
+      },
+      "carb_v8_throttle_body_gasket": {
+        "sourced": "Triangle with three large holes and three screw holes. Shop manual supplement, fig. 22, p. 49.",
+        "need": "The old gasket on a scanner or next to a ruler. It gives the spacing of the bores and screws.",
+        "value": 2
+      },
+      "carb_v8_throttle_body_screws": {
+        "sourced": "Three with lock washers. The two at the rear go in from above, the front one from below: Shop manual supplement, fig. 20, p. 48. Fix Your Ford, fig. J-3, p. 120.",
+        "need": "Thread and length of each.",
+        "value": 3
+      },
+      "carb_v8_main_body": {
+        "sourced": "Two bores behind a fuel bowl that narrows to the front, pump cylinder at the right rear corner of the bowl, two drain plugs in the front, vacuum connection at the rear. Shop manual supplement, fig. 22, p. 49. Shop manual supplement, fig. 23, p. 50. Shop manual supplement, fig. 24, p. 50. The venturis: Fix Your Ford, fig. J-4, p. 122. The angled branch on the left side in figs. 23 and 24 is left out, because neither shows where it ends.",
+        "need": "Photos of the carburetor from the left, the front and above with the air cleaner off. The left side is the one the manual does not show.",
         "value": 1
+      },
+      "carb_v8_main_jets": {
+        "sourced": "Two, low in the bowl on either side of the power valve, facing the drain plugs. Shop manual supplement, fig. 24, p. 50.",
+        "need": "Hexagon size and thread. The jet size is stamped on the side.",
+        "value": 3
+      },
+      "carb_v8_drain_plugs": {
+        "sourced": "Two, slotted, each on a round gasket. Shop manual supplement, fig. 23, p. 50.",
+        "need": "Head diameter and thread.",
+        "value": 3
+      },
+      "carb_v8_power_valve": {
+        "sourced": "Screws up into the floor of the bowl from below, with its stem standing up behind the float. Shop manual supplement, fig. 23, p. 50. Shop manual supplement, fig. 24, p. 50.",
+        "need": "The valve next to a ruler.",
+        "value": 3
+      },
+      "carb_v8_power_valve_gasket": {
+        "sourced": "Shop manual supplement, fig. 23, p. 50."
+      },
+      "carb_v8_nozzle_bars": {
+        "sourced": "One over each bore, high end toward the bowl. Shop manual supplement, fig. 23, p. 50. The cross-section over the venturi: Fix Your Ford, fig. J-4, p. 122.",
+        "need": "One bar from the side and from above, next to a ruler.",
+        "value": 3
+      },
+      "carb_v8_nozzle_bar_gaskets": {
+        "sourced": "Four, one under each end of each bar. Shop manual supplement, fig. 23, p. 50."
+      },
+      "carb_v8_idle_tubes": {
+        "sourced": "Two, screwed down into the high ends of the nozzle bars, with a slot on top. Shop manual supplement, fig. 23, p. 50.",
+        "need": "Length of one tube.",
+        "value": 3
+      },
+      "carb_v8_nozzle_bar_clamps": {
+        "sourced": "Two flat bars across both nozzle bars with two screws each. The long screws go in the clamp over the pump discharge nozzle: p. 51. Shop manual supplement, fig. 23, p. 50.",
+        "need": "Length of one clamp and both screw lengths.",
+        "value": 3
+      },
+      "carb_v8_pump_discharge_nozzle": {
+        "sourced": "One jet to each bore, on a round gasket. Shop manual supplement, fig. 23, p. 50.",
+        "need": "The nozzle from above, next to a ruler.",
+        "value": 3
+      },
+      "carb_v8_pump_discharge_needle": {
+        "sourced": "Below the discharge nozzle. Shop manual supplement, fig. 23, p. 50.",
+        "need": "Length of the needle.",
+        "value": 3
+      },
+      "carb_v8_accel_pump": {
+        "sourced": "Piston with a leather cup and spring on a stem, and the rod bent over it. The link sits in the middle of the three holes, for average conditions (p. 49). Shop manual supplement, fig. 20, p. 48. Shop manual supplement, fig. 23, p. 50.",
+        "need": "The pump next to a ruler, and the link from the car's right.",
+        "value": 3
+      },
+      "carb_v8_pump_check_ball": {
+        "sourced": "At the bottom of the pump cylinder, held by a wire ring. Shop manual supplement, fig. 23, p. 50. The ring's shape across the cylinder is estimated.",
+        "need": "The ring from above.",
+        "value": 3
+      },
+      "carb_v8_throttle_kicker": {
+        "sourced": "Lever on the right side of the main body, held by one screw with a flat washer, with a coil spring behind it. Shop manual supplement, fig. 22, p. 49. Shop manual supplement, fig. 23, p. 50. Its two ends are placed by what they meet: the choke lever above and the throttle lever below.",
+        "need": "Photo of the carburetor from the car's right.",
+        "value": 2
+      },
+      "carb_v8_idle_speed_screw": {
+        "sourced": "Upright in the lower end of the throttle kicker, resting on the throttle lever. Shop manual supplement, fig. 20, p. 48. Shop manual supplement, fig. 23, p. 50.",
+        "need": "Which way its head points, and its length.",
+        "value": 3
+      },
+      "carb_v8_air_horn_gasket": {
+        "sourced": "One piece round both bores, the bowl and the pump cylinder. Shop manual supplement, fig. 22, p. 49.",
+        "need": "The old gasket on a scanner or next to a ruler. It gives the outline of the whole carburetor.",
+        "value": 2
+      },
+      "carb_v8_air_horn": {
+        "sourced": "Round horn on a square tower, cover over the pump lever on the right, fuel inlet in a dome at the front, five screws. Shop manual supplement, fig. 21, p. 49. Shop manual supplement, fig. 22, p. 49. Shop manual supplement, fig. 25, p. 50.",
+        "need": "Photos of the carburetor from the front, the left and above with the air cleaner off, and the height from its base to the top of the horn.",
+        "value": 1
+      },
+      "carb_v8_air_horn_screws": {
+        "sourced": "Five with five washers. Shop manual supplement, fig. 22, p. 49.",
+        "need": "Thread and length.",
+        "value": 3
+      },
+      "carb_v8_choke_plate_shaft": {
+        "sourced": "Round plate with a small spring-loaded valve in its lower half, two screws. Shop manual supplement, fig. 25, p. 50. The three openings under the valve: Fix Your Ford, fig. J-3, p. 120.",
+        "need": "Photo straight down into the horn with the air cleaner off.",
+        "value": 2
+      },
+      "carb_v8_choke_lever": {
+        "sourced": "Lever on the right side with a V that works the choke shaft, one screw with a flat washer, and a clamp for the choke wire at its lower end. Shop manual supplement, fig. 21, p. 49. Shop manual supplement, fig. 25, p. 50.",
+        "need": "Photo of the carburetor from the car's right.",
+        "value": 2
+      },
+      "carb_v8_choke_lever_plunger": {
+        "sourced": "In a bore of the air horn behind the choke lever, pushed out by a spring. Shop manual supplement, fig. 25, p. 50.",
+        "need": "Length and diameter.",
+        "value": 3
+      },
+      "carb_v8_float": {
+        "sourced": "1.275 to 1.305 in from the flange of the air horn to its far side: p. 49. Cylinder with rounded ends and a seam, lying across the bowl. Shop manual supplement, fig. 21, p. 49. Shop manual supplement, fig. 25, p. 50.",
+        "need": "Length and diameter of the float.",
+        "value": 3
+      },
+      "carb_v8_float_lever_shaft": {
+        "sourced": "Plain pin through the float hinge at the front of the bowl. Shop manual supplement, fig. 25, p. 50."
+      },
+      "carb_v8_needle_valve_seat": {
+        "sourced": "Hexagon seat screwed up into the fuel inlet, with a pointed needle that the float lever lifts. Shop manual supplement, fig. 25, p. 50.",
+        "need": "Length of the seat and of the needle.",
+        "value": 3
+      },
+      "carb_v8_needle_seat_gasket": {
+        "sourced": "Shop manual supplement, fig. 25, p. 50."
       },
       "carb_v8_mounting_nuts": {
         "need": "How many hold-down nuts there are and where. The shop manual says only to tighten them evenly.",
@@ -1163,28 +1348,79 @@
         "need": "Diameter and height, and whether the car has the dry or the oil bath type.",
         "value": 1
       },
-      "fuel_pump_v8": {
-        "sourced": "Mechanical, at the front left of the engine. The 1954 pump sits upside down, with its glass bowl on top and a straight arm.",
-        "need": "Photo of the pump from the left side, and whether it has the second (vacuum) chamber.",
+      "fuel_pump_v8_body": {
+        "sourced": "Outline measured off Shop manual supplement, fig. 26, p. 52. The inside, with a shelf for the spring and room below it for the link, follows from the order of the pieces in fig. 28, p. 53.",
+        "need": "Photo of the pump from the front with a ruler, and one of the mounting face with the pump off.",
         "value": 1
       },
+      "fuel_pump_v8_cover": {
+        "sourced": "Outline measured off Shop manual supplement, fig. 26, p. 52. It holds the inlet and the outlet, one facing forward and one away from the engine. The post in the middle: Shop manual supplement, fig. 28, p. 53. Which port is which is not labelled; the line to the carburetor leaves the outer one in fig. 1, p. 5.",
+        "need": "Photo of the pump from above, with both fuel lines in view.",
+        "value": 1
+      },
+      "fuel_pump_v8_cover_screws": {
+        "sourced": "Hexagon heads with lock washers. Shop manual supplement, fig. 26, p. 52. Three of them show over the near half, 60 degrees apart, which makes six.",
+        "need": "Photo of the pump from above, to count them.",
+        "value": 3
+      },
+      "fuel_pump_v8_diaphragm": {
+        "sourced": "Round cloth disc between two metal plates, with an eye at the end of its rod that hooks on the link: p. 52. Shop manual supplement, fig. 28, p. 53. Fix Your Ford, fig. J-9, p. 133.",
+        "need": "The old diaphragm next to a ruler.",
+        "value": 3
+      },
+      "fuel_pump_v8_diaphragm_spring": {
+        "sourced": "Between a seat against the diaphragm and the body. Shop manual supplement, fig. 28, p. 53. Fix Your Ford, fig. J-9, p. 133.",
+        "need": "The spring next to a ruler.",
+        "value": 3
+      },
+      "fuel_pump_v8_valves": {
+        "sourced": "Two round valves side by side on one gasket, held up into the cover by a plate. Shop manual supplement, fig. 28, p. 53. Which way round they sit across the pump is not shown.",
+        "need": "Photo of the underside of the cover.",
+        "value": 3
+      },
+      "fuel_pump_v8_valve_plate_screws": {
+        "sourced": "Ford 26466-S. Shop manual supplement, fig. 28, p. 53. The text says screws, the figure points at one: two is an estimate.",
+        "need": "Photo of the underside of the cover.",
+        "value": 3
+      },
+      "fuel_pump_v8_rocker_arm": {
+        "sourced": "Straight flat arm up to the eccentric on the camshaft, with a rounded tip and rivet heads along it, measured off Shop manual supplement, fig. 26, p. 52. It is turned down until it rests on the eccentric.",
+        "need": "The arm from the front of the car, for its thickness.",
+        "value": 2
+      },
+      "fuel_pump_v8_rocker_arm_spring": {
+        "sourced": "Presses the inner end of the arm down, so its tip follows the eccentric. Shop manual supplement, fig. 28, p. 53. Fix Your Ford, fig. J-9, p. 133.",
+        "need": "The spring next to a ruler.",
+        "value": 3
+      },
+      "fuel_pump_v8_rocker_arm_pin": {
+        "sourced": "Across the arm housing, spread at one end to hold it: p. 52. Shop manual supplement, fig. 26, p. 52.",
+        "need": "Diameter of the pin.",
+        "value": 3
+      },
+      "fuel_pump_v8_link_bushing": {
+        "sourced": "The link turns on the bushing beside the arm and hooks the eye of the pull rod: p. 52. Shop manual supplement, fig. 28, p. 53. Fix Your Ford, fig. J-9, p. 133.",
+        "need": "Link and bushing next to a ruler.",
+        "value": 3
+      },
       "fuel_pump_v8_sediment_bowl": {
-        "sourced": "Glass bowl on a gasket, held by a wire bail: shop manual supplement, p. 52 and p. 53.",
+        "sourced": "Glass bowl on a gasket, held by a wire bail with a thumb nut, measured off Shop manual supplement, fig. 26, p. 52.",
         "need": "Diameter and height of the bowl.",
         "value": 3
       },
+      "fuel_filter": {
+        "sourced": "Upright drum over the post in the sediment bowl. Shop manual supplement, fig. 26, p. 52. Shop manual supplement, fig. 28, p. 53.",
+        "need": "Diameter and height of one element.",
+        "value": 3
+      },
       "fuel_pump_v8_mounting_bolts": {
-        "sourced": "Two, per the shop manual supplement, p. 52.",
+        "sourced": "Two: shop manual supplement, p. 52. They sit in front of and behind the arm, as the gasket in Fix Your Ford, fig. J-9, p. 133, shows.",
         "need": "Thread size and length.",
         "value": 3
       },
       "fuel_pump_v8_mounting_gasket": {
+        "sourced": "Same outline as the mounting face, with a slot for the arm. Fix Your Ford, fig. J-9, p. 133.",
         "need": "Outline of the gasket.",
-        "value": 3
-      },
-      "fuel_filter": {
-        "sourced": "Laminated paper, in the sediment bowl of the pump.",
-        "need": "Diameter and height of one element.",
         "value": 3
       },
       "fuel_tank": {
@@ -2913,58 +3149,15 @@
       "trans_fordomatic_dipstick_tube_bracket": "Listed from the shop manual or the parts tables, with no published size yet.",
       "engine_oil_pump_intermediate_shaft_239": "Listed from the shop manual or the parts tables, with no published size yet.",
       "engine_exhaust_heat_control_valve_v8": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_spark_control_valve": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_air_horn": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_main_body": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_throttle_body": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_float": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_float_lever_shaft": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_needle_valve_seat": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_needle_seat_gasket": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_choke_lever": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_choke_lever_plunger": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_choke_plate_shaft": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_throttle_plates_shaft": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_idle_needles": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_main_jets": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_power_valve": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_power_valve_gasket": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_spark_control_valve_gasket": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_drain_plugs": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_accel_pump": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_pump_check_ball": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_pump_discharge_nozzle": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_pump_discharge_needle": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_nozzle_bars": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_nozzle_bar_gaskets": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_nozzle_bar_clamps": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "carb_v8_idle_tubes": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_throttle_kicker": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_idle_speed_screw": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "carb_v8_throttle_body_gasket": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_air_horn_gasket": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "carb_v8_throttle_body_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "carb_v8_air_horn_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "carb_v8_spacer": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_pump_combination_v8": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_pump_v8_cover": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_pump_v8_body": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_pump_v8_valves": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_pump_v8_valve_plate_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "fuel_pump_v8_diaphragm": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_pump_v8_diaphragm_spring": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_pump_v8_rocker_arm": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_pump_v8_rocker_arm_spring": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_pump_v8_rocker_arm_pin": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_pump_v8_link_bushing": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_pump_v8_cover_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
-      "fuel_booster_v8_diaphragm": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_booster_v8_cover": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_booster_v8_spring": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_booster_v8_valves": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_booster_v8_oil_seals": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_booster_v8_links": "Listed from the shop manual or the parts tables, with no published size yet.",
-      "fuel_booster_v8_cover_screws": "A fastener. It gets a shape once its size is read from the parts book or measured.",
+      "carb_v8_spacer": "Only described in the text (shop manual supplement, p. 49). Needs a photo of the carburetor base from the side, close enough to show what sits between it and the manifold, or of the spacer when the carburetor is off.",
+      "fuel_pump_combination_v8": "Only on cars with Overdrive or Fordomatic (shop manual supplement, p. 52). The model shows the single pump. Needs a photo of the fuel pump from the left front, which tells which one this car has.",
+      "fuel_booster_v8_diaphragm": "Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump.",
+      "fuel_booster_v8_cover": "Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump.",
+      "fuel_booster_v8_spring": "Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump.",
+      "fuel_booster_v8_valves": "Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump.",
+      "fuel_booster_v8_oil_seals": "Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump.",
+      "fuel_booster_v8_links": "Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump.",
+      "fuel_booster_v8_cover_screws": "Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump.",
       "fuel_carburetor_interceptor": "Listed from the shop manual or the parts tables, with no published size yet.",
       "steering_linkage_cotter_pin": "A fastener. It gets a shape once its size is read from the parts book or measured.",
       "steering_column_bracket_bolt": "A fastener. It gets a shape once its size is read from the parts book or measured.",
