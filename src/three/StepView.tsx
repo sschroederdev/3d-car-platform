@@ -15,7 +15,7 @@ import { baseNode, CAR_OWN, groupBySystem, isBody, pieceOf, leaderOf, removalOff
 // Every shape a step can name lives in the whole-car model.
 const MODEL = "car";
 const NODES = new Set(MODELS[MODEL].nodes.map(baseNode));
-const partByNode = new Map(vehicle.parts.flatMap((p) => (p.geometry_node ? [[p.geometry_node, p] as const] : [])).concat(vehicle.parts.map((p) => [p.id, p] as const)));
+const partByNode = new Map(vehicle.parts.flatMap((p) => [...(p.more_nodes ?? []), ...(p.geometry_node ? [p.geometry_node] : [])].map((n) => [n, p] as const)).concat(vehicle.parts.map((p) => [p.id, p] as const)));
 const nameOf = (n: string) => partByNode.get(n)?.name ?? n.replace(/^standin_/, "").replace(/_/g, " ");
 // Parts low in the car are framed from below the sill, the rest from the usual three-quarter view above.
 const FROM_ABOVE: Vec3 = [1, 0.36, 1.05], FROM_BELOW: Vec3 = [1, -0.28, 1.2];

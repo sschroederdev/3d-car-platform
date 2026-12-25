@@ -21,6 +21,8 @@ import { wheels } from "./car/wheels";
 import { explainUnmodeled } from "./car/not-modeled";
 import { optimizeGlb } from "./optimize-glb";
 import { loadVehicle } from "../src/lib/load";
+import type { Part } from "../src/lib/types";
+import { partForNode } from "../src/three/logic";
 import { readVehicleFiles } from "./read-vehicle";
 
 // shortcut: GLTFExporter's binary path only needs FileReader.readAsArrayBuffer; Node has Blob but no FileReader.
@@ -50,7 +52,7 @@ for (const e of meshes) {
 mkdirSync("public/models", { recursive: true });
 writeFileSync(FILE, Buffer.from(await new GLTFExporter().parseAsync(car, { binary: true }) as ArrayBuffer));
 await optimizeGlb(FILE, FILE, 1); // compress only, no simplifying
-const { parts } = loadVehicle(readVehicleFiles("data/1954-ford")), nameOf = (id: string) => parts.find((p) => p.id === id)?.name;
+const { parts } = loadVehicle(readVehicleFiles("data/1954-ford")), nameOf = (id: string) => (parts.find((p) => p.id === id) ?? partForNode(id, parts))?.name, shapeOf = (p: Part) => p.geometry_node ?? p.id;
 explainUnmodeled(parts);
 const models = JSON.parse(readFileSync("src/three/models.json", "utf8"));
 models.car = {
@@ -70,7 +72,7 @@ writeFileSync("docs/3D-MEASUREMENTS.md", `# What to measure on the car
 
 Written by \`npm run gen:standin\`. Edit the \`need\` and \`value\` notes in \`scripts/car/\` instead of this file.
 
-Of ${parts.length} parts in the list, ${made.length} have a shape in the 3D model and ${parts.length - made.length} do not. ${made.filter((p) => sized(p.id)).length} of the shapes are built to at least one published size. ${made.filter((p) => !sized(p.id) && info[p.id]?.sourced).length} follow a published description, with an estimated size. ${made.filter((p) => !info[p.id]?.sourced).length} are estimated from the parts around them. No shape is exact in every detail.
+Of ${parts.length} parts in the list, ${made.length} have a shape in the 3D model and ${parts.length - made.length} do not. ${made.filter((p) => sized(shapeOf(p))).length} of the shapes are built to at least one published size. ${made.filter((p) => !sized(shapeOf(p)) && info[shapeOf(p)]?.sourced).length} follow a published description, with an estimated size. ${made.filter((p) => !info[shapeOf(p)]?.sourced).length} are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
