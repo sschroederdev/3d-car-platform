@@ -2,8 +2,12 @@
 // a spot that merely clears would be a guess. gen-standin.ts puts this list in docs/3D-MEASUREMENTS.md, and overlaps.test.ts checks its names.
 export const NEEDS_PICTURE: { what: string; picture: string; /** As named in contacts.json. */ pairs: string[] }[] = [
   {
-    what: "The oil filter runs into the steering box", pairs: ["engine_oil_filter_239 | steering_gear_housing", "engine_oil_filter_239 | steering_sector_shaft"],
-    picture: "From below, between the engine and the left frame rail: the steering box and the oil filter in one photo. The photos from below that placed the engine show the pivot of the idler arm on the other rail about 2 in farther back than the model has it, and its arm about 7 in long, so the box and the arms of the steering linkage are probably off.",
+    what: "The oil filter runs into the steering box", pairs: ["engine_oil_filter_239 | steering_gear_housing", "engine_oil_filter_239 | steering_sector_shaft", "engine_oil_filter_239 | steering_housing_cover_bolt"],
+    picture: "From below, between the engine and the left frame rail: the steering box and the oil filter in one photo. The photos from below now place the idler arm and the steering arm's ball, and the box against the rail with its shaft over that arm, which moved it 1.3 in back. The filter still reaches into it, so either the filter or the size of the box (not printed anywhere) is off.",
+  },
+  {
+    what: "The exhaust pipe from the right manifold runs into the idler arm's bracket", pairs: ["engine_exhaust_crossover_v8 | steering_idler_arm_kit"],
+    picture: "From below on the right, behind the front crossmember: the exhaust pipe coming down from the right manifold and the idler arm bracket on the rail. The bracket sits where photos from below a 1954 Victoria put it; the pipe's bend is drawn from the engine figure alone.",
   },
   {
     what: "The hose and the bolts behind each front wheel cylinder run into the upper end of the spindle", pairs: ["brake_front_wheel_cylinder_hardware | standin_spindle", "brake_front_hose | standin_spindle", "brake_front_hose_bolt | standin_spindle", "brake_front_hose_gasket | standin_spindle"],

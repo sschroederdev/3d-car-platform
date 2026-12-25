@@ -249,6 +249,10 @@ export function ink(color: number, ...gs: Geo[]): Geo {
  * plain GLB that `npm run gen:solids` or `npm run gen:rear` writes. For a SolidCraft part the second argument may instead be `keep`, which picks
  * bodies by their name in the design, so one drawing can be shared out to several parts (an arm and its nut). */
 export function solid(name: string, where: "solidcraft" | "blender" | ((body: string) => boolean) = "solidcraft"): Geo {
+  return fuse(solidBodies(name, where));
+}
+/** The bodies of `solid` unfused: an empty list where `keep` picks none. */
+export function solidBodies(name: string, where: "solidcraft" | "blender" | ((body: string) => boolean) = "solidcraft"): Geo[] {
   const dir = typeof where === "string" ? where : "solidcraft", keep = typeof where === "function" ? where : () => true;
   const b = readFileSync(new URL(`./${dir}/${name}.glb`, import.meta.url)), end = 20 + b.readUInt32LE(12), j = JSON.parse(b.toString("utf8", 20, end));
   const read = (i: number) => {
@@ -268,7 +272,7 @@ export function solid(name: string, where: "solidcraft" | "blender" | ((body: st
     }), ...(n.children ?? []).flatMap((c) => walk(c, m))];
   };
   const inches = new THREE.Matrix4().makeScale(1 / 0.0254, 1 / 0.0254, 1 / 0.0254);
-  return fuse((j.scenes[0].nodes as number[]).flatMap((i) => walk(i, inches)));
+  return (j.scenes[0].nodes as number[]).flatMap((i) => walk(i, inches));
 }
 
 // ---- the model: named meshes grouped by system ----

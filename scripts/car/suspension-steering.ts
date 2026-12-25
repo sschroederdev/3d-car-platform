@@ -1,7 +1,7 @@
 // Suspension, steering and frame (wheels are in wheels.ts). Sourced from Ford's 1954 shop manual supplement 7098-54: the Victoria frame drawing (p. 66), the front
 // suspension (p. 67), springs (p. 153), wheels (p. 151). Also sourced: rear leaves 53 x 2 in, 7 degree 7 minute steering axis, spindle diameters,
 // 15 x 5 rim, 6.70-15 tire, 18 in steering wheel 15 in left of center. How high the frame rides, the ball joints and the linkage are estimated.
-import { C, arc, ball, beam, bothSides, box, circle, crisp, cyl, deg, fuse, hex, ink, lathe, notModeled, part, pipe, ring, rod, skin, slab, solid, spring, turn, v3, type Geo, type P2, type P3 } from "./kit";
+import { C, arc, ball, beam, bothSides, box, circle, crisp, cyl, deg, fuse, hex, ink, lathe, notModeled, part, pipe, ring, rod, skin, slab, solid, solidBodies, spring, turn, v3, type Geo, type P2, type P3 } from "./kit";
 import * as THREE from "three";
 import { bolt, castle, nut } from "./fasteners";
 import { SPINDLE_BOLTS } from "./brakes";
@@ -9,7 +9,7 @@ import { LOWER, UPPER } from "./solidcraft/chassis-parts";
 import { rounded } from "./solidcraft/tools";
 import { REAR_SHOCK, REAR_SPRING, ROD, STEER, TIE } from "./solidcraft/running-gear-parts";
 import { text } from "./cabin";
-import { BOX, WHEEL } from "./steering-column";
+import { ARM_BALL, ARM_PIVOT, BOX, IDLER_BALL, IDLER_PIVOT, TIE_INNER, WHEEL } from "./steering-column";
 import { COLUMN } from "./colors";
 import { CASTER, MOUNT_Y, TRACK_F, WHEEL_Y, XF, XR } from "./layout";
 import { aligned } from "./wheels";
@@ -207,27 +207,46 @@ function steering() {
   part(s, "steering_horn_ring_insulator", "plastic", [-15, 22, 0], ink(C.bakelite, flat(lathe(crisp([[0.6, -0.05], [1.35, -0.05], [1.35, 0.18], [1.1, 0.18], [1.1, 0.08], [0.6, 0.08]]), [0, 0, 0], "y", 28))), { need: "Diameter and thickness.", value: 3 });
   part(s, "steering_horn_ring_spring", "steel", [-13, 27, 0], ink(C.steel, flat(spring([0, 0.1, 0], [0, 0.62, 0], 0.5, 0.05, 3.5, 16, 6))), { need: "Diameter and free length.", value: 3 });
 
-  // Linkage behind the front wheels, square to the sector shaft: steering arm, rod across to the idler arm, and a tie rod to each wheel.
-  const ahead = v3([-dir.x, -dir.y, 0]).normalize(), Zc = v3([0, 0, 1]), up = Zc.clone().cross(ahead);
-  const hub = v3(box0).addScaledVector(down, -STEER.end - 0.15).setZ(-ROD.half), eye = hub.clone().addScaledVector(ahead, STEER.arm);
-  const set = (name: string, p: THREE.Vector3, z: number, keep?: (b: string) => boolean) => framed(solid(name, keep), p.clone().setZ(z), ahead, Zc);
+  // Linkage behind the front wheels. The idler arm's pivot and ball were measured in photos from below (steering-column.ts); the steering arm mirrors it.
+  // The arms and the rod are SolidCraft solids drawn for a 3.4 in arm and a shorter rod: their ends are kept and the parts between them drawn again to length.
+  const Zc = v3([0, 0, 1]), ahead = v3(IDLER_BALL).sub(v3(IDLER_PIVOT)).setZ(0).normalize(), up = Zc.clone().cross(ahead);
+  const HALF = (IDLER_BALL[2] - ARM_BALL[2]) / 2, longer = HALF - ROD.half;
+  const armHub = v3(ARM_PIVOT), idlerHub = v3(IDLER_PIVOT), eye = v3(ARM_BALL);
+  /** Frame of an arm: x from its pivot to its ball, z across the car. */
+  const toBall = (p: THREE.Vector3, ballAt: P3) => { const x = v3(ballAt).sub(p); return { L: x.length(), x: x.normalize(), z: Zc.clone().addScaledVector(x, -x.dot(Zc)).normalize() }; };
+  const PIT = toBall(armHub, ARM_BALL), IDL = toBall(idlerHub, IDLER_BALL);
+  const atHub = (g: Geo, p: THREE.Vector3, f = { x: ahead, z: Zc }) => framed(g, p, f.x, f.z);
+  /** An arm drawn again to its length: the solid's hub stays, its eye and stud move out, and a forged web joins them. */
+  const arm = (name: string, L: number, keep: (b: string) => boolean) => [...solidBodies(name, (b) => keep(b) && /^(Hub)/.test(b)), ...solidBodies(name, (b) => keep(b) && /^(Eye|Stud)/.test(b)).map((g) => g.translate(L - STEER.arm, 0, 0)),
+    ...(keep("Arm") ? [ink(C.cast, slab([...arc(0, 0, 0.8, Math.PI * 0.56, Math.PI * 1.44, 10), ...arc(L, 0, 0.6, -Math.PI * 0.44, Math.PI * 0.44, 10)], "y", -0.3, 0.6, { bevel: 0.08 }))] : [])];
+  const set = (name: string, p: THREE.Vector3, keep: (b: string) => boolean = () => true) => { const f = p === armHub ? PIT : IDL; return atHub(fuse(arm(name, f.L, keep)), p, f); };
   // Each piece of the linkage is drawn with its nuts; the nuts are shared out to their own parts. Castellated nuts get a cotter pin.
   const nuts = /^(HubNut|StudNut|Nut$)/, rodNut = /^StudNut/, hubNut = /^HubNut/;
   const pin = (at: P3, along: P3, side: P3): Geo => {
     const a = v3(along).normalize(), b = v3(side).normalize(), c = v3(at), pt = (t: number, k: number) => tuple(c.clone().addScaledVector(a, t).addScaledVector(b, k * 0.05));
     return fuse([cyl(pt(-0.55, -1), pt(0.45, -1), 0.045, 0.045, 6), cyl(pt(-0.55, 1), pt(0.3, 1), 0.045, 0.045, 6), ring(pt(-0.62, 0), tuple(b), 0.05, 0.12, 0.09, 12)]);
   };
-  const armHub = hub.clone().setZ(-ROD.half), idlerHub = hub.clone().setZ(ROD.half);
-  part(s, "steering_pitman_arm", "iron", [-4, -18, -6], set("steeringArm", hub, -ROD.half, (b) => !nuts.test(b)), { sourced: "On splines at the lower end of the sector shaft, pointing forward. Ford calls it the steering arm: shop manual supplement, p. 74.", need: "Length of the arm between centers.", value: 2 });
-  part(s, "steering_pitman_arm_nut", "steel", [-4, -22, -6], set("steeringArm", hub, -ROD.half, (b) => hubNut.test(b)), { sourced: "Holds the arm on the sector shaft, 110-150 lb-ft: shop manual supplement, p. 152.", need: "Thread size of the sector shaft.", value: 3 });
-  part(s, "steering_pitman_to_idler_rod_nut", "steel", [-4, -20, -10], [set("steeringArm", hub, -ROD.half, (b) => rodNut.test(b)), ink(C.bright, framed(pin([STEER.arm, -0.7, 0], [0, 0, 1], [1, 0, 0]), armHub, ahead, Zc))], { sourced: "Castellated nut on the stud at the end of the steering arm, 50-60 lb-ft, with a cotter pin: shop manual supplement, p. 152.", need: "Thread size of the stud.", value: 3 });
-  const rod = eye.clone().addScaledVector(up, 0.88 - ROD.rise);
-  part(s, "steering_arm_to_idler_rod", "chassis", [-8, -24, 0], set("crossRod", rod, 0), { sourced: "Rod from the steering arm to the idler arm, its ends bent up, with the spindle connecting rods bolted to it near the middle: shop manual supplement, p. 74 and p. 97, where it carries power steering.", need: "Photo of the steering linkage from below.", value: 1 });
-  part(s, "steering_drag_link_seals", "rubber", [-8, -18, 0], ink(C.rubber, ...[-1, 1].map((k) => lathe(crisp([[0.3, 0.3], [0.74, 0.34], [0.74, 0.46], [0.3, 0.5], [0.3, 0.3]]), tuple(eye.clone().setZ(k * ROD.half)), tuple(up), 28))), { need: "Outside diameter of one seal.", value: 3 });
-  part(s, "steering_idler_arm_kit", "iron", [-4, -16, 10], [set("idlerArm", hub, ROD.half, (b) => !nuts.test(b)), set("idlerBracket", hub, ROD.half, (b) => !/^Bolt/.test(b))], { sourced: "Arm on a bracket bolted to the right rail, with a bushing above and below: shop manual supplement, p. 74 and p. 97.", need: "Length of the arm between centers.", value: 2 });
-  part(s, "steering_idler_arm_nut", "steel", [-4, -20, 14], [set("idlerArm", hub, ROD.half, (b) => hubNut.test(b) || rodNut.test(b)), ink(C.bright, ...[pin([STEER.arm, -0.7, 0], [0, 0, 1], [1, 0, 0]), pin([0, -1.12, 0], [0, 0, 1], [1, 0, 0])].map((g) => framed(g, idlerHub, ahead, Zc)))], { sourced: "A flat washer and a castellated nut on each end of the idler arm, tightened with the wheels straight ahead, then new cotter pins: shop manual supplement, p. 97. 85-100 lb-ft on a manual steering car: p. 152.", need: "Thread size at each end of the arm.", value: 3 });
-  part(s, "steering_idler_bracket_bolt", "steel", [-4, -16, 18], set("idlerBracket", hub, ROD.half, (b) => /^Bolt/.test(b)), { sourced: "Bracket to the right rail, 28-43 lb-ft: shop manual supplement, p. 152.", need: "How many bolts hold the bracket, and their thread size.", value: 3 });
-  const inner = rod.clone().addScaledVector(ahead, 1.3).setZ(ROD.joints), end = v3([XF - 8.1, 9.2, 24.2]), out = end.clone().sub(inner), L = out.length();
+  const PHOTO = "the pivot and the ball measured in photos from below a 1954 Victoria (Sakowski Motors DSCI3825, 3826)";
+  part(s, "steering_pitman_arm", "iron", [-4, -18, -6], set("steeringArm", armHub, (b) => !nuts.test(b)), { sourced: `On splines at the lower end of the sector shaft, pointing forward. Ford calls it the steering arm: shop manual supplement, p. 74. ${PIT.L.toFixed(1)} in between centers: its ball mirrors the idler arm's, ${PHOTO}. The box stays against the left rail, so this arm turns out 2.5 in toward the wheel; how far is not seen in any picture.`, need: "Photo from below of the steering box and this arm: whether it points straight ahead like the idler arm.", value: 2 });
+  part(s, "steering_pitman_arm_nut", "steel", [-4, -22, -6], set("steeringArm", armHub, (b) => hubNut.test(b)), { sourced: "Holds the arm on the sector shaft, 110-150 lb-ft: shop manual supplement, p. 152.", need: "Thread size of the sector shaft.", value: 3 });
+  part(s, "steering_pitman_to_idler_rod_nut", "steel", [-4, -20, -10], [set("steeringArm", armHub, (b) => rodNut.test(b)), ink(C.bright, atHub(pin([PIT.L, -0.7, 0], [0, 0, 1], [1, 0, 0]), armHub, PIT))], { sourced: "Castellated nut on the stud at the end of the steering arm, 50-60 lb-ft, with a cotter pin: shop manual supplement, p. 152.", need: "Thread size of the stud.", value: 3 });
+  const rod = eye.clone().addScaledVector(up, 0.88 - ROD.rise).setZ(0), DARKROD = 0x3a3c3f, { rise: RISE } = ROD;
+  // The rod's sockets and the bosses for the tie rods come from the solid; the bar between them is drawn again to the measured width.
+  const rodShape = [solid("crossRod", (b) => b === "Boss-1" || b === "Boss1"),
+    solid("crossRod", (b) => b === "Socket-1").translate(0, 0, -longer), solid("crossRod", (b) => b === "Socket1").translate(0, 0, longer),
+    ink(DARKROD, pipe(([[-HALF + 0.5, RISE], [-HALF + 1.3, RISE], [-HALF + 2.9, 0], [HALF - 2.9, 0], [HALF - 1.3, RISE], [HALF - 0.5, RISE]] as P2[]).map(([z, y]): P3 => [0, y, z]), 0.47, 60, 12))];
+  part(s, "steering_arm_to_idler_rod", "chassis", [-8, -24, 0], atHub(fuse(rodShape), rod), { sourced: `Rod from the steering arm to the idler arm, ${(2 * HALF).toFixed(1)} in between its end studs, its ends bent up, with the spindle connecting rods bolted to it ${(2 * ROD.joints).toFixed(0)} in apart: ${PHOTO}, and shop manual supplement, p. 74 and p. 97.`, need: "Photo of the steering linkage from below on a car with manual steering: the rod on that car has a power cylinder on it.", value: 2 });
+  part(s, "steering_drag_link_seals", "rubber", [-8, -18, 0], ink(C.rubber, ...[-1, 1].map((k) => lathe(crisp([[0.3, 0.3], [0.74, 0.34], [0.74, 0.46], [0.3, 0.5], [0.3, 0.3]]), tuple(eye.clone().setZ(k * HALF)), tuple(up), 28))), { need: "Outside diameter of one seal.", value: 3 });
+  // The bracket was drawn 3.95 in out from the pivot to the rail. The pivot measured in the photos is 1.8 in from the inside of the rail, so its plate moves in and its web gets shorter.
+  const GAP = 14.87 - IDLER_PIVOT[2], moveIn = 3.95 - GAP, webScale = (GAP - 0.5) / (3.95 - 0.5);
+  const bracket = (keep: (b: string) => boolean) => atHub(fuse([...solidBodies("idlerBracket", (b) => keep(b) && /^(Barrel|Pivot|Bush)/.test(b)),
+    ...solidBodies("idlerBracket", (b) => keep(b) && /^(Plate|Rib|Bolt)/.test(b)).map((g) => g.translate(0, 0, -moveIn)),
+    ...solidBodies("idlerBracket", (b) => keep(b) && b === "Web").map((g) => g.translate(0, 0, -0.3).scale(1, 1, webScale).translate(0, 0, 0.3))]), idlerHub);
+  part(s, "steering_idler_arm_kit", "iron", [-4, -16, 10], [set("idlerArm", idlerHub, (b) => !nuts.test(b)), bracket((b) => !/^Bolt/.test(b))], { sourced: `Arm on a bracket bolted to the right rail, with a bushing above and below: shop manual supplement, p. 74 and p. 97. ${IDL.L.toFixed(1)} in between centers, ${PHOTO}.`, need: "Photo from below of the idler arm on a car with manual steering.", value: 2 });
+  part(s, "steering_idler_arm_nut", "steel", [-4, -20, 14], [set("idlerArm", idlerHub, (b) => hubNut.test(b) || rodNut.test(b)), ink(C.bright, ...[pin([IDL.L, -0.7, 0], [0, 0, 1], [1, 0, 0]), pin([0, -1.12, 0], [0, 0, 1], [1, 0, 0])].map((g) => atHub(g, idlerHub, IDL)))], { sourced: "A flat washer and a castellated nut on each end of the idler arm, tightened with the wheels straight ahead, then new cotter pins: shop manual supplement, p. 97. 85-100 lb-ft on a manual steering car: p. 152.", need: "Thread size at each end of the arm.", value: 3 });
+  part(s, "steering_idler_bracket_bolt", "steel", [-4, -16, 18], bracket((b) => /^Bolt/.test(b)), { sourced: "Bracket to the right rail, 28-43 lb-ft: shop manual supplement, p. 152.", need: "How many bolts hold the bracket, and their thread size.", value: 3 });
+  const inner = v3(TIE_INNER), // inner ball of the tie rod, measured in the same photos
+    end = v3([XF - 8.1, 9.2, 24.2]), out = end.clone().sub(inner), L = out.length();
   out.normalize();
   const fore = ahead.clone().addScaledVector(out, -ahead.dot(out)).normalize(), bent = inner.clone().addScaledVector(out, TIE.from).addScaledVector(fore, TIE.bend);
   const line = end.clone().sub(bent).normalize(), side = v3([0, 1, 0]).cross(line).normalize(); // the straight part, and square to it, level
