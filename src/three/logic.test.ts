@@ -82,7 +82,7 @@ describe("groupBySystem", () => {
 
 it("knows what sits under the roof", () => {
   for (const n of ["standin_cabin_front_seat__vinyl", "standin_cabin_kick_panel__rh", "standin_steering_wheel", "standin_horn_ring"]) expect(inCabin(n), n).toBe(true);
-  for (const n of ["standin_body_roof", "standin_steering_box", "steering_worm_shaft", "battery"]) expect(inCabin(n), n).toBe(false);
+  for (const n of ["standin_body_roof", "steering_gear_housing", "steering_worm_shaft", "battery"]) expect(inCabin(n), n).toBe(false);
 });
 
 describe("explodeCar", () => {
