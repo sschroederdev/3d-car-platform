@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { VehicleFiles } from "../src/lib/load";
+import { checkLookup, fingerprint, readScanChecks, RESULTS, type ScanCheckRun } from "./scan-checks";
 import { bucketOf, buildChecklist, collectItems, type CheckItem } from "./verify-checklist";
 
 const item = (source_ref: string, value = "12 to 15 ft-lb", where = "part x"): CheckItem => ({ label: "x", value, where, source_ref });
@@ -56,5 +57,34 @@ describe("buildChecklist", () => {
     expect(md.match(/Bolt torque/g)).toHaveLength(1);
     expect(md).toContain("(part p1, walkthrough a, walkthrough b)");
     expect(md).not.toContain("cork");
+  });
+});
+
+const runs = (result: ScanCheckRun["checks"][number]["result"], f = files()): ScanCheckRun[] => [
+  { date: "2026-12-25", read_by: "model", checks: collectItems(f).map((i) => ({ where: i.where, label: i.label, result, of: fingerprint(i), note: "a note" })) },
+];
+
+describe("scan checks", () => {
+  it("moves a value the scan agrees with out of the open list", () => {
+    const md = buildChecklist(files(), runs("agrees"));
+    expect(md).not.toContain("## Still open");
+    expect(md.split("## Model read the page and it matches")[1]).toContain("Bolt torque");
+  });
+  it("keeps an unclear reading open and says why", () => {
+    const md = buildChecklist(files(), runs("unclear"));
+    expect(md.split("## Still open")[1]).toContain("_Scan is unclear: a note._");
+  });
+  it("lapses when the value changes", () => {
+    const changed = files();
+    changed.parts["parts/engine.json"][0].specs![0].value = "15 to 18 ft-lb";
+    const look = checkLookup(runs("agrees"));
+    expect(collectItems(changed).map((i) => look(i)?.result)).toEqual([undefined, "agrees", "agrees"]);
+  });
+  it("records each item once per run, with a known result", () => {
+    for (const run of readScanChecks("data/1954-ford")) {
+      const keys = run.checks.map((c) => `${c.where} ${c.label}`);
+      expect(keys.filter((k, i) => keys.indexOf(k) !== i)).toEqual([]);
+      expect(run.checks.filter((c) => !RESULTS.includes(c.result))).toEqual([]);
+    }
   });
 });

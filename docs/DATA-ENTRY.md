@@ -61,6 +61,8 @@ If the book and the car disagree, enter what the book says as `factory` and put 
 
 `npm run checklist` rebuilds [VERIFY-CHECKLIST.md](VERIFY-CHECKLIST.md): every `unverified` value, grouped by the source page it was read from, to print and check against the scans. Run it after changing data.
 
+A model may compare an `unverified` value with the scanned page it cites. That never changes `confidence`: the result goes in `data/<vehicle>/scan-checks.json`, one line per value, as `agrees`, `corrected` (the data was wrong and now follows the page), `unclear` (too blurred to settle) or `not_stated`. Each line holds a fingerprint of the value, its notes and its source, so the check lapses when any of them changes. `npm run checklist` lists what is still open first and what the model found to match last. Moving a value to `factory` or `verified` stays a person's decision.
+
 ## 4. How the importer behaves
 
 - Rows are merged into `data/1954-ford/<parts|connections>/<system>.json` by `id`: existing ids are replaced by the CSV row, new ids are added, nothing is deleted. To remove a record, edit the JSON by hand.

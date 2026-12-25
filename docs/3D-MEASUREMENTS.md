@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 741 parts in the list, 304 have a shape in the 3D model and 437 do not. 66 of the shapes are built to at least one published size. 166 follow a published description, with an estimated size. 72 are estimated from the parts around them. No shape is exact in every detail.
+Of 739 parts in the list, 304 have a shape in the 3D model and 435 do not. 66 of the shapes are built to at least one published size. 166 follow a published description, with an estimated size. 72 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -750,9 +750,7 @@ Five sets of photos settle the most:
 | Lower ball joint seal | Listed from the shop manual or the parts tables, with no published size yet. |
 | Lower ball joint seal retainer | Listed from the shop manual or the parts tables, with no published size yet. |
 | Front shock absorber lower mounting plate | Listed from the shop manual or the parts tables, with no published size yet. |
-| Shock mounting bolt, basic 3057 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Bushing, basic 3048 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Shock mounting spacer | Listed from the shop manual or the parts tables, with no published size yet. |
+| Lower arm leg bolt spacer | Listed from the shop manual or the parts tables, with no published size yet. |
 | Lower ball joint stud nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Lower ball joint assembly to arm nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Lower arm rubber bumper nut | A fastener. It gets a shape once its size is read from the parts book or measured. |

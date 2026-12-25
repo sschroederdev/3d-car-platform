@@ -1,9 +1,11 @@
 // Builds docs/VERIFY-CHECKLIST.md: every `unverified` value in the data, grouped by the page it was read from,
-// so an owner can work through each source in page order and tick what matches.
+// so an owner can work through each source in page order and tick what matches. Values a model has already compared with
+// the scan (data/<vehicle>/scan-checks.json) are listed after the ones that still need a person.
 // Usage: tsx scripts/verify-checklist.ts data/1954-ford docs/VERIFY-CHECKLIST.md
 import { writeFileSync } from "node:fs";
 import { loadVehicle, type VehicleFiles } from "../src/lib/load";
 import { readVehicleFiles } from "./read-vehicle";
+import { checkLookup, readScanChecks, type ScanCheck, type ScanCheckRun } from "./scan-checks";
 
 export interface CheckItem {
   /** What to check, e.g. "Water pump: impeller clearance". */
@@ -13,6 +15,15 @@ export interface CheckItem {
   /** Where the value is used, e.g. "part engine_oil_pump_239". */
   where: string;
   source_ref: string;
+  /** Notes and other text entered with the value, so a check of the page covers them too. */
+  detail?: string;
+}
+
+/** An item with its source page and, if a model has compared it with the scan, the result. */
+interface Row {
+  item: CheckItem;
+  b: ReturnType<typeof bucketOf>;
+  check?: ScanCheck;
 }
 
 type Bucket = "ford" | "toboldt" | "ama" | "vendor" | "other";
@@ -29,16 +40,16 @@ export function collectItems(files: VehicleFiles): CheckItem[] {
   for (const p of v.parts) {
     if (p.confidence === "unverified") {
       const nums = p.ford_numbers.join(", ");
-      out.push({ label: p.name, value: nums ? `part number ${nums}` : "no Ford number; check the part's notes", where: `part ${p.id}`, source_ref: p.source_ref });
+      out.push({ label: p.name, value: nums ? `part number ${nums}` : "no Ford number; check the part's notes", where: `part ${p.id}`, source_ref: p.source_ref, detail: [p.basic_number, p.location, p.notes].filter(Boolean).join(" | ") });
     }
     for (const s of p.specs ?? [])
-      if (s.confidence === "unverified") out.push({ label: `${p.name}: ${s.label}`, value: s.value, where: `part ${p.id}`, source_ref: s.source_ref });
+      if (s.confidence === "unverified") out.push({ label: `${p.name}: ${s.label}`, value: s.value, where: `part ${p.id}`, source_ref: s.source_ref, detail: s.notes });
   }
   for (const w of v.walkthroughs)
     for (const s of w.specs)
-      if (s.confidence === "unverified") out.push({ label: s.label, value: s.value, where: `walkthrough ${w.id}`, source_ref: s.source_ref });
+      if (s.confidence === "unverified") out.push({ label: s.label, value: s.value, where: `walkthrough ${w.id}`, source_ref: s.source_ref, detail: s.notes });
   for (const a of v.assemblies) {
-    if (a.confidence === "unverified") out.push({ label: `Assembly: ${a.name}`, value: `${a.part_ids.length} parts grouped`, where: `assembly ${a.id}`, source_ref: a.source_ref });
+    if (a.confidence === "unverified") out.push({ label: `Assembly: ${a.name}`, value: `${a.part_ids.length} parts grouped`, where: `assembly ${a.id}`, source_ref: a.source_ref, detail: a.part_ids.join(" ") });
     for (const q of a.quantities ?? [])
       if (q.confidence === "unverified") out.push({ label: `${a.name}: quantity of ${q.part_id}`, value: String(q.qty), where: `assembly ${a.id}`, source_ref: q.source_ref });
   }
@@ -80,25 +91,29 @@ function alsoCited(item: CheckItem, b: ReturnType<typeof bucketOf>): string {
   return parts.length ? ` Also cited: ${parts.join("; ")}.` : "";
 }
 
+const SCAN_SAYS = { corrected: "corrected this", unclear: "is unclear", not_stated: "does not state this" };
+
 const md = (s: string) => s.replace(/([\\*_`[\]<>|])/g, "\\$1").replace(/\s+/g, " ").trim();
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
 
-function line(item: CheckItem, b: ReturnType<typeof bucketOf>): string {
+function line({ item, b, check }: Row): string {
   const value = item.value ? `: ${md(item.value).replace(/\.$/, "")}` : "";
   const from = b.bucket === "vendor" ? ` From ${[...new Set((item.source_ref.match(LINK) ?? []).map(host))].join(", ")}.` : "";
   const other = b.bucket === "other" ? ` Source: ${md(item.source_ref)}` : "";
-  return `- [ ] **${md(item.label)}**${value}. (${item.where})${alsoCited(item, b)}${from}${other}`;
+  const note = check?.note ? `: ${md(check.note)}` : "";
+  const scan = check && check.result !== "agrees" ? ` _Scan ${SCAN_SAYS[check.result]}${note}._` : "";
+  return `- [ ] **${md(item.label)}**${value}. (${item.where})${alsoCited(item, b)}${from}${other}${scan}`;
 }
 
 /** Same label and value under the same page is listed once, with every place it is used. */
-function dedupe(rows: { item: CheckItem; b: ReturnType<typeof bucketOf> }[]) {
-  const seen = new Map<string, { item: CheckItem; b: ReturnType<typeof bucketOf> }>();
+function dedupe(rows: Row[]) {
+  const seen = new Map<string, Row>();
   for (const r of rows) {
     const key = `${r.item.label}\u0000${r.item.value}`;
     const prev = seen.get(key);
     if (prev) {
       if (!prev.item.where.split(", ").includes(r.item.where)) prev.item = { ...prev.item, where: `${prev.item.where}, ${r.item.where}` };
-    } else seen.set(key, { item: { ...r.item }, b: r.b });
+    } else seen.set(key, { ...r, item: { ...r.item } });
   }
   return [...seen.values()];
 }
@@ -136,43 +151,57 @@ const SECTIONS: { bucket: Bucket; title: string; intro: string; heading: (page?:
   },
 ];
 
-export function buildChecklist(files: VehicleFiles): string {
-  const rows = collectItems(files).map((item) => ({ item, b: bucketOf(item) }));
-  // Some refs give the book page without the scan page; borrow it from another ref to the same page.
-  const scanOf = new Map<number, number>();
-  for (const r of rows) for (const p of pages(FORD, r.item.source_ref)) if (p.scan && !scanOf.has(p.page)) scanOf.set(p.page, p.scan);
-  for (const r of rows) if (r.b.bucket === "ford" && r.b.page !== undefined) r.b.scan ??= scanOf.get(r.b.page);
-  const out: string[] = [
-    "# Values to verify",
-    "",
-    "Generated by `npm run checklist` from `data/1954-ford/`; do not edit by hand. Every value marked `unverified` is listed under the page it was read from. Tick it when the page agrees, or note the page's reading and fix the data. Then set `confidence` as docs/DATA-ENTRY.md section 3 says: `factory` once a Ford page has been checked by eye, `verified` once it has been checked on the car. Open conflicts between sources are listed in research/README.md.",
-    "",
-    "| Source | Items |",
-    "| --- | --- |",
-  ];
-  const groups = SECTIONS.map((s) => ({ s, rows: dedupe(rows.filter((r) => r.b.bucket === s.bucket)) }));
-  for (const g of groups) out.push(`| ${g.s.title} | ${g.rows.length} |`);
-  out.push("");
-  for (const { s, rows: list } of groups) {
+/** One section per source, one heading per page, items in id order. `depth` is the heading level of the source. */
+function listBySource(rows: Row[], depth: number): string[] {
+  const out: string[] = [];
+  for (const s of SECTIONS) {
+    const list = dedupe(rows.filter((r) => r.b.bucket === s.bucket));
     if (!list.length) continue;
-    out.push(`## ${s.title}`, "", s.intro, "");
-    const byPage = new Map<string, typeof list>();
+    out.push(`${"#".repeat(depth)} ${s.title}`, "", s.intro, "");
+    const byPage = new Map<string, Row[]>();
     for (const r of list) {
       const h = s.heading(r.b.page, r.b.scan);
       byPage.set(h, [...(byPage.get(h) ?? []), r]);
     }
     const keys = [...byPage.keys()].sort((a, b) => (Number(a.match(/\d+/)?.[0]) || 0) - (Number(b.match(/\d+/)?.[0]) || 0));
     for (const k of keys) {
-      if (k) out.push(`### ${k}`, "");
+      if (k) out.push(`${"#".repeat(depth + 1)} ${k}`, "");
       const items = byPage.get(k)!.sort((a, b) => a.item.where.localeCompare(b.item.where));
-      out.push(...items.map((r) => line(r.item, r.b)), "");
+      out.push(...items.map(line), "");
     }
   }
-  return out.join("\n");
+  return out;
+}
+
+export function buildChecklist(files: VehicleFiles, runs: ScanCheckRun[] = []): string {
+  const check = checkLookup(runs);
+  const rows: Row[] = collectItems(files).map((item) => ({ item, b: bucketOf(item), check: check(item) }));
+  // Some refs give the book page without the scan page; borrow it from another ref to the same page.
+  const scanOf = new Map<number, number>();
+  for (const r of rows) for (const p of pages(FORD, r.item.source_ref)) if (p.scan && !scanOf.has(p.page)) scanOf.set(p.page, p.scan);
+  for (const r of rows) if (r.b.bucket === "ford" && r.b.page !== undefined) r.b.scan ??= scanOf.get(r.b.page);
+  const settled = (r: Row) => r.check?.result === "agrees" || r.check?.result === "corrected";
+  const open = rows.filter((r) => !settled(r));
+  const done = rows.filter(settled);
+  const count = (list: Row[], bucket: Bucket) => dedupe(list.filter((r) => r.b.bucket === bucket)).length;
+  return [
+    "# Values to verify",
+    "",
+    "Generated by `npm run checklist` from `data/1954-ford/`; do not edit by hand. Every value marked `unverified` is listed under the page it was read from. Tick it when the page agrees, or note the page's reading and fix the data. Then set `confidence` as docs/DATA-ENTRY.md section 3 says: `factory` once a Ford page has been checked by eye, `verified` once it has been checked on the car. Open conflicts between sources are listed in research/README.md.",
+    "",
+    "A model has compared some of these with the scanned page (`scan-checks.json` in the data folder). That is a second reading, not a person's check, so they stay `unverified`; they are listed last.",
+    "",
+    "| Source | Still open | Model read the page and it matches |",
+    "| --- | --- | --- |",
+    ...SECTIONS.map((s) => `| ${s.title} | ${count(open, s.bucket)} | ${count(done, s.bucket)} |`),
+    "",
+    ...(open.length ? ["## Still open", "", ...listBySource(open, 3)] : []),
+    ...(done.length ? ["## Model read the page and it matches", "", ...listBySource(done, 3)] : []),
+  ].join("\n");
 }
 
 if (process.argv[1]?.endsWith("verify-checklist.ts")) {
   const [dir, outPath] = process.argv.slice(2);
-  writeFileSync(outPath, buildChecklist(readVehicleFiles(dir)));
+  writeFileSync(outPath, buildChecklist(readVehicleFiles(dir), readScanChecks(dir)));
   console.log(`wrote ${outPath}`);
 }
