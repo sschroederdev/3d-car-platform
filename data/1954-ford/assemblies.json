@@ -452,7 +452,7 @@
       "regulator",
       "battery",
       "generator_pulley_v8",
-      "generator_bracket_v8",
+      "generator_bracket_v8", "generator_adjusting_arm", "generator_mounting_bolts",
       "generator_armature_v8",
       "circuit_breaker",
       "interior_light_fuse"
@@ -1197,7 +1197,8 @@
       "parking_lamp_retaining_ring",
       "parking_lamp_lens",
       "parking_lamp_gasket",
-      "parking_lamp_bulb"
+      "parking_lamp_bulb",
+      "parking_lamp_socket"
     ],
     "notes": "Fig. 6 Parking Light, Disassembled.",
     "source_ref": "Ford 7098-54 p.107 (scan PDF p.38)",
@@ -1233,6 +1234,19 @@
         "confidence": "unverified"
       }
     ]
+  },
+  {
+    "id": "asm_light_switches",
+    "name": "Light switches",
+    "system_id": "electrical",
+    "part_ids": [
+      "light_switch",
+      "dimmer_switch",
+      "stop_light_switch"
+    ],
+    "notes": "Three separate switches: on the instrument panel, on the toe board and on the brake master cylinder.",
+    "source_ref": "Grouped by function, from the part names in parts/electrical.json. Not yet checked against the parts book.",
+    "confidence": "unverified"
   },
   {
     "id": "asm_horns",

@@ -7,7 +7,8 @@ import { DARK, FRONT_OPENING, REAR_OPENING, between, bottom, curve, doorFront, d
 
 const s = "body";
 /** Grille lamps, from photos: center of the right parking lamp at the front edge of its ring, and the front of the ring in the middle. */
-const PARKING: P3 = [84.6, 23.3, 29.8], RING: P3 = [90.4, 23.4, 0];
+export const PARKING: P3 = [84.6, 23.3, 29.8];
+const RING: P3 = [90.4, 23.4, 0];
 /** Half the width of the gap around the door, as it is cut in the panels (solidcraft/body-parts.ts). */
 const GAP = 0.09;
 
@@ -149,12 +150,11 @@ function brightwork() {
 }
 
 function grille() {
-  const bar = solid("grilleBar"), end = solid("grilleEnd"), lamp = move(solid("parkingLamp"), PARKING);
+  const bar = solid("grilleBar"), end = solid("grilleEnd"), lamp = move(solid("parkingLamp", (b) => b === "Housing" || b === "Dish"), PARKING); // the rest of the lamp is in electrical-lamps.ts
   // Molding around the upper edge of the opening, and the thin return along its lower edge.
   const Z = range(-33.9, 33.9, 60);
   const lip = sweep(Z.map((z): P3 => [noseX(Math.abs(z)) + 0.15, grilleTop(Math.abs(z)), z]), (i) => [1, 0.25, Z[i] / 90], [[-0.34, -0.5], [-0.36, 0], [-0.26, 0.2], [-0.05, 0.3], [0.14, 0.24], [0.26, 0.08], [0.3, -0.12], [0.3, -0.5]]);
   part(s, "standin_body_grille", "chrome", [30, 0, 0], [move(solid("grilleCenter"), RING), bar, mirror(bar), end, mirror(end), lamp, mirror(lamp), ink(C.chrome, lip)], { need: "Photo straight from the front, the height of the bar, and the outside diameter of the center ring.", value: 1 });
-  bothSides(s, "standin_parking_lamp_lens", "glass", [36, 0, 0], move(solid("parkingLens"), PARKING), { need: "Diameter of the parking lamp lens.", value: 3 });
 }
 
 // ---- lettering ----
