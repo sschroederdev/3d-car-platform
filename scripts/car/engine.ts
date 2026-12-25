@@ -14,6 +14,8 @@ const STAGGER = 0.45; // half the offset between the banks, about half a rod wid
 const CRANK_AT = deg(20); // how far the crank is turned in the model
 const THROWS = [0, 90, 270, 180].map(deg);
 const CAM_Y = 4.73; // height at which a 56-link, 0.375 in pitch chain closes around 20 and 40 teeth
+/** Eccentric on the nose of the camshaft that works the fuel pump: center of its width, center and radius. */
+export const PUMP_CAM = { x: 11.12, y: CAM_Y, z: -0.17, r: 1.1 };
 const CHAIN_X = 10.45, PITCH = 0.375, R_CAM = (40 * PITCH) / (2 * Math.PI), R_CRANK = (20 * PITCH) / (2 * Math.PI);
 export const BELT_X = 14.6, FAN_Y = 6.3, GEN_Y = 0.9, GEN_PULLEY = 1.45;
 const CRANK_PULLEY = 2.95, FAN_PULLEY = CRANK_PULLEY / 0.97;
@@ -282,8 +284,8 @@ function frontEnd() {
     return ink(i % 2 ? C.steel : C.castDark, plain([0, 0, 0], [1.0, 0.24, step * 0.93]).rotateX(-a).translate(CHAIN_X, (y + y2) / 2, (z + z2) / 2));
   }), { sourced: "56 links, 0.375 in pitch, 1.00 in wide." });
   // On the nose of the camshaft, front to rear: bolt, washer, fuel pump eccentric, sprocket, thrust plate, thrust washer.
-  const nose = CHAIN_X + 0.49, OFF = 0.17;
-  part("engine", "engine_fuel_pump_eccentric_239", "steel", [24, 6, 0], ink(C.bright, slab(circle(-OFF, CAM_Y, 1.1, 36), "x", nose, 0.36, { holes: [circle(0, CAM_Y, 0.3, 20)] })), { sourced: "Ahead of the sprocket on the camshaft: Fix Your Ford, p. 15.", need: "Diameter and throw of the eccentric, only if the front cover is ever off.", value: 3 });
+  const nose = CHAIN_X + 0.49, OFF = -PUMP_CAM.z;
+  part("engine", "engine_fuel_pump_eccentric_239", "steel", [24, 6, 0], ink(C.bright, slab(circle(-OFF, CAM_Y, PUMP_CAM.r, 36), "x", nose, 0.36, { holes: [circle(0, CAM_Y, 0.3, 20)] })), { sourced: "Ahead of the sprocket on the camshaft: Fix Your Ford, p. 15.", need: "Diameter and throw of the eccentric, only if the front cover is ever off.", value: 3 });
   part("engine", "engine_cam_sprocket_bolt_239", "steel", [28, 6, 0], [ink(C.steel, ring([nose + 0.4, CAM_Y, 0], "x", 0.23, 0.62, 0.08)), bolt([nose + 0.44, CAM_Y, 0], [1, 0, 0], "7/16", 1.5)], { sourced: "One bolt with a washer holds the eccentric and the sprocket.", need: BY_TORQUE, value: 3 });
   part("engine", "engine_cam_thrust_plate_239", "steel", [6, 0, 0], ink(C.steel, slab([...arc(0, CAM_Y, 1.25, deg(35), deg(145), 12), ...arc(-1.5, CAM_Y, 0.42, deg(90), deg(270), 8), ...arc(0, CAM_Y, 1.25, deg(215), deg(325), 12), ...arc(1.5, CAM_Y, 0.42, deg(-90), deg(90), 8)], "x", 9.6, 0.16, { holes: [circle(0, CAM_Y, 0.56, 24)] })), { sourced: "Screwed to the front of the block behind the sprocket. Ford's torque table lists its screws.", need: "Photo of the front of the block with the sprockets off.", value: 3 });
   part("engine", "engine_cam_thrust_plate_screw_239", "steel", [9, 0, 0], [-1.5, 1.5].map((z) => bolt([9.76, CAM_Y, z], [1, 0, 0], "5/16", 0.75)).map((g) => g.translate(-0.03, 0, 0)), { need: `${BY_TORQUE} How many there are: two is an estimate.`, value: 3 });

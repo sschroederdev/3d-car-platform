@@ -92,6 +92,7 @@
       ],
       "removes": [
         "fuel_air_cleaner",
+        "carb_v8_mounting_nuts",
         "carburetor",
         "carb_v8_spacer"
       ],
@@ -305,6 +306,7 @@
       "refits": [
         "carb_v8_spacer",
         "carburetor",
+        "carb_v8_mounting_nuts",
         "fuel_air_cleaner"
       ],
       "caution": "Ford prints no torque for the hold down nuts. Tighten them evenly and moderately; overtightening warps the throttle body flange.",

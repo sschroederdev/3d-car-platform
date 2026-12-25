@@ -1,50 +1,11 @@
 // SolidCraft versions of the parts bolted to the engine, the radiator tanks and the brakes. Frames are the ones in
-// ../fuel-cooling.ts, ../electrical.ts and ../drivetrain-brakes.ts. Published sizes are named there. The shapes of the carburetor,
-// water pump, fuel pump and radiator were read off a photo of a 1954 Victoria engine bay (credit in public/models/README.md).
+// ../fuel-cooling.ts, ../electrical.ts and ../drivetrain-brakes.ts. Published sizes are named there. The shapes of the
+// water pump and radiator were read off a photo of a 1954 Victoria engine bay (credit in public/models/README.md).
 import { arc, Design, rect, type P2, type P3 } from "./sc";
 
-const ZINC = 0xb4b6b4, IRON = 0x4b4d50, CAST = 0x77797b, STEEL = 0xa9adb1, BLACK = 0x1c1c1e, BLOCK = 0xc08a2c, GASKET = 0x4a3f33, BRASS = 0xb8963f, GENERATOR = 0x202022;
+const IRON = 0x4b4d50, CAST = 0x77797b, STEEL = 0xa9adb1, BLACK = 0x1c1c1e, BLOCK = 0xc08a2c, BRASS = 0xb8963f, GENERATOR = 0x202022;
 const corners = (x: number, y: number, z: number, w: number, d: number): P3[] => [-1, 1].flatMap((a) => [-1, 1].map((b): P3 => [x + (a * w) / 2, y, z + (b * d) / 2]));
 const ringAt = (r: number, n: number, a0 = 0): P2[] => arc(0, 0, r, a0, a0 + 360 - 360 / n, n - 1);
-
-/** Two-barrel Holley-Ford AA-1. Origin in the middle of its base, bowl to the front, fuel inlet on the left. */
-function carburetor() {
-  const m = new Design(0.6), B = -0.3; // center between the bores
-  // Outline from above: two bores side by side, with the round float bowl in front of them.
-  const plan = (g: number): P2[] => [...arc(B, 0.9, 0.95 + g, 90, 180, 8), ...arc(B, -0.9, 0.95 + g, 180, 270, 8), [0.7, -1.55 - g], ...arc(1.75, 0, 1.45 + g, -70, 70, 16), [0.7, 1.55 + g]];
-  // Throttle body, iron.
-  m.extrude("y", [...arc(B, 1.75, 0.42, 20, 160, 6), ...arc(-1.95, 0, 0.42, 110, 250, 6), ...arc(B, -1.75, 0.42, 200, 340, 6), [0.75, -0.8], [0.75, 0.8]], 0, 0.36, { new: "Base", color: IRON });
-  m.box([B, 0.78, 0], [2.0, 0.85, 3.7], { join: "Base" });
-  m.cyl([B, 0.75, -2.3], [0, 0, 1], 0.34, 4.6, { join: "Base" });
-  // Main body.
-  m.extrude("y", [...arc(B, 0.9, 0.95, 0, 180, 12), ...arc(B, -0.9, 0.95, 180, 360, 12)], 1.24, 1.7, { new: "Body", color: ZINC });
-  m.cyl([1.75, 1.3, 0], [0, 1, 0], 1.4, 1.6, { new: "Bowl", color: ZINC });
-  m.box([1.0, 2.1, 0], [1.5, 1.6, 2.8], { join: "Bowl" });
-  m.fillet("Bowl", 0.35, [1.75 + 1.4 * Math.SQRT1_2, 1.3, 1.4 * Math.SQRT1_2]);
-  m.extrude("y", [...arc(B, 0.9, 1.08, 0, 180, 12), ...arc(B, -0.9, 1.08, 180, 360, 12)], 1.24, 0.22, { new: "Foot", color: ZINC });
-  m.extrude("y", plan(0.12), 2.72, 0.2, { new: "Rim", color: ZINC });
-  m.extrude("y", plan(0.14), 2.92, 0.05, { new: "Gasket", color: GASKET });
-  m.extrude("y", plan(0.12), 2.97, 0.26, { new: "Cover", color: ZINC });
-  // Cover: bowl dome, vent tower and the round air horn with its side bulges.
-  m.cyl([1.75, 3.2, 0], [0, 1, 0], 1.15, 0.5, { new: "Dome", color: ZINC });
-  m.box([1.1, 3.45, 0], [1.3, 0.5, 2.3], { join: "Dome" });
-  m.fillet("Dome", 0.25, [1.75 + 1.15 * Math.SQRT1_2, 3.7, 1.15 * Math.SQRT1_2]);
-  m.box([1.05, 3.95, 0.35], [0.8, 1.5, 1.5], { new: "Vent", color: ZINC });
-  m.fillet("Vent", 0.15, [1.05, 4.7, 1.1], [1.45, 4.7, 0.35], [1.45, 4.1, 1.1], [1.45, 4.1, -0.4]);
-  m.lathe([[0, 3.2], [1.22, 3.2], [1.22, 4.95], [1.3125, 5.05], [1.3125, 5.5], [0, 5.5]], [B, 0, 0], [0, 1, 0], { new: "Horn", color: ZINC });
-  m.cyl([B, 3.55, -1.62], [0, 0, 1], 0.68, 3.24, { new: "Bulge", color: ZINC });
-  m.fillet("Bulge", 0.5, [B, 4.23, 1.62], [B, 4.23, -1.62]);
-  for (const b of ["Horn", "Bulge"]) m.cyl([B, 5.6, 0], [0, -1, 0], 1.1, 2.3, { cut: b });
-  for (const z of [-0.86, 0.86]) for (const b of ["Base", "Body"]) m.cyl([B, -0.1, z], [0, 1, 0], 0.625, 2.6, { cut: b }); // 1 1/4 in throttle bores
-  // Fuel inlet, left side of the cover.
-  m.cyl([1.9, 3.42, 0], [0, 0, -1], 0.42, 1.75, { new: "Inlet", color: ZINC });
-  m.box([1.9, 3.42, -1.95], [0.72, 0.72, 0.5], { new: "Nut", color: BRASS });
-  m.cyl([1.9, 3.42, -2.3], [0, 0, 1], 0.2, 0.7, { cut: "Nut" });
-  m.cyl([3.0, 1.95, -0.5], [0.94, 0, -0.34], 0.3, 0.28, { new: "JetPlug", color: BRASS });
-  // Accelerator pump well on the right rear of the bowl.
-  m.cyl([0.75, 1.5, 1.5], [0, 1, 0], 0.42, 1.9, { new: "PumpWell", color: ZINC });
-  return m;
-}
 
 /** Water pump casting on the front of the timing cover: round chamber, lug on top, inlet running down the left side. Engine frame. */
 function waterPump() {
@@ -65,24 +26,6 @@ function waterPump() {
   m.box([X - 0.12, 9.45, 0], [0.3, 1.0, 1.9], { new: "Bypass", color: BLOCK });
   m.fillet("Bypass", 0.3, [X - 0.12, 9.95, 0.95], [X - 0.12, 9.95, -0.95], [X - 0.12, 8.95, 0.95], [X - 0.12, 8.95, -0.95]);
   for (const [z, y] of lugs) m.extrude("x", arc(z, y, 0.32, 0, 300, 5), X + 0.62, 0.26, { new: `Bolt${z}_${y}`, color: STEEL });
-  return m;
-}
-
-/** 1954 pump, upside down: flange and arm below, valve body and bowl seat above. Origin on its flange, body to the left (-z). */
-function fuelPump() {
-  const m = new Design(), Z = -2.3;
-  m.extrude("z", [...arc(1.3, 0, 0.5, -90, 90, 8), ...arc(-1.3, 0, 0.5, 90, 270, 8)], -0.32, 0.32, { new: "Flange", color: ZINC });
-  m.box([0, -0.05, -1.1], [1.5, 1.1, 1.8], { new: "Arm", color: ZINC });
-  m.fillet("Arm", 0.25, [0.75, 0.5, -1.1], [-0.75, 0.5, -1.1], [0.75, -0.6, -1.1], [-0.75, -0.6, -1.1]);
-  m.lathe([[0, -0.95], [0.75, -0.95], [0.95, -0.75], [1.1, -0.1], [1.62, 0.12], [1.62, 0.34], [0, 0.34]], [0, 0, Z], [0, 1, 0], { new: "Lower", color: ZINC });
-  m.lathe([[0, 0.38], [1.62, 0.38], [1.62, 0.6], [1.4, 0.72], [1.35, 1.2], [1.12, 1.35], [1.12, 1.5], [0, 1.5]], [0, 0, Z], [0, 1, 0], { new: "Valves", color: ZINC });
-  m.cyl([0, 0.3, Z], [0, 1, 0], 1.64, 0.12, { new: "Diaphragm", color: GASKET });
-  for (const x of [-0.72, 0.72]) {
-    m.cyl([x, 0.98, Z - 0.6], [x * 0.3, 0, -1], 0.4, 1.0, { new: `Port${x}`, color: ZINC });
-    m.cyl([x + x * 0.3, 0.98, Z - 1.6], [x * 0.3, 0, -1], 0.3, 0.45, { new: `Fitting${x}`, color: BRASS });
-  }
-  for (const [x, z] of ringAt(1.42, 8, 22.5)) m.cyl([x, 0.55, Z + z], [0, 1, 0], 0.14, 0.2, { new: `Screw${x.toFixed(1)}${z.toFixed(1)}`, color: STEEL });
-  for (const x of [-1.3, 1.3]) m.extrude("z", arc(x, 0, 0.3, 0, 300, 5), -0.56, 0.26, { new: `Bolt${x}`, color: STEEL });
   return m;
 }
 
@@ -186,4 +129,4 @@ function masterCylinder() {
   return m;
 }
 
-export const accessories = { carburetor, waterPump, fuelPump, radiatorTanks, generator, drumFront: drum(2.55), drumRear: drum(2.05), backingPlate, wheelCylinder, masterCylinder };
+export const accessories = { waterPump, radiatorTanks, generator, drumFront: drum(2.55), drumRear: drum(2.05), backingPlate, wheelCylinder, masterCylinder };

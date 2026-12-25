@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 740 parts in the list, 330 have a shape in the 3D model and 410 do not. 68 of the shapes are built to at least one published size. 195 follow a published description, with an estimated size. 67 are estimated from the parts around them. No shape is exact in every detail.
+Of 740 parts in the list, 373 have a shape in the 3D model and 367 do not. 70 of the shapes are built to at least one published size. 235 follow a published description, with an estimated size. 68 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -22,9 +22,11 @@ Five sets of photos settle the most:
 | Crankshaft pulley, 239 V8 | Outside diameter of the crank, fan and generator pulleys. How many openings the crank pulley has: three are drawn, the pictures show parts of two. |
 | Oil pump, 239 V8 | Photo of the lower left side of the engine with the pump and filter in view. |
 | Front engine mounts, V8 | Side photo of one front mount on the frame. Distance from the front crossmember to the crank pulley, and the size of the rubber. |
-| Carburetor | Photos from the front, left and above, the height from base to air horn, and how many studs hold it. |
+| Carburetor main body, 239 V8 | Photos of the carburetor from the left, the front and above with the air cleaner off. The left side is the one the manual does not show. |
+| Carburetor air horn, 239 V8 | Photos of the carburetor from the front, the left and above with the air cleaner off, and the height from its base to the top of the horn. |
 | Air cleaner | Diameter and height, and the gap between its lid and the hood. In the manual's picture the can is about 0.4 in taller than drawn, which would touch the hood where the engine now sits. |
-| Fuel pump, 239 V8 | Photo of the pump from the left side, and whether it has the second (vacuum) chamber. |
+| Fuel pump body, 239 V8 | Photo of the pump from the front with a ruler, and one of the mounting face with the pump off. |
+| Fuel pump cover, 239 V8 | Photo of the pump from above, with both fuel lines in view. |
 | Gas tank | How far the tank sits behind the axle. |
 | Fuel line, tank to fuel pump | Photos from underneath of the line along the left rail, where it leaves the tank and where it meets the pump, and the outside diameter of the tube. |
 | Radiator | Height, width and thickness of the core, and the distance from core to fan. |
@@ -77,6 +79,14 @@ Five sets of photos settle the most:
 | Oil filter, 239 V8 | Diameter and length of the oil filter can. |
 | Oil pressure sending unit | Photo showing where it screws in. |
 | Engine front support fasteners, V8 | Photo of one front mount from the side: how many bolts and nuts, and their sizes. |
+| Carburetor throttle body, 239 V8 | Photo of the throttle body from above and from below, with a ruler. |
+| Carburetor throttle plates and shaft, 239 V8 | Photo of the throttle lever from the car's right. |
+| Carburetor throttle body gasket, 239 V8 | The old gasket on a scanner or next to a ruler. It gives the spacing of the bores and screws. |
+| Carburetor throttle kicker and spring, 239 V8 | Photo of the carburetor from the car's right. |
+| Carburetor air horn to main body gasket, 239 V8 | The old gasket on a scanner or next to a ruler. It gives the outline of the whole carburetor. |
+| Carburetor choke plate and shaft, 239 V8 | Photo straight down into the horn with the air cleaner off. |
+| Carburetor choke lever, 239 V8 | Photo of the carburetor from the car's right. |
+| Fuel pump rocker arm, 239 V8 | The arm from the front of the car, for its thickness. |
 | Gas tank straps | Width and spacing of the two straps. |
 | Gas tank sending unit, 6 V | Flange diameter and bolt circle. |
 | Fuel line, fuel pump to carburetor, 239 V8 | Photo of the front left of the engine showing the line from the pump up to the carburetor. |
@@ -188,11 +198,37 @@ Five sets of photos settle the most:
 | Oil pump to cylinder block bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are: two is an estimate. |
 | Oil pump cover plate bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are: four is an estimate. |
 | Crankcase ventilation outlet cover bolt, 239 V8 | Size of the bolt. |
+| Carburetor idle fuel adjusting needles and springs, 239 V8 | Length and thread of one needle. |
+| Spark control valve, 239 V8 carburetor | The valve next to a ruler. |
+| Carburetor throttle body screws and lockwashers, 239 V8 | Thread and length of each. |
+| Carburetor main metering jets, 239 V8 | Hexagon size and thread. The jet size is stamped on the side. |
+| Carburetor drain plugs and gaskets, 239 V8 | Head diameter and thread. |
+| Carburetor power valve, 239 V8 | The valve next to a ruler. |
+| Carburetor nozzle bars, LH and RH, 239 V8 | One bar from the side and from above, next to a ruler. |
+| Carburetor idle tubes, 239 V8 | Length of one tube. |
+| Carburetor nozzle bar clamps and screws, 239 V8 | Length of one clamp and both screw lengths. |
+| Carburetor pump discharge nozzle and gasket, 239 V8 | The nozzle from above, next to a ruler. |
+| Carburetor pump discharge needle, 239 V8 | Length of the needle. |
+| Carburetor accelerating pump piston assembly, 239 V8 | The pump next to a ruler, and the link from the car's right. |
+| Carburetor pump check ball and retainer, 239 V8 | The ring from above. |
+| Carburetor idle speed adjustment screw, 239 V8 | Which way its head points, and its length. |
+| Carburetor air horn screws and lockwashers, 239 V8 | Thread and length. |
+| Carburetor choke lever plunger and spring, 239 V8 | Length and diameter. |
+| Carburetor float, 239 V8 | Length and diameter of the float. |
+| Carburetor fuel inlet needle valve and seat, 239 V8 | Length of the seat and of the needle. |
 | Carburetor hold down nuts and lockwashers, 239 V8 | How many hold-down nuts there are and where. The shop manual says only to tighten them evenly. |
+| Fuel pump cover screws, 239 V8 | Photo of the pump from above, to count them. |
+| Fuel pump diaphragm and pull rod, 239 V8 | The old diaphragm next to a ruler. |
+| Fuel pump diaphragm spring and spring seat, 239 V8 | The spring next to a ruler. |
+| Fuel pump inlet and outlet valves, gasket and plate, 239 V8 | Photo of the underside of the cover. |
+| Fuel pump valve retainer screws, 239 V8 | Photo of the underside of the cover. |
+| Fuel pump rocker arm spring, 239 V8 | The spring next to a ruler. |
+| Fuel pump rocker arm pin, 239 V8 | Diameter of the pin. |
+| Fuel pump link and rocker arm bushing, 239 V8 | Link and bushing next to a ruler. |
 | Fuel pump glass sediment bowl, bail and gasket, 239 V8 | Diameter and height of the bowl. |
+| Fuel filter | Diameter and height of one element. |
 | Fuel pump mounting bolts, 239 V8 | Thread size and length. |
 | Fuel pump mounting gasket, 239 V8 | Outline of the gasket. |
-| Fuel filter | Diameter and height of one element. |
 | Gas tank strap pads | Pad material and where the pads sit: under the straps, on top of the tank, or both. |
 | Gas tank strap bolts | Bolt size, and whether the front ends hook into the frame or bolt. |
 | Gas tank sending unit screws | How many screws hold the sending unit, and their size. |
@@ -379,7 +415,7 @@ Five sets of photos settle the most:
 | The painted base of the front seat reaches up into the cushion, and the carpet over the hump into its underside | The front seat from the side with the door open, from the floor to the top of the cushion. |
 | The sides of the rear seat go into the trim beside it | One end of the rear seat, where the cushion and back meet the side trim and the arm rest. |
 | The back of the speedometer housing and its lamp shield cut through the dash panel | Behind the dash, looking up at the back of the speedometer. Photos from the seat show only its face. |
-| The fuel pump gasket touches a bolt of the front cover | The fuel pump from the left front, low down, with the edge of the front cover and its bolts in view. |
+| The mounting face of the fuel pump touches a bolt of the front cover | The fuel pump from the left front, low down, with the edge of the front cover and its bolts in view. |
 
 ## Parts without a shape
 | Part | Why |
@@ -651,58 +687,15 @@ Five sets of photos settle the most:
 | Fordomatic dipstick tube support bracket (V8) | Listed from the shop manual or the parts tables, with no published size yet. |
 | Oil pump intermediate shaft, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Exhaust gas control (heat riser) valve, V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Spark control valve, 239 V8 carburetor | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor air horn, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor main body, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor throttle body, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor float, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor float lever shaft, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor fuel inlet needle valve and seat, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor needle valve seat gasket, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor choke lever, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor choke lever plunger and spring, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor choke plate and shaft, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor throttle plates and shaft, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor idle fuel adjusting needles and springs, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor main metering jets, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor power valve, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor power valve gasket, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Spark control valve gasket, 239 V8 carburetor | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor drain plugs and gaskets, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor accelerating pump piston assembly, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor pump check ball and retainer, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor pump discharge nozzle and gasket, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor pump discharge needle, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor nozzle bars, LH and RH, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor nozzle bar gaskets, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor nozzle bar clamps and screws, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Carburetor idle tubes, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor throttle kicker and spring, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor idle speed adjustment screw, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Carburetor throttle body gasket, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor air horn to main body gasket, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Carburetor throttle body screws and lockwashers, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Carburetor air horn screws and lockwashers, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Carburetor spacer, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Combination fuel pump and vacuum booster, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fuel pump cover, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fuel pump body, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fuel pump inlet and outlet valves, gasket and plate, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fuel pump valve retainer screws, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Fuel pump diaphragm and pull rod, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fuel pump diaphragm spring and spring seat, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fuel pump rocker arm, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fuel pump rocker arm spring, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fuel pump rocker arm pin, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fuel pump link and rocker arm bushing, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Fuel pump cover screws, 239 V8 | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Vacuum booster diaphragm, 239 V8 combination pump | Listed from the shop manual or the parts tables, with no published size yet. |
-| Vacuum booster (vacuum pump) cover, 239 V8 combination pump | Listed from the shop manual or the parts tables, with no published size yet. |
-| Vacuum booster spring and spring seat, 239 V8 combination pump | Listed from the shop manual or the parts tables, with no published size yet. |
-| Vacuum booster valves and gaskets, 239 V8 combination pump | Listed from the shop manual or the parts tables, with no published size yet. |
-| Diaphragm rod oil seals and gaskets, 239 V8 combination pump | Listed from the shop manual or the parts tables, with no published size yet. |
-| Combination pump links and link spacer, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
-| Vacuum booster cover screws, 239 V8 combination pump | A fastener. It gets a shape once its size is read from the parts book or measured. |
+| Carburetor spacer, 239 V8 | Only described in the text (shop manual supplement, p. 49). Needs a photo of the carburetor base from the side, close enough to show what sits between it and the manifold, or of the spacer when the carburetor is off. |
+| Combination fuel pump and vacuum booster, 239 V8 | Only on cars with Overdrive or Fordomatic (shop manual supplement, p. 52). The model shows the single pump. Needs a photo of the fuel pump from the left front, which tells which one this car has. |
+| Vacuum booster diaphragm, 239 V8 combination pump | Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump. |
+| Vacuum booster (vacuum pump) cover, 239 V8 combination pump | Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump. |
+| Vacuum booster spring and spring seat, 239 V8 combination pump | Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump. |
+| Vacuum booster valves and gaskets, 239 V8 combination pump | Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump. |
+| Diaphragm rod oil seals and gaskets, 239 V8 combination pump | Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump. |
+| Combination pump links and link spacer, 239 V8 | Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump. |
+| Vacuum booster cover screws, 239 V8 combination pump | Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump. |
 | Carburetor, Police Interceptor V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Steering linkage cotter pins | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Steering column to instrument panel bracket bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |

@@ -111,7 +111,9 @@
         "fuel_pump_v8_mounting_gasket"
       ],
       "removes": [
-        "fuel_pump_v8"
+        "fuel_pump_v8",
+        "fuel_pump_v8_mounting_bolts",
+        "fuel_pump_v8_mounting_gasket"
       ],
       "source_ref": "Ford 7098-54 p.52 (scan PDF p.11) Ford 7098-54 p.53 (scan PDF p.11)"
     },
@@ -193,7 +195,9 @@
         "engine_fuel_pump_eccentric_239"
       ],
       "refits": [
-        "fuel_pump_v8"
+        "fuel_pump_v8",
+        "fuel_pump_v8_mounting_bolts",
+        "fuel_pump_v8_mounting_gasket"
       ],
       "caution": "Ford prints no torque for the mounting bolts. Tighten them evenly.",
       "source_ref": "Ford 7098-54 p.52 (scan PDF p.11)"
