@@ -260,7 +260,8 @@
       "engine_intake_manifold_bolt_239",
       "engine_rocker_cover_nut_239",
       "engine_head_gasket_239",
-      "engine_push_rod_chamber_cover_239"
+      "engine_push_rod_chamber_cover_239",
+      "engine_rocker_cover_stud_239"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.",
     "confidence": "unverified",
@@ -275,6 +276,12 @@
         "part_id": "engine_head_gasket_239",
         "qty": 2,
         "source_ref": "Toboldt, Fix Your Ford (1962) p.12 (one per head)",
+        "confidence": "unverified"
+      },
+      {
+        "part_id": "engine_rocker_cover_nut_239",
+        "qty": 4,
+        "source_ref": "https://en.wikipedia.org/wiki/Ford_Y-block_engine (two studs on each cover, two covers)",
         "confidence": "unverified"
       }
     ]
@@ -305,7 +312,9 @@
       "engine_fuel_pump_eccentric_239",
       "engine_cam_thrust_washer_239",
       "engine_cam_bearings_239",
-      "engine_cam_rear_plug_239"
+      "engine_cam_rear_plug_239",
+      "engine_front_cover_gasket_239",
+      "engine_cam_thrust_plate_239"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.",
     "confidence": "unverified"
@@ -352,7 +361,9 @@
       "engine_oil_pump_tube_nut_239",
       "engine_breather_cover_bolt_239",
       "engine_oil_pump_inlet_tube_239",
-      "engine_oil_pump_intermediate_shaft_239"
+      "engine_oil_pump_intermediate_shaft_239",
+      "engine_oil_pan_gasket_239",
+      "engine_oil_pan_drain_plug_239"
     ],
     "source_ref": "Grouped by what comes off the car together, from the part names and Ford basic numbers in parts/engine.json. Not yet checked against the parts book.",
     "confidence": "unverified"
