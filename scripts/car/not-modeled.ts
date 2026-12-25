@@ -33,6 +33,9 @@ const noPicture: [string, string][] = [
   ["body_grille_support_bracket_bolt", "Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the back of the grille ring from below."],
   ["body_deck_lid_bumper_lock_nut", "Named on p. 115 of the shop manual supplement, shown in figure 2 on p. 116, which is not in the scan. In photos the rubber head hides it. Needs a photo of p. 116, or of a trunk lid bumper from below."],
   ["wheel_nut", "No picture shows a bare wheel. Needs a photo of a wheel with its cover off."],
+  ["carb_v8_spacer", "Only described in the text (shop manual supplement, p. 49). Needs a photo of the carburetor base from the side, close enough to show what sits between it and the manifold, or of the spacer when the carburetor is off."],
+  ["fuel_pump_combination_v8", "Only on cars with Overdrive or Fordomatic (shop manual supplement, p. 52). The model shows the single pump. Needs a photo of the fuel pump from the left front, which tells which one this car has."],
+  ["fuel_booster_v8_", "Part of the combination pump, only on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model shows the single pump."],
   ["axle_", "No picture we have shows the inside of the rear axle. Needs the rear axle chapter of the 1952 Ford shop manual, which the 1954 supplement refers back to, or photos with the axle cover off."],
 ];
 

@@ -49,7 +49,7 @@ const WANT: Record<string, string[]> = {
   engine: ["engine_block_239", "engine_heads_239", "engine_intake_manifold_239"],
   iron: ["brake_front_drum", "standin_exhaust_manifold", "brake_master_cylinder", "starter__iron"],
   sheet: ["fuel_tank", "engine_muffler"],
-  aluminum: ["engine_pistons_239", "carburetor", "standin_cabin_sill_plate"],
+  aluminum: ["engine_pistons_239", "carb_v8_main_body", "standin_cabin_sill_plate"],
   lens: ["tail_lamp_lens", "tail_lamp_lens__rh"],
   tire: ["standin_tire_front", "standin_tire_rear"],
   rubber: ["body_windshield_seal_hardtop", "body_door_seals_hardtop", "cooling_upper_hose", "standin_cabin_floor_mats", "standin_cabin_pedals__rubber"],

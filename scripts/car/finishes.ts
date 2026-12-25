@@ -28,8 +28,6 @@ export const PART_FINISH: Record<string, Rules> = {
   steering_worm_gear: METAL, steering_worm_bearing_race: METAL, steering_sector_shaft: METAL,
   // Glazed porcelain.
   spark_plugs: { [C.white]: "plastic" },
-  // Fiber spacers and gaskets between die-cast bodies.
-  carburetor: { 0x4a3f33: "felt" }, fuel_pump_v8: { 0x4a3f33: "felt" },
   // What the washers are made of is not known, so they stay as they were.
   // What the strap pads are made of is not known either.
   fuel_tank_strap_pads: { [C.black]: "steel" },

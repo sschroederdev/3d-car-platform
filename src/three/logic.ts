@@ -36,7 +36,7 @@ export type CarLayer = keyof typeof CAR_LAYERS;
 /** How much of a part's own offset (from the model file) it keeps in the whole-car view, so each layer opens up a little without crowding the next. */
 export const CAR_OWN = 0.35;
 // Electrical and fuel parts run through the whole car, so these say which of them are bolted to the engine. The rest of them sit on the body, except the fuel tank, which hangs from the frame.
-const ON_ENGINE = /^(standin_)?(spark_plugs|generator|starter(?!_relay)|distributor|coil|carburetor|fuel_air_cleaner|fuel_pump|fuel_filter)/;
+const ON_ENGINE = /^(standin_)?(spark_plugs|generator|starter(?!_relay)|distributor|coil|carb_v8|fuel_air_cleaner|fuel_pump|fuel_filter)/;
 // The exhaust pipes and muffler hang under the car. Only the manifolds stay on the engine.
 const UNDER_CAR = /^(standin_)?(engine_)?(muffler|exhaust_crossover|exhaust_pipe|tail_pipe)/;
 
@@ -73,10 +73,11 @@ export const inCabin = (node: string) => /^(standin_(cabin|steering_(wheel|colum
 /** Node name without its suffixes: "brake_front_drum__rh" is the RH twin of "brake_front_drum", "coil__plastic" the plastic of "coil". */
 export const baseNode = (node: string) => node.split("__")[0];
 
-/** Part for a 3D node: explicit geometry_node wins, else a part whose id equals the node name. */
+/** Part for a 3D node: explicit geometry_node wins, else a part whose id equals the node name. When a whole unit points at the shape of one of its pieces, the piece keeps its own name. */
 export function partForNode<P extends Pick<Part, "id" | "geometry_node">>(node: string, parts: P[]): P | undefined {
   const n = baseNode(node);
-  return parts.find((p) => p.geometry_node === n) ?? parts.find((p) => p.id === n);
+  const claims = parts.filter((p) => p.geometry_node === n);
+  return claims.find((p) => p.id === n) ?? claims[0] ?? parts.find((p) => p.id === n);
 }
 
 /** First model (in the given order) whose node list holds the node. */
@@ -110,10 +111,29 @@ export function removalOffset(center: Vec3, carCenter: Vec3, radius: number, own
   return d.map((v) => (v / len) * dist) as Vec3;
 }
 
-/** Shapes that come off with a part's own shape: a wheel brings its tire and hubcap. */
+/**
+ * Shapes that come off with a part's own shape: a wheel brings its tire and hubcap.
+ * The carburetor and the fuel pump are drawn piece by piece, so the whole unit has no shape under its own name, only the pieces it is made of.
+ */
 export const MOVES_WITH: Record<string, string[]> = {
   standin_wheel_front: ["standin_tire_front", "standin_wheel_cover_front"],
   standin_wheel_rear: ["standin_tire_rear", "standin_wheel_cover_rear"],
+  carburetor: [
+    "carb_v8_throttle_body", "carb_v8_throttle_plates_shaft", "carb_v8_idle_needles", "carb_v8_spark_control_valve",
+    "carb_v8_spark_control_valve_gasket", "carb_v8_throttle_body_gasket", "carb_v8_throttle_body_screws", "carb_v8_main_body", "carb_v8_main_jets",
+    "carb_v8_drain_plugs", "carb_v8_power_valve", "carb_v8_power_valve_gasket", "carb_v8_nozzle_bars", "carb_v8_nozzle_bar_gaskets",
+    "carb_v8_idle_tubes", "carb_v8_nozzle_bar_clamps", "carb_v8_pump_discharge_nozzle", "carb_v8_pump_discharge_needle", "carb_v8_accel_pump",
+    "carb_v8_pump_check_ball", "carb_v8_throttle_kicker", "carb_v8_idle_speed_screw", "carb_v8_air_horn_gasket", "carb_v8_air_horn",
+    "carb_v8_air_horn_screws", "carb_v8_choke_plate_shaft", "carb_v8_choke_lever", "carb_v8_choke_lever_plunger", "carb_v8_float",
+    "carb_v8_float_lever_shaft", "carb_v8_needle_valve_seat", "carb_v8_needle_seat_gasket",
+  ],
+  fuel_pump_v8: [
+    "fuel_pump_v8_body", "fuel_pump_v8_cover", "fuel_pump_v8_cover_screws", "fuel_pump_v8_diaphragm", "fuel_pump_v8_diaphragm_spring",
+    "fuel_pump_v8_valves", "fuel_pump_v8_valve_plate_screws", "fuel_pump_v8_rocker_arm", "fuel_pump_v8_rocker_arm_spring",
+    "fuel_pump_v8_rocker_arm_pin", "fuel_pump_v8_link_bushing", "fuel_pump_v8_sediment_bowl", "fuel_filter",
+  ],
 };
 /** A node and whatever comes off with it. */
 export const withCompanions = (nodes: string[]) => [...new Set(nodes.flatMap((n) => [n, ...(MOVES_WITH[n] ?? [])]))];
+/** The part a shape travels with, out of the ones named: a tire with its wheel, a float with the whole carburetor. Without one it moves by itself. */
+export const leaderOf = (node: string, named: string[]) => named.find((l) => MOVES_WITH[l]?.includes(node));
