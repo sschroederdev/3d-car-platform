@@ -38,6 +38,8 @@ Readings from p.5, fig. 1 are scaled by the two left rocker cover nuts, 13.34 in
 | Gas tank | In the middle of the car, plain bottom | 5 in left of the middle, ribs and rings underneath, straps 20 in apart, drain at the right front corner, filler still in the middle | DSCI3780, 3783, 3799 |
 | Trunk floor | No well | Deep well on the right beside the tank | DSCI3780, 3783, 3930 |
 | Panel from the radiator to the front panel | Missing | Added, with the hood latch opening and the cloth seal | DSCI3909, 3920; Skyliner with the hood open |
+| Cabin floor | Ribs running front to rear | Beads running across the car and over the tunnel. Their number and depth are estimates | DSCI3786, 3792, 3825 |
+| Dash knobs | WIPER, LIGHT, LIGHTER, FAN | WIPERS, LIGHTS, CHOKE, LIGHTER | DSCI3898, 4003 |
 
 ## Contradicted by a picture, not changed
 
@@ -45,3 +47,4 @@ Readings from p.5, fig. 1 are scaled by the two left rocker cover nuts, 13.34 in
 - **Rear quarter panel.** Every side photo shows a raised panel starting behind the wedge molding and running back. The model is nearly flat there. Left for the scan of the body.
 - **Left exhaust manifold.** Its rear end curves down in p.5 fig. 1. The model ends square.
 - **Trunk floor pressings.** DSCI3930 shows ridges across the car and an access plate over the tank. The model has ribs running front to rear.
+- **Crossmember behind the transmission.** DSCI3825 shows two large holes near its ends and two small ones between them. The model's is plain.

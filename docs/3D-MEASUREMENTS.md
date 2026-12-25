@@ -348,7 +348,7 @@ Five sets of photos settle the most:
 | Trunk lid seal | Length around the lid. |
 | Fender skirt rubber seal | Whether your car has fender skirts. The seal sits where one would close the opening. |
 | Seat frame (not in the parts list) | Height of the painted skirt under the front seat, and its length. |
-| Panel knobs (not in the parts list) | Photo of the knobs with their lettering, and the distance between them. What each knob does was partly guessed. |
+| Panel knobs (not in the parts list) | Photo of the two knobs under the bright strip with their lettering, and the distance between all six. |
 | Radio (not in the parts list) | Distance between the two radio knobs. |
 | Clock (not in the parts list) | Width and height of the clock. |
 | Glove box (not in the parts list) | Width and height of the glove box door. |

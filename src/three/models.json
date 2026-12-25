@@ -2567,7 +2567,8 @@
         "value": 2
       },
       "standin_cabin_panel_knobs": {
-        "need": "Photo of the knobs with their lettering, and the distance between them. What each knob does was partly guessed.",
+        "sourced": "Wipers, lights, then right of the gauges choke and lighter: lettering read off photos of a 1954 Victoria. Ford gives this for the Customline sedan, so a Crestline may differ.",
+        "need": "Photo of the two knobs under the bright strip with their lettering, and the distance between all six.",
         "value": 3
       },
       "standin_cabin_radio": {

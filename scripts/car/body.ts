@@ -288,14 +288,23 @@ export const ridge = curve([35, 27.8], [28, 27.6], [20, 25.1], [17.5, 24.4], [10
 /** Height of the floor pan beside the tunnel. */
 export const flat = curve([35, 20], [31, 14.5], [27, 13.1], [-29, 13.1], [-33, 14.4], [-36, 15.4], [-40, 20.5], [-46, 24.5], [-62, 24.5], [-66, 22], [-88, 22], [-95, 21.8]);
 const bead = (z: number, at: number, w: number) => ease((w - Math.abs(Math.abs(z) - at)) / (w * 0.6));
-/** Floor: a flat pan with the tunnel over the drive shaft, the kick up over the rear axle, and the trunk floor. Ribs are pressed down in the cabin and up in the trunk. */
+/** Floor: a flat pan with the tunnel over the drive shaft, the kick up over the rear axle, and the trunk floor. In the cabin, beads run across the car and over the tunnel, as in photos of a 1954 Victoria from below; how many and how deep is estimated. In the trunk, ribs are pressed up. */
+const BEADS = [14, 8.5, 3, -2.5, -8, -13.5, -19];
 export function floorAt(x: number, z: number) {
   const f = flat(x), y = mix(f, x > -38 ? Math.max(f, ridge(x)) : f, ease((10 - Math.abs(z)) / 5));
-  if (x > -38) return y - 0.2 * ease((23.5 - x) / 3) * ease((x + 27.5) / 3) * Math.max(...[14, 17.6, 21.2, 24.8].map((a) => bead(z, a, 1.1)));
+  if (x > -38) return y - 0.28 * ease((29 - Math.abs(z)) / 2) * Math.max(...BEADS.map((a) => ease((1.1 - Math.abs(x - a)) / 0.8)));
   return y + 0.3 * ease((-69 - x) / 2.5) * ease((x + 92) / 2.5) * Math.max(...[3.6, 10, 16.4].map((a) => bead(z, a, 1.3)));
 }
 /** Firewall, as the distance along the car at a height and a distance from the center. */
 export const firewallX = (y: number, z: number) => curve([20, 35], [28, 35.2], [36, 36.2], [42, 39.5], [45, 41])(y) - Math.max(0, Math.abs(z) - 20) * 0.35;
+
+/** Floor pan of the cabin, from the toe board to the kick up over the rear axle. */
+function cabinFloor(): Geo {
+  const xs = [35, 33.6, 32.2, 30.8, 29, 27, 25, 22, 19, ...BEADS.flatMap((a) => [2.2, 1.2, 0.8, 0.4, 0, -0.4, -0.8, -1.2].map((d) => a + d)), -21.5, -24.5, -27.5, -29, -31, -33, -35, -37.5];
+  const half = [2.5, 4.4, 5.2, 6.2, 7.5, 8.8, 9.8, 10.8, 14, 20, 26.8, 27.6, 28.4, 29.2, 30.8], zs = [...[...half].reverse().map((z) => -z), 0, ...half];
+  const sheet = (down: number) => skin(xs.map((x) => zs.map((z): P3 => [x, floorAt(x, z) - down, z])));
+  return ink(IRON, sheet(0), flip(sheet(0.05)));
+}
 
 /**
  * Deep well under the trunk floor, right of the tank, rounded at both ends and along the bottom. Read off photos of a 1954 Victoria from below, scaled by the width of the
@@ -313,7 +322,7 @@ function trunkWell(): Geo {
 
 /** Sheet metal under and inside the body, and the openings the doors close against. Shapes and sizes are estimates that fit the frame, the engine and the wheels. */
 function inner() {
-  part(s, "standin_body_floor", "chassis", [0, -20, 0], [solid("bodyFloor", (b) => !b.startsWith("Brace")), ink(IRON, ...[-15, 5].map((z) => box([-82, 22.4, z], [20, 0.5, 1.6]))), trunkWell()], { need: "Height of the floor above the ground at the front seat, and width and height of the tunnel there. Depth of the well on the right of the trunk floor.", value: 3 });
+  part(s, "standin_body_floor", "chassis", [0, -20, 0], [solid("bodyFloor", (b) => !/^(Brace|Front)/.test(b)), cabinFloor(), ink(IRON, ...[-15, 5].map((z) => box([-82, 22.4, z], [20, 0.5, 1.6]))), trunkWell()], { need: "Height of the floor above the ground at the front seat, and width and height of the tunnel there. Depth of the well on the right of the trunk floor.", value: 3 });
   part(s, "standin_body_firewall", "enamel", [4, 6, 0], painted("bodyFirewall", (x) => x < 0));
   bothSides(s, "standin_body_door_opening", "paint", [0, -6, 22], painted("bodyDoorOpening"));
   bothSides(s, "standin_body_inner_fender", "chassis", [0, 10, 12], solid("bodyInnerFender"), { need: "Photo into the front wheel opening with the wheel off, to see the shape of the inner fender.", value: 3 });
