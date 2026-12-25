@@ -124,9 +124,8 @@ function brakes() {
   // Master cylinder on the firewall, ahead of the hanging pedals. 1.00 in bore.
   const M: P3 = [35.2, 32.5, -13.2];
   part("brakes", "brake_master_cylinder", "iron", [10, 8, 0], [
-    solid("masterCylinder").translate(...M), ink(C.steel, cyl([M[0] + 6.4, M[1], M[2]], [M[0] + 7.1, M[1], M[2]], 0.35, 0.35, 12)),
-    ink(C.bakelite, cyl([M[0] + 7.1, M[1], M[2]], [M[0] + 8.0, M[1], M[2]], 0.55, 0.55, 16)),
-  ], { sourced: "1.00 in bore, stop lamp switch on the cylinder.", need: "Photo of the cylinder on the firewall with a ruler beside it.", value: 1 });
+    solid("masterCylinder").translate(...M), // the stop light switch on its end is in electrical-dash.ts
+  ], { sourced: "1.00 in bore, stop light switch on the cylinder.", need: "Photo of the cylinder on the firewall with a ruler beside it.", value: 1 });
   // Lines: from the master cylinder to a tee on the left rail, along the second crossmember to the right wheel, and inside the left rail to the rear axle.
   const px = M[0] + 5.4, tee: P3 = [42.5, 13.2, -14.3], tube = (p: P3[], n = 40) => pipe(p, 0.125, n, 10, true, 0.2);
   const climb = (s: 1 | -1): P3[] => [[49.9, 14.6, s * 14.4], [49.9, 19.3, s * 14.9], [50.4, 19.65, s * 16.2], [50.9, 19.4, s * 17.8], [XF - 6.6, WHEEL_Y + 5.2, s * (TRACK_F / 2 + HZ - 0.2)]];
