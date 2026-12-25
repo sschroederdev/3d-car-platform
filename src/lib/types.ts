@@ -38,6 +38,8 @@ export interface Part {
   notes?: string;
   /** Node name in the 3D model. */
   geometry_node?: string;
+  /** Other shapes of the same part, e.g. the rear wheel, or the lens that is sealed into the headlamp. */
+  more_nodes?: string[];
   /** Measured values for this part (clearances, torques, capacities, settings), each with its own source. */
   specs?: ServiceSpec[];
   source_ref: SourceRef;

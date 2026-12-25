@@ -15,6 +15,17 @@ const notFitted: [string, string][] = [
   ["trans_converter_air_duct", "Listed for the 223 six. The duct in photos of a 1954 V8 with Fordomatic is drawn as its own shape."],
   ["trans_linkage_splash_shield", "Only on the 223 six with Fordomatic. This car has the 239 V8."],
   ["trans_carb_connecting_link_six", "Only on the 223 six with Fordomatic. This car has the 239 V8."],
+  // Stefan confirmed no power steering, windows, seat or any other power option (2026-12-25).
+  ["steering_ps_", "Only with power steering. This car has manual steering."],
+  ["steering_idler_arm_power", "Only with power steering. This car has manual steering."],
+  ["body_pw_", "Only with power windows. This car has hand cranked windows."],
+  ["body_ps_", "Only with a power seat. This car has a manual seat."],
+  ["frame_x_crossmember_sunliner", "Only on the Sunliner. This car is a Victoria."],
+];
+
+/** Pieces that the model draws inside another part's shape, by part id prefix. */
+const drawnInside: [string, string][] = [
+  ["frame_", "Drawn as part of the frame, not as a shape of its own."],
 ];
 
 /** Parts no picture we have shows, by part id prefix, with the picture that would settle them. Stefan's rule (2026-12-25): shapes and places come from pictures of the car or its manuals. */
@@ -30,7 +41,6 @@ const noPicture: [string, string][] = [
   ["susp_stabilizer_bracket", "Figure 14 (shop manual supplement, p. 71) shows only its edge. The strap drawn with the rubber stands in for it. Needs a photo of the bar where it bolts to the frame, from below."],
   ["susp_stabilizer_reinforcing_plate", "Only described in the text (shop manual supplement, p. 71). Needs a photo of the bar where it bolts to the frame, from below."],
   ["susp_stabilizer_frame_bolt", "Only described in the text (shop manual supplement, p. 71). Needs a photo of the bar where it bolts to the frame, from below."],
-  ["susp_rear_spring_clip_nut", "Hidden by the plate in figure 19 (shop manual supplement, p. 73). Needs a photo of the spring plate from below."],
   ["susp_rear_spring_center_bolt", "Only described in the text (shop manual supplement, p. 73). Needs a photo of the spring plate from below, or of a spring off the car."],
   ["susp_rear_spring_leaf_insert", "Only described in the text (shop manual supplement, p. 73). Needs a photo of the ends of the rear spring leaves."],
   ["body_grille_bar_to_deflector_bracket", "Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the back of the grille bar where it meets the panel beside the radiator."],
@@ -42,8 +52,8 @@ const noPicture: [string, string][] = [
   ["body_deck_lid_bumper_lock_nut", "Named on p. 115 of the shop manual supplement, shown in figure 2 on p. 116, which is not in the scan. In photos the rubber head hides it. Needs a photo of p. 116, or of a trunk lid bumper from below."],
   ["wheel_nut", "No picture shows a bare wheel. Needs a photo of a wheel with its cover off."],
   ["carb_v8_spacer", "Only described in the text (shop manual supplement, p. 49). Needs a photo of the carburetor base from the side, close enough to show what sits between it and the manifold, or of the spacer when the carburetor is off."],
-  ["fuel_pump_combination_v8", "On cars with Overdrive or Fordomatic (shop manual supplement, p. 52), so this car probably has it. The model still shows the single pump. Needs a photo of the fuel pump from the left front, which tells which one is fitted."],
-  ["fuel_booster_v8_", "Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it."],
+  ["fuel_pump_combination_v8", "Standard equipment with Overdrive or Fordomatic (shop manual supplement, p. 52). This car has Fordomatic, so it should have this pump. The model still shows the single pump. Needs a photo of the fuel pump from the left front to confirm it."],
+  ["fuel_booster_v8_", "Part of the combination pump, standard equipment with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). This car has Fordomatic. The model still shows the single pump."],
   ["trans_flywheel_to_crank_bolt", "The same six bolts as \"Flywheel to crankshaft bolts, Fordomatic (1954)\", listed again in the removal text (shop manual supplement, p. 62). They are drawn there."],
   ["trans_fordomatic_fluid", "A fluid."],
   ["trans_torque_converter", "No picture shows it: figure 7 (shop manual supplement, p. 62) has only its edge in the dark. Needs a photo of the converter with the transmission out, or from below with the lower cover off."],
@@ -71,6 +81,8 @@ export function explainUnmodeled(parts: Pick<Part, "id" | "type" | "geometry_nod
     if (p.geometry_node || notModeled[p.id]) continue;
     const option = notFitted.find(([prefix]) => p.id.startsWith(prefix));
     if (option) { notModeled[p.id] = option[1]; continue; }
+    const inside = drawnInside.find(([prefix]) => p.id.startsWith(prefix));
+    if (inside) { notModeled[p.id] = inside[1]; continue; }
     const wanted = noPicture.find(([prefix]) => p.id.startsWith(prefix));
     if (wanted) { notModeled[p.id] = wanted[1]; continue; }
     notModeled[p.id] = p.type === "fastener"

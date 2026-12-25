@@ -21,7 +21,7 @@ That car is not stock everywhere. It has power brakes, power steering, dual exha
 | Extension with seal | 7098-54 p. 63 fig. 8 | Its diameter |
 | Rear support and crossmember | DSCI3773, 3825, 3826; 7098-54 p. 66 | Height of the rubber |
 | Throttle linkage | 7098-54 p. 60 fig. 3, p. 61 fig. 5 | Lengths, and how the cross shaft is held at the firewall |
-| Shift linkage, selector arm, neutral switch | 7098-54 p. 60 figs. 3 and 4; DSCI3994 for the tube | Lengths, and where the two levers sit on the case |
+| Shift linkage, selector arm, the switch below it | 7098-54 p. 60 figs. 3 and 4; DSCI3994 for the tube | Lengths, and where the two levers sit on the case. The figure does not name the switch, which is probably the neutral start switch |
 | Shift lever and P R N Dr Lo indicator | DSCI3898, 3899, 3994, 4003, 4004 | Size to about 1/4 in, scaled by the wheel hub |
 | Brake pedal and gas pedal | DSCI3903, 3904, 4006 | Whether a car with manual brakes had the same pad. The bright strip that names the power brakes is left off |
 

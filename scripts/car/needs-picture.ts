@@ -6,7 +6,7 @@ export const NEEDS_PICTURE: { what: string; picture: string; /** As named in con
     picture: "From below, between the engine and the left frame rail: the steering box and the oil filter in one photo. The photos from below that placed the engine show the pivot of the idler arm on the other rail about 2 in farther back than the model has it, and its arm about 7 in long, so the box and the arms of the steering linkage are probably off.",
   },
   {
-    what: "A brake line touches the left exhaust manifold, the steering box and the rear axle", pairs: ["brake_line_kit | standin_exhaust_manifold", "brake_line_kit | steering_gear_housing", "brake_line_kit | standin_rear_axle"],
+    what: "A brake line touches the steering box and the rear axle", pairs: ["brake_line_kit | steering_gear_housing", "brake_line_kit | standin_rear_axle"],
     picture: "The brake lines from the master cylinder down past the left side of the engine, and from below along the frame and the rear axle.",
   },
   {

@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 743 parts in the list, 401 have a shape in the 3D model and 342 do not. 72 of the shapes are built to at least one published size. 262 follow a published description, with an estimated size. 67 are estimated from the parts around them. No shape is exact in every detail.
+Of 828 parts in the list, 488 have a shape in the 3D model and 340 do not. 93 of the shapes are built to at least one published size. 286 follow a published description, with an estimated size. 109 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -32,13 +32,13 @@ Five sets of photos settle the most:
 | Radiator | Height, width and thickness of the core, and the distance from core to fan. |
 | Water pump, 239 V8 | Photo of the front of the engine with the fan off, and the distance between pump shaft and crankshaft. |
 | Converter housing, Fordomatic | Photo of the converter housing from the left and from the right. The upper half is drawn round because no picture shows it. |
-| Transmission (not in the parts list) | Photo of the case from the left, with the two levers, and from the right. Its sides and top are not in any picture, so they are drawn plain. |
-| Rear axle (not in the parts list) | Photo of the axle from behind: does it have a round cover with bolts at the back? |
+| Fordomatic case and bushing assembly | Photo of the case from the left, with the two levers, and from the right. Its sides and top are not in any picture, so they are drawn plain. |
+| Rear axle housing | Photo of the axle from behind: does it have a round cover with bolts at the back? |
 | Front brake shoe, primary | Photo of the assembled brake with the drum off. |
 | Rear brake hardware (not in the parts list) | Photo of a rear brake with the drum off. |
 | Brake master cylinder | Photo of the cylinder on the firewall with a ruler beside it. |
 | Brake line kit, 6 pieces | Photos from underneath showing where each brake line runs. The routes shown are a guess. |
-| Frame (not in the parts list) | Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground. |
+| Frame assembly, box type | Height of the top of the frame from the ground in front of the rear wheel, with the car on level ground. |
 | Steering gear housing | Photo of the box on the frame from above. |
 | Steering arm to idler arm rod (drag link) | Photo of the steering linkage from below. |
 | Starter relay | Photo of the right inner fender showing the relay and the marks at its terminals. |
@@ -50,12 +50,12 @@ Five sets of photos settle the most:
 | Horn, left | Same as the right horn, and the number stamped on each horn: it tells the high pitch one from the low. |
 | Horn relay | Photo of the relay from the engine side with its size, and the letters stamped beside the three terminals. |
 | Parking lamp lead junction block | Photo of both blocks showing how many terminals each has, and which face of the right air deflector the block is on. |
-| Front fender (not in the parts list) | Height of the wheel opening above the ground, and its width at hub height. |
-| Roof (not in the parts list) | Photo straight from the side, taken from far away. |
+| Front fender, each side | Height of the wheel opening above the ground, and its width at hub height. |
+| Roof panel | Photo straight from the side, taken from far away. |
 | Grille bar and parking lamp housing assembly | Page 116 of the shop manual supplement: its figure 1 shows how the bars, the lamp housings and their brackets fit together. |
-| Front seat (not in the parts list) | Width of the cushion, height of the seat back above it, and a photo of the seat covers: their greens are only matched to the Skyhaze Green paint. |
-| Instrument panel (not in the parts list) | Width between the doors at the strip, and the height of the strip above the floor. |
-| Panel trim (not in the parts list) | Length and height of the bright strip. |
+| Front seat | Width of the cushion, height of the seat back above it, and a photo of the seat covers: their greens are only matched to the Skyhaze Green paint. |
+| Instrument panel | Width between the doors at the strip, and the height of the strip above the floor. |
+| Instrument panel trim plate | Length and height of the bright strip. |
 
 ## Next
 | Part | What would make it exact |
@@ -69,9 +69,9 @@ Five sets of photos settle the most:
 | Exhaust manifold bolts, 239 V8 | Photo of each exhaust manifold: how many bolts, and where. Two to a port is an estimate, and sellers list 14 for the engine. |
 | Intake manifold bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are: photo from above with the air cleaner off. |
 | Crankcase breather screen, Y-block | Where it sits on this engine, and its diameter. |
-| Oil filler cap (not in the parts list) | Diameter and height of the cap. |
+| Oil filler cap, 239 V8 | Diameter and height of the cap. |
 | Cylinder front cover bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are, and where: photo of the front of the engine from low down. |
-| Oil pan (not in the parts list) | Depth of the pan at the front and at the rear, and its width. |
+| Oil pan, 239 V8 | Depth of the pan at the front and at the rear, and its width. |
 | Oil pan gasket, 239 V8 | Length and width of the pan's edge. |
 | Oil pan to cylinder block bolts, 239 V8 | Bolt size is estimated from Ford's torque figure. How many there are: 22 is an estimate from the figure. Photo of the pan from below. |
 | Oil pan drain plug and gasket, 239 V8 | How high the plug sits in the pan, and its size. |
@@ -97,10 +97,10 @@ Five sets of photos settle the most:
 | Water pump to cylinder block or front cover bolts, 239 V8 | How many there are below, and where: photo of the pump with the fan and pulley off. |
 | Cooling fan, 239 V8 | Angles between the blades, and blade width. |
 | Heater blower assembly | Diameter and width of the blower housing, and its distance from the battery and the firewall. |
-| Heater box (not in the parts list) | Photo of the heater box on the firewall from above and from the right, and how far down it reaches. |
+| Heater box on the firewall | Photo of the heater box on the firewall from above and from the right, and how far down it reaches. |
 | Exhaust crossover pipe, V8 | Photo of the front of the engine with the pipe in view. |
 | Muffler and tail pipe | Muffler length and diameter, and a photo of the tail pipe route over the axle. |
-| Flywheel (not in the parts list) | Outside diameter of the flywheel, and a photo from below with the lower cover off, which would also show where the starter's ring gear sits. |
+| Flywheel assembly, Fordomatic (1954) | Outside diameter of the flywheel, and a photo from below with the lower cover off, which would also show where the starter's ring gear sits. |
 | Converter housing lower cover, Fordomatic V8 | Photo of it from straight below with a ruler. |
 | Transmission oil pan (not in the parts list) | A ruler against the pan, front to rear and across. |
 | Fluid filler tube, Fordomatic | Photo of the right side of the engine showing where the tube goes and where it ends. It is drawn only as far as the bracket. |
@@ -116,7 +116,7 @@ Five sets of photos settle the most:
 | Front wheel bearings and cups | Numbers stamped on the bearings, which give their outside sizes. |
 | Front brake backing plate | Outside diameter of the plate and a photo of its back. |
 | Rear brake drum, 10 in | Depth and outside diameter of a drum. |
-| Parking brake cable (not in the parts list) | Photo from below of the route of the parking brake cables. The route shown is a guess. |
+| Parking brake cable, rear | Photo from below of the route of the parking brake cables. The route shown is a guess. |
 | Upper ball joint | Photo of the joint from above and from below, with a ruler. |
 | Upper ball joint assembly to arm nut | Photo from above. The figures show one bolt, but the text says nuts, so there may be more. |
 | Lower ball joint | Photo of the joint from the front and from below, with a ruler. |
@@ -126,23 +126,23 @@ Five sets of photos settle the most:
 | Front shock absorber, tube type | Closed and open length, and tube diameter. |
 | Front shock absorber lower mounting plate | Photo of the lower end of the shock from below. |
 | Stabilizer bar frame bushing | Diameter of the stabilizer bar. |
-| Stabilizer link bracket (not in the parts list) | Photo from the front with a ruler. |
-| Rear leaf spring (not in the parts list) | Distance from the front eye to the axle, and the thickness of one leaf. |
-| Rear spring clip nuts (not in the parts list) | Photo of the spring plate from below. |
-| Rear shock (not in the parts list) | Closed and open length, and tube diameter. |
+| Stabilizer link bracket | Photo from the front with a ruler. |
+| Rear leaf spring | Distance from the front eye to the axle, and the thickness of one leaf. |
+| Rear spring clip (U-bolt) nuts | Photo of the spring plate from below. |
+| Rear shock absorber | Closed and open length, and tube diameter. |
 | Steering box worm and shaft | Overall length of the shaft, and the angle of the column. |
 | Steering gear upper housing cap bolts | Ford calls this the upper housing cap, but the model puts the cap and its shims at the lower end of the worm. Photo of the box to say which end it is on. |
-| Steering column (not in the parts list) | Photo of the column from the driver's door. Black to match your car. The levers and the bowl still follow photos of other 1954 Victorias. |
-| Steering wheel (not in the parts list) | Photo straight on, and the thickness of the rim. |
-| Horn ring (not in the parts list) | Photo straight on. Taken from photos of two 1954 Victorias: check the bell and the half ring on your car. |
+| Steering column tube and shift lever | Photo of the column from the driver's door. Black to match your car. The levers and the bowl still follow photos of other 1954 Victorias. |
+| Steering wheel | Photo straight on, and the thickness of the rim. |
+| Horn ring | Photo straight on. Taken from photos of two 1954 Victorias: check the bell and the half ring on your car. |
 | Steering arm (pitman arm) | Length of the arm between centers. |
 | Idler arm kit, manual steering | Length of the arm between centers. |
 | Outer tie rod end | Length from the center of the stud to the end of the thread. |
 | Tie rod adjusting sleeve | Length of the sleeve. |
-| Wheel front (not in the parts list) | Photo of a wheel with its cover off, from the front and from the back. |
-| Wheel rear (not in the parts list) | Photo of a wheel with its cover off, from the front and from the back. |
+| Wheel | Photo of a wheel with its cover off, from the front and from the back. |
+| Wheel | Photo of a wheel with its cover off, from the front and from the back. |
 | Ignition switch | Distance from the steering column to the key. |
-| Headlamp ring (not in the parts list) | Outside diameter and depth of the painted headlamp door. |
+| Headlamp door, each side | Outside diameter and depth of the painted headlamp door. |
 | Right tail lamp | Outside diameter of the chrome band, how far the lens stands out, and a photo of the back of the lamp from inside the trunk. |
 | Left tail lamp | Outside diameter of the chrome band, how far the lens stands out, and a photo of the back of the lamp from inside the trunk. |
 | Tail and stop lamp lens | Diameter of the lens and height of its center. |
@@ -158,28 +158,28 @@ Five sets of photos settle the most:
 | Radio receiver | Which radio is in the car (the label says 4SF, 4BF or 4MF), and its width, height and depth. |
 | Circuit breaker (main) | Photo of the breaker on the firewall with a ruler, and its ampere rating. |
 | Stop light switch | Photo of the master cylinder showing where the switch screws in. |
-| Door (not in the parts list) | Length of the door at the belt and at the sill. |
-| Quarter panel (not in the parts list) | Length from the door gap to the tail lamp, and height of the wheel opening. |
-| Hood (not in the parts list) | Length of the hood along the center, and its width at the back and at the nose. |
-| Front panel (not in the parts list) | Height of the grille opening at the center and at the ends. |
-| Radiator panel (not in the parts list) | Height of its rear and front edges, and photos of it from above and from below. |
-| Side trim (not in the parts list) | Height of the molding on the door and at the tail lamp, and a straight-on photo of the wedge behind the door and of the stone shield. |
-| Window trim (not in the parts list) | Photo of the molding at the foot of the rear roof post, and the height of the belt molding. |
+| Door, each side | Length of the door at the belt and at the sill. |
+| Rear quarter panel, each side | Length from the door gap to the tail lamp, and height of the wheel opening. |
+| Hood | Length of the hood along the center, and its width at the back and at the nose. |
+| Front panel between the hood and the grille | Height of the grille opening at the center and at the ends. |
+| Hood locking panel | Height of its rear and front edges, and photos of it from above and from below. |
+| Side molding and stone shield, each side | Height of the molding on the door and at the tail lamp, and a straight-on photo of the wedge behind the door and of the stone shield. |
+| Belt and side window moldings, each side | Photo of the molding at the foot of the rear roof post, and the height of the belt molding. |
 | Radiator grille ornament ring | Outside diameter of the ring, and how deep it is from front to back. |
-| Grille backing (not in the parts list) | Photo of the back of the grille ring, from above with the hood open or from below. |
-| Grille molding (not in the parts list) | Height of the grille opening at the center, from the molding to the bumper. |
-| Front bumper (not in the parts list) | Height of the bumper face and distance between the guards. |
-| Rear bumper (not in the parts list) | Height of the bumper face and distance between the guards. |
+| Grille ornament backing plate | Photo of the back of the grille ring, from above with the hood open or from below. |
+| Molding over the grille opening | Height of the grille opening at the center, from the molding to the bumper. |
+| Front bumper and guards | Height of the bumper face and distance between the guards. |
+| Rear bumper and guards | Height of the bumper face and distance between the guards. |
 | Quarter panel script, "Crestline" | Length of the script and its distance from the door. |
 | Crest emblem, door, quarter and back seat | Which of those places carry one on your car, and its height. |
-| Rear window seal (not in the parts list) | Cross section of the rear window seal. |
+| Rear window seal, hardtop | Cross section of the rear window seal. |
 | Windshield seal, hardtop and convertible | Length around the windshield opening. |
 | Roof rail seal, hardtop | Length from the windshield post to the end of the quarter window. |
-| Rear seat (not in the parts list) | Width of the cushion, height of the seat back, and a photo of the covers for their color. |
-| Gauges (not in the parts list) | Width of the chrome frame around both gauges. |
-| Pedals (not in the parts list) | Photo of the pedals on your car, straight on, with a ruler across the brake pad. |
+| Rear seat | Width of the cushion, height of the seat back, and a photo of the covers for their color. |
+| Fuel and temperature gauge housing | Width of the chrome frame around both gauges. |
+| Brake and gas pedals | Photo of the pedals on your car, straight on, with a ruler across the brake pad. |
 | Headlamp dimmer (beam control) switch | Photo of the toe board left of the pedals, to place the switch and see its terminals. |
-| Door trim (not in the parts list) | Height of the chrome strip and of the arm rest above the sill, and a photo of the door panel for its cloth and colors. |
+| Door trim panel, each side | Height of the chrome strip and of the arm rest above the sill, and a photo of the door panel for its cloth and colors. |
 | Dome light | Photos of the lamps on the rear roof posts and of the middle of the headliner, and the diameter of a lamp. The shop manual supplement, p. 107, shows one oblong dome light with its own switch and does not say which bodies have it. |
 
 ## Small things, when a part is off the car anyway
@@ -291,7 +291,7 @@ Five sets of photos settle the most:
 | Brake hose clip to frame | Photo of the bracket on the frame. |
 | Rear wheel cylinder, passenger car | Length of the cylinder body. |
 | Parking brake lever retainer clip | Photo of the parking brake lever on a rear shoe. |
-| Brake hose rear (not in the parts list) | Length of the hose between the frame and the axle. |
+| Rear brake hose, body to axle | Length of the hose between the frame and the axle. |
 | Front coil spring insulator | Thickness of the pad. |
 | Upper ball joint cover | Diameter and thickness, when a joint is apart. |
 | Upper ball joint dust shield | Diameter and thickness, when a joint is apart. |
@@ -318,7 +318,7 @@ Five sets of photos settle the most:
 | Shock absorber stud nuts | Thread size. |
 | Stabilizer bar end link kit | Length of the spacer. |
 | Stabilizer link bolt and lock nut | Length and thread size of the bolt. |
-| Rear shackle (not in the parts list) | Photo of the shackle from the side, and its length between bolts. |
+| Rear spring shackle | Photo of the shackle from the side, and its length between bolts. |
 | Rear spring clip (U-bolt) | Thread size. |
 | Rear spring clip plate | Thickness of the plate, and a photo from below. |
 | Rear spring insulating pad | Thickness of a pad. |
@@ -341,13 +341,13 @@ Five sets of photos settle the most:
 | Idler arm bracket to frame bolts | How many bolts hold the bracket, and their thread size. |
 | Tie rod end stud nuts | Thread size of the studs. |
 | Tie rod adjusting sleeve clamp bolts | Thread size of the clamp bolts. |
-| Tire front (not in the parts list) | Brand and tread of the tires on the car, and the width of the whitewall. |
-| Wheel cover front (not in the parts list) | Diameter of a cover, and how far its center stands out. |
-| Tire rear (not in the parts list) | Brand and tread of the tires on the car, and the width of the whitewall. |
-| Wheel cover rear (not in the parts list) | Diameter of a cover, and how far its center stands out. |
+| Tire | Brand and tread of the tires on the car, and the width of the whitewall. |
+| Wheel cover | Diameter of a cover, and how far its center stands out. |
+| Tire | Brand and tread of the tires on the car, and the width of the whitewall. |
+| Wheel cover | Diameter of a cover, and how far its center stands out. |
 | Battery | Distance from the battery to the radiator and to the fender. |
 | Battery tray (not in the parts list) | Photo of the battery tray and of what holds the battery down. |
-| Headlamp (not in the parts list) | How far the front of the lamp sits behind the edge of the headlamp door. |
+| Headlight (each side) | How far the front of the lamp sits behind the edge of the headlamp door. |
 | Tail and stop lamp gasket | Outside diameter and thickness of the gasket. |
 | Tail and stop lamp retaining ring | Length of one arm, and the diameter of the hoop. |
 | Tail and stop lamp mounting screw | Length and thread of one screw. |
@@ -361,7 +361,7 @@ Five sets of photos settle the most:
 | Starter armature | Length and diameter of the core and the commutator, if the starter is ever apart. |
 | Starter field coil, left | Photo of the inside of the case, if the starter is ever apart. |
 | Starter brushes | How many brushes there are, and their width and thickness. |
-| Distributor pad (not in the parts list) | Photo of the rear of the engine with the distributor out, showing the pad it stands on. |
+| Cylinder block, 239 V8 | Photo of the rear of the engine with the distributor out, showing the pad it stands on. |
 | Distributor hold down clamp and bolt, 239 V8 | Photo of the clamp and its screw. |
 | Distributor rotor, 239 V8 | Length of the rotor. |
 | Distributor cam and upper shaft assembly, 239 V8 | Across the cam, flat to flat. |
@@ -390,16 +390,16 @@ Five sets of photos settle the most:
 | Radio receiver rear mounting bracket | Photo of the radio from under the panel. |
 | Radio speaker | Length and width of the speaker, or of the opening under the grille. |
 | Interior light fuse | Rating and length printed on the fuse. |
-| Trunk lid (not in the parts list) | Length of the lid over the curve, and its width at the widest point. |
-| Rear panel (not in the parts list) | Height of the lower edge of the trunk lid above the ground. |
-| Floor (not in the parts list) | Height of the floor above the ground at the front seat, and width and height of the tunnel there. Depth of the well on the right of the trunk floor. |
-| Inner fender (not in the parts list) | Photo into the front wheel opening with the wheel off, to see the shape of the inner fender. |
+| Deck lid | Length of the lid over the curve, and its width at the widest point. |
+| Rear panel below the deck lid | Height of the lower edge of the trunk lid above the ground. |
+| Floor pan | Height of the floor above the ground at the front seat, and width and height of the tunnel there. Depth of the well on the right of the trunk floor. |
+| Inner front fender, each side | Photo into the front wheel opening with the wheel off, to see the shape of the inner fender. |
 | Belt script (not in the parts list) | Length of the small Victoria script on the door belt and its distance from the door edge. |
-| Plate (not in the parts list) | Photo of the plate bracket. |
-| Hood ornament (not in the parts list) | Length of the ornament and its distance from the front edge of the hood. |
-| Door handle (not in the parts list) | Distance from the handle to the rear edge of the door and to the belt molding. |
-| Mirror (not in the parts list) | Whether your car has an outside mirror, on which side, and its diameter. |
-| Wiper (not in the parts list) | Length of the wiper arm and blade. |
+| Rear license plate and bracket | Photo of the plate bracket. |
+| Hood ornament | Length of the ornament and its distance from the front edge of the hood. |
+| Outside door handle and lock, each side | Distance from the handle to the rear edge of the door and to the belt molding. |
+| Outside mirror | Whether your car has an outside mirror, on which side, and its diameter. |
+| Windshield wiper, each side | Length of the wiper arm and blade. |
 | Front hood emblem bezel | Height and width of the crest and its distance from the front edge of the hood. |
 | Front fender emblem, "V8" | Height of the emblem and its distance from the headlamp. |
 | Trunk emblem | Width across the emblem and its height above the plate. |
@@ -407,7 +407,7 @@ Five sets of photos settle the most:
 | Hood to cowl lace | Width of the lace. |
 | Door seals, convertible and hardtop | Length around the door opening. |
 | Vent window seals, convertible and hardtop | Height and length of the vent window. |
-| Body vent window front edge seals (not in the parts list) | Photo of the vent window front edge against the windshield post. |
+| Vent window front edge seal, each side | Photo of the vent window front edge against the windshield post. |
 | Body belt weatherstrips (not in the parts list) | Photo of the belt weatherstrip on the door and quarter panel. |
 | Vent window back edge seals, convertible and hardtop | Height of the vent window post. |
 | Front door glass channel, left, hardtop and convertible | Length of the channel. |
@@ -420,26 +420,26 @@ Five sets of photos settle the most:
 | Trunk lid seal | Length around the lid. |
 | Deck lid bumper (adjustable rubber) | Diameter of the rubber head, and its distance from the edge of the opening. |
 | Fender skirt rubber seal | Whether your car has fender skirts. The seal sits where one would close the opening. |
-| Seat frame (not in the parts list) | Height of the painted skirt under the front seat, and its length. |
-| Panel knobs (not in the parts list) | Photo of the two knobs under the bright strip with their lettering, and the distance between all six. |
-| Radio (not in the parts list) | Distance between the two radio knobs. |
-| Clock (not in the parts list) | Width and height of the clock. |
-| Glove box (not in the parts list) | Width and height of the glove box door. |
-| Ash tray (not in the parts list) | Width of the ash tray door. |
-| Heater control (not in the parts list) | Width of the heater control. |
-| Speaker grille (not in the parts list) | Width of the speaker grille. |
-| Parking brake (not in the parts list) | Distance from the steering column. |
-| Carpet (not in the parts list) | Photo of the carpet or mats, for their color. |
+| Front seat base | Height of the painted skirt under the front seat, and its length. |
+| Instrument panel knobs | Photo of the two knobs under the bright strip with their lettering, and the distance between all six. |
+| Radio receiver | Distance between the two radio knobs. |
+| Clock | Width and height of the clock. |
+| Glove box door | Width and height of the glove box door. |
+| Ash receptacle | Width of the ash tray door. |
+| Heater control | Width of the heater control. |
+| Radio speaker grille | Width of the speaker grille. |
+| Parking brake handle | Distance from the steering column. |
+| Carpet | Photo of the carpet or mats, for their color. |
 | Firewall pad (not in the parts list) | Photo of the firewall under the panel, to see what covers it. |
 | Floor mats (not in the parts list) | Photo of the front floor. |
-| Sill plate (not in the parts list) | Length and width of the sill plate. |
-| Door hardware (not in the parts list) | Distance from the front edge of the door to the window crank and to the door handle. |
-| Quarter trim (not in the parts list) | Photo of the panel beside the rear seat, for its cloth and colors. |
-| Headliner (not in the parts list) | Photo of the headliner, for its color and the number of seams. |
-| Garnish (not in the parts list) | Photo of the trim around the windshield from inside. |
-| Rear post trim (not in the parts list) | Photo of the rear roof post from inside. |
-| Sun visors (not in the parts list) | Length and depth of a sun visor. |
-| Mirror (not in the parts list) | Width of the mirror, and how far it hangs below the header. |
+| Door sill plate, each side | Length and width of the sill plate. |
+| Inside door handle and window crank, each side | Distance from the front edge of the door to the window crank and to the door handle. |
+| Rear quarter trim panel, each side | Photo of the panel beside the rear seat, for its cloth and colors. |
+| Headliner | Photo of the headliner, for its color and the number of seams. |
+| Windshield and rear window garnish moldings | Photo of the trim around the windshield from inside. |
+| Rear roof post trim, each side | Photo of the rear roof post from inside. |
+| Sun visors | Length and depth of a sun visor. |
+| Inside mirror | Width of the mirror, and how far it hangs below the header. |
 
 ## Parts that run into each other until a picture shows where they go
 | In the model | Picture needed |
@@ -474,7 +474,6 @@ Five sets of photos settle the most:
 | Upper arm bumper nut | The same nut as "Upper arm rubber bumper nut", listed again in Ford's torque table or figure 6. It is drawn there. |
 | Lower arm bumper nut | The same nut as "Lower arm rubber bumper nut", listed again in Ford's torque table or figure 6. It is drawn there. |
 | Suspension arm bushing nut | The same nut as "Upper arm inner shaft end nut", listed again in Ford's torque table or figure 6. It is drawn there. |
-| Idler arm, power steering | Only for power steering. The model shows manual steering. |
 | Steering box rebuild kit | A kit. The bearings and races in the box are shown one by one. |
 | Generator pulley, bracket and armature, 223 six | Pulley, bracket and armature of the 223 six. This car has the 239 V8. |
 | Generator, Police Interceptor | The Police Interceptor's generator. This car has the standard one. |
@@ -490,9 +489,6 @@ Five sets of photos settle the most:
 | License plate lamp | Ford's specification sheet names this lamp and its bulb, but not where it is or what it looks like. A photo of the rear license plate from close up would settle it. |
 | Speedometer unit (with Astra-Dome) | The whole unit. Its parts are shown one by one under their own names. |
 | Speedometer cable | A cable. Its route from the transmission to the speedometer is in none of the pages at hand. |
-| Power seat adjuster relay | Only with the optional power seat, which this model does not have. |
-| Power seat control switch | Only with the optional power seat, which this model does not have. |
-| Power seat circuit breaker | Only with the optional power seat, which this model does not have. |
 | Door and quarter anti-rattler kit, hardtop and convertible | A kit of small pads with no published contents. |
 | Interior trim screw kit, 1954 Victoria | A kit of screws. |
 | Grille bar to side air deflector bracket | Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the back of the grille bar where it meets the panel beside the radiator. |
@@ -502,58 +498,58 @@ Five sets of photos settle the most:
 | Grille center bracket | Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the back of the grille ring from below. |
 | Grille bar support bracket to center bracket bolt | Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the back of the grille ring from below. |
 | Deck lid bumper locking nut | Named on p. 115 of the shop manual supplement, shown in figure 2 on p. 116, which is not in the scan. In photos the rubber head hides it. Needs a photo of p. 116, or of a trunk lid bumper from below. |
-| Power window circuit breaker, 30 ampere | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power window safety relay | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power window master (multiple) control switch | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power window door control switch | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power window motor relay assembly (per door) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power window motor | Listed from the shop manual or the parts tables, with no published size yet. |
-| Door trim panel to inner door metal screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Door arm rest to door panel screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Door garnish moulding attaching screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Door handle retaining key | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Front door window regulator assembly, type A | Listed from the shop manual or the parts tables, with no published size yet. |
-| Front door arm and plate assembly, type A | Listed from the shop manual or the parts tables, with no published size yet. |
-| Motor and bracket support assembly, type A | Listed from the shop manual or the parts tables, with no published size yet. |
-| Window motor gasket, type A | Listed from the shop manual or the parts tables, with no published size yet. |
-| Motor cover and shaft, type A | Listed from the shop manual or the parts tables, with no published size yet. |
-| Coupling, pinion and shield assembly, type A | Listed from the shop manual or the parts tables, with no published size yet. |
-| Arm and plate assembly to inner door cap screw, type A | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Front window regulator to inner door panel cap screw, type A | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Arm and plate to regulator key, type A | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Motor and bracket support to regulator screw with lockwasher, type A | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Front door access cover plate (carries relay) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Front door window regulator assembly, type B | Listed from the shop manual or the parts tables, with no published size yet. |
-| Window motor assembly, type B | Listed from the shop manual or the parts tables, with no published size yet. |
-| Rubber drive coupling, type B | Listed from the shop manual or the parts tables, with no published size yet. |
-| Window drive assembly, type B | Listed from the shop manual or the parts tables, with no published size yet. |
-| Front window regulator to inner door panel cap screw, type B | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Window motor to regulator attaching nut and washer, type B | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Drive assembly to regulator cap screw with lockwasher, type B | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Rear door window regulator assembly, type A | Listed from the shop manual or the parts tables, with no published size yet. |
-| Rear window regulator to door panel cap screw, type A | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Rear door regulator bracket (carries relay) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Rear door window regulator assembly, type B | Listed from the shop manual or the parts tables, with no published size yet. |
-| Rear window regulator to door panel cap screw, type B | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Quarter window power regulator assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Quarter window regulator to regulator panel cap screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Quarter window stop | Listed from the shop manual or the parts tables, with no published size yet. |
-| Quarter window stop screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Quarter glass channel roller spring retainer | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power seat horizontal (fore-aft) regulator | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power seat vertical regulator | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power seat vertical assist spring | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power seat vertical operating cam link | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power seat horizontal equalizer bar | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power seat vertical equalizer bar | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power seat track assembly, right | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power seat track assembly, left | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power seat frame | Listed from the shop manual or the parts tables, with no published size yet. |
-| Seat frame to seat track nut (power seat) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Seat track to floor pan stud bolt (power seat) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power seat regulator clevis pin and key | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power seat adjuster floor bracket | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power seat side shield | Listed from the shop manual or the parts tables, with no published size yet. |
+| Power window circuit breaker, 30 ampere | Only with power windows. This car has hand cranked windows. |
+| Power window safety relay | Only with power windows. This car has hand cranked windows. |
+| Power window master (multiple) control switch | Only with power windows. This car has hand cranked windows. |
+| Power window door control switch | Only with power windows. This car has hand cranked windows. |
+| Power window motor relay assembly (per door) | Only with power windows. This car has hand cranked windows. |
+| Power window motor | Only with power windows. This car has hand cranked windows. |
+| Door trim panel to inner door metal screw | Only with power windows. This car has hand cranked windows. |
+| Door arm rest to door panel screw | Only with power windows. This car has hand cranked windows. |
+| Door garnish moulding attaching screw | Only with power windows. This car has hand cranked windows. |
+| Door handle retaining key | Only with power windows. This car has hand cranked windows. |
+| Front door window regulator assembly, type A | Only with power windows. This car has hand cranked windows. |
+| Front door arm and plate assembly, type A | Only with power windows. This car has hand cranked windows. |
+| Motor and bracket support assembly, type A | Only with power windows. This car has hand cranked windows. |
+| Window motor gasket, type A | Only with power windows. This car has hand cranked windows. |
+| Motor cover and shaft, type A | Only with power windows. This car has hand cranked windows. |
+| Coupling, pinion and shield assembly, type A | Only with power windows. This car has hand cranked windows. |
+| Arm and plate assembly to inner door cap screw, type A | Only with power windows. This car has hand cranked windows. |
+| Front window regulator to inner door panel cap screw, type A | Only with power windows. This car has hand cranked windows. |
+| Arm and plate to regulator key, type A | Only with power windows. This car has hand cranked windows. |
+| Motor and bracket support to regulator screw with lockwasher, type A | Only with power windows. This car has hand cranked windows. |
+| Front door access cover plate (carries relay) | Only with power windows. This car has hand cranked windows. |
+| Front door window regulator assembly, type B | Only with power windows. This car has hand cranked windows. |
+| Window motor assembly, type B | Only with power windows. This car has hand cranked windows. |
+| Rubber drive coupling, type B | Only with power windows. This car has hand cranked windows. |
+| Window drive assembly, type B | Only with power windows. This car has hand cranked windows. |
+| Front window regulator to inner door panel cap screw, type B | Only with power windows. This car has hand cranked windows. |
+| Window motor to regulator attaching nut and washer, type B | Only with power windows. This car has hand cranked windows. |
+| Drive assembly to regulator cap screw with lockwasher, type B | Only with power windows. This car has hand cranked windows. |
+| Rear door window regulator assembly, type A | Only with power windows. This car has hand cranked windows. |
+| Rear window regulator to door panel cap screw, type A | Only with power windows. This car has hand cranked windows. |
+| Rear door regulator bracket (carries relay) | Only with power windows. This car has hand cranked windows. |
+| Rear door window regulator assembly, type B | Only with power windows. This car has hand cranked windows. |
+| Rear window regulator to door panel cap screw, type B | Only with power windows. This car has hand cranked windows. |
+| Quarter window power regulator assembly | Only with power windows. This car has hand cranked windows. |
+| Quarter window regulator to regulator panel cap screw | Only with power windows. This car has hand cranked windows. |
+| Quarter window stop | Only with power windows. This car has hand cranked windows. |
+| Quarter window stop screw | Only with power windows. This car has hand cranked windows. |
+| Quarter glass channel roller spring retainer | Only with power windows. This car has hand cranked windows. |
+| Power seat horizontal (fore-aft) regulator | Only with a power seat. This car has a manual seat. |
+| Power seat vertical regulator | Only with a power seat. This car has a manual seat. |
+| Power seat vertical assist spring | Only with a power seat. This car has a manual seat. |
+| Power seat vertical operating cam link | Only with a power seat. This car has a manual seat. |
+| Power seat horizontal equalizer bar | Only with a power seat. This car has a manual seat. |
+| Power seat vertical equalizer bar | Only with a power seat. This car has a manual seat. |
+| Power seat track assembly, right | Only with a power seat. This car has a manual seat. |
+| Power seat track assembly, left | Only with a power seat. This car has a manual seat. |
+| Power seat frame | Only with a power seat. This car has a manual seat. |
+| Seat frame to seat track nut (power seat) | Only with a power seat. This car has a manual seat. |
+| Seat track to floor pan stud bolt (power seat) | Only with a power seat. This car has a manual seat. |
+| Power seat regulator clevis pin and key | Only with a power seat. This car has a manual seat. |
+| Power seat adjuster floor bracket | Only with a power seat. This car has a manual seat. |
+| Power seat side shield | Only with a power seat. This car has a manual seat. |
 | Country Squire body side trim rail (fibre glass) | Listed from the shop manual or the parts tables, with no published size yet. |
 | Country Squire tail gate trim rail (fibre glass) | Listed from the shop manual or the parts tables, with no published size yet. |
 | Country Squire trim rail oval head screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
@@ -694,100 +690,102 @@ Five sets of photos settle the most:
 | Rear extension housing dust shield, Fordomatic | Only described in the text (shop manual supplement, p. 63). Needs a photo of the rear end of the transmission where the drive shaft goes in. |
 | Automatic Transmission Fluid, Type A | A fluid. |
 | Carburetor connecting link, Fordomatic six | Only on the 223 six with Fordomatic. This car has the 239 V8. |
+| Power seat adjuster relay | Only with a power seat. This car has a manual seat. |
+| Power seat control switch | Only with a power seat. This car has a manual seat. |
+| Power seat circuit breaker | Only with a power seat. This car has a manual seat. |
 | Flywheel bolts, 239 V8 | The flywheel of a car with a clutch. This car has the Fordomatic one, shown under its own name. |
 | Flywheel, 239 V8 | The flywheel of a car with a clutch. This car has the Fordomatic one, shown under its own name. |
 | Oil pump intermediate shaft, 239 V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Exhaust gas control (heat riser) valve, V8 | Listed from the shop manual or the parts tables, with no published size yet. |
 | Carburetor spacer, 239 V8 | Only described in the text (shop manual supplement, p. 49). Needs a photo of the carburetor base from the side, close enough to show what sits between it and the manifold, or of the spacer when the carburetor is off. |
-| Combination fuel pump and vacuum booster, 239 V8 | On cars with Overdrive or Fordomatic (shop manual supplement, p. 52), so this car probably has it. The model still shows the single pump. Needs a photo of the fuel pump from the left front, which tells which one is fitted. |
-| Vacuum booster diaphragm, 239 V8 combination pump | Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it. |
-| Vacuum booster (vacuum pump) cover, 239 V8 combination pump | Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it. |
-| Vacuum booster spring and spring seat, 239 V8 combination pump | Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it. |
-| Vacuum booster valves and gaskets, 239 V8 combination pump | Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it. |
-| Diaphragm rod oil seals and gaskets, 239 V8 combination pump | Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it. |
-| Combination pump links and link spacer, 239 V8 | Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it. |
-| Vacuum booster cover screws, 239 V8 combination pump | Part of the combination pump, on cars with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). The model still shows the single pump until a photo of the one on this car settles it. |
+| Combination fuel pump and vacuum booster, 239 V8 | Standard equipment with Overdrive or Fordomatic (shop manual supplement, p. 52). This car has Fordomatic, so it should have this pump. The model still shows the single pump. Needs a photo of the fuel pump from the left front to confirm it. |
+| Vacuum booster diaphragm, 239 V8 combination pump | Part of the combination pump, standard equipment with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). This car has Fordomatic. The model still shows the single pump. |
+| Vacuum booster (vacuum pump) cover, 239 V8 combination pump | Part of the combination pump, standard equipment with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). This car has Fordomatic. The model still shows the single pump. |
+| Vacuum booster spring and spring seat, 239 V8 combination pump | Part of the combination pump, standard equipment with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). This car has Fordomatic. The model still shows the single pump. |
+| Vacuum booster valves and gaskets, 239 V8 combination pump | Part of the combination pump, standard equipment with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). This car has Fordomatic. The model still shows the single pump. |
+| Diaphragm rod oil seals and gaskets, 239 V8 combination pump | Part of the combination pump, standard equipment with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). This car has Fordomatic. The model still shows the single pump. |
+| Combination pump links and link spacer, 239 V8 | Part of the combination pump, standard equipment with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). This car has Fordomatic. The model still shows the single pump. |
+| Vacuum booster cover screws, 239 V8 combination pump | Part of the combination pump, standard equipment with Overdrive or Fordomatic (shop manual supplement, pp. 52 and 53). This car has Fordomatic. The model still shows the single pump. |
 | Carburetor, Police Interceptor V8 | Listed from the shop manual or the parts tables, with no published size yet. |
+| Idler arm, power steering | Only with power steering. This car has manual steering. |
 | Steering linkage cotter pins | A fastener. It gets a shape once its size is read from the parts book or measured. |
 | Steering column to instrument panel bracket bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power steering pump support to cylinder head bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power steering pump support to water pump housing bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power steering pump adjusting bracket to support bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power steering pump belt adjusting bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power steering reservoir to pump bolts | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power steering pump pulley bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power steering, steering arm ball stud nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power steering control valve sleeve clamping bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power cylinder piston rod mounting nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power cylinder piston rod locknut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power cylinder to steering arm to idler arm stud nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Idler arm nuts, power steering | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Spindle connecting rod to steering arm to idler arm rod nuts, power steering | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Idler arm bracket to frame bolts, power steering | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power steering pump body and rotor assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering pump cover and bushing assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering pump rotor shaft | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering pump rotor shaft bearing | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering pump rotor shaft oil seal | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering flow control valve | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering flow control valve spring | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering pressure relief valve and spring | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering pump orifice plate | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering pump outlet fitting | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering pump cover gasket | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering pump flow director O ring | Listed from the shop manual or the parts tables, with no published size yet. |
-| Pump cover to pump body screw and lockwasher | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Adjusting bracket to pump body screw and lockwasher | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power steering pump pulley | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering pump adjusting bracket | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering pump support bracket | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering pump drive belt | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering oil reservoir body | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering oil reservoir cover | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering reservoir cover gasket | Listed from the shop manual or the parts tables, with no published size yet. |
-| Reservoir cover retaining bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power steering reservoir filler cap with oil level indicator | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering oil filter element | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering reservoir orifice body (V8) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Filter element support bolt (six) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power steering reservoir orifice O ring | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering control valve housing | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering control valve spool | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering control valve sleeve | Listed from the shop manual or the parts tables, with no published size yet. |
-| Control valve sleeve to housing bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power steering control valve centering spring | Listed from the shop manual or the parts tables, with no published size yet. |
-| Control valve spool bolt nut (centering spring adjusting nut) | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Power steering control valve centering spring cap | Listed from the shop manual or the parts tables, with no published size yet. |
-| Centering spring cap bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Control valve spool stop screw | Listed from the shop manual or the parts tables, with no published size yet. |
-| Steering arm ball stud (in control valve sleeve) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Control valve sleeve roll pin | Listed from the shop manual or the parts tables, with no published size yet. |
-| Control valve ball check valve assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Control valve spool seal and bushing | Listed from the shop manual or the parts tables, with no published size yet. |
-| Control valve ball stud dust shield | Listed from the shop manual or the parts tables, with no published size yet. |
-| Control valve hose seat | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power steering power cylinder assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power cylinder piston rod oil seal, dust seal and scraper | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power cylinder vent tube assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power cylinder check valve and seat (closed end) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power cylinder piston rod rubber insulator | Listed from the shop manual or the parts tables, with no published size yet. |
-| Power cylinder mounting stud rubber bushing | Listed from the shop manual or the parts tables, with no published size yet. |
-| Control valve to power cylinder hose | Listed from the shop manual or the parts tables, with no published size yet. |
-| Steering arm to idler arm rod, power steering | Listed from the shop manual or the parts tables, with no published size yet. |
-| Idler arm mounting bracket, power steering | Listed from the shop manual or the parts tables, with no published size yet. |
-| Idler arm bushing, power steering | Listed from the shop manual or the parts tables, with no published size yet. |
-| Pump to control valve pressure hose | Listed from the shop manual or the parts tables, with no published size yet. |
-| Control valve to pump return hose | Listed from the shop manual or the parts tables, with no published size yet. |
+| Power steering pump support to cylinder head bolts | Only with power steering. This car has manual steering. |
+| Power steering pump support to water pump housing bolt | Only with power steering. This car has manual steering. |
+| Power steering pump adjusting bracket to support bolt | Only with power steering. This car has manual steering. |
+| Power steering pump belt adjusting bolt | Only with power steering. This car has manual steering. |
+| Power steering reservoir to pump bolts | Only with power steering. This car has manual steering. |
+| Power steering pump pulley bolt | Only with power steering. This car has manual steering. |
+| Power steering, steering arm ball stud nut | Only with power steering. This car has manual steering. |
+| Power steering control valve sleeve clamping bolt | Only with power steering. This car has manual steering. |
+| Power cylinder piston rod mounting nut | Only with power steering. This car has manual steering. |
+| Power cylinder piston rod locknut | Only with power steering. This car has manual steering. |
+| Power cylinder to steering arm to idler arm stud nut | Only with power steering. This car has manual steering. |
+| Idler arm nuts, power steering | Only with power steering. This car has manual steering. |
+| Spindle connecting rod to steering arm to idler arm rod nuts, power steering | Only with power steering. This car has manual steering. |
+| Idler arm bracket to frame bolts, power steering | Only with power steering. This car has manual steering. |
+| Power steering pump body and rotor assembly | Only with power steering. This car has manual steering. |
+| Power steering pump cover and bushing assembly | Only with power steering. This car has manual steering. |
+| Power steering pump rotor shaft | Only with power steering. This car has manual steering. |
+| Power steering pump rotor shaft bearing | Only with power steering. This car has manual steering. |
+| Power steering pump rotor shaft oil seal | Only with power steering. This car has manual steering. |
+| Power steering flow control valve | Only with power steering. This car has manual steering. |
+| Power steering flow control valve spring | Only with power steering. This car has manual steering. |
+| Power steering pressure relief valve and spring | Only with power steering. This car has manual steering. |
+| Power steering pump orifice plate | Only with power steering. This car has manual steering. |
+| Power steering pump outlet fitting | Only with power steering. This car has manual steering. |
+| Power steering pump cover gasket | Only with power steering. This car has manual steering. |
+| Power steering pump flow director O ring | Only with power steering. This car has manual steering. |
+| Pump cover to pump body screw and lockwasher | Only with power steering. This car has manual steering. |
+| Adjusting bracket to pump body screw and lockwasher | Only with power steering. This car has manual steering. |
+| Power steering pump pulley | Only with power steering. This car has manual steering. |
+| Power steering pump adjusting bracket | Only with power steering. This car has manual steering. |
+| Power steering pump support bracket | Only with power steering. This car has manual steering. |
+| Power steering pump drive belt | Only with power steering. This car has manual steering. |
+| Power steering oil reservoir body | Only with power steering. This car has manual steering. |
+| Power steering oil reservoir cover | Only with power steering. This car has manual steering. |
+| Power steering reservoir cover gasket | Only with power steering. This car has manual steering. |
+| Reservoir cover retaining bolt | Only with power steering. This car has manual steering. |
+| Power steering reservoir filler cap with oil level indicator | Only with power steering. This car has manual steering. |
+| Power steering oil filter element | Only with power steering. This car has manual steering. |
+| Power steering reservoir orifice body (V8) | Only with power steering. This car has manual steering. |
+| Filter element support bolt (six) | Only with power steering. This car has manual steering. |
+| Power steering reservoir orifice O ring | Only with power steering. This car has manual steering. |
+| Power steering control valve housing | Only with power steering. This car has manual steering. |
+| Power steering control valve spool | Only with power steering. This car has manual steering. |
+| Power steering control valve sleeve | Only with power steering. This car has manual steering. |
+| Control valve sleeve to housing bolt | Only with power steering. This car has manual steering. |
+| Power steering control valve centering spring | Only with power steering. This car has manual steering. |
+| Control valve spool bolt nut (centering spring adjusting nut) | Only with power steering. This car has manual steering. |
+| Power steering control valve centering spring cap | Only with power steering. This car has manual steering. |
+| Centering spring cap bolt | Only with power steering. This car has manual steering. |
+| Control valve spool stop screw | Only with power steering. This car has manual steering. |
+| Steering arm ball stud (in control valve sleeve) | Only with power steering. This car has manual steering. |
+| Control valve sleeve roll pin | Only with power steering. This car has manual steering. |
+| Control valve ball check valve assembly | Only with power steering. This car has manual steering. |
+| Control valve spool seal and bushing | Only with power steering. This car has manual steering. |
+| Control valve ball stud dust shield | Only with power steering. This car has manual steering. |
+| Control valve hose seat | Only with power steering. This car has manual steering. |
+| Power steering power cylinder assembly | Only with power steering. This car has manual steering. |
+| Power cylinder piston rod oil seal, dust seal and scraper | Only with power steering. This car has manual steering. |
+| Power cylinder vent tube assembly | Only with power steering. This car has manual steering. |
+| Power cylinder check valve and seat (closed end) | Only with power steering. This car has manual steering. |
+| Power cylinder piston rod rubber insulator | Only with power steering. This car has manual steering. |
+| Power cylinder mounting stud rubber bushing | Only with power steering. This car has manual steering. |
+| Control valve to power cylinder hose | Only with power steering. This car has manual steering. |
+| Steering arm to idler arm rod, power steering | Only with power steering. This car has manual steering. |
+| Idler arm mounting bracket, power steering | Only with power steering. This car has manual steering. |
+| Idler arm bushing, power steering | Only with power steering. This car has manual steering. |
+| Pump to control valve pressure hose | Only with power steering. This car has manual steering. |
+| Control valve to pump return hose | Only with power steering. This car has manual steering. |
 | Wheel nut | No picture shows a bare wheel. Needs a photo of a wheel with its cover off. |
 | Lower arm to frame front crossmember nut | Needs a close photo of figure 6 (shop manual supplement, p. 67), or of the front inner end of the lower arm. |
 | Lower arm to frame No. 2 crossmember nut | Needs a close photo of figure 6 (shop manual supplement, p. 67), or of the rear inner end of the lower arm. |
 | Shock absorber mounting plate to lower arm bolts | Only listed in a torque table. Needs a photo of the lower end of the front shock from below. |
-| Rear spring clip (U-bolt) nuts | Hidden by the plate in figure 19 (shop manual supplement, p. 73). Needs a photo of the spring plate from below. |
-| Frame assembly, box type | Listed from the shop manual or the parts tables, with no published size yet. |
-| Tubular crossmember, engine support | Listed from the shop manual or the parts tables, with no published size yet. |
-| Body mounting bracket | Listed from the shop manual or the parts tables, with no published size yet. |
-| Frame capping strip, Victoria and Skyliner | Listed from the shop manual or the parts tables, with no published size yet. |
-| X type crossmember, Sunliner | Listed from the shop manual or the parts tables, with no published size yet. |
+| Tubular crossmember, engine support | Drawn as part of the frame, not as a shape of its own. |
+| Body mounting bracket | Drawn as part of the frame, not as a shape of its own. |
+| Frame capping strip, Victoria and Skyliner | Drawn as part of the frame, not as a shape of its own. |
+| X type crossmember, Sunliner | Only on the Sunliner. This car is a Victoria. |
 | Lower arm leg bolt spacer | Figure 6 (shop manual supplement, p. 67) shows it, too small in the scan to place. Needs a close photo of figure 6, or of the inner ends of the lower arm. |
 | Lower arm front and rear leg bolt | Figure 6 (shop manual supplement, p. 67) shows it, too small in the scan to tell which side of the crossmember each piece goes. Needs a close photo of figure 6, or of the inner ends of the lower arm. |
 | Lower arm front bolt shim | Only described in the text (shop manual supplement, p. 69). Needs a photo of the front inner end of the lower arm. |
