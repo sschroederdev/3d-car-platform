@@ -2,9 +2,9 @@
 // Sourced: length, width, height, overhangs, bumper heights, windshield and rear window slope and width, trunk opening (Ford's 1954 sheet).
 // The profile between those numbers was read off freely licensed side photos (credits in public/models/README.md) and is estimated.
 // None of it comes from another 3D model.
-import { Color } from "three";
+import { Color, Matrix4 } from "three";
 import { EXTERIOR, INTERIOR } from "./colors";
-import { bothSides, part, solid, type P2, type P3 } from "./kit";
+import { bothSides, box, circle, deg, flip, fuse, hex, ink, lathe, part, rrect, skin, slab, solid, type Geo, type P2, type P3 } from "./kit";
 import { HEIGHT } from "./layout";
 
 const s = "body";
@@ -297,9 +297,23 @@ export function floorAt(x: number, z: number) {
 /** Firewall, as the distance along the car at a height and a distance from the center. */
 export const firewallX = (y: number, z: number) => curve([20, 35], [28, 35.2], [36, 36.2], [42, 39.5], [45, 41])(y) - Math.max(0, Math.abs(z) - 20) * 0.35;
 
+/**
+ * Deep well under the trunk floor, right of the tank, rounded at both ends and along the bottom. Read off photos of a 1954 Victoria from below, scaled by the width of the
+ * tank. In the trunk of that car a flat panel covers it, so the floor above it is left closed.
+ */
+const IRON = 0x3c4245;
+function trunkWell(): Geo {
+  const ends = [-88.4, -67.4] as const, z = 14.2, half = 4.6, top = 21.2, depth = 8.6, R = 4.2;
+  /** The well's outline at a height, drawn in by `t` toward the bottom. */
+  const loop = (y: number, t: number): P3[] => rrect(ends[1] - ends[0] - 2 * t, 2 * (half - t), Math.max(0.6, R - t), 8, (ends[0] + ends[1]) / 2, z).map(([x, w]) => [x, y, w] as const);
+  const rows = (t: number) => [loop(top, t), loop(top - depth + 2.6, t + 0.3), ...[15, 35, 55, 75, 90].map((a) => loop(top - depth + t + 2.6 * (1 - Math.sin(deg(a))), t + 0.3 + 2.6 * (1 - Math.cos(deg(a)))))];
+  const under = rows(0), inner = rows(0.06), base = (r: P3[][]) => slab(r[r.length - 1].map(([x, , w]) => [x, w] as const), "y", r[r.length - 1][1][1], 0.03);
+  return ink(IRON, skin(under, true), base(under), flip(skin(inner, true)), base(inner), skin([under[0], inner[0]], true));
+}
+
 /** Sheet metal under and inside the body, and the openings the doors close against. Shapes and sizes are estimates that fit the frame, the engine and the wheels. */
 function inner() {
-  part(s, "standin_body_floor", "chassis", [0, -20, 0], solid("bodyFloor"), { need: "Height of the floor above the ground at the front seat, and width and height of the tunnel there.", value: 3 });
+  part(s, "standin_body_floor", "chassis", [0, -20, 0], [solid("bodyFloor", (b) => !b.startsWith("Brace")), ink(IRON, ...[-15, 5].map((z) => box([-82, 22.4, z], [20, 0.5, 1.6]))), trunkWell()], { need: "Height of the floor above the ground at the front seat, and width and height of the tunnel there. Depth of the well on the right of the trunk floor.", value: 3 });
   part(s, "standin_body_firewall", "enamel", [4, 6, 0], painted("bodyFirewall", (x) => x < 0));
   bothSides(s, "standin_body_door_opening", "paint", [0, -6, 22], painted("bodyDoorOpening"));
   bothSides(s, "standin_body_inner_fender", "chassis", [0, 10, 12], solid("bodyInnerFender"), { need: "Photo into the front wheel opening with the wheel off, to see the shape of the inner fender.", value: 3 });
@@ -307,4 +321,24 @@ function inner() {
   bothSides(s, "standin_body_rear_wheelhouse", "chassis", [0, 10, -6], solid("bodyWheelhouse"));
 }
 
-export function body() { panels(); inner(); }
+/**
+ * Sloping panel that closes the gap between the radiator and the front panel under the hood, with the hood latch opening in it. Read off photos of a 1954 Victoria and a
+ * 1954 Skyliner with the hood up; scaled by the width between the fenders. The heights of its two edges are estimates.
+ */
+function radiatorPanel() {
+  const rear = 72.4, high = 36.9, fall = 0.3, side = 22.4, lip = (z: number) => hoodAt(1, Math.min(1, Math.abs(z) / 23.2));
+  const y = (x: number) => high - fall * (x - rear), zs = Array.from({ length: 29 }, (_, i) => -side + (i * side) / 14);
+  const fold = (z: number) => lip(z)[0] - 2.4, long = Math.hypot(1, fall); // where the panel turns down to the front panel
+  // Drawn flat with z across and the distance from the rear edge along it, then sloped.
+  const flat: P2[] = [[side, 0], ...[...zs].reverse().map((z): P2 => [z, (fold(z) - rear) * long]), [-side, 0]], slot: P2[] = [[-2.3, 7], [-2.7, 7], [-2.7, 9.1], [-2.3, 9.1]];
+  const lay = (g: Geo) => g.applyMatrix4(new Matrix4().set(0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1)).rotateZ(-Math.atan(fall)).translate(rear, high, 0);
+  const sheet = slab(flat, "z", -0.03, 0.06, { holes: [circle(0, 8.3, 0.7, 24), slot, circle(2.9, 8.2, 0.25, 14)] });
+  const dimple = lathe([[0.25, 0], [0.45, 0.22], [0.8, 0.2], [0.95, 0]], [2.9, 8.2, 0.03], [0, 0, 1], 22), boss = lathe([[0, 0.2], [0.7, 0.2], [0.85, 0]], [1.2, 6.9, 0.03], [0, 0, 1], 22);
+  const skirt = skin([zs.map((z): P3 => [fold(z), y(fold(z)), z]), zs.map((z): P3 => [fold(z) + 0.25, lip(z)[1] - 0.1, z]), zs.map((z): P3 => [lip(z)[0] - 0.6, lip(z)[1] - 0.25, z])]);
+  const tabs = [-16.4, -9, 9, 16.4].map((z) => box([lip(z)[0] - 0.75, lip(z)[1] - 0.2, z], [1.1, 0.1, 1.1], 0.03));
+  part(s, "standin_body_radiator_panel", "chassis", [20, 8, 0], [ink(DARK, lay(fuse([sheet, dimple, boss])), skirt, ...tabs), ink(0x5b5a57, box([rear - 0.15, high + 0.05, 0], [0.7, 0.16, 23], 0.05)),
+    ink(0xa9adb1, ...[-11, -4, 4, 11].map((z) => box([rear + 0.1, high + 0.12, z], [0.8, 0.12, 0.5], 0.03)), ...[-16.4, -9, 9, 16.4].map((z) => hex([lip(z)[0] - 0.75, lip(z)[1] - 0.15, z], "y", 0.5, 0.2)))],
+  { sourced: "Black panel from the radiator to the front panel, with the hood latch opening in the middle and a cloth seal clipped along its rear edge: photos of a 1954 Victoria and a 1954 Skyliner with the hood up.", need: "Height of its rear and front edges, and photos of it from above and from below.", value: 2 });
+}
+
+export function body() { panels(); inner(); radiatorPanel(); }
