@@ -31,8 +31,8 @@ import { readVehicleFiles } from "./read-vehicle";
 };
 
 engine(); fuelAndCooling(); drivetrainAndBrakes(); suspensionAndSteering(); wheels(); electrical(); body(); trim(); cabin();
-// Ford's sheet describes the Customline. The two emblem notes come from part listings instead.
-for (const [n, i] of Object.entries(info)) if (/^(body|standin_(body|cabin))_(?!cr)/.test(n) && i.sourced) i.sourced += " Ford gives this for the Customline sedan, so a Crestline may differ.";
+// Ford's sheet describes the Customline. The two emblem notes come from part listings, and some shapes from photos of a Crestline, instead.
+for (const [n, i] of Object.entries(info)) if (/^(body|standin_(body|cabin))_(?!cr)/.test(n) && i.sourced && !/photos of a 1954 Crestline/.test(i.sourced)) i.sourced += " Ford gives this for the Customline sedan, so a Crestline may differ.";
 
 const IN = 0.0254, FILE = "public/models/car-standin.glb";
 const car = new THREE.Scene(), groups: Record<string, THREE.Group> = {};

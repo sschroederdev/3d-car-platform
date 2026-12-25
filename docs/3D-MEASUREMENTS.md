@@ -2,7 +2,7 @@
 
 Written by `npm run gen:standin`. Edit the `need` and `value` notes in `scripts/car/` instead of this file.
 
-Of 742 parts in the list, 380 have a shape in the 3D model and 362 do not. 70 of the shapes are built to at least one published size. 243 follow a published description, with an estimated size. 67 are estimated from the parts around them. No shape is exact in every detail.
+Of 743 parts in the list, 383 have a shape in the 3D model and 360 do not. 72 of the shapes are built to at least one published size. 244 follow a published description, with an estimated size. 67 are estimated from the parts around them. No shape is exact in every detail.
 
 Photos help most when they are taken straight on, from a few steps back, with a tape measure or ruler lying next to the part. Nothing here needs the car taken apart unless it says so.
 
@@ -51,7 +51,7 @@ Five sets of photos settle the most:
 | Parking lamp lead junction block | Photo of both blocks showing how many terminals each has, and which face of the right air deflector the block is on. |
 | Front fender (not in the parts list) | Height of the wheel opening above the ground, and its width at hub height. |
 | Roof (not in the parts list) | Photo straight from the side, taken from far away. |
-| Grille (not in the parts list) | Photo straight from the front, the height of the bar, and the outside diameter of the center ring. |
+| Grille bar and parking lamp housing assembly | Page 116 of the shop manual supplement: its figure 1 shows how the bars, the lamp housings and their brackets fit together. |
 | Front seat (not in the parts list) | Width of the cushion, height of the seat back above it, and a photo of the seat covers: their greens are only matched to the Skyhaze Green paint. |
 | Instrument panel (not in the parts list) | Width between the doors at the strip, and the height of the strip above the floor. |
 | Panel trim (not in the parts list) | Length and height of the bright strip. |
@@ -152,6 +152,9 @@ Five sets of photos settle the most:
 | Radiator panel (not in the parts list) | Height of its rear and front edges, and photos of it from above and from below. |
 | Side trim (not in the parts list) | Height of the molding on the door and at the tail lamp, and a straight-on photo of the wedge behind the door and of the stone shield. |
 | Window trim (not in the parts list) | Photo of the molding at the foot of the rear roof post, and the height of the belt molding. |
+| Radiator grille ornament ring | Outside diameter of the ring, and how deep it is from front to back. |
+| Grille backing (not in the parts list) | Photo of the back of the grille ring, from above with the hood open or from below. |
+| Grille molding (not in the parts list) | Height of the grille opening at the center, from the molding to the bumper. |
 | Front bumper (not in the parts list) | Height of the bumper face and distance between the guards. |
 | Rear bumper (not in the parts list) | Height of the bumper face and distance between the guards. |
 | Quarter panel script, "Crestline" | Length of the script and its distance from the door. |
@@ -350,7 +353,7 @@ Five sets of photos settle the most:
 | Spark plug gaskets | Thickness of a new gasket. |
 | Parking lamp lens | Diameter of the parking lamp lens. |
 | Parking lamp gasket | Outside diameter and thickness of the gasket. |
-| Parking lamp retaining ring | Outside diameter and width of the ring. |
+| Parking lamp retaining ring | Outside diameter and width of the ring, and its color. |
 | Parking lamp retaining screw | Length and thread of one screw. |
 | Speedometer upper housing | Photo of the back of the speedometer unit with a ruler. |
 | Astra-Dome retainer | How far the hood runs back along the top of the panel. |
@@ -390,6 +393,7 @@ Five sets of photos settle the most:
 | Hood hinge pads | Photo of the hinge with the hood open. |
 | Hood bumper kit | How many there are, and where. |
 | Trunk lid seal | Length around the lid. |
+| Deck lid bumper (adjustable rubber) | Diameter of the rubber head, and its distance from the edge of the opening. |
 | Fender skirt rubber seal | Whether your car has fender skirts. The seal sits where one would close the opening. |
 | Seat frame (not in the parts list) | Height of the painted skirt under the front seat, and its length. |
 | Panel knobs (not in the parts list) | Photo of the two knobs under the bright strip with their lettering, and the distance between all six. |
@@ -468,15 +472,13 @@ Five sets of photos settle the most:
 | Power seat circuit breaker | Only with the optional power seat, which this model does not have. |
 | Door and quarter anti-rattler kit, hardtop and convertible | A kit of small pads with no published contents. |
 | Interior trim screw kit, 1954 Victoria | A kit of screws. |
-| Grille bar and parking lamp housing assembly | Listed from the shop manual or the parts tables, with no published size yet. |
-| Grille bar to side air deflector bracket | Listed from the shop manual or the parts tables, with no published size yet. |
-| Grille bar bracket to air deflector bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Grille bar extension end to fender screw | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Grille bar support bracket | Listed from the shop manual or the parts tables, with no published size yet. |
-| Grille center bracket | Listed from the shop manual or the parts tables, with no published size yet. |
-| Grille bar support bracket to center bracket bolt | A fastener. It gets a shape once its size is read from the parts book or measured. |
-| Deck lid bumper (adjustable rubber) | Listed from the shop manual or the parts tables, with no published size yet. |
-| Deck lid bumper locking nut | A fastener. It gets a shape once its size is read from the parts book or measured. |
+| Grille bar to side air deflector bracket | Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the back of the grille bar where it meets the panel beside the radiator. |
+| Grille bar bracket to air deflector bolt | Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the back of the grille bar where it meets the panel beside the radiator. |
+| Grille bar extension end to fender screw | Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the front of the wheel housing from the wheel side, behind the end of the grille. |
+| Grille bar support bracket | Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the back of the grille ring from below. |
+| Grille center bracket | Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the back of the grille ring from below. |
+| Grille bar support bracket to center bracket bolt | Named on p. 115 of the shop manual supplement, shown in figure 1 on p. 116, which is not in the scan. Needs a photo of p. 116, or of the back of the grille ring from below. |
+| Deck lid bumper locking nut | Named on p. 115 of the shop manual supplement, shown in figure 2 on p. 116, which is not in the scan. In photos the rubber head hides it. Needs a photo of p. 116, or of a trunk lid bumper from below. |
 | Power window circuit breaker, 30 ampere | Listed from the shop manual or the parts tables, with no published size yet. |
 | Power window safety relay | Listed from the shop manual or the parts tables, with no published size yet. |
 | Power window master (multiple) control switch | Listed from the shop manual or the parts tables, with no published size yet. |

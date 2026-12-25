@@ -4,12 +4,10 @@
 import * as THREE from "three";
 import { EXTERIOR } from "./colors";
 import { C, bothSides, box, cyl, beam, deg, entries, flip, fuse, ink, lathe, mirror, move, notModeled, part, pipe, skin, soft, solid, spring, turn, v3, type Geo, type P2, type P3 } from "./kit";
-import { DARK, FRONT_OPENING, REAR_OPENING, between, bottom, curve, doorFront, doorRear, glassZ, grilleTop, header, hoodAt, innerY, innerZ, lidAt, lidWidth, mix, noseX, onSide, quarterGlassEdge, railY, railZ, range, rearBase, rearGlassAt, rearTop, sideZ, ventOutline, windowRear, windshieldAt, windshieldBase, windshieldOpening, roundLoop, roundHalf, WS_CORNER, WS_GLASS_CORNER } from "./body";
+import { DARK, FRONT_OPENING, REAR_OPENING, between, bottom, curve, doorFront, doorRear, glassZ, header, hoodAt, innerY, innerZ, lidAt, lidWidth, mix, onSide, quarterGlassEdge, railY, railZ, range, rearBase, rearGlassAt, rearTop, sideZ, ventOutline, windowRear, windshieldAt, windshieldBase, windshieldOpening, roundLoop, roundHalf, WS_CORNER, WS_GLASS_CORNER } from "./body";
+import { grille } from "./grille";
 
 const s = "body";
-/** Grille lamps, from photos: center of the right parking lamp at the front edge of its ring, and the front of the ring in the middle. */
-export const PARKING: P3 = [84.6, 23.3, 29.8];
-const RING: P3 = [90.4, 23.4, 0];
 /** Half the width of the gap around the door, as it is cut in the panels (solidcraft/body-parts.ts). */
 const GAP = 0.09;
 
@@ -169,7 +167,7 @@ function brightwork() {
   part(s, "standin_body_belt_script__rh", "chrome", [0, 14, 34], ink(C.chrome, ...tiny(1)));
   part(s, "standin_body_glass_trim", "chrome", [0, 26, 0], [ink(C.chrome, gasket(windshieldOpening, WINDSHIELD_REVEAL, [0, 40, 0], WS_CORNER), molding(across.map((t) => revealRow(t * T0)), [-1, 0.5, 0])), solid("rearMolding", "blender")]);
 
-  grille();
+  grille(sweep);
   // Bumpers, with their guards. The rear ones are drawn facing forward and turned around.
   const pair = (name: string, z = 0) => { const g = move(solid(name), [0, 0, z]); return [g, mirror(g)]; }, around = (g: Geo) => turn(g, "y", Math.PI);
   part(s, "standin_body_front_bumper", "chrome", [44, -6, 0], [...pair("frontBumper"), ...pair("frontGuard", 15.2)], { sourced: "Lower edge 14.3 in above the road, guards 13.4 in, 35.1 in ahead of the front axle.", need: "Height of the bumper face and distance between the guards.", value: 2 });
@@ -191,14 +189,6 @@ function brightwork() {
     return [p[0] + 0.7 * Math.sin(Math.PI * Math.max(0, v)) + n.x * (y + 0.2), p[1] + n.y * (y + 0.2), p[2] + n.z * (y + 0.2)];
   };
   bothSides(s, "standin_body_wiper", "chrome", [14, 24, 4], wrap(solid("wiper"), onGlass), { need: "Length of the wiper arm and blade.", value: 3 });
-}
-
-function grille() {
-  const bar = solid("grilleBar"), end = solid("grilleEnd"), lamp = move(solid("parkingLamp", (b) => b === "Housing" || b === "Dish"), PARKING); // the rest of the lamp is in electrical-lamps.ts
-  // Molding around the upper edge of the opening, and the thin return along its lower edge.
-  const Z = range(-33.9, 33.9, 60);
-  const lip = sweep(Z.map((z): P3 => [noseX(Math.abs(z)) + 0.15, grilleTop(Math.abs(z)), z]), (i) => [1, 0.25, Z[i] / 90], [[-0.34, -0.5], [-0.36, 0], [-0.26, 0.2], [-0.05, 0.3], [0.14, 0.24], [0.26, 0.08], [0.3, -0.12], [0.3, -0.5]]);
-  part(s, "standin_body_grille", "chrome", [30, 0, 0], [move(solid("grilleCenter"), RING), bar, mirror(bar), end, mirror(end), lamp, mirror(lamp), ink(C.chrome, lip)], { need: "Photo straight from the front, the height of the bar, and the outside diameter of the center ring.", value: 1 });
 }
 
 // ---- lettering ----
@@ -365,6 +355,12 @@ function seals() {
   // Trunk and wheel opening.
   const edge = [...range(-1, 1, 20).map((u) => lidAt(0, u * lidWidth(0))), ...range(0.02, 0.98, 30).map((v) => lidAt(v, lidWidth(v))), ...range(1, -1, 20).map((u) => lidAt(1, u * lidWidth(1))), ...range(0.98, 0.02, 30).map((v) => lidAt(v, -lidWidth(v)))].map(([x, y, z]): P3 => [x + 0.8, y - 0.9, z * 0.96]);
   part(s, "body_trunk_lid_seal", "rubber", [-8, 18, 0], rope(edge, 0.4, 260), { sourced: "Follows the trunk opening, 50.1 in wide at the top and 44.0 in at the bottom.", need: "Length around the lid.", value: 3 });
+  // Two rubber bumpers inside the lower corners of the opening. Each is a round head on a stem that screws through a tab
+  // under the edge. The head just meets the underside of the lid, as the manual has them set. The tab hangs from the gutter around the opening, which
+  // the body does not have yet, so it is left out.
+  const under = on("standin_body_trunk_lid", [-80, 31.1, 19.3], [-1, 0, 0]);
+  const head = lathe([[0, -0.9], [0.17, -0.9], [0.17, -0.5], [0.36, -0.5], [0.45, -0.42], [0.45, -0.06], [0.4, 0], [0, 0]], [0, 0, 0], "y", 24);
+  bothSides(s, "body_deck_lid_bumper", "rubber", [-10, 6, 0], ink(C.rubber, seat(head, under, "y", -0.01)), { sourced: "Two, one inside each lower corner of the opening, a round head about 0.9 in across: photos of a 1954 Crestline Victoria. Screwed in or out until level with the underside of the lid: shop manual supplement, p. 115.", need: "Diameter of the rubber head, and its distance from the edge of the opening.", value: 3 });
   bothSides(s, "body_fender_skirt_seal", "rubber", [0, -10, 30], rope(REAR_OPENING.map(([x, y]): P3 => [x, y + 0.25, sideZ(x, y + 0.25) - 0.55]), 0.24, 60), { need: "Whether your car has fender skirts. The seal sits where one would close the opening.", value: 3 });
   notModeled.body_door_quarter_anti_rattler_kit = "A kit of small pads with no published contents.";
   notModeled.body_interior_trim_screw_kit_victoria = "A kit of screws.";
