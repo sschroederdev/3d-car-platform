@@ -4,7 +4,7 @@ import { Box3, BufferGeometry, DoubleSide, Ray, Triangle, Vector3 } from "three"
 import { MeshBVH } from "three-mesh-bvh";
 import type { Entry } from "./kit";
 
-export interface Overlap { a: string; b: string; /** Inches from the deepest point of one part to the surface of the other. */ depth: number; at: readonly [number, number, number] }
+export interface Overlap { a: string; b: string; /** Inches from the deepest point on the surface of one part to the surface of the other. */ depth: number; at: readonly [number, number, number] }
 
 /** Shallower than this is contact: seats, press fits, paint-thick gaps in the drawing. */
 export const TOUCH = 0.12;

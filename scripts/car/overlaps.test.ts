@@ -21,7 +21,7 @@ it("measures how deep one part sits in another, and ignores parts that only touc
   const [hit, ...rest] = overlaps([box("a", 0), box("b", 1.5)]);
   expect(rest).toEqual([]);
   expect(hit.depth).toBeCloseTo(0.5, 1);
-  expect(overlaps([box("outer", 0, 6), box("inner", 0)])[0].depth).toBeCloseTo(3, 0); // swallowed whole
+  expect(overlaps([box("outer", 0, 6), box("inner", 0)])[0].depth).toBeCloseTo(2, 1); // swallowed whole: its faces are 2 in under the outer ones
 });
 
 it("finds a rod pushed through one layer of cloth", () => {

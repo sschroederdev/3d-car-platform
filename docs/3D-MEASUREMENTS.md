@@ -77,6 +77,7 @@ Five sets of photos settle the most:
 | Gas tank straps | Width and spacing of the two straps. |
 | Gas tank sending unit, 6 V | Flange diameter and bolt circle. |
 | Fuel line, fuel pump to carburetor, 239 V8 | Photo of the front left of the engine showing the line from the pump up to the carburetor. |
+| Lower radiator hose | Photo of the lower hose from the left front, showing its bends and where it meets the radiator. |
 | Thermostat housing, Y-block | Photo of the water outlet from the front and from the side. |
 | Temperature sender, 6 V | Photo showing where it screws in. |
 | Cooling fan, 239 V8 | Angles between the blades, and blade width. |
@@ -363,6 +364,18 @@ Five sets of photos settle the most:
 | Rear post trim (not in the parts list) | Photo of the rear roof post from inside. |
 | Sun visors (not in the parts list) | Length and depth of a sun visor. |
 | Mirror (not in the parts list) | Width of the mirror, and how far it hangs below the header. |
+
+## Parts that run into each other until a picture shows where they go
+| In the model | Picture needed |
+|---|---|
+| The road draft tube passes through the inner end of the left lower arm | From below, the left lower arm where it bolts to the frame, with the road draft tube and the side of the oil pan in view. It settles how far back the engine sits. |
+| A brake line touches the left exhaust manifold, the steering box and the rear axle | The brake lines from the master cylinder down past the left side of the engine, and from below along the frame and the rear axle. |
+| The nose of the starter sinks into the block, the bell housing and the flywheel | The starter from below where it meets the engine, best with the starter off so the opening shows. |
+| The steering column touches the arm of a pedal | Under the dash from the driver's door, with the pedal arms and the column where they reach the firewall. |
+| The painted base of the front seat reaches up into the cushion, and the carpet over the hump into its underside | The front seat from the side with the door open, from the floor to the top of the cushion. |
+| The sides of the rear seat go into the trim beside it | One end of the rear seat, where the cushion and back meet the side trim and the arm rest. |
+| The back of the speedometer housing and its lamp shield cut through the dash panel | Behind the dash, looking up at the back of the speedometer. Photos from the seat show only its face. |
+| The fuel pump gasket touches a bolt of the front cover | The fuel pump from the left front, low down, with the edge of the front cover and its bolts in view. |
 
 ## Parts without a shape
 | Part | Why |

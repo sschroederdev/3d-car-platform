@@ -1097,12 +1097,12 @@
         "value": 2
       },
       "engine_oil_pump_239": {
-        "sourced": "Outside the block at the left rear, drawing oil through a tube into the side of the front sump: shop manual supplement, p. 5.",
+        "sourced": "Outside the block at the left rear, hanging below its lower edge, drawing oil through a tube into the side of the front sump: shop manual supplement, p. 5.",
         "need": "Photo of the lower left side of the engine with the pump and filter in view.",
         "value": 1
       },
       "engine_oil_pump_inlet_tube_239": {
-        "sourced": "From the pump forward into the side of the pan, sealed at the pump by an O ring: shop manual supplement, p. 5, and Fix Your Ford, p. 14.",
+        "sourced": "From the pump forward, under the filter, into the side of the pan just behind the road draft tube, sealed at the pump by an O ring: shop manual supplement, p. 5, and Fix Your Ford, p. 14.",
         "need": "Outside diameter of the tube.",
         "value": 2
       },
@@ -1123,7 +1123,7 @@
         "value": 2
       },
       "engine_oil_filter_239": {
-        "sourced": "On the left side near the rear: shop manual supplement, p. 5.",
+        "sourced": "On the left side near the rear, above the oil pump's tube. Height read off the left view of the engine in the shop manual supplement, p. 5.",
         "need": "Diameter and length of the oil filter can.",
         "value": 2
       },
@@ -1260,7 +1260,9 @@
         "sourced": "1.50 in inside, 11.8 in long, molded L shape."
       },
       "cooling_lower_hose": {
-        "sourced": "1.50 in inside, 10.6 in long, molded S shape."
+        "sourced": "1.50 in inside, 10.6 in long, molded S shape. Its upper end is on the pump's inlet beside the fuel pump, as in the shop manual supplement, p. 5, and a photo of a 1954 Victoria.",
+        "need": "Photo of the lower hose from the left front, showing its bends and where it meets the radiator.",
+        "value": 2
       },
       "cooling_thermostat_housing": {
         "need": "Photo of the water outlet from the front and from the side.",

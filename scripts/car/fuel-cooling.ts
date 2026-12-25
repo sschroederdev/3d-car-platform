@@ -104,7 +104,7 @@ function cooling() {
   const clamps = (pts: P3[], R: number) => [1, pts.length - 2].flatMap((i) => { const d = v3(pts[i + 1]).sub(v3(pts[i - 1])).toArray() as unknown as P3; return [ring(pts[i], d, R, R + 0.07, 0.45, 24)]; });
   const upper = hose(outlet, topNeck, [0.75, 0.66, 0], [-1, 0, 0], 11.8), lower = hose(inlet, lowNeck, [0.3, -1, -0.6], [-1, 0.05, 0.2], 10.6);
   part("cooling", "cooling_upper_hose", "rubber", [10, 12, 0], [ink(C.rubber, pipe(upper, 0.92, 30, 18)), ink(C.steel, ...clamps(upper, 0.93))], { sourced: "1.50 in inside, 11.8 in long, molded L shape." });
-  part("cooling", "cooling_lower_hose", "rubber", [10, -10, -4], [ink(C.rubber, pipe(lower, 0.92, 30, 18)), ink(C.steel, ...clamps(lower, 0.93))], { sourced: "1.50 in inside, 10.6 in long, molded S shape." });
+  part("cooling", "cooling_lower_hose", "rubber", [10, -10, -4], [ink(C.rubber, pipe(lower, 0.92, 30, 18)), ink(C.steel, ...clamps(lower, 0.93))], { sourced: "1.50 in inside, 10.6 in long, molded S shape. Its upper end is on the pump's inlet beside the fuel pump, as in the shop manual supplement, p. 5, and a photo of a 1954 Victoria.", need: "Photo of the lower hose from the left front, showing its bends and where it meets the radiator.", value: 2 });
 
   inFrame(ENGINE, () => {
     part("cooling", "cooling_thermostat_housing", "engine", [3, 14, 0], [
