@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import { EXTERIOR } from "./colors";
 import { C, bothSides, box, cyl, beam, deg, entries, flip, fuse, ink, lathe, mirror, move, notModeled, part, pipe, skin, soft, solid, spring, turn, v3, type Geo, type P2, type P3 } from "./kit";
-import { DARK, FRONT_OPENING, REAR_OPENING, between, bottom, curve, doorFront, doorRear, glassZ, header, hoodAt, innerY, innerZ, lidAt, lidWidth, mix, onSide, quarterGlassEdge, railY, railZ, range, rearBase, rearGlassAt, rearTop, sideZ, ventOutline, windowRear, windshieldAt, windshieldBase, windshieldOpening, roundLoop, roundHalf, WS_CORNER, WS_GLASS_CORNER } from "./body";
+import { DARK, FRONT_OPENING, REAR_OPENING, between, bottom, curve, doorFront, doorRear, glassZ, header, hoodAt, innerY, innerZ, leaning, lidAt, lidWidth, mix, onSide, quarterGlassEdge, railY, railZ, range, rearBase, rearGlassAt, rearTop, sideZ, ventOutline, ventPost, windowRear, windshieldAt, windshieldBase, windshieldOpening, roundLoop, roundHalf, WS_CORNER, WS_GLASS_CORNER } from "./body";
 import { grille } from "./grille";
 
 const s = "body";
@@ -135,7 +135,7 @@ function brightwork() {
   const windows = quarterGutter();
   // Its lower end runs on down behind the belt molding.
   windows.push(between(windows[windows.length - 2], windows[windows.length - 1], 1.5));
-  const drip = [...range(18.3, windowRear(0)[0] + 0.5, 26).map((x): P3 => [x, railY(x) - 0.1, railZ(x) + 0.2]), ...windows], gutter: P2[] = [[-0.42, -0.1], [-0.42, 0.2], [-0.34, 0.42], [-0.18, 0.5], [-0.02, 0.44], [0.04, 0.3], [0.02, 0.16], [0.14, 0.1], [0.34, 0.12], [0.42, -0.1]];
+  const drip = [...range(18.5, windowRear(0)[0] + 0.5, 26).map((x): P3 => [x, railY(x) - 0.1, railZ(x) + 0.2]), ...windows], gutter: P2[] = [[-0.42, -0.1], [-0.42, 0.2], [-0.34, 0.42], [-0.18, 0.5], [-0.02, 0.44], [0.04, 0.3], [0.02, 0.16], [0.14, 0.1], [0.34, 0.12], [0.42, -0.1]];
   // From a little above where the rear roof molding (blender/build.ts) runs in under the gutter down past the post panel, the outer wall of the
   // gutter's bead runs down onto the body, so one does not look into the hollow under the gutter there. Higher up it stays as it was.
   const offAt = (i: number): P3 => (i > 26 ? GUTTER_OFF : [0, 0.1, 1]), seated = (i: number): P2[] => {
@@ -146,9 +146,9 @@ function brightwork() {
     const gap = below.length ? Math.min(...below) : 0, k = Math.max(0, Math.min(1, (49.5 - drip[i][1]) / 1.5));
     return [[-0.42, -mix(0.1, Math.max(0.1, gap + 0.06), k)], ...gutter.slice(1)];
   };
-  const post = range(-0.05, 1, 10).map((v): P3 => { const p = between(windshieldBase(1), header(1), v); return [p[0] - 0.4, p[1], p[2] + 0.15]; });
   const upright = (low: number, high: number, w: number) => sweep(range(0, 1, 6).map((t): P3 => { const x = mix(low, high, t), y = mix(42, railY(high) - 0.4, t); return [x, y, glassZ(y)]; }), () => [0, 0.36, 1], [[-w / 2, -0.15], [-w / 2, 0.16], [-w / 2 + 0.1, 0.26], [w / 2 - 0.1, 0.26], [w / 2, 0.16], [w / 2, -0.15]]);
-  const vent = ([[28.9, 42.4], [25.2, 46.9], [21.5, 51.4], [17.9, 55.8]] as P2[]).map(([x, y]): P3 => [x, y, glassZ(y)]);
+  // Thin bright edge on the front of the vent window, just outside its rubber.
+  const vent = ventOutline.slice(2, -1).map(([x, y]): P3 => [x + 0.3, y + 0.14, glassZ(y) + 0.36]);
   // Chrome over the panel at the foot of the post.
   const sheet = entries.find((e) => e.name === "standin_body_roof_post__rh")!.geometry.clone(), up = sheet.getAttribute("position"), un = sheet.getAttribute("normal");
   // A point the sheet holds twice across a soft crease moves along the mean of both normals, so the chrome stays closed there; its edges stay square.
@@ -161,11 +161,11 @@ function brightwork() {
   moved.forEach(([x, y, z], i) => up.setXYZ(i, x, y, z));
   // Small "Victoria" on the door belt.
   const tiny = (side: 1 | -1) => strokes(VICTORIA, (u, v) => { const x = side === 1 ? -2.4 + u : 0.2 - u; return [x, innerY(x) - 0.95 + v * 0.9, side * (innerZ(x) + 0.8 - v * 0.28)]; }, 0.035);
-  const frames = [belt(33.4, gapF + GAP, 8), belt(gapF - GAP, gapR + GAP, 30), beltEnd, sweep(drip, offAt, seated), sweep(post, () => [0.35, 0.3, 1], ribs([[-0.55, 0.05, 0.26], [0.05, 0.6, 0.32]])), upright(11.2, 11.2, 0.62), upright(-16.3, -15.2, 0.55), sweep(vent, () => [0, 0.36, 1], bead(0.5, 0.3)), sheet];
+  const frames = [belt(22.9, gapR + GAP, 30), beltEnd, sweep(drip, offAt, seated), upright(11.1, 11.1, 0.6), upright(-16.4, -15.3, 0.6), sweep(vent, () => [0, 0.36, 1], bead(0.3, 0.3)), sheet];
   bothSides(s, "standin_body_window_trim", "chrome", [0, 14, 30], ink(C.chrome, ...frames), { need: "Photo of the molding at the foot of the rear roof post, and the height of the belt molding.", value: 2 });
   part(s, "standin_body_belt_script", "chrome", [0, 14, -34], ink(C.chrome, ...tiny(-1)), { need: "Length of the small Victoria script on the door belt and its distance from the door edge.", value: 3 });
   part(s, "standin_body_belt_script__rh", "chrome", [0, 14, 34], ink(C.chrome, ...tiny(1)));
-  part(s, "standin_body_glass_trim", "chrome", [0, 26, 0], [ink(C.chrome, gasket(windshieldOpening, WINDSHIELD_REVEAL, [0, 40, 0], WS_CORNER), molding(across.map((t) => revealRow(t * T0)), [-1, 0.5, 0])), solid("rearMolding", "blender")]);
+  part(s, "standin_body_glass_trim", "chrome", [0, 26, 0], [ink(C.chrome, gasket(windshieldOpening, windshieldBand, [0, 40, 0], WS_CORNER), molding(across.map((t) => revealRow(t * T0)), [-1, 0.5, 0])), solid("rearMolding", "blender")]);
 
   grille(sweep);
   // Bumpers, with their guards. The rear ones are drawn facing forward and turned around.
@@ -186,7 +186,7 @@ function brightwork() {
   const onGlass = (x: number, y: number, z: number): P3 => {
     const t = tAt(x), a = windshieldBase(t), b = header(t), l = length(a, b), rise = -1.1 + 2.7 * Math.min(1, Math.max(0, x) / 5) + 0.12 * x, v = (rise - z) / l, p = between(a, b, v), up = v3(b).sub(v3(a)), n = v3(windshieldBase(t + 0.01)).sub(v3(windshieldBase(t - 0.01))).cross(up).normalize();
     if (n.x < 0) n.negate();
-    return [p[0] + 0.7 * Math.sin(Math.PI * Math.max(0, v)) + n.x * (y + 0.2), p[1] + n.y * (y + 0.2), p[2] + n.z * (y + 0.2)];
+    return [p[0] + 0.7 * Math.sin(Math.PI * Math.max(0, v)) + n.x * (y + 0.36), p[1] + n.y * (y + 0.36), p[2] + n.z * (y + 0.36)];
   };
   bothSides(s, "standin_body_wiper", "chrome", [14, 24, 4], wrap(solid("wiper"), onGlass), { need: "Length of the wiper arm and blade.", value: 3 });
 }
@@ -257,7 +257,7 @@ function sunk(f: (v: number, t: number) => P3, v: number, t: number, depth: numb
 /** A cross section swept around the edge of a pane f(v, t): rubber or a molding. Each point of `profile` is (out, up) in inches: `out` runs away
  * from the glass in its own plane (negative lies over the glass), `up` along the outward normal of the glass (0 is its outer face). The edge is
  * taken around the pane's parameter square with rounded corners (roundLoop), and `inside` is any point in the car, to tell outward from inward. */
-function gasket(f: (v: number, t: number) => P3, profile: P2[], inside: P3, corner: P2, n = 900) {
+function gasket(f: (v: number, t: number) => P3, profile: P2[] | ((v: number, t: number) => P2[]), inside: P3, corner: P2, n = 900) {
   const loop = roundLoop(corner, n);
   const at = (v: number, t: number) => v3(f(Math.min(1, Math.max(0, v)), Math.min(1, Math.max(-1, t))));
   const mid = v3(inside), e = 1e-3, rows = loop.map(([v, t], i) => {
@@ -267,7 +267,7 @@ function gasket(f: (v: number, t: number) => P3, profile: P2[], inside: P3, corn
     if (nrm.dot(p.clone().sub(mid)) < 0) nrm.negate();
     const out = d.clone().cross(nrm).normalize(), toward = at(0.5, 0).sub(p);
     if (out.dot(toward) > 0) out.negate();
-    return profile.map(([o, u]) => p.clone().addScaledVector(out, o).addScaledVector(nrm, u).toArray() as unknown as P3);
+    return (typeof profile === "function" ? profile(v, t) : profile).map(([o, u]) => p.clone().addScaledVector(out, o).addScaledVector(nrm, u).toArray() as unknown as P3);
   });
   return soft(skin([...rows, rows[0]], true));
 }
@@ -286,21 +286,14 @@ function roundedPane(f: (v: number, t: number) => P3, corner: P2, thick: number,
 }
 /** Cross section of the windshield rubber: under the reveal molding but for a thin black line showing over the glass, as on the 1954 photos. Estimated: the shop manual drawing has not been found yet. */
 const WINDSHIELD_RUBBER: P2[] = [[-0.32, 0.005], [-0.26, 0.05], [-0.1, 0.08], [0.1, 0.1], [0.45, 0.08], [0.7, 0.02], [0.8, -0.05], [0.8, -0.45], [0.3, -0.6], [-0.2, -0.3], [-0.22, -0.1]];
-/** Cross section of the stainless reveal molding around the windshield, centered on the opening: it reaches in over the edge of the glass and
- * out onto the body, crowned. Estimated from photos. */
-const WINDSHIELD_REVEAL: P2[] = [[-0.62, 0.06], [-0.62, 0.14], [-0.52, 0.25], [-0.35, 0.33], [-0.1, 0.34], [0.15, 0.26], [0.3, 0.12], [0.34, -0.02], [0.34, -0.2], [-0.62, -0.2]];
-/** Sheet metal filling the four corners of the windshield opening outside its rounded outline, under the molding: the body opening is square at
- * the corners, so without it the cabin would show past the round. */
-function windshieldCorners() {
-  const [rv, rs] = WS_CORNER, loop = roundLoop([rv * 0.98, rs * 0.98], 900), mid = v3([0, 40, 0]);
-  const outer = loop.map(([v, t]): P2 => {
-    const q = (t + 1) / 2, cv = v < rv ? 0 : v > 1 - rv ? 1 : -1, cs = q < rs ? 0 : q > 1 - rs ? 1 : -1;
-    // At the two lower corners it reaches on down past the base, to the cowl, which falls away below the opening toward the posts.
-    return cv >= 0 && cs >= 0 ? [cv === 0 ? -0.07 : cv, cs * 2 - 1] : [v, t];
-  });
-  const sheet = (lift: number) => [loop, outer].map((l) => l.map(([v, t]) => { const p = v3(windshieldOpening(v, t)), n = p.clone().sub(mid).normalize(); return p.addScaledVector(n, lift).toArray() as unknown as P3; }));
-  const close = (r: P3[][]) => r.map((l) => [...l, l[0]]), a = skin(close(sheet(-0.05)), false), b = flip(skin(close(sheet(-0.12)), false));
-  return fuse([a, b]);
+/** Cross section of the stainless band around the windshield, centered on the opening: one smooth, broad molding that reaches in over the edge of
+ * the glass and out onto the body, wider down the posts than along the top and the bottom. Read off a photo of a 1954 Crestline Victoria that
+ * Stefan sent (2026-12-26). It also covers the square corners of the opening in the body. */
+function windshieldBand(v: number, t: number): P2[] {
+  const [rv, rs] = WS_CORNER, near = (d: number, r: number) => Math.max(0, 1 - d / r), k = Math.max(0, Math.min(1, (Math.abs(t) - 1 + 4 * rs) / (4 * rs))), side = k * k * (3 - 2 * k);
+  // Its inner edge is round at the corners, its outer edge nearly square.
+  const corner = (2 * near(Math.min(v, 1 - v), rv) * near((1 - Math.abs(t)) / 2, rs)) ** 3, w = mix(v > 0.5 ? 0.75 : 1.0, 1.35, side) + 0.75 * corner, drop = 0.5 * side, foot = mix(v > 0.5 ? 0.4 : 1.2, 0.6, side) + (v < 0.5 ? 0.6 * corner : 0);
+  return [[-0.6, -0.2], [-0.6, 0.06], [-0.55, 0.14], [-0.42, 0.22], [-0.2, 0.29], [0.1 * w, 0.32], [0.4 * w, 0.31 - 0.1 * drop], [0.7 * w, 0.24 - 0.35 * drop], [0.9 * w, 0.12 - 0.7 * drop], [w, -0.06 - drop], [w, -foot - drop]];
 }
 const windshieldSeal = () => ink(C.rubber, gasket(windshieldAt, WINDSHIELD_RUBBER, [0, 40, 0], WS_GLASS_CORNER));
 
@@ -308,7 +301,8 @@ function seals() {
   part(s, "standin_body_rear_window_seal", "rubber", [-20, 18, 0], solid("rearSeal", "blender"), { need: "Cross section of the rear window seal.", value: 2 });
   const rope = (p: P3[], r: number, n = p.length * 3) => ink(C.rubber, pipe(p, r, n, 7));
   part(s, "standin_body_windshield", "glass", [20, 18, 0], ink(C.glass, roundedPane(windshieldAt, WS_GLASS_CORNER, 0.22, [0, 40, 0])), { sourced: "56.0 in wide and 44 degrees from upright, one piece." });
-  part(s, "standin_body_windshield_corners", "paint", [16, 22, 0], ink(EXTERIOR, windshieldCorners()), { need: "Photo of a lower corner of the windshield opening.", value: 3 });
+  // Painted post between the windshield band and the vent window: one plate, wider at its foot.
+  bothSides(s, "standin_body_vent_post", "paint", [0, 0, 34], ink(EXTERIOR, leaning(ventPost([[22.2, 41.5], [25.6, 41.5], [26.2, 41.1], [31.8, 41.1], [32.9, 41.5], [32.7, 41.65]]), 0.1, 0.45)), { need: "Photo of the post between the windshield and the vent window, straight from the side.", value: 3 });
   part(s, "body_windshield_seal_hardtop", "rubber", [12, 24, 0], windshieldSeal(), { sourced: "Fits the 56.0 in wide glass.", need: "Length around the windshield opening.", value: 2 });
   part(s, "body_cowl_lace", "felt", [4, 26, 0], ink(0x2b2621, pipe(range(-0.95, 0.95, 18).map((t): P3 => { const [x, y, z] = hoodAt(0, t); return [x + 0.4, y - 0.42, z]; }), 0.2, 60, 6)), { need: "Width of the lace.", value: 3 });
   // Follow the inclined glass plane from the vent to the foot of the rear post.
@@ -323,23 +317,17 @@ function seals() {
   // Door seal: it lies in the recess of the hinge post and the lock post and along the raised edge of the sill, against the inner panel of the door.
   const front = (y: number): P3 => [doorFront(y) + 0.17, y, 31.42], rear = (y: number): P3 => [doorRear(y) - 0.17, y, 31.42];
   bothSides(s, "body_door_seals_hardtop", "rubber", [0, 0, 22], rope([[doorFront(41.7) + 0.17, 41.65, 31.0], ...[41.2, 40.6, 39.6, 38, 35, 31, 26, 21, 17, 14.6].map(front), ...range(28.9, -15.6, 10).map((x): P3 => [x, 13.54, 31.06]), ...[14.6, 17, 21, 26, 31, 35, 38, 39.6, 40.6, 41.2].map(rear), [doorRear(41.7) - 0.17, 41.65, 31.0]], 0.34, 170), { need: "Length around the door opening.", value: 3 });
-  // Straight rubber runs with rounded joints at the two bends.
+  // Straight rubber runs with rounded joints at the bends.
   const ventPath = ventOutline.map(([x, y]): P3 => [x, y, glassZ(y)]);
-  const [postX, low] = ventOutline[0], high = ventOutline[3][1];
-  const radius = 0.26;
+  const [postX, low] = ventOutline[0], high = ventOutline[ventOutline.length - 1][1];
+  const radius = 0.2;
   const runs = ventPath.slice(1).map((p, i) => pipe([ventPath[i], p], radius, 1, 16));
   const joints = ventPath.map(p => move(new THREE.SphereGeometry(radius, 16, 12), p));
   bothSides(s, "body_vent_window_seals_hardtop", "rubber", [8, 0, 34], ink(C.rubber, ...runs, ...joints), { need: "Height and length of the vent window.", value: 3 });
-  // Rubber along the front edge of the vent frame, closing the slot to the windshield post so the post garnish inside does not show through.
-  const ventFront = range(0.02, 0.98, 12).map((k): P3 => { const [x0, y0] = ventOutline[1], [x1, y1] = ventOutline[2], x = mix(x0, x1, k), y = mix(y0, y1, k); return [x + 0.773 * 0.35, y + 0.634 * 0.35, glassZ(y) - 0.35]; });
-  bothSides(s, "body_vent_window_front_edge_seals", "rubber", [8, 0, 36], ink(C.rubber, beam(ventFront, 0.5, 1.3)), { need: "Photo of the vent window front edge against the windshield post.", value: 3 });
-  // Felt strip along the top of the belt molding, against the outside of the door and quarter glass, so the glass meets the chrome on a dark line.
-  const beltFelt = (a: number, b: number) => beam(range(a, b, 14).map((x): P3 => { const y = innerY(x) + 0.08; return [x, y, Math.max(glassZ(y + 0.3) + 0.24, innerZ(x) + 0.02)]; }), 0.24, 0.62);
-  bothSides(s, "body_belt_weatherstrips", "felt", [0, 4, 34], ink(0x1d1b19, beltFelt(10.6, -15.3), beltFelt(-16.0, -36.4)), { need: "Photo of the belt weatherstrip on the door and quarter panel.", value: 3 });
-  bothSides(s, "body_vent_window_back_edge_seals", "rubber", [4, 0, 36], ink(C.rubber, beam([low - 0.3, high + 0.18].map((y): P3 => [postX - 0.4, y, glassZ(y)]), 1.02, 0.44)), { need: "Height of the vent window post.", value: 3 });
+  bothSides(s, "body_vent_window_back_edge_seals", "rubber", [4, 0, 36], ink(C.rubber, beam([low - 0.3, high + 0.18].map((y): P3 => [postX - 0.1, y, glassZ(y) - 0.12]), 0.44, 0.5)), { need: "Height of the vent window post.", value: 3 });
   const channel = ink(0x4a4c4e, ...[[-0.34, 0, 0.08, 0.95], [0.1, 0.43, 0.8, 0.09], [0.1, -0.43, 0.8, 0.09]].map(([dx, dz, w, d]) => box([-15.6 + dx, 29.5, 31.1 + dz], [w, 23, d], 0.03))), felt = ink(0x2b2621, box([-15.75, 29.5, 31.1], [0.2, 22.8, 0.7], 0.05));
   part(s, "body_door_glass_channel_lh", "steel", [0, 0, -18], mirror(fuse([channel, felt])), { need: "Length of the channel.", value: 3 });
-  bothSides(s, "body_quarter_window_front_seals", "felt", [-6, 0, 34], ink(0x2b2621, beam(range(42.4, 55.7, 4).map((y): P3 => [mix(-16.7, -15.6, (y - 42) / 14), y, glassZ(y) - 0.1]), 0.45, 0.4)), { need: "Height of the front edge of the quarter window.", value: 3 });
+  bothSides(s, "body_quarter_window_front_seals", "felt", [-6, 0, 34], ink(0x2b2621, beam(range(42.4, 55.7, 4).map((y): P3 => [mix(-16.0, -14.9, (y - 42) / 14), y, glassZ(y) - 0.12]), 0.45, 0.5)), { need: "Height of the front edge of the quarter window.", value: 3 });
   bothSides(s, "body_quarter_window_lower_pad", "rubber", [-6, -8, 30], ink(C.rubber, box([-17.8, 41.0, 30.8], [1.6, 1.1, 0.7], 0.15)), { need: "Photo of the lower front corner of the quarter window.", value: 3 });
   bothSides(s, "body_quarter_window_anti_rattlers", "felt", [-10, -10, 26], ink(0x2b2621, ...[-23, -33].map((x) => box([x, 40.7, 30.5], [1.8, 0.8, 0.35], 0.08))), { need: "Photo showing where the pads sit.", value: 3 });
 

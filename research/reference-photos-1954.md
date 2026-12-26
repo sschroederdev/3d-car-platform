@@ -49,3 +49,7 @@ Readings from p.5, fig. 1 are scaled by the two left rocker cover nuts, 13.34 in
 - **Third crossmember, behind the one that carries the transmission.** DSCI3825 shows two large holes near its ends and two small ones between them. The model's is plain.
 
 Settled since: the height and place of the engine, from photos taken under the car. See [fordomatic-pictures-2026-12-25.md](fordomatic-pictures-2026-12-25.md).
+
+## Windows (2026-12-26)
+
+Stefan sent a front three-quarter photo of a red 1954 Crestline Victoria with its quarter windows up. It shows one smooth stainless band around the windshield with a thin black line inside it, a painted post behind the band, a vent window with a round lower front corner, and thin dividers that are black in front and bright behind. The width of the vent window is measured on Sakowski DSCI3949 and DSCI3965 against the length of the door. The post on the Sakowski car is bright, not painted; the model follows Stefan's photo.
