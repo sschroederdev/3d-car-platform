@@ -6,7 +6,7 @@
 // that has to follow the body shell are surfaces built here, because they take their shape from the functions in body.ts.
 import * as THREE from "three";
 import { C, arc, ball, beam, bothSides, box, crisp, cyl, deg, fuse, ink, lathe, mirror, part, pipe, skin, slab, solid, turn, type Geo, type P2, type P3 } from "./kit";
-import { GOLD, curve, doorFront, doorRear, firewallX, flat, angleOf, arcAt, cabinPoint, glassEdge, glassZ, header, mix, rearBase, rearGlassAt, rearTop, ridge, roofAt, sideZ, solve, windowAt, windshieldBase } from "./body";
+import { GOLD, curve, doorFront, doorRear, firewallX, flat, angleOf, arcAt, cabinPoint, glassEdge, glassZ, header, leaning, mix, rearBase, rearGlassAt, rearTop, ridge, roofAt, sideZ, solve, ventPost, windowAt, windshieldBase } from "./body";
 import { INTERIOR } from "./colors";
 import { DASH_X } from "./layout";
 import { tone } from "./solidcraft/interior-parts";
@@ -261,12 +261,12 @@ function roof() {
   const post = range(-0.07, 0.96, 6).map((v) => { const a = windshieldBase(1), b = header(1); return [a[0] + (b[0] - a[0]) * v - 1.3, a[1] + (b[1] - a[1]) * v - 0.2, a[2] + (b[2] - a[2]) * v - 1.1] as P3; });
   const lap = range(-0.07, 0.96, 6).map((v) => { const a = windshieldBase(0.95), b = header(0.95); return [a[0] + (b[0] - a[0]) * v - 0.75, a[1] + (b[1] - a[1]) * v, a[2] + (b[2] - a[2]) * v] as P3; });
   const section = (p: P3, i: number): P3[] => { const w = 1.9 - i * 0.1; return [lap[i], [p[0] + 0.2, p[1], p[2] - 0.75], [p[0] - 0.5, p[1], p[2] - 0.8], [p[0] - w, p[1], p[2] - 0.35], [p[0] - w - 0.1, p[1], p[2] + 0.5]]; };
-  const a = skin(post.map(section));
+  const a = skin(post.map(section)), lining = leaning(ventPost([[22.2, 42.0]]), -0.02, 0.06); // and the inner face of the post ahead of the vent window
   /** Angle of the upper corner of the rear glass. */
   const CORNER = angleOf(rearTop(1));
   // Flange from the roof edge to just inside the edge of the rear glass.
   const flange = skin(range(0.02, 0.98, 12).map((v) => { const p = glassEdge(v), q = rearGlassAt(v, 0.972); return [[p[0] + 0.9, p[1] - 0.1, p[2] - 1.0], [q[0] + 0.55, q[1], q[2]]] as P3[]; }));
-  part(s, "standin_cabin_garnish", "interior", [0, 14, 0], [ink(INTERIOR, a, mirror(a)), ink(INTERIOR, flange, mirror(flange))], { need: "Photo of the trim around the windshield from inside.", value: 3 });
+  part(s, "standin_cabin_garnish", "interior", [0, 14, 0], [ink(INTERIOR, a, mirror(a), lining, mirror(lining)), ink(INTERIOR, flange, mirror(flange))], { need: "Photo of the trim around the windshield from inside.", value: 3 });
   // Cloth from the quarter window back to the edge of the roof and the glass, just inside the sheet metal, and down behind the seat.
   // Its upper edge starts above the headliner and comes down through it at a clear angle, so the two meet in one clean line.
   const depth = (a: number) => 0.55 + 0.6 * Math.max(0, Math.min(1, (a - 49) / 12)) + Math.max(0, a - 73) * 0.05;

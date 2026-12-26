@@ -4,7 +4,7 @@
 // None of it comes from another 3D model.
 import { Color, Matrix4 } from "three";
 import { EXTERIOR, INTERIOR } from "./colors";
-import { bothSides, box, circle, deg, flip, fuse, hex, ink, lathe, part, rrect, skin, slab, solid, type Geo, type P2, type P3 } from "./kit";
+import { C, bothSides, box, circle, deg, flip, fuse, hex, ink, lathe, part, rrect, skin, slab, soft as smooth, solid, type Geo, type P2, type P3 } from "./kit";
 import { DEFLECTOR_X, HEIGHT } from "./layout";
 
 const s = "body";
@@ -191,8 +191,22 @@ export const cabinPoint = (x: number, a: number, inset = 0): P3 => { const r = c
 export const roofOver = (x: number, z: number) => (x > -14 ? roofBase(x, z) : cabinPoint(x, solve((a) => cabinPoint(x, a)[2], Math.abs(z), 0, 80))[1]);
 /** Side glass leans in toward the roof. */
 export const glassZ = (y: number) => 31 - ((y - 42) / 14.6) * 5.5;
-/** Vent glass perimeter from the bottom of the divider around to its top. */
-export const ventOutline: P2[] = [[11.6, 42.2], [28.6, 42.4], [17.6, 55.8], [11.6, railY(11.6) - 0.7]];
+/** Vent glass perimeter from the bottom of the divider around to its top, with a round lower front corner. Width measured on side photos of a
+ * 1954 Crestline Victoria (Sakowski Motors listing, DSCI3949 and DSCI3965) against the length of the door. */
+export const ventOutline: P2[] = [[11.6, 42.0], ...[0, 1, 2, 3, 4, 5, 6].map((i) => i / 6).map((k): P2 => roundCorner([22.2, 42.05], [23.6, 42.1], [22.7, 43.8], k)), [15.0, 55.8], [11.6, railY(11.6) - 0.7]];
+/** Point k (0 to 1) on a round corner from a to c, whose sides meet at b. */
+function roundCorner(a: P2, b: P2, c: P2, k: number): P2 { const at = (i: 0 | 1) => mix(mix(a[i], b[i], k), mix(b[i], c[i], k), k); return [at(0), at(1)]; }
+/** A flat plate cut to an outline of (x, height) and leaned in like the side glass, from `inner` to `outer` off the plane of the glass. */
+export function leaning(outline: readonly P2[], inner: number, outer: number): Geo {
+  const g = slab(outline, "z", inner, outer - inner), p = g.getAttribute("position");
+  for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) + glassZ(p.getY(i)));
+  return smooth(g);
+}
+/** Outline of the post ahead of the vent window, down to a foot: its front edge lies under the windshield band, its rear edge along the vent rubber. */
+export const ventPost = (foot: P2[]): P2[] => {
+  const front = (y: number): P2 => [mix(windshieldBase(1)[0], header(1)[0], (y - windshieldBase(1)[1]) / (header(1)[1] - windshieldBase(1)[1])) - 0.7, y];
+  return [...foot, front(42.4), front(56.2), [14.9, 56.2], ...ventOutline.slice(1, -1).reverse().map(([x, y]): P2 => [x + 0.2, y])];
+};
 /** Common edge of the quarter pane and its roof rail seal. */
 export const quarterGlassEdge = (v: number): P2 => {
   const [x, y] = windowRear(v);
@@ -278,9 +292,11 @@ function panels() {
   part(s, "standin_body_rear_panel", "paint", [-14, 6, 0], painted("bodyRearPanel"), { need: "Height of the lower edge of the trunk lid above the ground.", value: 3 });
 
   part(s, "standin_body_rear_window", "glass", [-20, 18, 0], solid("bodyRearWindow", "blender"), { sourced: "56.9 in wide and 43 degrees from upright, as published." });
-  bothSides(s, "standin_body_vent_glass", "glass", [8, 0, 40], solid("bodyVentGlass"));
-  bothSides(s, "standin_body_door_glass", "glass", [0, 6, 44], solid("bodyDoorGlass"));
-  bothSides(s, "standin_body_quarter_glass", "glass", [-8, 6, 40], solid("bodyQuarterGlass"));
+  // Side glass: three flat panes in one leaning plane.
+  const pane = (outline: P2[]) => ink(C.glass, leaning(outline, -0.11, 0.11));
+  bothSides(s, "standin_body_vent_glass", "glass", [8, 0, 40], pane(ventOutline));
+  bothSides(s, "standin_body_door_glass", "glass", [0, 6, 44], pane([[-16.2, 41], [10.8, 41], ...[10.8, 4, -3, -9, -15.05].map((x): P2 => [x, railY(x) - 0.7])]));
+  bothSides(s, "standin_body_quarter_glass", "glass", [-8, 6, 40], pane([[-36.7, 41], [-16.6, 41], [-15.6, quarterGlassEdge(0.06)[1]], ...range(0.06, 0.97, 10).map(quarterGlassEdge)]));
 }
 
 /** Top of the tunnel along the center line. It clears the drive shaft and the transmission by at least 3/4 in. */
